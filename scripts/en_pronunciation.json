@@ -1,0 +1,10 @@
+{
+  "description": "English TTS pronunciation overrides for Edge TTS (applied before synthesis, restored before writing SRT subtitles).",
+  "overrides": [
+    {
+      "display": "RTOS",
+      "tts": "R-toss",
+      "note": "ch03_s03/ch04_s01: natural 'R-toss' readout instead of 'retuse'"
+    }
+  ]
+}

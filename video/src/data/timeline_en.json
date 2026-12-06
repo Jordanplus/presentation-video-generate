@@ -711,49 +711,49 @@
       "durationInFrames": 945,
       "startSec": 349.2667,
       "durationSec": 31.5,
-      "zhDurationSec": 29.688,
-      "enDurationSec": 29.688,
+      "zhDurationSec": 29.76,
+      "enDurationSec": 29.76,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch03_s03.png",
       "enCues": [
         {
           "start": 0.65,
-          "end": 4.18,
+          "end": 4.194,
           "text": "This unlocks a scene that used to sound like science fiction:"
         },
         {
-          "start": 4.18,
-          "end": 7.016,
+          "start": 4.194,
+          "end": 7.04,
           "text": "before a single line of SoC RTL has been written,"
         },
         {
-          "start": 7.016,
-          "end": 11.934,
+          "start": 7.04,
+          "end": 11.978,
           "text": "the AI-constructed SystemC virtual platform boots a real RTOS or full Linux kernel to"
         },
         {
-          "start": 11.934,
-          "end": 13.96,
+          "start": 11.978,
+          "end": 14.012,
           "text": "an interactive shell in just weeks—"
         },
         {
-          "start": 13.96,
-          "end": 16.738,
+          "start": 14.012,
+          "end": 16.8,
           "text": "executing the exact target application binaries."
         },
         {
-          "start": 16.738,
-          "end": 21.3,
+          "start": 16.8,
+          "end": 21.363,
           "text": "Software and algorithm engineers no longer sit idle for half a year."
         },
         {
-          "start": 21.3,
-          "end": 25.945,
+          "start": 21.363,
+          "end": 26.008,
           "text": "In the very first month after concept lock, they are already debugging drivers,"
         },
         {
-          "start": 25.945,
-          "end": 30.238,
+          "start": 26.008,
+          "end": 30.3,
           "text": "tuning workloads, and exercising the full stack on a living virtual chip."
         }
       ]
@@ -910,8 +910,8 @@
       "durationInFrames": 1075,
       "startSec": 441.5333,
       "durationSec": 35.8333,
-      "zhDurationSec": 34.032,
-      "enDurationSec": 34.032,
+      "zhDurationSec": 34.368,
+      "enDurationSec": 34.368,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch04_s01.png",
       "enCues": [
@@ -937,32 +937,32 @@
         },
         {
           "start": 13.475,
-          "end": 18.157,
+          "end": 18.266,
           "text": "When an engineering team boots a real RTOS and target application stack on an"
         },
         {
-          "start": 18.157,
-          "end": 20.103,
+          "start": 18.266,
+          "end": 20.258,
           "text": "AI-constructed virtual platform,"
         },
         {
-          "start": 20.103,
-          "end": 23.143,
+          "start": 20.258,
+          "end": 23.369,
           "text": "live traffic profiling immediately trips an alarm:"
         },
         {
-          "start": 23.143,
-          "end": 27.4,
+          "start": 23.369,
+          "end": 27.725,
           "text": "the planned on-chip SRAM is too small for real-world execution bursts."
         },
         {
-          "start": 27.4,
-          "end": 31.263,
+          "start": 27.725,
+          "end": 31.588,
           "text": "Catching that post-silicon means a multi-million-dollar respin;"
         },
         {
-          "start": 31.263,
-          "end": 34.575,
+          "start": 31.588,
+          "end": 34.9,
           "text": "catching it on the virtual platform takes days to fix."
         }
       ]

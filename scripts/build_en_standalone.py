@@ -28,11 +28,21 @@ def build_english_standalone(
     fps: int = 30,
     lead_in: float = 0.6,
     tail_pad: float = 1.2,
+    lock_timeline: str | None = None,
 ) -> int:
     """Assemble English-only timeline, concatenated M4A, SRT subtitles, and cue summary."""
     data = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
     meta = data["meta"]
     voice_en = meta["voices"]["en"]
+
+    locked_map: dict[str, dict[str, Any]] = {}
+    if lock_timeline:
+        lock_path = Path(lock_timeline)
+        if not lock_path.exists():
+            raise SystemExit(f"Locked timeline file not found: {lock_path}")
+        lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+        locked_map = {s["id"]: s for s in lock_data.get("scenes", [])}
+        print(f"[INFO] Locking EN scene durations to {lock_path} ({len(locked_map)} scenes).")
 
     en_mp3s: list[Path] = []
     scene_durations: list[float] = []
@@ -62,9 +72,20 @@ def build_english_standalone(
 
             raw_en_cues = json.loads(cues_json.read_text(encoding="utf-8"))
             dur_en = ffprobe_duration(en_mp3)
-            raw_total = lead_in + dur_en + tail_pad
-            dur_frames = math.ceil(raw_total * fps)
-            dur_sec = dur_frames / float(fps)
+            if locked_map:
+                if sid not in locked_map:
+                    raise SystemExit(f"Scene {sid} not found in locked EN timeline.")
+                dur_frames = int(locked_map[sid]["durationInFrames"])
+                dur_sec = dur_frames / float(fps)
+                if lead_in + dur_en + 0.3 > dur_sec:
+                    raise RuntimeError(
+                        f"{sid}: new EN audio ({lead_in + dur_en + 0.3:.2f}s with padding) "
+                        f"exceeds locked EN slot ({dur_sec:.2f}s); EN video re-render required."
+                    )
+            else:
+                raw_total = lead_in + dur_en + tail_pad
+                dur_frames = math.ceil(raw_total * fps)
+                dur_sec = dur_frames / float(fps)
             start_sec = current_frame / float(fps)
             max_cue_end = start_sec + dur_sec - 0.1
 
@@ -166,8 +187,9 @@ def main() -> int:
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--lead-in", type=float, default=0.6)
     parser.add_argument("--tail-pad", type=float, default=1.2)
+    parser.add_argument("--lock-timeline", help="Path to existing timeline_en.json to keep scene frames fixed")
     args = parser.parse_args()
-    return build_english_standalone(args.tag, args.fps, args.lead_in, args.tail_pad)
+    return build_english_standalone(args.tag, args.fps, args.lead_in, args.tail_pad, args.lock_timeline)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # 目前進度與狀態（Status）
 
-**最後更新**：2026-12-06  
-**目前階段**：V2.2 雙獨立語系成片已全數完工並於 YouTube 公開上架（純繁體中文版 `https://youtu.be/B0BUfI9m0BE` ＋ 純英文版 `https://youtu.be/7lxsjCk7Chk`，已互掛連結）
+**最後更新**：2026-12-07  
+**目前階段**：V2.3 中英發音修正、免重算無損重封裝與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/1HMcRS4aDuw` ＋ 純英文版 `https://youtu.be/XqOBzR0m3KU`，已互掛連結並永久刪除舊版）
 
 ## 1. 進度清單
 
@@ -23,6 +23,8 @@
 | **V2.2 純英版** | **獨立純英文時間軸、單軌音訊與英文字幕管線（`build_en_standalone.py`）** | **已完成** | `timeline_en.json` 全片 `983.833s`（`29,515 frames @ 30fps`），`ai-driven-chip-design-en_en.m4a` 誤差 `0.0001s` |
 | **V2.2 純英版** | **純英文 28 幕場景（`MainVideoEn`）與視覺 QA／GPU 算圖／封裝驗收** | **已完成** | 0 CJK、12 張高潮影格 QA 通過；17 分 14 秒完成 29,515 幀算圖並封裝 [ai-driven-chip-design_en_standalone.mp4](file:///C:/Users/jorda/gemini/presentation-video-generate/output/youtube/ai-driven-chip-design_en_standalone.mp4)（`983.833s`）與 `.mkv` |
 | **V2.2 上架** | **純中文版＋純英文版雙獨立影片 YouTube 公開上架與刪除 `HDC5802eZ3Y`** | **已完成** | 純繁中版 `https://youtu.be/B0BUfI9m0BE`（`B0BUfI9m0BE`）與純英文版 `https://youtu.be/7lxsjCk7Chk`（`7lxsjCk7Chk`）皆已設為公開、各附對應語言字幕並於說明欄互掛連結；舊混合版 `HDC5802eZ3Y` 已永久刪除 |
+| **V2.3 修訂** | **中英發音精修（`沒收到`、`資安長`、`RTOS`、`Boot ROM`）＋ 鎖時槽無損重封裝** | **已完成** | `zh_pronunciation.json`（72 條）新增 `沒收到`→`梅收到`、`資安長`→`資安掌`，改版 `RTOS`→`R-tawce`、`Boot ROM`→`Boot Rome，`；新增 `en_pronunciation.json`（`RTOS`→`R-toss`）並於 `build_audio.py`／`build_en_standalone.py` 支援英文覆寫與 `--lock-timeline`。僅重產 7 幕快取音檔並由獨立唯讀稽核員實聽 7/7 PASS；免重算畫面無損重封雙語版（`1118.633s`）、YouTube 純中版（`1118.633s`）與純英版（`983.833s`）並通過 `ffprobe`／SRT 零外洩驗收 |
+| **V2.3 上架** | **YouTube 新版公開上架與刪除 V2.2 舊片（`B0BUfI9m0BE`、`7lxsjCk7Chk`）** | **已完成** | 新版純繁中版 `https://youtu.be/1HMcRS4aDuw`（`1HMcRS4aDuw`）與純英文版 `https://youtu.be/XqOBzR0m3KU`（`XqOBzR0m3KU`）皆已公開、發布對應 `.srt` 字幕並互掛連結；舊片 `B0BUfI9m0BE` 與 `7lxsjCk7Chk` 已依精準網址永久刪除 |
 
 ## 2. 已知風險與對策
 

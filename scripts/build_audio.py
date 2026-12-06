@@ -17,6 +17,7 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_PATH = ROOT / "scripts" / "script.json"
 PRONUNCIATION_PATH = ROOT / "scripts" / "zh_pronunciation.json"
+EN_PRONUNCIATION_PATH = ROOT / "scripts" / "en_pronunciation.json"
 AUDIO_DIR = ROOT / "output" / "audio"
 OUTPUT_DIR = ROOT / "output"
 TIMELINE_VIDEO_PATH = ROOT / "video" / "src" / "data" / "timeline.json"
@@ -24,11 +25,11 @@ TIMELINE_VIDEO_PATH = ROOT / "video" / "src" / "data" / "timeline.json"
 TICKS_PER_SEC = 10_000_000.0
 
 
-def load_zh_overrides() -> list[tuple[str, str]]:
-    """Load Traditional Chinese TTS pronunciation overrides (display -> tts)."""
-    if not PRONUNCIATION_PATH.exists():
+def load_overrides(path: Path) -> list[tuple[str, str]]:
+    """Load TTS pronunciation overrides (display -> tts) from JSON."""
+    if not path.exists():
         return []
-    data = json.loads(PRONUNCIATION_PATH.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     pairs: list[tuple[str, str]] = []
     for item in data.get("overrides", []):
         disp = item.get("display", "")
@@ -36,6 +37,16 @@ def load_zh_overrides() -> list[tuple[str, str]]:
         if disp and tts:
             pairs.append((disp, tts))
     return pairs
+
+
+def load_zh_overrides() -> list[tuple[str, str]]:
+    """Load Traditional Chinese TTS pronunciation overrides (display -> tts)."""
+    return load_overrides(PRONUNCIATION_PATH)
+
+
+def load_en_overrides() -> list[tuple[str, str]]:
+    """Load English TTS pronunciation overrides (display -> tts)."""
+    return load_overrides(EN_PRONUNCIATION_PATH)
 
 
 def apply_zh_pronunciation(text: str, overrides: list[tuple[str, str]]) -> str:
@@ -220,7 +231,7 @@ async def synth_with_cues(
     ):
         return json.loads(cues_path.read_text(encoding="utf-8"))
 
-    tts_text = apply_zh_pronunciation(text, overrides or []) if lang == "zh" else text
+    tts_text = apply_zh_pronunciation(text, overrides or []) if overrides else text
     comm = edge_tts.Communicate(tts_text, voice, boundary="SentenceBoundary")
     raw_cues: list[dict[str, Any]] = []
     audio_bytes = bytearray()
@@ -232,7 +243,7 @@ async def synth_with_cues(
             offset_sec = chunk["offset"] / TICKS_PER_SEC
             dur_sec = chunk["duration"] / TICKS_PER_SEC
             cue_text = chunk["text"]
-            if lang == "zh" and overrides:
+            if overrides:
                 cue_text = restore_zh_display(cue_text, overrides)
             raw_cues.append(
                 {
@@ -309,7 +320,8 @@ async def async_main(args: argparse.Namespace) -> None:
 
     data = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
     zh_overrides = load_zh_overrides()
-    print(f"[INFO] Loaded {len(zh_overrides)} ZH pronunciation overrides.")
+    en_overrides = load_en_overrides()
+    print(f"[INFO] Loaded {len(zh_overrides)} ZH and {len(en_overrides)} EN pronunciation overrides.")
 
     locked_map: dict[str, dict[str, Any]] = {}
     if args.lock_timeline:
@@ -387,6 +399,7 @@ async def async_main(args: argparse.Namespace) -> None:
                     voice_en,
                     en_mp3,
                     "en",
+                    en_overrides,
                     skip_existing=args.skip_existing,
                 )
                 dur_zh = ffprobe_duration(zh_mp3)
@@ -400,6 +413,11 @@ async def async_main(args: argparse.Namespace) -> None:
                 if lead_in + dur_zh + 0.3 > dur_sec:
                     raise RuntimeError(
                         f"{sid}: new ZH audio ({lead_in + dur_zh + 0.3:.2f}s with padding) "
+                        f"exceeds locked slot ({dur_sec:.2f}s); video re-render required."
+                    )
+                if not args.only_zh and lead_in + dur_en + 0.3 > dur_sec:
+                    raise RuntimeError(
+                        f"{sid}: new EN audio ({lead_in + dur_en + 0.3:.2f}s with padding) "
                         f"exceeds locked slot ({dur_sec:.2f}s); video re-render required."
                     )
             else:

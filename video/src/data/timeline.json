@@ -886,54 +886,54 @@
       "durationInFrames": 1037,
       "startSec": 427.4333,
       "durationSec": 34.5667,
-      "zhDurationSec": 32.472,
-      "enDurationSec": 29.688,
+      "zhDurationSec": 32.496,
+      "enDurationSec": 29.76,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch03_s03.png",
       "zhCues": [
         {
           "start": 0.65,
-          "end": 3.112,
+          "end": 3.114,
           "text": "這帶來一個過去難以想像的畫面："
         },
         {
-          "start": 3.112,
-          "end": 6.559,
+          "start": 3.114,
+          "end": 6.563,
           "text": "在你連一行系統 RTL 都還沒寫出來之前，"
         },
         {
-          "start": 6.559,
-          "end": 10.827,
+          "start": 6.563,
+          "end": 10.833,
           "text": "整套由 AI 協助建構的 SystemC 虛擬平台，"
         },
         {
-          "start": 10.827,
-          "end": 14.274,
+          "start": 10.833,
+          "end": 14.282,
           "text": "幾週內就能成功啟動真實的 RTOS 甚至完"
         },
         {
-          "start": 14.274,
-          "end": 16.572,
+          "start": 14.282,
+          "end": 16.581,
           "text": "整的 Linux 作業系統，"
         },
         {
-          "start": 16.572,
-          "end": 20.675,
+          "start": 16.581,
+          "end": 20.688,
           "text": "直接開到 Shell 並執行目標應用的真實執行檔。"
         },
         {
-          "start": 20.675,
-          "end": 24.729,
+          "start": 20.688,
+          "end": 24.742,
           "text": "軟體工程師與演算法團隊不再空等半年，"
         },
         {
-          "start": 24.729,
-          "end": 30.36,
+          "start": 24.742,
+          "end": 30.372,
           "text": "在晶片概念剛定案的第一個月，就能在虛擬晶片上除錯、"
         },
         {
-          "start": 30.36,
-          "end": 33.062,
+          "start": 30.372,
+          "end": 33.075,
           "text": "調效能、跑真實工作負載。"
         }
       ]
@@ -1095,8 +1095,8 @@
       "durationInFrames": 1272,
       "startSec": 532.8333,
       "durationSec": 42.4,
-      "zhDurationSec": 39.912,
-      "enDurationSec": 34.032,
+      "zhDurationSec": 39.984,
+      "enDurationSec": 34.368,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch04_s01.png",
       "zhCues": [
@@ -1117,47 +1117,47 @@
         },
         {
           "start": 10.4,
-          "end": 14.516,
+          "end": 14.528,
           "text": "第一個範例發生在連 RTL 都還沒寫的超早期："
         },
         {
-          "start": 14.516,
-          "end": 18.274,
+          "start": 14.528,
+          "end": 18.296,
           "text": "當團隊把真實 RTOS 與目標應用軟體放上"
         },
         {
-          "start": 18.274,
-          "end": 21.137,
+          "start": 18.296,
+          "end": 21.168,
           "text": "AI 輔助建立的虛擬平台運行時，"
         },
         {
-          "start": 21.137,
-          "end": 23.285,
+          "start": 21.168,
+          "end": 23.321,
           "text": "流量監測立刻亮起紅燈——"
         },
         {
-          "start": 23.285,
-          "end": 27.938,
+          "start": 23.321,
+          "end": 27.988,
           "text": "原本架構書規劃的晶片內建 SRAM 容量根本不夠用。"
         },
         {
-          "start": 27.938,
-          "end": 30.539,
+          "start": 27.988,
+          "end": 30.589,
           "text": "如果等到流片回來才發現，"
         },
         {
-          "start": 30.539,
-          "end": 34.008,
+          "start": 30.589,
+          "end": 34.058,
           "text": "就是災難性的數千萬美元光罩重開；"
         },
         {
-          "start": 34.008,
-          "end": 36.393,
+          "start": 34.058,
+          "end": 36.443,
           "text": "但因為在虛擬平台抓到，"
         },
         {
-          "start": 36.393,
-          "end": 40.512,
+          "start": 36.443,
+          "end": 40.562,
           "text": "團隊只花幾天調整記憶體配置就徹底排雷。"
         }
       ]
@@ -1261,7 +1261,7 @@
       "durationInFrames": 1431,
       "startSec": 613.9333,
       "durationSec": 47.7,
-      "zhDurationSec": 45.288,
+      "zhDurationSec": 45.336,
       "enDurationSec": 44.016,
       "leadInSec": 0.6,
       "illustrationFile": null,
@@ -1298,42 +1298,42 @@
         },
         {
           "start": 21.05,
-          "end": 24.264,
+          "end": 24.278,
           "text": "接著不可竄改的 Boot ROM 會"
         },
         {
-          "start": 24.264,
-          "end": 26.227,
+          "start": 24.278,
+          "end": 26.251,
           "text": "先逐位元比對公鑰雜湊，"
         },
         {
-          "start": 26.227,
-          "end": 29.263,
+          "start": 26.251,
+          "end": 29.3,
           "text": "再驗證 Ed25519 數位簽章。"
         },
         {
-          "start": 29.263,
-          "end": 33.011,
+          "start": 29.3,
+          "end": 33.049,
           "text": "通過後，透過硬體 PMP 的 L 鎖定位元——"
         },
         {
-          "start": 33.011,
-          "end": 36.271,
+          "start": 33.049,
+          "end": 36.309,
           "text": "或同等 TrustZone 隔離邊界——"
         },
         {
-          "start": 36.271,
-          "end": 40.509,
+          "start": 36.309,
+          "end": 40.546,
           "text": "把 Boot ROM 鎖成唯讀可執行並封鎖 OTP，"
         },
         {
-          "start": 40.509,
-          "end": 44.258,
+          "start": 40.546,
+          "end": 44.295,
           "text": "連最高特權的 M-Mode 都無法偷讀或篡改，"
         },
         {
-          "start": 44.258,
-          "end": 45.888,
+          "start": 44.295,
+          "end": 45.925,
           "text": "再安全交棒給應用層。"
         }
       ]
@@ -1918,7 +1918,7 @@
       "durationInFrames": 859,
       "startSec": 950.6667,
       "durationSec": 28.6333,
-      "zhDurationSec": 21.384,
+      "zhDurationSec": 21.408,
       "enDurationSec": 26.808,
       "leadInSec": 0.6,
       "illustrationFile": null,
@@ -1935,22 +1935,22 @@
         },
         {
           "start": 7.162,
-          "end": 10.968,
+          "end": 10.975,
           "text": "當驅動程式寫入暫存器卻沒收到中斷時，"
         },
         {
-          "start": 10.968,
-          "end": 14.14,
+          "start": 10.975,
+          "end": 14.151,
           "text": "平台會把 C 程式碼執行紀錄、"
         },
         {
-          "start": 14.14,
-          "end": 18.368,
+          "start": 14.151,
+          "end": 18.387,
           "text": "中斷狀態與匯流排交易對齊在同一條時間軸，"
         },
         {
-          "start": 18.368,
-          "end": 21.963,
+          "start": 18.387,
+          "end": 21.988,
           "text": "幾秒內釐清是軟體漏寫還是硬體漏拍。"
         }
       ]
@@ -1971,59 +1971,59 @@
       "durationInFrames": 1045,
       "startSec": 979.3,
       "durationSec": 34.8333,
-      "zhDurationSec": 28.68,
+      "zhDurationSec": 28.632,
       "enDurationSec": 33.024,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch07_s01.png",
       "zhCues": [
         {
           "start": 0.65,
-          "end": 3.494,
+          "end": 3.482,
           "text": "幾乎每家晶片廠的資安長都會問："
         },
         {
-          "start": 3.494,
-          "end": 7.287,
+          "start": 3.482,
+          "end": 7.259,
           "text": "「導入 AI 會不會讓機密 IP 外洩？"
         },
         {
-          "start": 7.287,
-          "end": 9.562,
+          "start": 7.259,
+          "end": 9.525,
           "text": "」這是絕不能退讓的底線。"
         },
         {
-          "start": 9.562,
-          "end": 12.729,
+          "start": 9.525,
+          "end": 12.691,
           "text": "所有觸及企業機密架構與 RTL 的推"
         },
         {
-          "start": 12.729,
-          "end": 14.663,
+          "start": 12.691,
+          "end": 14.626,
           "text": "論都能部署在地端算力，"
         },
         {
-          "start": 14.663,
-          "end": 18.885,
+          "start": 14.626,
+          "end": 18.847,
           "text": "實現零 IP 外洩；同時維持工具中立與模型中立，"
         },
         {
-          "start": 18.885,
-          "end": 21.347,
+          "start": 18.847,
+          "end": 21.31,
           "text": "無縫銜接 Synopsys、"
         },
         {
-          "start": 21.347,
-          "end": 24.338,
+          "start": 21.31,
+          "end": 24.3,
           "text": "Cadence 或 Siemens"
         },
         {
-          "start": 24.338,
-          "end": 26.096,
+          "start": 24.3,
+          "end": 26.059,
           "text": "簽核與硬體模擬流程，"
         },
         {
-          "start": 26.096,
-          "end": 29.263,
+          "start": 26.059,
+          "end": 29.225,
           "text": "且設計團隊百分之百掌控所有產出資產。"
         }
       ]

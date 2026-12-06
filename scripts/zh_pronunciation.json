@@ -118,8 +118,8 @@
     },
     {
       "display": "Boot ROM",
-      "tts": "Boot Romm，",
-      "note": "ch04_s03: natural 'Boot Rom' readout with double-m and trailing Chinese comma to prevent '布朗' or R-O-M"
+      "tts": "Boot Rome，",
+      "note": "ch04_s03: rounded /oʊ/ vowel ('Rome') with trailing Chinese comma so ROM clearly sounds like /o/ rather than /ɑː/ ('Ram'/'布朗')"
     },
     {
       "display": "M-Mode",
@@ -273,8 +273,8 @@
     },
     {
       "display": "RTOS",
-      "tts": "R-toss",
-      "note": "ch03_s03/ch04_s01: natural industry 'R-toss' readout instead of spelling out"
+      "tts": "R-tawce",
+      "note": "ch03_s03/ch04_s01: natural 'R-toss' (/ɑːrtɔːs/) readout in Mandarin context avoiding '阿透斯'/'阿塔斯' flattening"
     },
     {
       "display": "128 KB",
@@ -350,6 +350,16 @@
       "display": "重改",
       "tts": "崇改",
       "note": "ch07_s03: avoid zhòng gǎi, read as chóng gǎi"
+    },
+    {
+      "display": "沒收到",
+      "tts": "梅收到",
+      "note": "ch06_s04: avoid mòshōu (沒收) segmentation; read as méi shōu dào"
+    },
+    {
+      "display": "資安長",
+      "tts": "資安掌",
+      "note": "ch07_s01: read 長 as zhǎng (3rd tone chief), not cháng"
     }
   ]
 }
