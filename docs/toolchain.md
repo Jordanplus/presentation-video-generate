@@ -39,7 +39,7 @@
 - **專案專屬技能（`.agents/skills/`）**：
   - `audio-readout-qa-skill`：獨立 `zh-polyphone-reviewer`（文本預審）＋ `zh-audio-qa-auditor`（MP3 實聽稽核）與 `check_overrides.py`（碰撞與 SRT 外洩驗收）。
   - `video-storyboard-render-qa-skill`：分鏡時間軸與高潮影格視覺 QA、Windows GPU ANGLE 踩雷清單與 `verify_video_assets.py`（插圖同步＋`timeline.json`＋TSX 守護檢查）。
-- **斷點續算與雙軌封裝管線**：`scripts/render_chapters.py`（`--by-scene --skip-existing --browser auto --gl angle`＋每場景 `ffprobe` 檢查）與 `scripts/mux_video.py`（封裝雙 AAC 音軌＋雙軟字幕 `.mkv` / `.mp4`）。
+- **斷點續算與雙軌／獨立封裝管線**：`scripts/render_chapters.py`（支援 `--composition` / `--timeline` 切換 `MainVideo` 與 `MainVideoEn`，搭配 `--by-scene --skip-existing --browser auto --gl angle`＋每場景 `ffprobe` 檢查）、`scripts/mux_video.py`（封裝雙 AAC 音軌＋雙軟字幕 `.mkv` / `.mp4`），以及 `scripts/build_en_standalone.py`＋`scripts/mux_video_en.py`（從快取 `*_en.mp3` 與 `*_en.cues.json` 建置獨立純英文時間軸、單軌英文 MP4/MKV 與 `.en.srt`）。
 
 ## 4. 常用指令
 
@@ -64,4 +64,9 @@ python scripts/render_chapters.py --tag ai-driven-chip-design --chunks-dir outpu
 # 封裝雙音軌＋雙字幕 .mkv 與 .mp4，並執行最終驗收
 python scripts/mux_video.py --tag ai-driven-chip-design
 python .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode srt --overrides scripts/zh_pronunciation.json --srt output/ai-driven-chip-design.zh.srt
+
+# V2.2 獨立純英文版：建立英文時間軸／音軌／字幕、渲染 MainVideoEn 並封裝
+python scripts/build_en_standalone.py
+python scripts/render_chapters.py --tag ai-driven-chip-design-en --composition MainVideoEn --timeline video/src/data/timeline_en.json --chunks-dir output/chunks_v2_en --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle
+python scripts/mux_video_en.py --tag ai-driven-chip-design-en
 ```
