@@ -1,0 +1,355 @@
+{
+  "description": "Traditional Chinese TTS pronunciation overrides for Edge TTS (applied before synthesis, restored before writing SRT subtitles).",
+  "overrides": [
+    {
+      "display": "重開",
+      "tts": "崇開",
+      "note": "ch01_s01/ch03_s01: avoid zhòng kāi, read as chóng kāi"
+    },
+    {
+      "display": "重蓋",
+      "tts": "崇蓋",
+      "note": "ch01_s03: avoid zhòng gài, read as chóng gài"
+    },
+    {
+      "display": "重工",
+      "tts": "崇工",
+      "note": "ch03_s01: avoid zhòng gōng, read as chóng gōng"
+    },
+    {
+      "display": "重跑",
+      "tts": "崇跑",
+      "note": "ch04_s01/ch04_s02: avoid zhòng pǎo, read as chóng pǎo"
+    },
+    {
+      "display": "EDA",
+      "tts": "E-D-A",
+      "note": "ch01_s02/ch04_s04/ch06_s01: spell out letters instead of reading 'ee-dah'"
+    },
+    {
+      "display": "一行",
+      "tts": "一航",
+      "note": "ch02_s03: read as yì háng (line of code), not yì xíng"
+    },
+    {
+      "display": "調效能",
+      "tts": "條效能",
+      "note": "ch02_s03: read as tiáo (tune), not diào"
+    },
+    {
+      "display": "量測",
+      "tts": "良測",
+      "note": "ch02_s04: read as liáng cè, not liàng cè"
+    },
+    {
+      "display": "得等",
+      "tts": "須等",
+      "note": "ch03_s02: avoid dé děng, read as děi/xū děng"
+    },
+    {
+      "display": "更動",
+      "tts": "耕動",
+      "note": "ch04_s02: read as gēng dòng, not gèng dòng"
+    },
+    {
+      "display": "切進",
+      "tts": "切入",
+      "note": "ch04_s04: avoid qiè jìn, ensure first tone qiē"
+    },
+    {
+      "display": "薄轉接器",
+      "tts": "雹轉接器",
+      "note": "ch05_s01: read as báo, not bó"
+    },
+    {
+      "display": "得在",
+      "tts": "須在",
+      "note": "ch05_s02: avoid dé zài, read as děi/xū zài"
+    },
+    {
+      "display": "行號",
+      "tts": "航號",
+      "note": "ch05_s03: read as háng hào (line number), not xíng hào"
+    },
+    {
+      "display": "能為",
+      "tts": "能衛",
+      "note": "ch06_s02: read as néng wèi (for), not néng wéi"
+    },
+    {
+      "display": "HAL",
+      "tts": "H-A-L",
+      "note": "ch02_s02: avoid reading as 'hell'"
+    },
+    {
+      "display": "SRAM",
+      "tts": "S Ram",
+      "note": "ch03_s04/ch04_s01: natural industry 'S-ram' readout (verified vs 'shrem' and letter-by-letter)"
+    },
+    {
+      "display": "DSE",
+      "tts": "D-S-E",
+      "note": "ch02_s04: spell out letters cleanly instead of 'DSC'"
+    },
+    {
+      "display": "64-bit",
+      "tts": "64 位元",
+      "note": "ch02_s04/ch03_s02: remove unnatural hyphen pause"
+    },
+    {
+      "display": "RTL",
+      "tts": "R-T-Elle",
+      "note": "ch01-ch07: force crisp /el/ ending instead of dark-L 'RTO'"
+    },
+    {
+      "display": "與 Secure Boot 信任鏈",
+      "tts": "與安全啟動的信任鏈",
+      "note": "ch04_s02: clean collision-free Mandarin equivalent avoiding Brian Secure-Boot slur while restoring exact EN term in SRT"
+    },
+    {
+      "display": "TrustZone",
+      "tts": "Trust Zone",
+      "note": "ch04_s02/ch04_s03: crisp two-word separation"
+    },
+    {
+      "display": "RISC-V",
+      "tts": "RISC-five",
+      "note": "ch03_s02: pronounce Roman numeral V as five"
+    },
+    {
+      "display": "Boot ROM",
+      "tts": "Boot Romm，",
+      "note": "ch04_s03: natural 'Boot Rom' readout with double-m and trailing Chinese comma to prevent '布朗' or R-O-M"
+    },
+    {
+      "display": "M-Mode",
+      "tts": "M, Mode",
+      "note": "ch03_s03: prevent slurring into 'Ammo'"
+    },
+    {
+      "display": "一 byte",
+      "tts": "一個 byte",
+      "note": "ch03_s04: avoid sounding like '一百 (100)'"
+    },
+    {
+      "display": "Unified UVM",
+      "tts": "Unified, U-V-M",
+      "note": "ch04_s03/ch05_s01: prevent dropping -d in Unified"
+    },
+    {
+      "display": "CDC/RDC",
+      "tts": "C-D-C、R-D-C",
+      "note": "ch04_s03: avoid reading slash aloud as '斜線' and avoid double '與'"
+    },
+    {
+      "display": "Lint",
+      "tts": "Lint,",
+      "note": "ch05_s03/ch05_s04: natural English word 'Lint' with trailing comma to preserve /nt/ ending"
+    },
+    {
+      "display": "送回 Run → QA → Enhance",
+      "tts": "送回執行，Q-A，優化",
+      "note": "ch04_s03: avoid Pinyin assimilation of 'Run' as 'rèn'"
+    },
+    {
+      "display": "完成最終合成、Multi-corner STA",
+      "tts": "完成最終合成及 Multi corner S-T-A",
+      "note": "ch04_s04: remove comma pause after 合成 and fix Multi-corner"
+    },
+    {
+      "display": "Netlist",
+      "tts": "Net list",
+      "note": "ch04_s04: prevent misreading as 'Netflix'"
+    },
+    {
+      "display": "Synopsys 或 Cadence 商用流程",
+      "tts": "新思科技或益華商用流程",
+      "note": "ch04_s04: use standard Taiwanese Mandarin vendor names for clarity"
+    },
+    {
+      "display": "VP Co-Debug",
+      "tts": "V-P, Koe Debug",
+      "note": "ch05_s04: prevent slurring 'Co' into 'code'"
+    },
+    {
+      "display": "幾行",
+      "tts": "幾航",
+      "note": "ch01_s03: read as jǐ háng (lines of code), not jǐ xíng"
+    },
+    {
+      "display": "得改",
+      "tts": "須改",
+      "note": "ch02_s02: avoid dé gǎi, read as děi/xū gǎi"
+    },
+    {
+      "display": "得靠",
+      "tts": "須靠",
+      "note": "ch02_s02: avoid dé kào, read as děi/xū kào"
+    },
+    {
+      "display": "塞進去",
+      "tts": "腮進去",
+      "note": "ch02_s02: read as sāi jìn qù, not sè"
+    },
+    {
+      "display": "重來",
+      "tts": "崇來",
+      "note": "ch02_s04: avoid zhòng lái, read as chóng lái"
+    },
+    {
+      "display": "著手",
+      "tts": "卓手",
+      "note": "ch02_s04: read as zhuó shǒu, not zhe shǒu"
+    },
+    {
+      "display": "DV",
+      "tts": "D-V",
+      "note": "ch01_s02/ch06_s01: crisp two-letter pronunciation"
+    },
+    {
+      "display": "QEMU",
+      "tts": "Q emu",
+      "note": "ch02_s01: natural industry 'Q-emu' readout instead of 'keh-moo' or spelling out"
+    },
+    {
+      "display": "SystemC",
+      "tts": "System C",
+      "note": "ch02_s01/ch02_s03/ch03: avoid slurring into 'systemic'"
+    },
+    {
+      "display": "Synopsys ZeBu",
+      "tts": "新思科技 Zeeboo",
+      "note": "ch02_s01: clean vendor name + /ziːbuː/ without colliding with ch05 Synopsys rule"
+    },
+    {
+      "display": "EP 與",
+      "tts": "E-P 與",
+      "note": "ch02_s01: clear EP before Chinese character"
+    },
+    {
+      "display": "Veloce",
+      "tts": "Velo tchey",
+      "note": "ch02_s01: Italian root /vəˈloʊtʃeɪ/, use tchey to guarantee /tʃeɪ/"
+    },
+    {
+      "display": "proFPGA",
+      "tts": "Pro FPGA",
+      "note": "ch02_s01: separate pro and FPGA cleanly"
+    },
+    {
+      "display": "DMA",
+      "tts": "D-M-A",
+      "note": "ch02_s03/ch03_s04: spell out letters cleanly"
+    },
+    {
+      "display": "塞在",
+      "tts": "腮在",
+      "note": "ch02_s04: read as sāi zài, not sài/sè"
+    },
+    {
+      "display": "LLM",
+      "tts": "L-L-M",
+      "note": "ch02_s04+: spell out L-L-M clearly instead of O-L-M"
+    },
+    {
+      "display": "IP-XACT",
+      "tts": "I-P Exact",
+      "note": "ch03_s02: standard pronunciation I-P Exact without hyphen break"
+    },
+    {
+      "display": "SystemRDL",
+      "tts": "System R-D-Elle",
+      "note": "ch03_s02: separate System and spell R-D-Elle cleanly"
+    },
+    {
+      "display": "TLM-2.0",
+      "tts": "T-L-M 2.0",
+      "note": "ch03_s02: spell out TLM without hyphen stutter"
+    },
+    {
+      "display": "微調",
+      "tts": "微條",
+      "note": "ch03_s02: read as wēi tiáo (fine-tune), not diào"
+    },
+    {
+      "display": "RTOS",
+      "tts": "R-toss",
+      "note": "ch03_s03/ch04_s01: natural industry 'R-toss' readout instead of spelling out"
+    },
+    {
+      "display": "128 KB",
+      "tts": "128 K-B",
+      "note": "ch03_s04: crisp kilobyte readout before SRAM"
+    },
+    {
+      "display": "NoC",
+      "tts": "N-O-C",
+      "note": "ch03_s04: spell out letters instead of 'knock'"
+    },
+    {
+      "display": "塞車",
+      "tts": "腮車",
+      "note": "ch03_s04: read as sāi chē, not sè/sài"
+    },
+    {
+      "display": "數千萬",
+      "tts": "術千萬",
+      "note": "ch01_s03/ch04_s01: read as shù qiān wàn (tens of millions), not shǔ"
+    },
+    {
+      "display": "CVA6",
+      "tts": "C-V-A 6",
+      "note": "ch04_s02: clear C-V-A 6 instead of 'sva-six'"
+    },
+    {
+      "display": "OTP",
+      "tts": "O-T-P",
+      "note": "ch04_s03: crisp three-letter readout"
+    },
+    {
+      "display": "LOCK",
+      "tts": "Lock",
+      "note": "ch04_s03: read as word Lock instead of spelling L-O-C-K"
+    },
+    {
+      "display": "Ed25519",
+      "tts": "E-D 2 5 5 1 9",
+      "note": "ch04_s03: spell E-D then digits individually instead of 'at 25519'"
+    },
+    {
+      "display": "PMP",
+      "tts": "P-M-P",
+      "note": "ch04_s03/ch04_s04: crisp three-letter readout"
+    },
+    {
+      "display": "SVA",
+      "tts": "S-V-A",
+      "note": "ch05_s03: crisp three-letter readout"
+    },
+    {
+      "display": "PPA",
+      "tts": "P-P-A",
+      "note": "ch05_s03: crisp three-letter readout instead of 'pah'"
+    },
+    {
+      "display": "AXI4",
+      "tts": "A-X-I 4",
+      "note": "ch06_s03: crisp 'A-X-I 4' readout instead of 'ax-ee 4'"
+    },
+    {
+      "display": "Synopsys、Cadence 或 Siemens",
+      "tts": "新思科技、益華或西門子",
+      "note": "ch07_s01: clean Taiwanese vendor phrasing avoiding English list drop"
+    },
+    {
+      "display": "UCIe",
+      "tts": "U-C-I-E",
+      "note": "ch07_s02: spell out letters instead of 'oo-see'"
+    },
+    {
+      "display": "重改",
+      "tts": "崇改",
+      "note": "ch07_s03: avoid zhòng gǎi, read as chóng gǎi"
+    }
+  ]
+}

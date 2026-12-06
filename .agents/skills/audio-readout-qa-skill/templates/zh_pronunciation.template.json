@@ -1,0 +1,25 @@
+{
+  "description": "Traditional Chinese TTS pronunciation overrides (applied before TTS synthesis, restored before writing SRT subtitles).",
+  "overrides": [
+    {
+      "display": "重開",
+      "tts": "崇開",
+      "note": "Avoid zhòng kāi; read as chóng kāi"
+    },
+    {
+      "display": "EDA",
+      "tts": "E-D-A",
+      "note": "Initialism: spell out letters instead of reading as 'ee-dah'"
+    },
+    {
+      "display": "SRAM",
+      "tts": "S Ram",
+      "note": "Word-like acronym: guide natural 'S-ram' readout without over-spelling S-R-A-M"
+    },
+    {
+      "display": "64-bit",
+      "tts": "64 位元",
+      "note": "Avoid unnatural hyphen pause in Chinese flow"
+    }
+  ]
+}

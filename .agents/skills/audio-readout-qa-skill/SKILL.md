@@ -1,0 +1,54 @@
+---
+name: audio-readout-qa-skill
+description: >-
+  Use this skill when generating or auditing Traditional Chinese or bilingual mixed-script TTS narration
+  (such as Edge TTS) to catch polyphone mispronunciations, acronym slurring, and mixed-language phrasing
+  breaks using a de-correlated two-layer independent agent QA loop (text pre-review + MP3 audio audit).
+---
+
+# Audio Readout QA Skill（雙層去相關配音品質稽核閉環）
+
+本技能封裝「**唯讀文本預審 ＋ 獨立實聽稽核**」的四階段閉環流程，確保生成長篇教學／簡報旁白時，TTS（特別是多語系神經網路語音如 `en-US-BrianMultilingualNeural`）不會念錯中文破音字或把英文技術縮寫連讀成怪詞，同時維持 `.srt` 字幕原文 100% 正確。
+
+## 核心原則（De-Correlation Principles）
+
+1. **生成與審核去相關**：絕不由產出音檔或寫稿的同一個步驟「自己說過關」，必須交由**唯讀（`EnableWriteTools: false`）獨立 Subagent** 依原文與實聽查核。
+2. **只改發音層，不污染字幕**：所有發音替換僅存在於獨立的覆寫字典（見 [zh_pronunciation.template.json](./templates/zh_pronunciation.template.json)），送進 TTS 前替換、寫入 `.srt` 前必須反向還原。
+3. **零碰撞與最小干預**：已由實聽確認念對的高頻詞不強行替換；新增替換字之前，必先檢查不會與原稿其他片段發生反向還原碰撞。
+4. **區分「業界連讀成詞縮寫（Word-like Acronyms）」與「逐字母拼讀縮寫（Initialisms）」**：嚴禁因為預設發音糊讀就把所有英文縮寫一律用連字號拆成逐字母拼讀（例如把 `SRAM` 拆成 `S-R-A-M`、`Boot ROM` 拆成 `Boot, R-O-M`、`Lint` 拆成 `L-I-N-T`、`RTOS` 拆成 `R-T-O-S`、`QEMU` 拆成 `Q-E-M-U`）。凡業界慣例連讀成詞的專有名詞，必須優先以音節切分、雙寫尾音或後置逗號等英語同音拼寫引導 TTS 念出自然單字讀音，並經實聽確認無糊音。
+
+---
+
+## 四階段標準作業流程（SOP）
+
+### Stage 1｜唯讀文本預審 Subagent（`zh-polyphone-reviewer`）
+1. 定義唯讀 Subagent（`EnableWriteTools: false`）全面掃描腳本中所有中文旁白欄位。
+2. 參考實戰地雷清單 [pronunciation-patterns.md](./references/pronunciation-patterns.md)，挑出高風險破音詞（如 `重開`、`重蓋`、`重工`、`重跑`、`一行`、`調效能`、`量測`、`得等`、`得在`、`行號`、`能為`）與易連讀縮寫。
+3. 將建議條目寫入專案字典（例如 `scripts/zh_pronunciation.json`），並執行碰撞驗證工具確認退出碼為 `0`：
+   ```powershell
+   python .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --script scripts/script.json --overrides scripts/zh_pronunciation.json
+   ```
+
+### Stage 2｜TTS 合成＋字幕還原層＋單幕快取
+1. 在合成管線中載入覆寫字典：
+   - **合成前**：`apply_zh_pronunciation(text)` 將 `display -> tts` 套用於送進 TTS 的文字。
+   - **字幕產生後**：`restore_zh_display(text)` 依 `reversed(overrides)` 將 `tts -> display` 還原，確保 `.srt` 顯示正確繁體中文原字與英文縮寫。
+2. 為每幕保存單獨 `.mp3` 與 `.cues.json` 快取，並提供 `--skip-existing` 與 `--only-zh` 旗標，讓後續局部修音可在數秒內重組全片。
+
+### Stage 3｜分章平行實聽 Audio QA Subagent（`zh-audio-qa-auditor`）
+1. 定義唯讀稽核員 Subagent（`EnableWriteTools: false`），按章節平行分派（每組約 2–5 幕），要求使用 `read_file` 直接讀取 `.mp3` 音檔並逐句對照腳本原文。
+2. 查核重點：
+   - 中文破音字實際聲調是否正確且自然；
+   - 英文縮寫是否誤讀為英文單字或怪詞（例如 `HAL -> hell`、`Netlist -> Netflix`、`EDA -> ee-dah`、`SRAM -> shrem`、`RTL -> RTO`、`Boot ROM -> 布朗`、`M-Mode -> Ammo`、`AXI4 -> ax-ee 4`）；
+   - **是否過度拆字母（Over-spelling）**：檢查業界慣例連讀成詞的專有名詞（如 `SRAM`、`Boot ROM`、`Lint`、`RTOS`、`QEMU`）是否被誤拆成逐字母拼讀（`S-R-A-M`、`R-O-M`、`L-I-N-T`、`R-T-O-S`、`Q-E-M-U`），確保聽感自然地道；
+   - 中英混讀異常斷句（如連字號 `64-bit`、頓號接英文、`一 byte -> 一百`）。
+3. 嚴格要求輸出逐幕 `PASS` / `FAIL` 報告；任何 `FAIL` 需給出精準 1:1 替換建議。
+
+### Stage 4｜定向重產、複驗閉環與雙語同步重組
+1. 彙整所有 `FAIL` 項目補進 `zh_pronunciation.json`，再次執行 `check_overrides.py --mode collisions` 確認零碰撞。
+2. 只刪除 `FAIL` 幕次對應的 `*_zh.mp3` 與 `*_zh.cues.json`，以 `--skip-existing --only-zh` 快速重產，再透過 `send_message` 通知對應稽核員實聽複驗至全數 `PASS`（最多閉環 2 輪）。
+3. **關鍵防踩雷**：若影片具備雙語音軌（如中文＋英文），在所有修音定案後、進入視訊算圖前，**務必執行一次不帶 `--only-zh` 的全片快取重組**（`--skip-existing`），讓中英 `.m4a` 與 `timeline.json` 使用同一份最新時槽長度重新對齊。
+4. 執行字幕零外洩與單調性驗證，確認退出碼為 `0`：
+   ```powershell
+   python .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode srt --srt output/<tag>.zh.srt --overrides scripts/zh_pronunciation.json
+   ```

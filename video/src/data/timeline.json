@@ -1,0 +1,2266 @@
+{
+  "tag": "ai-driven-chip-design",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 33559,
+  "totalDurationSec": 1118.6333,
+  "voices": {
+    "zh": "en-US-BrianMultilingualNeural",
+    "en": "en-US-BrianMultilingualNeural"
+  },
+  "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "hybrid",
+      "onScreenTitle": "Day 1 Bring-Up: Software Ready Before Silicon",
+      "onScreenBullets": [
+        "Silicon Arrives from Foundry -> Boots OS in Hours",
+        "Bootloader, Linux & Drivers Built 12 Months Earlier",
+        "Meet the Pre-Silicon Platform Engineer"
+      ],
+      "startFrame": 0,
+      "durationInFrames": 1584,
+      "startSec": 0.0,
+      "durationSec": 52.8,
+      "zhDurationSec": 50.976,
+      "enDurationSec": 41.736,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.712,
+          "text": "歡迎來到這堂深度技術課。"
+        },
+        {
+          "start": 3.712,
+          "end": 7.758,
+          "text": "想像一個發生在晶片實驗室裡的奇妙畫面："
+        },
+        {
+          "start": 7.758,
+          "end": 13.082,
+          "text": "一顆全新的系統單晶片 SoC，剛從晶圓廠流片回來、"
+        },
+        {
+          "start": 13.082,
+          "end": 15.85,
+          "text": "裝上測試電路板第一次通電。"
+        },
+        {
+          "start": 15.85,
+          "end": 20.284,
+          "text": "短短幾小時內，工程師就已經順利啟動開機程式、"
+        },
+        {
+          "start": 20.284,
+          "end": 23.105,
+          "text": "掛載 Linux 作業系統，"
+        },
+        {
+          "start": 23.105,
+          "end": 25.725,
+          "text": "甚至跑起 AI 應用程式。"
+        },
+        {
+          "start": 25.725,
+          "end": 28.288,
+          "text": "等等，這怎麼可能？"
+        },
+        {
+          "start": 28.288,
+          "end": 33.854,
+          "text": "如果這顆實體晶片今天才剛誕生，上面跑的那整套開機碼、"
+        },
+        {
+          "start": 33.854,
+          "end": 35.995,
+          "text": "驅動程式與作業系統，"
+        },
+        {
+          "start": 35.995,
+          "end": 40.062,
+          "text": "到底是過去一年多在哪裡寫好並測試完的？"
+        },
+        {
+          "start": 40.062,
+          "end": 43.202,
+          "text": "答案的背後，藏著半導體業界非常關鍵、"
+        },
+        {
+          "start": 43.202,
+          "end": 45.993,
+          "text": "卻很少被大眾認識的一群幕後推手："
+        },
+        {
+          "start": 45.993,
+          "end": 49.656,
+          "text": "Pre-Silicon Engineer，"
+        },
+        {
+          "start": 49.656,
+          "end": 51.575,
+          "text": "也就是矽前平台工程師。"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s02",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "diagram",
+      "onScreenTitle": "Inside Chip Development: Where Pre-Silicon Engineers Fit",
+      "onScreenBullets": [
+        "1. System Architect -> 2. Pre-Silicon Engineer (Digital Twin)",
+        "3. RTL Designer -> 4. DV Engineer -> 5. Physical / Foundry",
+        "6. Post-Silicon Bring-Up: Validate Real Silicon"
+      ],
+      "startFrame": 1584,
+      "durationInFrames": 1432,
+      "startSec": 52.8,
+      "durationSec": 47.7333,
+      "zhDurationSec": 45.912,
+      "enDurationSec": 36.024,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.9,
+          "text": "許多人聽過寫硬體電路的 RTL 工程師，"
+        },
+        {
+          "start": 3.9,
+          "end": 6.012,
+          "text": "也聽過晶圓廠的製程工程師，"
+        },
+        {
+          "start": 6.012,
+          "end": 6.825,
+          "text": "卻未必清楚"
+        },
+        {
+          "start": 6.825,
+          "end": 10.4,
+          "text": "Pre-Silicon Engineer 在"
+        },
+        {
+          "start": 10.4,
+          "end": 12.838,
+          "text": "整條晶片生產線裡扮演什麼角色。"
+        },
+        {
+          "start": 12.838,
+          "end": 15.12,
+          "text": "從架構師定下規格書開始，"
+        },
+        {
+          "start": 15.12,
+          "end": 19.114,
+          "text": "一顆晶片要經過 RTL 設計、DV 驗證、"
+        },
+        {
+          "start": 19.114,
+          "end": 21.967,
+          "text": "後端實體佈局、送進晶圓廠流片，"
+        },
+        {
+          "start": 21.967,
+          "end": 22.918,
+          "text": "最後才交給"
+        },
+        {
+          "start": 22.918,
+          "end": 26.913,
+          "text": "Post-Silicon 工程師通電測試。"
+        },
+        {
+          "start": 26.913,
+          "end": 30.371,
+          "text": "而 Pre-Silicon 工程師就"
+        },
+        {
+          "start": 30.371,
+          "end": 32.485,
+          "text": "站在實體晶片誕生之前，"
+        },
+        {
+          "start": 32.485,
+          "end": 36.52,
+          "text": "負責替整顆還在設計中的晶片打造「替身」——"
+        },
+        {
+          "start": 36.52,
+          "end": 39.787,
+          "text": "讓軟體與韌體團隊不用乾等硬體完工，"
+        },
+        {
+          "start": 39.787,
+          "end": 43.054,
+          "text": "提前一年就能在替身上寫程式、除錯，"
+        },
+        {
+          "start": 43.054,
+          "end": 46.513,
+          "text": "同時在投片前先幫整顆系統做壓力體檢。"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "hybrid",
+      "onScreenTitle": "Why Pre-Silicon Matters: Days to Fix vs. Multi-Million Respin",
+      "onScreenBullets": [
+        "Pre-Tape-Out Fix: Edit Code + Days of Verification",
+        "Post-Silicon Bug: $10M+ Mask Respin & Months Delayed",
+        "Software Delays Mean Missed Market Windows"
+      ],
+      "startFrame": 3016,
+      "durationInFrames": 1363,
+      "startSec": 100.5333,
+      "durationSec": 45.4333,
+      "zhDurationSec": 43.632,
+      "enDurationSec": 33.12,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s03.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.912,
+          "text": "你可能會問，這樣大費周章打造晶片替身，究竟有多關鍵？"
+        },
+        {
+          "start": 6.912,
+          "end": 10.25,
+          "text": "來看一筆殘酷的半導體經濟帳。"
+        },
+        {
+          "start": 10.25,
+          "end": 12.892,
+          "text": "如果在晶片還沒送去晶圓廠流片、"
+        },
+        {
+          "start": 12.892,
+          "end": 15.71,
+          "text": "也就是 Tape-Out 之前，"
+        },
+        {
+          "start": 15.71,
+          "end": 18.88,
+          "text": "Pre-Silicon 平台抓到了一"
+        },
+        {
+          "start": 18.88,
+          "end": 20.818,
+          "text": "個棘手的軟硬體問題——"
+        },
+        {
+          "start": 20.818,
+          "end": 23.283,
+          "text": "例如記憶體溢位、匯流排死鎖，"
+        },
+        {
+          "start": 23.283,
+          "end": 26.982,
+          "text": "或是兩千次開關機才撞到一次的罕見黑畫面——"
+        },
+        {
+          "start": 26.982,
+          "end": 29.976,
+          "text": "工程師往往只需要修改幾行程式碼與幾"
+        },
+        {
+          "start": 29.976,
+          "end": 31.738,
+          "text": "天重新驗證就能解決。"
+        },
+        {
+          "start": 31.738,
+          "end": 36.474,
+          "text": "但如果等到實體晶片做出來才發現這個硬體缺陷，"
+        },
+        {
+          "start": 36.474,
+          "end": 40.995,
+          "text": "先進製程光罩重開一次就是數千萬美元的成本，"
+        },
+        {
+          "start": 40.995,
+          "end": 44.225,
+          "text": "產品上市更是直接延誤好幾個月。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s01",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "hybrid",
+      "onScreenTitle": "Traditional Pre-Silicon: The Four Chip Doubles",
+      "onScreenBullets": [
+        "1. Virtual Platform: QEMU / SystemC / Arm Fast Models",
+        "2. RTL Simulation: VCS / Xcelium / Verilator",
+        "3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce",
+        "4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA"
+      ],
+      "startFrame": 4379,
+      "durationInFrames": 1550,
+      "startSec": 145.9667,
+      "durationSec": 51.6667,
+      "zhDurationSec": 49.704,
+      "enDurationSec": 39.528,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.034,
+          "text": "那麼在傳統業界，"
+        },
+        {
+          "start": 2.034,
+          "end": 5.666,
+          "text": "Pre-Silicon 工程師究竟是用哪四"
+        },
+        {
+          "start": 5.666,
+          "end": 8.088,
+          "text": "種工具來當晶片的「替身」呢？"
+        },
+        {
+          "start": 8.088,
+          "end": 9.521,
+          "text": "第一種是純軟體搭建的"
+        },
+        {
+          "start": 9.521,
+          "end": 12.676,
+          "text": "Virtual Platform 虛擬平台，"
+        },
+        {
+          "start": 12.676,
+          "end": 14.397,
+          "text": "常見工具包含 QEMU、"
+        },
+        {
+          "start": 14.397,
+          "end": 18.125,
+          "text": "SystemC 與 Arm Fast Models，"
+        },
+        {
+          "start": 18.125,
+          "end": 20.85,
+          "text": "直接照著規格書在工作站上模擬晶片行為。"
+        },
+        {
+          "start": 20.85,
+          "end": 24.35,
+          "text": "第二種是 RTL Simulation，"
+        },
+        {
+          "start": 24.35,
+          "end": 26.1,
+          "text": "直接執行硬體程式碼。"
+        },
+        {
+          "start": 26.1,
+          "end": 27.575,
+          "text": "第三種是企業級硬體模擬器"
+        },
+        {
+          "start": 27.575,
+          "end": 29.786,
+          "text": "Hardware Emulator，"
+        },
+        {
+          "start": 29.786,
+          "end": 31.384,
+          "text": "像一整排發光的大型機櫃——"
+        },
+        {
+          "start": 31.384,
+          "end": 34.21,
+          "text": "業界三大主力就是 Synopsys ZeBu、"
+        },
+        {
+          "start": 34.21,
+          "end": 36.544,
+          "text": "Cadence Palladium 與"
+        },
+        {
+          "start": 36.544,
+          "end": 38.388,
+          "text": "Siemens Veloce。"
+        },
+        {
+          "start": 38.388,
+          "end": 38.989,
+          "text": "第四種則是"
+        },
+        {
+          "start": 38.989,
+          "end": 41.636,
+          "text": "FPGA Prototyping 原型平台，"
+        },
+        {
+          "start": 41.636,
+          "end": 42.358,
+          "text": "代表系統包括"
+        },
+        {
+          "start": 42.358,
+          "end": 45.246,
+          "text": "Synopsys ZeBu EP 與 HAPS、"
+        },
+        {
+          "start": 45.246,
+          "end": 47.171,
+          "text": "Cadence Protium，"
+        },
+        {
+          "start": 47.171,
+          "end": 50.3,
+          "text": "以及 Siemens Veloce proFPGA。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "diagram",
+      "onScreenTitle": "Speed vs. Accuracy vs. Cost: No Free Lunch",
+      "onScreenBullets": [
+        "VP: Boots OS in Minutes, Lacks Cycle Timing & RTL Bugs",
+        "RTL Sim: 100% Cycle Accurate, Too Slow for Full OS Boot",
+        "Emulator & FPGA: MHz Speed, High Cost & Partitioning Effort",
+        "Hybrid Platform: 10x+ Faster via Manual CPU/IP Partitioning"
+      ],
+      "startFrame": 5929,
+      "durationInFrames": 1588,
+      "startSec": 197.6333,
+      "durationSec": 52.9333,
+      "zhDurationSec": 51.12,
+      "enDurationSec": 41.76,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.95,
+          "text": "這四種替身各有絕活，卻也各自卡在物理極限上。"
+        },
+        {
+          "start": 5.95,
+          "end": 11.115,
+          "text": "虛擬平台速度極快，幾分鐘就能開機跑完整作業系統，"
+        },
+        {
+          "start": 11.115,
+          "end": 13.267,
+          "text": "但它缺乏精準的時序，"
+        },
+        {
+          "start": 13.267,
+          "end": 16.925,
+          "text": "就算硬體 RTL 寫錯它也不知道。"
+        },
+        {
+          "start": 16.925,
+          "end": 20.494,
+          "text": "RTL 模擬行為跟真晶片一模一樣，"
+        },
+        {
+          "start": 20.494,
+          "end": 24.903,
+          "text": "但速度慢到在全晶片規模開一次完整作業系統，"
+        },
+        {
+          "start": 24.903,
+          "end": 27.212,
+          "text": "可能要跑上幾十萬分鐘。"
+        },
+        {
+          "start": 27.213,
+          "end": 30.826,
+          "text": "Emulator 可以跑到每秒一兩百萬"
+        },
+        {
+          "start": 30.826,
+          "end": 32.918,
+          "text": "拍且每條訊號都看得到，"
+        },
+        {
+          "start": 32.918,
+          "end": 36.342,
+          "text": "但機櫃極度昂貴；FPGA 速度更快，"
+        },
+        {
+          "start": 36.342,
+          "end": 39.575,
+          "text": "大晶片卻常得改電路切分才能塞進去。"
+        },
+        {
+          "start": 39.575,
+          "end": 42.778,
+          "text": "即使改用 Hybrid 混合平臺把成熟"
+        },
+        {
+          "start": 42.778,
+          "end": 44.632,
+          "text": "CPU 跑在虛擬模型、"
+        },
+        {
+          "start": 44.632,
+          "end": 49.015,
+          "text": "新設計 IP 放進 Emulator 來加速十幾倍，"
+        },
+        {
+          "start": 49.015,
+          "end": 51.712,
+          "text": "背後依然得靠大量工程師手工維護。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "hybrid",
+      "onScreenTitle": "The Biggest Pain Point: Spec Churn Breaks Manual Models",
+      "onScreenBullets": [
+        "Early Architecture Exploration = Constant Spec Changes",
+        "Manual VP, Ref Model, FW & Driver Drift Out of Sync",
+        "Months of Rework Force Teams Back to Whiteboard Guessing"
+      ],
+      "startFrame": 7517,
+      "durationInFrames": 1454,
+      "startSec": 250.5667,
+      "durationSec": 48.4667,
+      "zhDurationSec": 46.656,
+      "enDurationSec": 42.216,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s03.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 1.82,
+          "text": "而這一切背後，"
+        },
+        {
+          "start": 1.82,
+          "end": 4.83,
+          "text": "傳統 Pre-Silicon 流程還"
+        },
+        {
+          "start": 4.83,
+          "end": 6.502,
+          "text": "有一個更致命的痛點："
+        },
+        {
+          "start": 6.502,
+          "end": 8.174,
+          "text": "在早期架構探索階段，"
+        },
+        {
+          "start": 8.174,
+          "end": 12.188,
+          "text": "「規格本身會持續變更（Spec Churn）」。"
+        },
+        {
+          "start": 12.188,
+          "end": 17.243,
+          "text": "當團隊還沒凍結 RTL、還在反覆權衡記憶體大小、"
+        },
+        {
+          "start": 17.243,
+          "end": 22.72,
+          "text": "增減 DMA 通道、或調整匯流排寬度與暫存器位址時，"
+        },
+        {
+          "start": 22.72,
+          "end": 25.038,
+          "text": "規格書可能每週都在改。"
+        },
+        {
+          "start": 25.038,
+          "end": 29.24,
+          "text": "過去靠人力手寫 SystemC 虛擬平台、"
+        },
+        {
+          "start": 29.24,
+          "end": 32.642,
+          "text": "黃金參考模型、初期韌體與驅動程式，"
+        },
+        {
+          "start": 32.642,
+          "end": 37.645,
+          "text": "光是搭出第一版就要耗費好幾季；更痛苦的是規格一改，"
+        },
+        {
+          "start": 37.645,
+          "end": 41.847,
+          "text": "這四套手工程式碼就立刻對不上號、全部重工，"
+        },
+        {
+          "start": 41.847,
+          "end": 44.448,
+          "text": "很多團隊最後乾脆跳過驗證，"
+        },
+        {
+          "start": 44.448,
+          "end": 47.25,
+          "text": "退回會議室的白板憑經驗估算。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s04",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "diagram",
+      "onScreenTitle": "The AI Turning Point: Shift-Left Before First RTL",
+      "onScreenBullets": [
+        "Wrong Path: Naive Prompting -> Lottery Verilog",
+        "Right Path: Automated Pre-RTL Modeling + Deterministic RTL + AI Debug",
+        "Compressing Front-End Exploration from Quarters to Weeks"
+      ],
+      "startFrame": 8971,
+      "durationInFrames": 1331,
+      "startSec": 299.0333,
+      "durationSec": 44.3667,
+      "zhDurationSec": 42.552,
+      "enDurationSec": 35.04,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.187,
+          "text": "現在，AI 正在從根本改寫這套規則。"
+        },
+        {
+          "start": 5.188,
+          "end": 8.972,
+          "text": "但許多人剛把生成式 AI 帶進晶片設計時，"
+        },
+        {
+          "start": 8.972,
+          "end": 11.135,
+          "text": "第一反應卻是：「太好了，"
+        },
+        {
+          "start": 11.135,
+          "end": 14.74,
+          "text": "叫 LLM 直接幫我寫 Verilog！"
+        },
+        {
+          "start": 14.74,
+          "end": 18.164,
+          "text": "」只把 AI 塞在寫 RTL 那一關，"
+        },
+        {
+          "start": 18.164,
+          "end": 22.85,
+          "text": "就像規格地基還沒穩就急著砌磚，規格一改照樣全部重來。"
+        },
+        {
+          "start": 22.85,
+          "end": 24.005,
+          "text": "真正顛覆產業的"
+        },
+        {
+          "start": 24.005,
+          "end": 27.636,
+          "text": "AI-Driven Chip Design，"
+        },
+        {
+          "start": 27.636,
+          "end": 30.442,
+          "text": "是直接從 Pre-RTL 著手——"
+        },
+        {
+          "start": 30.442,
+          "end": 33.743,
+          "text": "讓 AI 自動把持續變動的規格轉成同步更"
+        },
+        {
+          "start": 33.743,
+          "end": 35.723,
+          "text": "新的晶片替身與軟體堆疊，"
+        },
+        {
+          "start": 35.723,
+          "end": 39.024,
+          "text": "再接上確定式 RTL 與自動追波形除錯，"
+        },
+        {
+          "start": 39.024,
+          "end": 43.15,
+          "text": "將過去以「季」計算的前端探索，壓縮到以「週」完成。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s01",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Serial Relay vs. LLM Parallel Launch",
+      "onScreenBullets": [
+        "Traditional: HW First -> SW Waits 9+ Months",
+        "AI-Driven: Spec In -> VP + Ref + FW + Driver Together"
+      ],
+      "startFrame": 10302,
+      "durationInFrames": 1129,
+      "startSec": 343.4,
+      "durationSec": 37.6333,
+      "zhDurationSec": 35.808,
+      "enDurationSec": 26.496,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.218,
+          "text": "懂了傳統 Pre-Silicon 的痛點後，"
+        },
+        {
+          "start": 4.218,
+          "end": 7.462,
+          "text": "我們直接看 AI 驅動的新引擎怎麼解題。"
+        },
+        {
+          "start": 7.462,
+          "end": 11.689,
+          "text": "在傳統串行流程裡，只要規格還沒定案、"
+        },
+        {
+          "start": 11.689,
+          "end": 16.15,
+          "text": "RTL 還沒凍結，軟體團隊就只能苦等。"
+        },
+        {
+          "start": 16.15,
+          "end": 20.896,
+          "text": "但在 AI 驅動的新流程裡，只要有概念方塊圖、"
+        },
+        {
+          "start": 20.896,
+          "end": 23.579,
+          "text": "系統規格書與記憶體映射表，"
+        },
+        {
+          "start": 23.579,
+          "end": 27.5,
+          "text": "AI 就能在虛擬平台階段立刻點火啟動。"
+        },
+        {
+          "start": 27.5,
+          "end": 30.837,
+          "text": "LLM 不只協助搭建虛擬平台，"
+        },
+        {
+          "start": 30.837,
+          "end": 36.4,
+          "text": "而是從同一份結構化規格出發，同步產出四樣關鍵資產。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s02",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Taming Spec Churn: One Contract, Four Synchronized Outputs",
+      "onScreenBullets": [
+        "1. SystemC / TLM-2.0 Virtual Platform",
+        "2. Golden Reference Model",
+        "3. Bare-Metal Firmware & Bootloader",
+        "4. OS Drivers & HAL"
+      ],
+      "startFrame": 11431,
+      "durationInFrames": 1392,
+      "startSec": 381.0333,
+      "durationSec": 46.4,
+      "zhDurationSec": 44.568,
+      "enDurationSec": 37.008,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.925,
+          "text": "這怎麼解決前面說的「規格持續變更」噩夢？"
+        },
+        {
+          "start": 4.925,
+          "end": 9.258,
+          "text": "關鍵是先把自然語言規格轉成機器可讀的結構化契約——"
+        },
+        {
+          "start": 9.258,
+          "end": 10.644,
+          "text": "包含匯流排拓撲、"
+        },
+        {
+          "start": 10.644,
+          "end": 15.15,
+          "text": "IP-XACT 與 SystemRDL 暫存器定義。"
+        },
+        {
+          "start": 15.15,
+          "end": 19.826,
+          "text": "接著，LLM 編排引擎就能同時生成與更新：第一，"
+        },
+        {
+          "start": 19.826,
+          "end": 24.892,
+          "text": "SystemC 與 TLM-2.0 虛擬平台；第二，"
+        },
+        {
+          "start": 24.892,
+          "end": 28.204,
+          "text": "精準對齊規格的黃金參考模型；第三，"
+        },
+        {
+          "start": 28.204,
+          "end": 31.127,
+          "text": "初期韌體與開機載入程式；第四，"
+        },
+        {
+          "start": 31.127,
+          "end": 33.855,
+          "text": "作業系統驅動程式與硬體抽象層"
+        },
+        {
+          "start": 33.855,
+          "end": 36.388,
+          "text": "Driver & HAL。"
+        },
+        {
+          "start": 36.388,
+          "end": 38.463,
+          "text": "就算規格每週微調，"
+        },
+        {
+          "start": 38.463,
+          "end": 43.075,
+          "text": "只要更新契約就能一鍵重新對齊這四套資產，"
+        },
+        {
+          "start": 43.075,
+          "end": 45.15,
+          "text": "徹底告別脫節重工。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s03",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "hybrid",
+      "onScreenTitle": "Booting Real OS & Apps Before RTL Exists",
+      "onScreenBullets": [
+        "SystemC / TLM-2.0 Executable Prototype",
+        "Boots RTOS / Linux to Shell in Weeks",
+        "Runs Real Application Binaries"
+      ],
+      "startFrame": 12823,
+      "durationInFrames": 1037,
+      "startSec": 427.4333,
+      "durationSec": 34.5667,
+      "zhDurationSec": 32.472,
+      "enDurationSec": 29.688,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch03_s03.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.112,
+          "text": "這帶來一個過去難以想像的畫面："
+        },
+        {
+          "start": 3.112,
+          "end": 6.559,
+          "text": "在你連一行系統 RTL 都還沒寫出來之前，"
+        },
+        {
+          "start": 6.559,
+          "end": 10.827,
+          "text": "整套由 AI 協助建構的 SystemC 虛擬平台，"
+        },
+        {
+          "start": 10.827,
+          "end": 14.274,
+          "text": "幾週內就能成功啟動真實的 RTOS 甚至完"
+        },
+        {
+          "start": 14.274,
+          "end": 16.572,
+          "text": "整的 Linux 作業系統，"
+        },
+        {
+          "start": 16.572,
+          "end": 20.675,
+          "text": "直接開到 Shell 並執行目標應用的真實執行檔。"
+        },
+        {
+          "start": 20.675,
+          "end": 24.729,
+          "text": "軟體工程師與演算法團隊不再空等半年，"
+        },
+        {
+          "start": 24.729,
+          "end": 30.36,
+          "text": "在晶片概念剛定案的第一個月，就能在虛擬晶片上除錯、"
+        },
+        {
+          "start": 30.36,
+          "end": 33.062,
+          "text": "調效能、跑真實工作負載。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s04",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Your Software Is the Yardstick: Traffic-Driven DSE",
+      "onScreenBullets": [
+        "Real App Traffic -> Bus & Memory Profiling",
+        "Size SRAM, FIFOs & NoC Bandwidth by Data",
+        "Lock Architecture Before RTL"
+      ],
+      "startFrame": 13860,
+      "durationInFrames": 1327,
+      "startSec": 462.0,
+      "durationSec": 44.2333,
+      "zhDurationSec": 42.024,
+      "enDurationSec": 35.976,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.076,
+          "text": "更重要的是，這讓團隊能建立一條鐵律：「真實軟體，"
+        },
+        {
+          "start": 6.076,
+          "end": 8.562,
+          "text": "就是架構唯一的尺規」。"
+        },
+        {
+          "start": 8.562,
+          "end": 10.704,
+          "text": "以前架構師靠白板估算："
+        },
+        {
+          "start": 10.704,
+          "end": 14.987,
+          "text": "「這裡給 128 KB SRAM 應該夠吧？"
+        },
+        {
+          "start": 14.987,
+          "end": 19.35,
+          "text": "匯流排寬度設 64-bit 差不多吧？」"
+        },
+        {
+          "start": 19.35,
+          "end": 19.911,
+          "text": "現在，"
+        },
+        {
+          "start": 19.911,
+          "end": 23.653,
+          "text": "工程團隊把真實應用程式產生的記憶體存取與"
+        },
+        {
+          "start": 23.653,
+          "end": 26.46,
+          "text": "DMA 流量直接灌進虛擬平台，"
+        },
+        {
+          "start": 26.46,
+          "end": 30.576,
+          "text": "讓 AI 協助做架構設計空間探索 DSE——"
+        },
+        {
+          "start": 30.576,
+          "end": 34.879,
+          "text": "實際量測哪裡會塞車、Buffer 深度要多少、"
+        },
+        {
+          "start": 34.879,
+          "end": 36.938,
+          "text": "NoC 頻寬需要多高。"
+        },
+        {
+          "start": 36.938,
+          "end": 42.612,
+          "text": "所有關鍵硬體參數，在寫 RTL 之前就用數據定案。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s05",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "One Reference Model & Binary Across All Phases",
+      "onScreenBullets": [
+        "Virtual Platform -> RTL -> Emulator / FPGA",
+        "Identical Real Software Binary & Pass/Fail Criteria",
+        "Zero Spec Drift"
+      ],
+      "startFrame": 15187,
+      "durationInFrames": 798,
+      "startSec": 506.2333,
+      "durationSec": 26.6,
+      "zhDurationSec": 24.768,
+      "enDurationSec": 21.144,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.229,
+          "text": "而且這份在虛擬平台階段誕生的黃金參考模型、韌體、"
+        },
+        {
+          "start": 6.229,
+          "end": 10.412,
+          "text": "驅動程式與軟體測試檔，不會用完就丟。"
+        },
+        {
+          "start": 10.412,
+          "end": 13.735,
+          "text": "它會成為貫穿四大晶片替身與整顆晶片生"
+        },
+        {
+          "start": 13.735,
+          "end": 15.765,
+          "text": "命週期的單一驗收標尺，"
+        },
+        {
+          "start": 15.765,
+          "end": 18.164,
+          "text": "一路沿用到 RTL 模擬、"
+        },
+        {
+          "start": 18.164,
+          "end": 22.04,
+          "text": "Emulator 與 FPGA 加速平台，"
+        },
+        {
+          "start": 22.04,
+          "end": 25.363,
+          "text": "確保從第一天到流片前夕毫無規格漂移。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s01",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "hybrid",
+      "onScreenTitle": "Case Example #1: Catching On-Chip SRAM Shortfall Pre-RTL",
+      "onScreenBullets": [
+        "Real RTOS + App Workloads on VP",
+        "SRAM Overflow Caught Before RTL",
+        "Cost: Days vs. Multi-Million Respin"
+      ],
+      "startFrame": 15985,
+      "durationInFrames": 1272,
+      "startSec": 532.8333,
+      "durationSec": 42.4,
+      "zhDurationSec": 39.912,
+      "enDurationSec": 34.032,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch04_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.01,
+          "text": "這套 AI 加速後的 Pre-Silicon 流程，"
+        },
+        {
+          "start": 5.01,
+          "end": 7.525,
+          "text": "在真實工程場景究竟有多大威力？"
+        },
+        {
+          "start": 7.525,
+          "end": 10.4,
+          "text": "舉兩個實戰範例來說明。"
+        },
+        {
+          "start": 10.4,
+          "end": 14.516,
+          "text": "第一個範例發生在連 RTL 都還沒寫的超早期："
+        },
+        {
+          "start": 14.516,
+          "end": 18.274,
+          "text": "當團隊把真實 RTOS 與目標應用軟體放上"
+        },
+        {
+          "start": 18.274,
+          "end": 21.137,
+          "text": "AI 輔助建立的虛擬平台運行時，"
+        },
+        {
+          "start": 21.137,
+          "end": 23.285,
+          "text": "流量監測立刻亮起紅燈——"
+        },
+        {
+          "start": 23.285,
+          "end": 27.938,
+          "text": "原本架構書規劃的晶片內建 SRAM 容量根本不夠用。"
+        },
+        {
+          "start": 27.938,
+          "end": 30.539,
+          "text": "如果等到流片回來才發現，"
+        },
+        {
+          "start": 30.539,
+          "end": 34.008,
+          "text": "就是災難性的數千萬美元光罩重開；"
+        },
+        {
+          "start": 34.008,
+          "end": 36.393,
+          "text": "但因為在虛擬平台抓到，"
+        },
+        {
+          "start": 36.393,
+          "end": 40.512,
+          "text": "團隊只花幾天調整記憶體配置就徹底排雷。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "Case Example #2: Early TrustZone & Secure Boot on Evolving CPUs",
+      "onScreenBullets": [
+        "Hardening Incomplete / Evolving RISC-V CPU (CVA6)",
+        "System Security Cannot Wait Until Tape-Out",
+        "Dual-Platform Co-Verification: Golden VP + RTL"
+      ],
+      "startFrame": 17257,
+      "durationInFrames": 1161,
+      "startSec": 575.2333,
+      "durationSec": 38.7,
+      "zhDurationSec": 36.888,
+      "enDurationSec": 32.352,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.487,
+          "text": "第二個範例則把「系統安全架構」也大幅往左推。"
+        },
+        {
+          "start": 5.487,
+          "end": 7.844,
+          "text": "許多開源或客製化處理器——"
+        },
+        {
+          "start": 7.844,
+          "end": 12.556,
+          "text": "例如 64-bit RISC-V CVA6 核心——"
+        },
+        {
+          "start": 12.556,
+          "end": 15.275,
+          "text": "在開發初期往往還在持續演化中。"
+        },
+        {
+          "start": 15.275,
+          "end": 18.131,
+          "text": "傳統做法得等 CPU 全部穩定後才加"
+        },
+        {
+          "start": 18.131,
+          "end": 19.876,
+          "text": "安全啟動與記憶體隔離；"
+        },
+        {
+          "start": 19.876,
+          "end": 23.049,
+          "text": "但透過現代 Pre-Silicon 虛擬"
+        },
+        {
+          "start": 23.049,
+          "end": 24.953,
+          "text": "平台與 AI 輔助建構，"
+        },
+        {
+          "start": 24.953,
+          "end": 28.285,
+          "text": "工程團隊在 CPU 還沒完全定型的超早期，"
+        },
+        {
+          "start": 28.285,
+          "end": 32.41,
+          "text": "就能同步建出完整的 TrustZone 等級硬體隔離"
+        },
+        {
+          "start": 32.41,
+          "end": 35.266,
+          "text": "與 Secure Boot 信任鏈，"
+        },
+        {
+          "start": 35.266,
+          "end": 37.488,
+          "text": "直接用安全實戰幫處理器體檢。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "Root of Trust: OTP Fuse, Ed25519 Boot ROM & PMP Lock",
+      "onScreenBullets": [
+        "OTP (0->1 Only, Non-Idempotent, Post-Boot LOCK)",
+        "Boot ROM: Header + SHA-512 Hash + Ed25519 Verify",
+        "PMP L-bit Lock: Enforces M-Mode & U-Mode Isolation"
+      ],
+      "startFrame": 18418,
+      "durationInFrames": 1431,
+      "startSec": 613.9333,
+      "durationSec": 47.7,
+      "zhDurationSec": 45.288,
+      "enDurationSec": 44.016,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.457,
+          "text": "在這個範例裡，超早期安全機制絕非空殼展示，"
+        },
+        {
+          "start": 5.457,
+          "end": 8.662,
+          "text": "而是從硬體到韌體的完整防線。"
+        },
+        {
+          "start": 8.662,
+          "end": 13.217,
+          "text": "底層是只能「由 0 燒成 1」的 OTP 控制器，"
+        },
+        {
+          "start": 13.217,
+          "end": 15.949,
+          "text": "放在禁止推測讀取的記憶體區間，"
+        },
+        {
+          "start": 15.949,
+          "end": 18.135,
+          "text": "存放啟用旗標與公鑰雜湊，"
+        },
+        {
+          "start": 18.135,
+          "end": 21.05,
+          "text": "開機後立刻寫入 LOCK 鎖死。"
+        },
+        {
+          "start": 21.05,
+          "end": 24.264,
+          "text": "接著不可竄改的 Boot ROM 會"
+        },
+        {
+          "start": 24.264,
+          "end": 26.227,
+          "text": "先逐位元比對公鑰雜湊，"
+        },
+        {
+          "start": 26.227,
+          "end": 29.263,
+          "text": "再驗證 Ed25519 數位簽章。"
+        },
+        {
+          "start": 29.263,
+          "end": 33.011,
+          "text": "通過後，透過硬體 PMP 的 L 鎖定位元——"
+        },
+        {
+          "start": 33.011,
+          "end": 36.271,
+          "text": "或同等 TrustZone 隔離邊界——"
+        },
+        {
+          "start": 36.271,
+          "end": 40.509,
+          "text": "把 Boot ROM 鎖成唯讀可執行並封鎖 OTP，"
+        },
+        {
+          "start": 40.509,
+          "end": 44.258,
+          "text": "連最高特權的 M-Mode 都無法偷讀或篡改，"
+        },
+        {
+          "start": 44.258,
+          "end": 45.888,
+          "text": "再安全交棒給應用層。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s04",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "5 Attack Scenarios & Tandem Instruction Lockstep",
+      "onScreenBullets": [
+        "provision / good / tampered (0 Payload Insns) / wrong_key / unsigned",
+        "Instruction-by-Instruction Tandem Lockstep (VP vs RTL)",
+        "Bug-Injection Negative Tests Prove the Checker Works"
+      ],
+      "startFrame": 19849,
+      "durationInFrames": 1071,
+      "startSec": 661.6333,
+      "durationSec": 35.7,
+      "zhDurationSec": 30.12,
+      "enDurationSec": 33.888,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.379,
+          "text": "團隊還能同時用五種真實攻防情境做極端驗證：空白燒錄、"
+        },
+        {
+          "start": 6.379,
+          "end": 9.464,
+          "text": "合法放行、金鑰不符、未簽章，"
+        },
+        {
+          "start": 9.464,
+          "end": 13.65,
+          "text": "以及「偷偷竄改一個位元組」的惡意攻擊。"
+        },
+        {
+          "start": 13.65,
+          "end": 16.013,
+          "text": "在 Golden 虛擬平台與"
+        },
+        {
+          "start": 16.013,
+          "end": 18.377,
+          "text": "RTL 逐條指令鎖步比對下，"
+        },
+        {
+          "start": 18.377,
+          "end": 20.74,
+          "text": "映像只要被改動一 byte，"
+        },
+        {
+          "start": 20.74,
+          "end": 22.259,
+          "text": "系統立刻拒絕並確保"
+        },
+        {
+          "start": 22.259,
+          "end": 25.129,
+          "text": "Payload 執行「零條指令」；"
+        },
+        {
+          "start": 25.129,
+          "end": 28.674,
+          "text": "就連故意拿掉 PMP 鎖定的負向錯誤測試，"
+        },
+        {
+          "start": 28.674,
+          "end": 30.7,
+          "text": "檢查器也能百分之百攔截。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s01",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "Why Probabilistic 'LLM Lottery' RTL Cannot Tape Out",
+      "onScreenBullets": [
+        "Raw LLM Verilog = Non-Deterministic Output",
+        "Re-Prompting Breaks Verified Sub-Modules",
+        "Zero Auditability or Regression Stability"
+      ],
+      "startFrame": 20920,
+      "durationInFrames": 979,
+      "startSec": 697.3333,
+      "durationSec": 32.6333,
+      "zhDurationSec": 28.608,
+      "enDurationSec": 30.816,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch05_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.425,
+          "text": "架構與安全地基打穩後，接著就是生成可合成 RTL。"
+        },
+        {
+          "start": 6.425,
+          "end": 11.352,
+          "text": "但資深工程師一定會問：「LLM 每次回答都不太一樣，"
+        },
+        {
+          "start": 11.352,
+          "end": 14.574,
+          "text": "今天驗證過了、明天改個小需求重跑，"
+        },
+        {
+          "start": 14.574,
+          "end": 18.175,
+          "text": "整個 Verilog 面目全非怎麼辦？"
+        },
+        {
+          "start": 18.175,
+          "end": 21.775,
+          "text": "誰敢拿抽獎來的 RTL 投片？」"
+        },
+        {
+          "start": 21.775,
+          "end": 24.475,
+          "text": "這正是純模型路線的死穴："
+        },
+        {
+          "start": 24.475,
+          "end": 29.2,
+          "text": "非確定性生成會破壞原本已驗證通過的微架構。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s02",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Deterministic LLM RTL Generation",
+      "onScreenBullets": [
+        "Unchanged Spec Section -> Bit-Identical RTL Output",
+        "Structured IR + Canonical Constraints + Locked Seeds",
+        "Reproducible Diffs for Real Engineering Teams"
+      ],
+      "startFrame": 21899,
+      "durationInFrames": 1208,
+      "startSec": 729.9667,
+      "durationSec": 40.2667,
+      "zhDurationSec": 36.096,
+      "enDurationSec": 38.448,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.3,
+          "text": "要解決這個痛點，"
+        },
+        {
+          "start": 2.3,
+          "end": 7.456,
+          "text": "現代 AI 晶片流程已經能透過從根源改造生成管線，"
+        },
+        {
+          "start": 7.456,
+          "end": 11.375,
+          "text": "實現「確定式 LLM RTL 生成」。"
+        },
+        {
+          "start": 11.375,
+          "end": 16.556,
+          "text": "核心做法是把設計規格拆成嚴格結構化的契約單元，"
+        },
+        {
+          "start": 16.556,
+          "end": 21.738,
+          "text": "結合規範化中間表示、微架構約束與固定生成控制。"
+        },
+        {
+          "start": 21.738,
+          "end": 25.778,
+          "text": "只要某個模組規格沒有更動，無論重跑幾次，"
+        },
+        {
+          "start": 25.778,
+          "end": 30.223,
+          "text": "LLM 產出的 RTL 都一字不差完全一致；"
+        },
+        {
+          "start": 30.223,
+          "end": 34.061,
+          "text": "局部修改規格也只會產生精準的局部差異，"
+        },
+        {
+          "start": 34.061,
+          "end": 36.688,
+          "text": "讓版本比對與回歸徹底可控。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Harness Is the Core: Run -> QA -> Enhance",
+      "onScreenBullets": [
+        "LLM Is a Swappable Engine; Harness Is the Core",
+        "De-Correlation: Generator Never Grades Itself",
+        "Hard Gates: Spec SVA -> UVM -> Equiv -> Lint/CDC -> PPA"
+      ],
+      "startFrame": 23107,
+      "durationInFrames": 1171,
+      "startSec": 770.2333,
+      "durationSec": 39.0333,
+      "zhDurationSec": 37.128,
+      "enDurationSec": 36.288,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.104,
+          "text": "除了確定式生成，業界還必須遵守第二條關鍵工程原則："
+        },
+        {
+          "start": 5.104,
+          "end": 6.886,
+          "text": "「模型是可替換引擎，"
+        },
+        {
+          "start": 6.886,
+          "end": 8.133,
+          "text": "外圍的驗收框架"
+        },
+        {
+          "start": 8.133,
+          "end": 12.409,
+          "text": "Acceptance Harness 才是核心。"
+        },
+        {
+          "start": 12.409,
+          "end": 12.588,
+          "text": "」"
+        },
+        {
+          "start": 12.588,
+          "end": 15.825,
+          "text": "LLM 絕不能自己驗收自己。"
+        },
+        {
+          "start": 15.825,
+          "end": 17.91,
+          "text": "框架強制執行去相關把關："
+        },
+        {
+          "start": 17.91,
+          "end": 20.689,
+          "text": "由獨立規格衍生的 SVA 屬性、"
+        },
+        {
+          "start": 20.689,
+          "end": 24.337,
+          "text": "Unified UVM 覆蓋率、形式等價、"
+        },
+        {
+          "start": 24.337,
+          "end": 27.464,
+          "text": "Lint 與 CDC/RDC 檢查，"
+        },
+        {
+          "start": 27.464,
+          "end": 30.417,
+          "text": "最後才是 PPA 門檻與人工簽核；"
+        },
+        {
+          "start": 30.417,
+          "end": 34.238,
+          "text": "沒過關就把 EDA 錯誤訊息送回 Run →"
+        },
+        {
+          "start": 34.238,
+          "end": 37.712,
+          "text": "QA → Enhance 閉環自動修正。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s04",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Two-Stage Hybrid EDA: Open Extensibility, Commercial Sign-Off",
+      "onScreenBullets": [
+        "Stage 1: Open EDA (Verilator / Yosys / OpenSTA) 24/7 Parallel AI Loop",
+        "AI + Open EDA: Customize Specialized Checks & Analysis Passes",
+        "Stage 2: Commercial EDA (Synopsys / Cadence) Final Sign-Off"
+      ],
+      "startFrame": 24278,
+      "durationInFrames": 1301,
+      "startSec": 809.2667,
+      "durationSec": 43.3667,
+      "zhDurationSec": 40.104,
+      "enDurationSec": 36.0,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.487,
+          "text": "要支撐 24 小時全自動 AI 迭代，"
+        },
+        {
+          "start": 4.487,
+          "end": 8.525,
+          "text": "業界正走向「兩段式混搭 EDA 流程」。"
+        },
+        {
+          "start": 8.525,
+          "end": 11.137,
+          "text": "第一階段把大量平行回歸測試、"
+        },
+        {
+          "start": 11.137,
+          "end": 13.563,
+          "text": "Lint 與早期時序估算，"
+        },
+        {
+          "start": 13.563,
+          "end": 17.295,
+          "text": "跑在輕量高並行的開源 EDA 工具鏈上，"
+        },
+        {
+          "start": 17.295,
+          "end": 19.161,
+          "text": "讓 AI 高速收斂；"
+        },
+        {
+          "start": 19.161,
+          "end": 23.639,
+          "text": "更能結合 AI 與 Open EDA 開放架構，"
+        },
+        {
+          "start": 23.639,
+          "end": 26.065,
+          "text": "客製化專案專屬的特化功能，"
+        },
+        {
+          "start": 26.065,
+          "end": 29.05,
+          "text": "像是架構檢查或跨模組覆蓋率分析。"
+        },
+        {
+          "start": 29.05,
+          "end": 30.613,
+          "text": "等到 RTL 穩定後，"
+        },
+        {
+          "start": 30.613,
+          "end": 33.17,
+          "text": "第二階段再切進 Synopsys 或"
+        },
+        {
+          "start": 33.17,
+          "end": 35.017,
+          "text": "Cadence 商用流程，"
+        },
+        {
+          "start": 35.017,
+          "end": 36.012,
+          "text": "完成最終合成、"
+        },
+        {
+          "start": 36.012,
+          "end": 38.853,
+          "text": "Multi-corner STA 與可簽"
+        },
+        {
+          "start": 38.853,
+          "end": 40.7,
+          "text": "核 Netlist 交付。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s01",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "Unified UVM: One Testbench Across Every Chip Double",
+      "onScreenBullets": [
+        "Same Sequences, Scoreboard & Coverage Model",
+        "SystemC VP <-> RTL Sim <-> Emulator / FPGA",
+        "AI Failure Triage & Coverage Hole Closure"
+      ],
+      "startFrame": 25579,
+      "durationInFrames": 1148,
+      "startSec": 852.6333,
+      "durationSec": 38.2667,
+      "zhDurationSec": 31.656,
+      "enDurationSec": 36.456,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 6.325,
+          "text": "晶片開發中，設計驗證 DV 往往吞掉超過六成時間。"
+        },
+        {
+          "start": 6.325,
+          "end": 8.104,
+          "text": "過去在系統模型、"
+        },
+        {
+          "start": 8.104,
+          "end": 13.662,
+          "text": "RTL 與硬體平台階段都要各寫一套測試，十分浪費。"
+        },
+        {
+          "start": 13.662,
+          "end": 16.359,
+          "text": "透過 Unified UVM 架構，"
+        },
+        {
+          "start": 16.359,
+          "end": 20.104,
+          "text": "從 Pre-RTL SystemC 模型到 RTL"
+        },
+        {
+          "start": 20.104,
+          "end": 22.8,
+          "text": "與 Emulator 或 FPGA，"
+        },
+        {
+          "start": 22.8,
+          "end": 25.347,
+          "text": "底層只換一層薄轉接器，上面的序列、"
+        },
+        {
+          "start": 25.347,
+          "end": 28.642,
+          "text": "Scoreboard 與覆蓋率模型全部沿用；"
+        },
+        {
+          "start": 28.642,
+          "end": 32.237,
+          "text": "同時由 AI 自動分類失敗案例並補齊覆蓋率缺口。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s02",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "The Waveform Nightmare: Silent Spec Violations in a Million Signals",
+      "onScreenBullets": [
+        "Clean 0/1 Waveforms with Zero Obvious 'X' States",
+        "Subtle Protocol & Boundary Violations Buried in Spec",
+        "Days Cross-Checking Spec Pages Against Massive Dumps"
+      ],
+      "startFrame": 26727,
+      "durationInFrames": 777,
+      "startSec": 890.9,
+      "durationSec": 25.9,
+      "zhDurationSec": 19.032,
+      "enDurationSec": 22.152,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch06_s02.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.812,
+          "text": "還記得兩千次才撞到一次的罕見問題嗎？"
+        },
+        {
+          "start": 4.812,
+          "end": 9.013,
+          "text": "最折磨工程師的，往往不是明顯的不定態，"
+        },
+        {
+          "start": 9.013,
+          "end": 12.771,
+          "text": "而是訊號全是零和一、系統也沒當機，"
+        },
+        {
+          "start": 12.771,
+          "end": 16.088,
+          "text": "卻隱晦違反規格協定或邊界條件，"
+        },
+        {
+          "start": 16.088,
+          "end": 19.625,
+          "text": "須翻幾百頁規格書對照波形好幾天。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "Spec-Driven AI Debug: Extract Rules & Catch Silent Violations",
+      "onScreenBullets": [
+        "Extract Executable Rules Directly from Spec & Timing Diagrams",
+        "Case 1 (AXI4 A3.2.1): Reset Drops ARVALID Before ARREADY",
+        "Case 2 (PLIC 1.0.0): Max Threshold Overflows & Leaks IRQs"
+      ],
+      "startFrame": 27504,
+      "durationInFrames": 1016,
+      "startSec": 916.8,
+      "durationSec": 33.8667,
+      "zhDurationSec": 31.176,
+      "enDurationSec": 26.952,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.555,
+          "text": "AI 除錯真正的價值，在於直接從規格書萃取規則，"
+        },
+        {
+          "start": 5.555,
+          "end": 8.825,
+          "text": "抓出違反 Spec 的精確時刻。"
+        },
+        {
+          "start": 8.825,
+          "end": 11.198,
+          "text": "看兩個真實案例：第一，"
+        },
+        {
+          "start": 11.198,
+          "end": 15.081,
+          "text": "系統重置沒等握手完成就撤回讀取請求，"
+        },
+        {
+          "start": 15.081,
+          "end": 20.259,
+          "text": "波形全正常卻違反 AXI4 規範導致卡死；第二，"
+        },
+        {
+          "start": 20.259,
+          "end": 23.711,
+          "text": "中斷門檻設到最高值七卻溢位歸零，"
+        },
+        {
+          "start": 23.711,
+          "end": 26.3,
+          "text": "讓該遮罩的中斷照樣闖關。"
+        },
+        {
+          "start": 26.3,
+          "end": 31.775,
+          "text": "AI 一秒標紅違規波形，直接鎖定問題 RTL 行號。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "VP HW/SW Co-Debug: Bridging Firmware & Hardware Traces",
+      "onScreenBullets": [
+        "Correlate C/Assembly Execution with Bus & IRQ Events",
+        "Catch Driver-Hardware Timing Mismatches in Seconds",
+        "One Unified View from App Stack to Gate Activity"
+      ],
+      "startFrame": 28520,
+      "durationInFrames": 859,
+      "startSec": 950.6667,
+      "durationSec": 28.6333,
+      "zhDurationSec": 21.384,
+      "enDurationSec": 26.808,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.794,
+          "text": "這股除錯力也延伸到虛擬平台的軟硬體協同除錯"
+        },
+        {
+          "start": 4.794,
+          "end": 7.162,
+          "text": "VP Co-Debug。"
+        },
+        {
+          "start": 7.162,
+          "end": 10.968,
+          "text": "當驅動程式寫入暫存器卻沒收到中斷時，"
+        },
+        {
+          "start": 10.968,
+          "end": 14.14,
+          "text": "平台會把 C 程式碼執行紀錄、"
+        },
+        {
+          "start": 14.14,
+          "end": 18.368,
+          "text": "中斷狀態與匯流排交易對齊在同一條時間軸，"
+        },
+        {
+          "start": 18.368,
+          "end": 21.963,
+          "text": "幾秒內釐清是軟體漏寫還是硬體漏拍。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s01",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "hybrid",
+      "onScreenTitle": "Enterprise Guardrails: Zero IP Leakage & Total Neutrality",
+      "onScreenBullets": [
+        "On-Premise Inference: Confidential IP Never Leaves Your Site",
+        "Tool-Neutral: Fits Synopsys / Cadence / Siemens Flows",
+        "Model-Neutral & Full Ownership of All Artifacts"
+      ],
+      "startFrame": 29379,
+      "durationInFrames": 1045,
+      "startSec": 979.3,
+      "durationSec": 34.8333,
+      "zhDurationSec": 28.68,
+      "enDurationSec": 33.024,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.494,
+          "text": "幾乎每家晶片廠的資安長都會問："
+        },
+        {
+          "start": 3.494,
+          "end": 7.287,
+          "text": "「導入 AI 會不會讓機密 IP 外洩？"
+        },
+        {
+          "start": 7.287,
+          "end": 9.562,
+          "text": "」這是絕不能退讓的底線。"
+        },
+        {
+          "start": 9.562,
+          "end": 12.729,
+          "text": "所有觸及企業機密架構與 RTL 的推"
+        },
+        {
+          "start": 12.729,
+          "end": 14.663,
+          "text": "論都能部署在地端算力，"
+        },
+        {
+          "start": 14.663,
+          "end": 18.885,
+          "text": "實現零 IP 外洩；同時維持工具中立與模型中立，"
+        },
+        {
+          "start": 18.885,
+          "end": 21.347,
+          "text": "無縫銜接 Synopsys、"
+        },
+        {
+          "start": 21.347,
+          "end": 24.338,
+          "text": "Cadence 或 Siemens"
+        },
+        {
+          "start": 24.338,
+          "end": 26.096,
+          "text": "簽核與硬體模擬流程，"
+        },
+        {
+          "start": 26.096,
+          "end": 29.263,
+          "text": "且設計團隊百分之百掌控所有產出資產。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "diagram",
+      "onScreenTitle": "Scaling Beyond One SoC: FuSa, Chiplets & Digital Twins",
+      "onScreenBullets": [
+        "Automotive FuSa Modeling & Fault Injection",
+        "Chiplet Partitioning & UCIe / BoW Interconnect",
+        "Multi-Domain Digital Twins Across Verticals"
+      ],
+      "startFrame": 30424,
+      "durationInFrames": 893,
+      "startSec": 1014.1333,
+      "durationSec": 29.7667,
+      "zhDurationSec": 27.96,
+      "enDurationSec": 24.072,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.526,
+          "text": "一旦「AI 建模＋確定式生成＋嚴格驗收"
+        },
+        {
+          "start": 4.526,
+          "end": 6.77,
+          "text": "框架」這根脊椎立起來，"
+        },
+        {
+          "start": 6.77,
+          "end": 10.238,
+          "text": "它的威力就不會只停留在單一顆晶片。"
+        },
+        {
+          "start": 10.237,
+          "end": 11.212,
+          "text": "往前一步，"
+        },
+        {
+          "start": 11.212,
+          "end": 15.497,
+          "text": "它能支撐車用功能安全建模與大量故障注入分析；"
+        },
+        {
+          "start": 15.497,
+          "end": 16.472,
+          "text": "橫向擴展，"
+        },
+        {
+          "start": 16.472,
+          "end": 20.563,
+          "text": "它能為多晶粒 Chiplet 進行虛擬分割"
+        },
+        {
+          "start": 20.563,
+          "end": 23.29,
+          "text": "與 UCIe 互連頻寬評估；"
+        },
+        {
+          "start": 23.29,
+          "end": 24.459,
+          "text": "再往上延伸，"
+        },
+        {
+          "start": 24.459,
+          "end": 28.55,
+          "text": "更能串起整車軟體定義平台與多物理數位孿生。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "AI Is the Co-Pilot — Engineers Are the Architects",
+      "onScreenBullets": [
+        "Free Pre-Silicon & DV Teams from Spec-Churn Rework",
+        "Focus Human Minds on System Architecture & Innovation",
+        "Lean Teams Building Far Larger Worlds"
+      ],
+      "startFrame": 31317,
+      "durationInFrames": 1098,
+      "startSec": 1043.9,
+      "durationSec": 36.6,
+      "zhDurationSec": 34.776,
+      "enDurationSec": 32.808,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s03.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.322,
+          "text": "來到這堂課的最後，留下一個最核心的觀念："
+        },
+        {
+          "start": 4.322,
+          "end": 6.158,
+          "text": "AI 絕對不是要取代"
+        },
+        {
+          "start": 6.158,
+          "end": 9.646,
+          "text": "Pre-Silicon 或晶片工程師，"
+        },
+        {
+          "start": 9.646,
+          "end": 12.4,
+          "text": "而是成為工程師最強大的副駕駛。"
+        },
+        {
+          "start": 12.4,
+          "end": 12.978,
+          "text": "過去，"
+        },
+        {
+          "start": 12.978,
+          "end": 17.985,
+          "text": "頂尖工程師把寶貴腦力消耗在追著規格變更重改虛擬模型、"
+        },
+        {
+          "start": 17.985,
+          "end": 21.644,
+          "text": "手寫繁瑣的 Testbench 樣板、"
+        },
+        {
+          "start": 21.644,
+          "end": 24.725,
+          "text": "以及半夜翻規格書盯波形的苦工裡。"
+        },
+        {
+          "start": 24.725,
+          "end": 29.624,
+          "text": "當 AI 接手了這些高重複性卻耗時的機械工程，"
+        },
+        {
+          "start": 29.624,
+          "end": 32.18,
+          "text": "人類工程師就能徹底解放，"
+        },
+        {
+          "start": 32.18,
+          "end": 35.375,
+          "text": "去駕馭更龐大的系統與創新應用。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "diagram",
+      "onScreenTitle": "SoC Front-End Design, from Quarters to Weeks",
+      "onScreenBullets": [
+        "Pre-Silicon + AI VP: Real SW Runs Before RTL",
+        "Deterministic LLM + Acceptance Harness",
+        "AI-Automated DV, Spec-Driven Debug & Human Sign-Off"
+      ],
+      "startFrame": 32415,
+      "durationInFrames": 1144,
+      "startSec": 1080.5,
+      "durationSec": 38.1333,
+      "zhDurationSec": 35.76,
+      "enDurationSec": 25.128,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.058,
+          "text": "記住這三個關鍵轉折：第一，"
+        },
+        {
+          "start": 3.058,
+          "end": 6.948,
+          "text": "從 Pre-Silicon 虛擬平台起跑，"
+        },
+        {
+          "start": 6.948,
+          "end": 10.838,
+          "text": "讓真實軟體在寫 RTL 之前就開機跑起來，"
+        },
+        {
+          "start": 10.838,
+          "end": 13.431,
+          "text": "再也不怕規格持續變更；第二，"
+        },
+        {
+          "start": 13.431,
+          "end": 17.135,
+          "text": "用確定式生成加上獨立驗收框架駕馭 AI，"
+        },
+        {
+          "start": 17.135,
+          "end": 18.988,
+          "text": "不靠運氣投片；第三，"
+        },
+        {
+          "start": 18.988,
+          "end": 21.766,
+          "text": "讓 Unified UVM 與"
+        },
+        {
+          "start": 21.766,
+          "end": 23.989,
+          "text": "AI 規格除錯接管苦工，"
+        },
+        {
+          "start": 23.989,
+          "end": 27.138,
+          "text": "把最終架構與簽核主導權留在人手上。"
+        },
+        {
+          "start": 27.138,
+          "end": 28.652,
+          "text": "晶片前端設計，"
+        },
+        {
+          "start": 28.652,
+          "end": 33.413,
+          "text": "正式從「以季計算」走向「以週完成」的新時代。"
+        },
+        {
+          "start": 33.413,
+          "end": 36.35,
+          "text": "感謝收看，我們下次見！"
+        }
+      ]
+    }
+  ]
+}

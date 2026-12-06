@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Validate scripts/script.json and generate docs/bilingual-script.md."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_PATH = ROOT / "scripts" / "script.json"
+OUTPUT_DOC = ROOT / "docs" / "bilingual-script.md"
+
+# Strict confidentiality and technical-constraint blacklist (case-insensitive)
+FORBIDDEN_TERMS = [
+    r"\bHLS\b",
+    r"High-Level Synthesis",
+    r"高層合成",
+    r"Airoha",
+    r"達發",
+    r"1,700",
+    r"6,000",
+    r"1\.5[–-]2\s*億",
+    r"530K",
+    r"Seed Round",
+    r"種子輪",
+    r"募資",
+    r"釋股",
+    r"股權",
+    r"估值",
+    r"\bM&A\b",
+    r"\bIPO\b",
+    r"2027\s*Q1",
+    r"VIA Next",
+    r"\bCIDM\b",
+    r"芯測",
+]
+
+VALID_VISUAL_TYPES = {"ai_illustration", "diagram", "hybrid"}
+
+# Approximate natural speaking speeds for duration estimation
+ZH_CHARS_PER_SEC = 4.1
+EN_WORDS_PER_SEC = 2.4
+MAX_RATIO = 1.35
+
+
+def count_zh_units(text: str) -> int:
+    """Count Chinese characters plus English words/numbers inside ZH text."""
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+    latin_tokens = len(re.findall(r"[A-Za-z0-9_.\-]+", text))
+    return cjk + int(latin_tokens * 1.5)
+
+
+def count_en_words(text: str) -> int:
+    """Count spoken words in English narration."""
+    return len(re.findall(r"[A-Za-z0-9_'\-]+", text))
+
+
+def check_forbidden(text: str, location: str, errors: list[str]) -> None:
+    """Ensure no forbidden or confidential terms appear in public script fields."""
+    for pattern in FORBIDDEN_TERMS:
+        if re.search(pattern, text, flags=re.IGNORECASE):
+            errors.append(f"Forbidden pattern `{pattern}` found in {location}")
+
+
+def format_mmss(seconds: float) -> str:
+    total = int(round(seconds))
+    return f"{total // 60:02d}:{total % 60:02d}"
+
+
+def main() -> int:
+    if not SCRIPT_PATH.exists():
+        print(f"ERROR: Missing script file: {SCRIPT_PATH}", file=sys.stderr)
+        return 1
+
+    data = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    meta = data.get("meta", {})
+    chapters = data.get("chapters", [])
+    if not chapters:
+        errors.append("No chapters found in script.json")
+
+    logo_rel = meta.get("logo_path", "")
+    if not logo_rel or not (ROOT / logo_rel).exists():
+        errors.append(f"Missing logo asset at `{logo_rel}`")
+
+    seen_ids: set[str] = set()
+    chapter_summaries: list[dict] = []
+    total_zh_sec = 0.0
+    total_en_sec = 0.0
+    total_sync_sec = 0.0
+    total_scenes = 0
+
+    for ch in chapters:
+        ch_num = ch.get("chapter_num")
+        ch_en = ch.get("title_en", "")
+        ch_zh = ch.get("title_zh", "")
+        check_forbidden(ch_en, f"chapter {ch_num} title_en", errors)
+        check_forbidden(ch_zh, f"chapter {ch_num} title_zh", errors)
+
+        ch_zh_sec = 0.0
+        ch_en_sec = 0.0
+        ch_sync_sec = 0.0
+
+        scenes = ch.get("scenes", [])
+        if not scenes:
+            errors.append(f"Chapter {ch_num} has no scenes")
+
+        for sc in scenes:
+            total_scenes += 1
+            sid = sc.get("id", "")
+            if not sid:
+                errors.append(f"Scene missing id in chapter {ch_num}")
+            elif sid in seen_ids:
+                errors.append(f"Duplicate scene id: {sid}")
+            seen_ids.add(sid)
+
+            vtype = sc.get("visual_type", "")
+            if vtype not in VALID_VISUAL_TYPES:
+                errors.append(f"{sid}: invalid visual_type `{vtype}`")
+
+            if vtype in {"diagram", "hybrid"} and not sc.get("diagram_spec"):
+                errors.append(f"{sid}: visual_type={vtype} requires diagram_spec")
+            if vtype in {"ai_illustration", "hybrid"} and not sc.get("illustration_prompt"):
+                errors.append(f"{sid}: visual_type={vtype} requires illustration_prompt")
+
+            zh_text = (sc.get("narration_zh") or "").strip()
+            en_text = (sc.get("narration_en") or "").strip()
+            if not zh_text or not en_text:
+                errors.append(f"{sid}: narration_zh and narration_en must be non-empty")
+
+            for field_name in [
+                "on_screen_title",
+                "diagram_spec",
+                "illustration_prompt",
+                "narration_zh",
+                "narration_en",
+            ]:
+                val = sc.get(field_name)
+                if isinstance(val, str):
+                    check_forbidden(val, f"{sid}.{field_name}", errors)
+            for idx, b in enumerate(sc.get("on_screen_bullets", [])):
+                check_forbidden(b, f"{sid}.on_screen_bullets[{idx}]", errors)
+
+            zh_units = count_zh_units(zh_text)
+            en_words = count_en_words(en_text)
+            zh_sec = zh_units / ZH_CHARS_PER_SEC
+            en_sec = en_words / EN_WORDS_PER_SEC
+            sync_sec = max(zh_sec, en_sec) + 1.5  # 1.5s transition breath per scene
+
+            ratio = max(zh_sec, en_sec) / max(min(zh_sec, en_sec), 0.1)
+            if ratio > MAX_RATIO:
+                warnings.append(
+                    f"{sid}: ZH/EN duration ratio {ratio:.2f}x > {MAX_RATIO:.2f}x "
+                    f"(ZH={zh_sec:.1f}s vs EN={en_sec:.1f}s)"
+                )
+
+            sc["_metrics"] = {
+                "zh_units": zh_units,
+                "en_words": en_words,
+                "zh_sec": zh_sec,
+                "en_sec": en_sec,
+                "sync_sec": sync_sec,
+                "ratio": ratio,
+            }
+
+            ch_zh_sec += zh_sec
+            ch_en_sec += en_sec
+            ch_sync_sec += sync_sec
+
+        chapter_summaries.append(
+            {
+                "chapter_num": ch_num,
+                "title_en": ch_en,
+                "title_zh": ch_zh,
+                "scene_count": len(scenes),
+                "zh_sec": ch_zh_sec,
+                "en_sec": ch_en_sec,
+                "sync_sec": ch_sync_sec,
+            }
+        )
+        total_zh_sec += ch_zh_sec
+        total_en_sec += ch_en_sec
+        total_sync_sec += ch_sync_sec
+
+    # Build human-readable Traditional Chinese review document
+    lines: list[str] = [
+        "# 中英雙語口述腳本審稿版（Bilingual Script Review）",
+        "",
+        "> 本文件由 `python scripts/validate_script.py` 依據 `scripts/script.json` 自動生成，供審閱技術內容、口述語氣與中英切換對齊狀況使用。",
+        "",
+        f"- **中文片名**：{meta.get('title_zh', '')}",
+        f"- **英文片名**：{meta.get('title_en', '')}",
+        f"- **品牌識別**：角落浮水印 `{meta.get('logo_path', '')}`（公開教學版，已通過機密字詞與禁用技術詞審查）",
+        f"- **語音設定**：中文男聲 `{meta.get('voices', {}).get('zh', '')}` ／ 英文男聲 `{meta.get('voices', {}).get('en', '')}`",
+        f"- **分鏡總數**：{len(chapters)} 章、共 {total_scenes} 幕",
+        f"- **預估總時長**：中文約 `{format_mmss(total_zh_sec)}`、英文約 `{format_mmss(total_en_sec)}`、雙語對齊成片約 **`{format_mmss(total_sync_sec)}`**",
+        "",
+        "## 章節時長總覽",
+        "",
+        "| 章節 | 標題 | 幕數 | 中文預估 | 英文預估 | 雙語對齊時長 |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: |",
+    ]
+
+    for cs in chapter_summaries:
+        lines.append(
+            f"| Ch {cs['chapter_num']} | {cs['title_zh']}（{cs['title_en']}） | "
+            f"{cs['scene_count']} | {format_mmss(cs['zh_sec'])} | {format_mmss(cs['en_sec'])} | "
+            f"{format_mmss(cs['sync_sec'])} |"
+        )
+
+    lines.extend(["", "---", ""])
+
+    for ch in chapters:
+        lines.append(f"## Chapter {ch['chapter_num']}｜{ch['title_zh']}（{ch['title_en']}）")
+        lines.append("")
+        for sc in ch["scenes"]:
+            m = sc["_metrics"]
+            lines.append(
+                f"### `{sc['id']}` — {sc['on_screen_title']} "
+                f"(`{sc['visual_type']}` · ZH ~{m['zh_sec']:.1f}s / EN ~{m['en_sec']:.1f}s · 比例 {m['ratio']:.2f}x)"
+            )
+            lines.append("")
+            bullets = " / ".join(sc.get("on_screen_bullets", []))
+            lines.append(f"- **畫面英文重點字卡**：{bullets}")
+            if sc.get("diagram_spec"):
+                lines.append(f"- **程式化動畫規格**：{sc['diagram_spec']}")
+            if sc.get("illustration_prompt"):
+                lines.append(f"- **AI 插畫提示詞**：`{sc['illustration_prompt']}`")
+            lines.append("")
+            lines.append(f"**【中文旁白】**  \n{sc['narration_zh']}")
+            lines.append("")
+            lines.append(f"**【English Narration】**  \n{sc['narration_en']}")
+            lines.append("")
+            lines.append("---")
+            lines.append("")
+
+    OUTPUT_DOC.write_text("\n".join(lines), encoding="utf-8")
+
+    print("=== Script Validation Summary ===")
+    print(f"Chapters : {len(chapters)}")
+    print(f"Scenes   : {total_scenes}")
+    print(f"ZH est   : {format_mmss(total_zh_sec)} ({total_zh_sec:.1f}s)")
+    print(f"EN est   : {format_mmss(total_en_sec)} ({total_en_sec:.1f}s)")
+    print(f"Synced   : {format_mmss(total_sync_sec)} ({total_sync_sec:.1f}s)")
+    print(f"Output   : {OUTPUT_DOC}")
+
+    if warnings:
+        print("\nWARNINGS:")
+        for w in warnings:
+            print(f"  - {w}")
+
+    if errors:
+        print("\nERRORS:", file=sys.stderr)
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        return 1
+
+    if warnings:
+        print("\nValidation failed due to ZH/EN pacing warnings exceeding ratio threshold.", file=sys.stderr)
+        return 1
+
+    print("\nALL CHECKS PASSED (0 forbidden terms, balanced ZH/EN pacing).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
