@@ -34,3 +34,4 @@
 4. **交付里程碑（已全數交付並驗收完成）**：
    - **V2 Prototype Gate**：完成 Ch 1 + Ch 2 原型 `output/prototype_v2_ch01_02.mkv`/`.mp4`（7 幕、`343.400s`）與審稿腳本 `docs/bilingual-script.md`。
    - **Full Video Final Release**：完成全 7 章、28 幕、63 子鏡位（`33,559 frames @ 30fps`、`1118.633s`）完整成片 `output/ai-driven-chip-design.mkv`（`1118.655s`）與 `output/ai-driven-chip-design.mp4`（`1118.633s`），包含雙 AAC 音軌（`zho` 預設＋`eng`）與雙語 UTF-8 軟字幕（`323 cues`）。
+   - **V2.2 獨立純英文版（Standalone Pure-English Edition）**：因應雙語影片改採獨立頻道分流（純中文版與純英文版各自獨立成片），保留原本 `MainVideo` 中文主版不動，另外建立緊貼英文旁白節奏 `enCues` 的獨立時間軸 `timeline_en.json`、純英文音軌／字幕與零中文字串的 `MainVideoEn` 場景群（`V2EnChapter01..07Scenes.tsx`），經高潮影格視覺 QA 與 GPU ANGLE 分場景算圖後封裝為獨立 YouTube 成片 `output/youtube/ai-driven-chip-design_en_standalone.mp4`（及 `.mkv`），並於 YouTube 與純中文版互掛跨語系連結。

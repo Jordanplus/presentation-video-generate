@@ -1,0 +1,2011 @@
+{
+  "tag": "ai-driven-chip-design-en",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 29515,
+  "totalDurationSec": 983.8333,
+  "voices": {
+    "zh": "en-US-BrianMultilingualNeural",
+    "en": "en-US-BrianMultilingualNeural"
+  },
+  "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "hybrid",
+      "onScreenTitle": "Day 1 Bring-Up: Software Ready Before Silicon",
+      "onScreenBullets": [
+        "Silicon Arrives from Foundry -> Boots OS in Hours",
+        "Bootloader, Linux & Drivers Built 12 Months Earlier",
+        "Meet the Pre-Silicon Platform Engineer"
+      ],
+      "startFrame": 0,
+      "durationInFrames": 1307,
+      "startSec": 0.0,
+      "durationSec": 43.5667,
+      "zhDurationSec": 41.736,
+      "enDurationSec": 41.736,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.65,
+          "text": "Welcome to this deep-dive technical walkthrough."
+        },
+        {
+          "start": 3.65,
+          "end": 7.575,
+          "text": "Picture an astonishing moment inside a silicon bring-up lab:"
+        },
+        {
+          "start": 7.575,
+          "end": 12.677,
+          "text": "a brand-new System-on-Chip returns from the foundry, mounts onto a test board,"
+        },
+        {
+          "start": 12.677,
+          "end": 15.162,
+          "text": "and powers on for the very first time."
+        },
+        {
+          "start": 15.162,
+          "end": 20.047,
+          "text": "Within hours, engineers boot the firmware, mount a full Linux kernel,"
+        },
+        {
+          "start": 20.047,
+          "end": 22.312,
+          "text": "and launch real AI applications."
+        },
+        {
+          "start": 22.312,
+          "end": 24.6,
+          "text": "Wait—how is that possible?"
+        },
+        {
+          "start": 24.6,
+          "end": 27.235,
+          "text": "If the physical chip was literally born today,"
+        },
+        {
+          "start": 27.235,
+          "end": 31.59,
+          "text": "where did teams write and test that entire stack of bootloaders, OS drivers,"
+        },
+        {
+          "start": 31.59,
+          "end": 33.538,
+          "text": "and middleware over the past year?"
+        },
+        {
+          "start": 33.538,
+          "end": 38.61,
+          "text": "Behind that Day-1 bring-up magic sits one of the most vital yet under-recognized"
+        },
+        {
+          "start": 38.61,
+          "end": 40.132,
+          "text": "roles in semiconductors:"
+        },
+        {
+          "start": 40.132,
+          "end": 42.288,
+          "text": "the Pre-Silicon Platform Engineer."
+        }
+      ]
+    },
+    {
+      "id": "ch01_s02",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "diagram",
+      "onScreenTitle": "Inside Chip Development: Where Pre-Silicon Engineers Fit",
+      "onScreenBullets": [
+        "1. System Architect -> 2. Pre-Silicon Engineer (Digital Twin)",
+        "3. RTL Designer -> 4. DV Engineer -> 5. Physical / Foundry",
+        "6. Post-Silicon Bring-Up: Validate Real Silicon"
+      ],
+      "startFrame": 1307,
+      "durationInFrames": 1135,
+      "startSec": 43.5667,
+      "durationSec": 37.8333,
+      "zhDurationSec": 36.024,
+      "enDurationSec": 36.024,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.145,
+          "text": "Many people have heard of RTL hardware designers or foundry process engineers,"
+        },
+        {
+          "start": 5.145,
+          "end": 9.524,
+          "text": "yet far fewer know what a Pre-Silicon Engineer actually does across the chip"
+        },
+        {
+          "start": 9.524,
+          "end": 10.1,
+          "text": "lifecycle."
+        },
+        {
+          "start": 10.1,
+          "end": 14.793,
+          "text": "Starting from the system architect's spec, a chip moves through RTL coding,"
+        },
+        {
+          "start": 14.793,
+          "end": 18.422,
+          "text": "design verification, physical layout, foundry fabrication,"
+        },
+        {
+          "start": 18.422,
+          "end": 20.55,
+          "text": "and finally post-silicon bring-up."
+        },
+        {
+          "start": 20.55,
+          "end": 23.346,
+          "text": "Sitting right before physical silicon exists,"
+        },
+        {
+          "start": 23.346,
+          "end": 27.323,
+          "text": "the Pre-Silicon Engineer builds working stand-ins— chip doubles—"
+        },
+        {
+          "start": 27.323,
+          "end": 29.125,
+          "text": "for an SoC still in progress."
+        },
+        {
+          "start": 29.125,
+          "end": 33.527,
+          "text": "This lets software and firmware teams start coding and debugging a year early,"
+        },
+        {
+          "start": 33.527,
+          "end": 36.575,
+          "text": "while stress-testing the whole system before tape-out."
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "chapterNum": 1,
+      "chapterTitleEn": "Before Silicon Exists: Meet the Pre-Silicon Engineer",
+      "chapterTitleZh": "晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer",
+      "visualType": "hybrid",
+      "onScreenTitle": "Why Pre-Silicon Matters: Days to Fix vs. Multi-Million Respin",
+      "onScreenBullets": [
+        "Pre-Tape-Out Fix: Edit Code + Days of Verification",
+        "Post-Silicon Bug: $10M+ Mask Respin & Months Delayed",
+        "Software Delays Mean Missed Market Windows"
+      ],
+      "startFrame": 2442,
+      "durationInFrames": 1048,
+      "startSec": 81.4,
+      "durationSec": 34.9333,
+      "zhDurationSec": 33.12,
+      "enDurationSec": 33.12,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s03.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 1.694,
+          "text": "You might wonder:"
+        },
+        {
+          "start": 1.694,
+          "end": 6.3,
+          "text": "why go to all this trouble to build stand-ins before real hardware arrives?"
+        },
+        {
+          "start": 6.3,
+          "end": 9.4,
+          "text": "Look at the brutal economics of silicon."
+        },
+        {
+          "start": 9.4,
+          "end": 13.933,
+          "text": "If a pre-silicon platform catches a nasty hardware-software bug before tape-out—"
+        },
+        {
+          "start": 13.933,
+          "end": 16.313,
+          "text": "such as a memory overflow, a bus deadlock,"
+        },
+        {
+          "start": 16.313,
+          "end": 20.675,
+          "text": "or a rare black-screen glitch appearing once every two thousand power cycles—"
+        },
+        {
+          "start": 20.675,
+          "end": 24.075,
+          "text": "engineers can fix a few lines of code and re-verify in days."
+        },
+        {
+          "start": 24.075,
+          "end": 27.578,
+          "text": "Discover that same hardware defect after silicon comes back,"
+        },
+        {
+          "start": 27.578,
+          "end": 32.132,
+          "text": "and a single advanced-node mask respin burns tens of millions of dollars while"
+        },
+        {
+          "start": 32.132,
+          "end": 33.65,
+          "text": "delaying launch by months."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s01",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "hybrid",
+      "onScreenTitle": "Traditional Pre-Silicon: The Four Chip Doubles",
+      "onScreenBullets": [
+        "1. Virtual Platform: QEMU / SystemC / Arm Fast Models",
+        "2. RTL Simulation: VCS / Xcelium / Verilator",
+        "3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce",
+        "4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA"
+      ],
+      "startFrame": 3490,
+      "durationInFrames": 1240,
+      "startSec": 116.3333,
+      "durationSec": 41.3333,
+      "zhDurationSec": 39.528,
+      "enDurationSec": 39.528,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.636,
+          "text": "So in traditional chip houses,"
+        },
+        {
+          "start": 2.636,
+          "end": 6.475,
+          "text": "what four tools do Pre-Silicon Engineers use as stand-ins?"
+        },
+        {
+          "start": 6.475,
+          "end": 11.593,
+          "text": "First is the pure-software Virtual Platform, built with tools like QEMU, SystemC,"
+        },
+        {
+          "start": 11.593,
+          "end": 15.762,
+          "text": "and Arm Fast Models to mimic chip behavior straight from the spec."
+        },
+        {
+          "start": 15.762,
+          "end": 21.2,
+          "text": "Second is RTL Simulation, executing actual hardware code on servers."
+        },
+        {
+          "start": 21.2,
+          "end": 23.94,
+          "text": "Third are enterprise Hardware Emulators—"
+        },
+        {
+          "start": 23.94,
+          "end": 28.461,
+          "text": "rows of towering cabinets led by Synopsys ZeBu, Cadence Palladium,"
+        },
+        {
+          "start": 28.461,
+          "end": 29.763,
+          "text": "and Siemens Veloce."
+        },
+        {
+          "start": 29.763,
+          "end": 36.466,
+          "text": "Fourth is FPGA Prototyping, featuring platforms such as Synopsys ZeBu EP and HAPS,"
+        },
+        {
+          "start": 36.466,
+          "end": 40.063,
+          "text": "Cadence Protium, and Siemens Veloce proFPGA."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "diagram",
+      "onScreenTitle": "Speed vs. Accuracy vs. Cost: No Free Lunch",
+      "onScreenBullets": [
+        "VP: Boots OS in Minutes, Lacks Cycle Timing & RTL Bugs",
+        "RTL Sim: 100% Cycle Accurate, Too Slow for Full OS Boot",
+        "Emulator & FPGA: MHz Speed, High Cost & Partitioning Effort",
+        "Hybrid Platform: 10x+ Faster via Manual CPU/IP Partitioning"
+      ],
+      "startFrame": 4730,
+      "durationInFrames": 1307,
+      "startSec": 157.6667,
+      "durationSec": 43.5667,
+      "zhDurationSec": 41.76,
+      "enDurationSec": 41.76,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.474,
+          "text": "Each of these four stand-ins excels at one dimension while hitting a hard wall on"
+        },
+        {
+          "start": 5.474,
+          "end": 5.95,
+          "text": "another."
+        },
+        {
+          "start": 5.95,
+          "end": 10.091,
+          "text": "Virtual platforms run fast enough to boot a full OS in minutes,"
+        },
+        {
+          "start": 10.091,
+          "end": 14.1,
+          "text": "yet they lack cycle timing and stay blind to RTL coding bugs."
+        },
+        {
+          "start": 14.1,
+          "end": 16.935,
+          "text": "RTL simulation matches real silicon bit-for-bit,"
+        },
+        {
+          "start": 16.935,
+          "end": 21.778,
+          "text": "yet booting a full mobile OS at chip scale can crawl into hundreds of thousands of"
+        },
+        {
+          "start": 21.778,
+          "end": 22.25,
+          "text": "minutes."
+        },
+        {
+          "start": 22.25,
+          "end": 27.298,
+          "text": "Emulators hit megahertz speeds with full signal visibility at multi-million-dollar"
+        },
+        {
+          "start": 27.298,
+          "end": 27.975,
+          "text": "rack costs,"
+        },
+        {
+          "start": 27.975,
+          "end": 32.837,
+          "text": "while FPGAs run even faster but often demand circuit partitioning on huge SoCs."
+        },
+        {
+          "start": 32.837,
+          "end": 34.216,
+          "text": "Even hybrid platforms—"
+        },
+        {
+          "start": 34.216,
+          "end": 39.292,
+          "text": "running proven CPUs virtually while putting new IPs in an emulator for over ten-x"
+        },
+        {
+          "start": 39.292,
+          "end": 39.856,
+          "text": "speedups—"
+        },
+        {
+          "start": 39.856,
+          "end": 42.3,
+          "text": "still require heavy manual engineering."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "hybrid",
+      "onScreenTitle": "The Biggest Pain Point: Spec Churn Breaks Manual Models",
+      "onScreenBullets": [
+        "Early Architecture Exploration = Constant Spec Changes",
+        "Manual VP, Ref Model, FW & Driver Drift Out of Sync",
+        "Months of Rework Force Teams Back to Whiteboard Guessing"
+      ],
+      "startFrame": 6037,
+      "durationInFrames": 1321,
+      "startSec": 201.2333,
+      "durationSec": 44.0333,
+      "zhDurationSec": 42.216,
+      "enDurationSec": 42.216,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s03.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.555,
+          "text": "Behind all those hardware tradeoffs sits an even deadlier bottleneck in traditional"
+        },
+        {
+          "start": 5.555,
+          "end": 6.619,
+          "text": "Pre-Silicon flows:"
+        },
+        {
+          "start": 6.619,
+          "end": 11.287,
+          "text": "during early architecture exploration, the specification itself keeps changing."
+        },
+        {
+          "start": 11.287,
+          "end": 16.193,
+          "text": "Before RTL freezes, architects constantly adjust memory sizes,"
+        },
+        {
+          "start": 16.193,
+          "end": 21.177,
+          "text": "add or trim DMA channels, widen buses, and shift register maps—"
+        },
+        {
+          "start": 21.177,
+          "end": 23.55,
+          "text": "weekly spec churn is the norm."
+        },
+        {
+          "start": 23.55,
+          "end": 27.922,
+          "text": "When teams write SystemC virtual platforms, reference models, firmware,"
+        },
+        {
+          "start": 27.922,
+          "end": 31.925,
+          "text": "and drivers by hand, building version one already takes quarters."
+        },
+        {
+          "start": 31.925,
+          "end": 36.307,
+          "text": "Worse, every spec tweak breaks alignment across all four manual codebases,"
+        },
+        {
+          "start": 36.307,
+          "end": 38.025,
+          "text": "triggering exhausting rework—"
+        },
+        {
+          "start": 38.025,
+          "end": 42.763,
+          "text": "forcing many teams to skip early modeling and fall back to whiteboard intuition."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s04",
+      "chapterNum": 2,
+      "chapterTitleEn": "The Four Chip Doubles & The Spec-Churn Trap",
+      "chapterTitleZh": "傳統四大「晶片替身」與規格變更噩夢",
+      "visualType": "diagram",
+      "onScreenTitle": "The AI Turning Point: Shift-Left Before First RTL",
+      "onScreenBullets": [
+        "Wrong Path: Naive Prompting -> Lottery Verilog",
+        "Right Path: Automated Pre-RTL Modeling + Deterministic RTL + AI Debug",
+        "Compressing Front-End Exploration from Quarters to Weeks"
+      ],
+      "startFrame": 7358,
+      "durationInFrames": 1106,
+      "startSec": 245.2667,
+      "durationSec": 36.8667,
+      "zhDurationSec": 35.04,
+      "enDurationSec": 35.04,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.337,
+          "text": "Today, AI is rewriting those rules from the ground up."
+        },
+        {
+          "start": 4.337,
+          "end": 9.248,
+          "text": "Yet when generative AI first entered chip design, most teams jumped straight to:"
+        },
+        {
+          "start": 9.248,
+          "end": 11.213,
+          "text": "great, let an LLM write Verilog!"
+        },
+        {
+          "start": 11.213,
+          "end": 16.093,
+          "text": "Dropping AI only at the RTL stage is like laying bricks on a shifting foundation—"
+        },
+        {
+          "start": 16.093,
+          "end": 18.925,
+          "text": "the moment the spec changes, everything cracks."
+        },
+        {
+          "start": 18.925,
+          "end": 23.162,
+          "text": "Truly transformative AI-driven chip design starts at the Pre-RTL phase:"
+        },
+        {
+          "start": 23.162,
+          "end": 27.817,
+          "text": "letting AI turn evolving specs into continuously synchronized chip doubles and"
+        },
+        {
+          "start": 27.817,
+          "end": 28.772,
+          "text": "software stacks,"
+        },
+        {
+          "start": 28.772,
+          "end": 32.173,
+          "text": "backed by deterministic RTL and automated waveform debug—"
+        },
+        {
+          "start": 32.173,
+          "end": 35.575,
+          "text": "compressing front-end exploration from quarters to weeks."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s01",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Serial Relay vs. LLM Parallel Launch",
+      "onScreenBullets": [
+        "Traditional: HW First -> SW Waits 9+ Months",
+        "AI-Driven: Spec In -> VP + Ref + FW + Driver Together"
+      ],
+      "startFrame": 8464,
+      "durationInFrames": 849,
+      "startSec": 282.1333,
+      "durationSec": 28.3,
+      "zhDurationSec": 26.496,
+      "enDurationSec": 26.496,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.98,
+          "text": "Now that we see the traditional Pre-Silicon bottleneck,"
+        },
+        {
+          "start": 3.98,
+          "end": 7.25,
+          "text": "let us look at how an AI-driven engine breaks it open."
+        },
+        {
+          "start": 7.25,
+          "end": 9.154,
+          "text": "In a traditional serial flow,"
+        },
+        {
+          "start": 9.154,
+          "end": 13.75,
+          "text": "software teams sit blocked whenever specs shift or RTL stays unfrozen."
+        },
+        {
+          "start": 13.75,
+          "end": 18.0,
+          "text": "In an AI-driven flow, starting from a concept block diagram, system spec,"
+        },
+        {
+          "start": 18.0,
+          "end": 22.076,
+          "text": "and memory map, an LLM ignites directly at the virtual platform stage—"
+        },
+        {
+          "start": 22.076,
+          "end": 27.025,
+          "text": "generating four foundational artifacts in parallel from one structured specification."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s02",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Taming Spec Churn: One Contract, Four Synchronized Outputs",
+      "onScreenBullets": [
+        "1. SystemC / TLM-2.0 Virtual Platform",
+        "2. Golden Reference Model",
+        "3. Bare-Metal Firmware & Bootloader",
+        "4. OS Drivers & HAL"
+      ],
+      "startFrame": 9313,
+      "durationInFrames": 1165,
+      "startSec": 310.4333,
+      "durationSec": 38.8333,
+      "zhDurationSec": 37.008,
+      "enDurationSec": 37.008,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.162,
+          "text": "How does that cure the spec-churn nightmare we saw earlier?"
+        },
+        {
+          "start": 4.162,
+          "end": 9.094,
+          "text": "The secret is converting prose specs into a machine-readable contract first—"
+        },
+        {
+          "start": 9.094,
+          "end": 14.025,
+          "text": "capturing bus topology alongside IP-XACT and SystemRDL register definitions."
+        },
+        {
+          "start": 14.025,
+          "end": 16.276,
+          "text": "From that single source of truth,"
+        },
+        {
+          "start": 16.276,
+          "end": 22.073,
+          "text": "an LLM orchestration engine generates and updates four synchronized outputs together:"
+        },
+        {
+          "start": 22.073,
+          "end": 27.052,
+          "text": "an executable SystemC TLM-2.0 virtual platform, a golden reference model,"
+        },
+        {
+          "start": 27.052,
+          "end": 31.213,
+          "text": "bare-metal firmware and bootloaders, plus OS drivers and HAL."
+        },
+        {
+          "start": 31.213,
+          "end": 33.275,
+          "text": "Even when specs evolve weekly,"
+        },
+        {
+          "start": 33.275,
+          "end": 37.538,
+          "text": "updating the contract keeps all four codebases locked in sync."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s03",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "hybrid",
+      "onScreenTitle": "Booting Real OS & Apps Before RTL Exists",
+      "onScreenBullets": [
+        "SystemC / TLM-2.0 Executable Prototype",
+        "Boots RTOS / Linux to Shell in Weeks",
+        "Runs Real Application Binaries"
+      ],
+      "startFrame": 10478,
+      "durationInFrames": 945,
+      "startSec": 349.2667,
+      "durationSec": 31.5,
+      "zhDurationSec": 29.688,
+      "enDurationSec": 29.688,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch03_s03.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.18,
+          "text": "This unlocks a scene that used to sound like science fiction:"
+        },
+        {
+          "start": 4.18,
+          "end": 7.016,
+          "text": "before a single line of SoC RTL has been written,"
+        },
+        {
+          "start": 7.016,
+          "end": 11.934,
+          "text": "the AI-constructed SystemC virtual platform boots a real RTOS or full Linux kernel to"
+        },
+        {
+          "start": 11.934,
+          "end": 13.96,
+          "text": "an interactive shell in just weeks—"
+        },
+        {
+          "start": 13.96,
+          "end": 16.738,
+          "text": "executing the exact target application binaries."
+        },
+        {
+          "start": 16.738,
+          "end": 21.3,
+          "text": "Software and algorithm engineers no longer sit idle for half a year."
+        },
+        {
+          "start": 21.3,
+          "end": 25.945,
+          "text": "In the very first month after concept lock, they are already debugging drivers,"
+        },
+        {
+          "start": 25.945,
+          "end": 30.238,
+          "text": "tuning workloads, and exercising the full stack on a living virtual chip."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s04",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "Your Software Is the Yardstick: Traffic-Driven DSE",
+      "onScreenBullets": [
+        "Real App Traffic -> Bus & Memory Profiling",
+        "Size SRAM, FIFOs & NoC Bandwidth by Data",
+        "Lock Architecture Before RTL"
+      ],
+      "startFrame": 11423,
+      "durationInFrames": 1134,
+      "startSec": 380.7667,
+      "durationSec": 37.8,
+      "zhDurationSec": 35.976,
+      "enDurationSec": 35.976,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.05,
+          "text": "Even more importantly, this establishes an iron rule:"
+        },
+        {
+          "start": 4.05,
+          "end": 7.962,
+          "text": "real software becomes the sole yardstick of the architecture."
+        },
+        {
+          "start": 7.962,
+          "end": 14.147,
+          "text": "Previously, architects guessed on whiteboards— maybe 128 kilobytes of SRAM is enough,"
+        },
+        {
+          "start": 14.147,
+          "end": 16.475,
+          "text": "maybe a 64-bit bus will hold up."
+        },
+        {
+          "start": 16.475,
+          "end": 16.72,
+          "text": "Now,"
+        },
+        {
+          "start": 16.72,
+          "end": 21.799,
+          "text": "engineering teams feed real application memory traces and DMA traffic directly into"
+        },
+        {
+          "start": 21.799,
+          "end": 23.084,
+          "text": "the virtual platform,"
+        },
+        {
+          "start": 23.084,
+          "end": 26.45,
+          "text": "letting AI drive Architecture Design Space Exploration."
+        },
+        {
+          "start": 26.45,
+          "end": 30.437,
+          "text": "Teams measure exact buffer watermarks, interconnect contention,"
+        },
+        {
+          "start": 30.437,
+          "end": 32.336,
+          "text": "and DDR bandwidth bottlenecks—"
+        },
+        {
+          "start": 32.336,
+          "end": 36.513,
+          "text": "locking hardware parameters with empirical data before RTL begins."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s05",
+      "chapterNum": 3,
+      "chapterTitleEn": "AI Breakthrough: LLM-Driven Software-First Virtual Platform",
+      "chapterTitleZh": "AI 破局起點：LLM 驅動的軟體導向虛擬平台",
+      "visualType": "diagram",
+      "onScreenTitle": "One Reference Model & Binary Across All Phases",
+      "onScreenBullets": [
+        "Virtual Platform -> RTL -> Emulator / FPGA",
+        "Identical Real Software Binary & Pass/Fail Criteria",
+        "Zero Spec Drift"
+      ],
+      "startFrame": 12557,
+      "durationInFrames": 689,
+      "startSec": 418.5667,
+      "durationSec": 22.9667,
+      "zhDurationSec": 21.144,
+      "enDurationSec": 21.144,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.309,
+          "text": "Best of all, that golden reference model, firmware, driver stack,"
+        },
+        {
+          "start": 4.309,
+          "end": 8.981,
+          "text": "and application binary forged during the virtual platform stage are never throwaway"
+        },
+        {
+          "start": 8.981,
+          "end": 9.263,
+          "text": "code."
+        },
+        {
+          "start": 9.262,
+          "end": 9.819,
+          "text": "Together,"
+        },
+        {
+          "start": 9.819,
+          "end": 14.826,
+          "text": "they become the single continuous acceptance yardstick across all chip stand-ins—"
+        },
+        {
+          "start": 14.826,
+          "end": 18.597,
+          "text": "carrying straight through RTL simulation, hardware emulators,"
+        },
+        {
+          "start": 18.597,
+          "end": 21.688,
+          "text": "and FPGA prototypes with zero specification drift."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s01",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "hybrid",
+      "onScreenTitle": "Case Example #1: Catching On-Chip SRAM Shortfall Pre-RTL",
+      "onScreenBullets": [
+        "Real RTOS + App Workloads on VP",
+        "SRAM Overflow Caught Before RTL",
+        "Cost: Days vs. Multi-Million Respin"
+      ],
+      "startFrame": 13246,
+      "durationInFrames": 1075,
+      "startSec": 441.5333,
+      "durationSec": 35.8333,
+      "zhDurationSec": 34.032,
+      "enDurationSec": 34.032,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch04_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.473,
+          "text": "What concrete impact does an AI-accelerated Pre-Silicon flow unlock in real"
+        },
+        {
+          "start": 5.473,
+          "end": 6.887,
+          "text": "engineering scenarios?"
+        },
+        {
+          "start": 6.887,
+          "end": 9.525,
+          "text": "Consider two illustrative examples."
+        },
+        {
+          "start": 9.525,
+          "end": 13.475,
+          "text": "The first happens before a single line of RTL exists."
+        },
+        {
+          "start": 13.475,
+          "end": 18.157,
+          "text": "When an engineering team boots a real RTOS and target application stack on an"
+        },
+        {
+          "start": 18.157,
+          "end": 20.103,
+          "text": "AI-constructed virtual platform,"
+        },
+        {
+          "start": 20.103,
+          "end": 23.143,
+          "text": "live traffic profiling immediately trips an alarm:"
+        },
+        {
+          "start": 23.143,
+          "end": 27.4,
+          "text": "the planned on-chip SRAM is too small for real-world execution bursts."
+        },
+        {
+          "start": 27.4,
+          "end": 31.263,
+          "text": "Catching that post-silicon means a multi-million-dollar respin;"
+        },
+        {
+          "start": 31.263,
+          "end": 34.575,
+          "text": "catching it on the virtual platform takes days to fix."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "Case Example #2: Early TrustZone & Secure Boot on Evolving CPUs",
+      "onScreenBullets": [
+        "Hardening Incomplete / Evolving RISC-V CPU (CVA6)",
+        "System Security Cannot Wait Until Tape-Out",
+        "Dual-Platform Co-Verification: Golden VP + RTL"
+      ],
+      "startFrame": 14321,
+      "durationInFrames": 1025,
+      "startSec": 477.3667,
+      "durationSec": 34.1667,
+      "zhDurationSec": 32.352,
+      "enDurationSec": 32.352,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.3,
+          "text": "Our second example pushes system security architecture way to the left."
+        },
+        {
+          "start": 5.3,
+          "end": 10.05,
+          "text": "Open or custom processors— such as a 64-bit RISC-V CVA6 core complex—"
+        },
+        {
+          "start": 10.05,
+          "end": 14.8,
+          "text": "are often still evolving and being hardened during early integration."
+        },
+        {
+          "start": 14.8,
+          "end": 20.392,
+          "text": "Traditional teams wait until the CPU freezes before bolting on secure boot and memory"
+        },
+        {
+          "start": 20.392,
+          "end": 21.05,
+          "text": "isolation."
+        },
+        {
+          "start": 21.05,
+          "end": 23.578,
+          "text": "With an AI-accelerated pre-silicon platform,"
+        },
+        {
+          "start": 23.578,
+          "end": 28.463,
+          "text": "engineers can build full TrustZone-grade hardware isolation and Secure Boot while the"
+        },
+        {
+          "start": 28.463,
+          "end": 29.727,
+          "text": "CPU is still evolving,"
+        },
+        {
+          "start": 29.727,
+          "end": 32.888,
+          "text": "using real security workloads to harden the core early."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "Root of Trust: OTP Fuse, Ed25519 Boot ROM & PMP Lock",
+      "onScreenBullets": [
+        "OTP (0->1 Only, Non-Idempotent, Post-Boot LOCK)",
+        "Boot ROM: Header + SHA-512 Hash + Ed25519 Verify",
+        "PMP L-bit Lock: Enforces M-Mode & U-Mode Isolation"
+      ],
+      "startFrame": 15346,
+      "durationInFrames": 1375,
+      "startSec": 511.5333,
+      "durationSec": 45.8333,
+      "zhDurationSec": 44.016,
+      "enDurationSec": 44.016,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.703,
+          "text": "In this workflow example, the early security stack is no toy demo—"
+        },
+        {
+          "start": 4.703,
+          "end": 7.65,
+          "text": "it is a real hardware-to-firmware root of trust."
+        },
+        {
+          "start": 7.65,
+          "end": 9.419,
+          "text": "At the base sits a write-once,"
+        },
+        {
+          "start": 9.419,
+          "end": 14.138,
+          "text": "zero-to-one OTP controller mapped inside a non-idempotent memory region to block"
+        },
+        {
+          "start": 14.138,
+          "end": 15.199,
+          "text": "speculative reads,"
+        },
+        {
+          "start": 15.199,
+          "end": 20.213,
+          "text": "storing the enable fuse and public-key hash before latching a hardware LOCK register."
+        },
+        {
+          "start": 20.213,
+          "end": 20.54,
+          "text": "Next,"
+        },
+        {
+          "start": 20.54,
+          "end": 26.05,
+          "text": "an immutable Boot ROM performs constant-time public-key hash checks and full Ed25519"
+        },
+        {
+          "start": 26.05,
+          "end": 30.312,
+          "text": "cryptographic signature verification before touching any payload."
+        },
+        {
+          "start": 30.312,
+          "end": 35.236,
+          "text": "Upon pass, hardware PMP lock bits— serving as a TrustZone-style isolation boundary—"
+        },
+        {
+          "start": 35.236,
+          "end": 38.914,
+          "text": "lock Boot ROM to read-execute and seal off the OTP completely,"
+        },
+        {
+          "start": 38.914,
+          "end": 43.957,
+          "text": "enforcing rules even against Machine Mode before handing control to unprivileged user"
+        },
+        {
+          "start": 43.957,
+          "end": 44.55,
+          "text": "workloads."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s04",
+      "chapterNum": 4,
+      "chapterTitleEn": "Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot",
+      "chapterTitleZh": "超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動",
+      "visualType": "diagram",
+      "onScreenTitle": "5 Attack Scenarios & Tandem Instruction Lockstep",
+      "onScreenBullets": [
+        "provision / good / tampered (0 Payload Insns) / wrong_key / unsigned",
+        "Instruction-by-Instruction Tandem Lockstep (VP vs RTL)",
+        "Bug-Injection Negative Tests Prove the Checker Works"
+      ],
+      "startFrame": 16721,
+      "durationInFrames": 1071,
+      "startSec": 557.3667,
+      "durationSec": 35.7,
+      "zhDurationSec": 33.888,
+      "enDurationSec": 33.888,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.818,
+          "text": "Teams can stress-test this across five real attack scenarios: blank provisioning,"
+        },
+        {
+          "start": 5.818,
+          "end": 9.2,
+          "text": "valid signed boot, wrong signing key, unsigned image,"
+        },
+        {
+          "start": 9.2,
+          "end": 12.263,
+          "text": "and a tampered image with a single flipped byte."
+        },
+        {
+          "start": 12.262,
+          "end": 16.822,
+          "text": "Running instruction-by-instruction in tandem lockstep between the golden virtual"
+        },
+        {
+          "start": 16.822,
+          "end": 18.019,
+          "text": "platform and the RTL,"
+        },
+        {
+          "start": 18.019,
+          "end": 22.807,
+          "text": "a single altered byte forces immediate rejection with zero payload instructions ever"
+        },
+        {
+          "start": 22.807,
+          "end": 23.263,
+          "text": "retired."
+        },
+        {
+          "start": 23.263,
+          "end": 27.768,
+          "text": "Negative bug-injection tests— such as deliberately dropping the PMP lock bit—"
+        },
+        {
+          "start": 27.768,
+          "end": 31.688,
+          "text": "prove automated checkers catch real security regressions instantly,"
+        },
+        {
+          "start": 31.688,
+          "end": 34.438,
+          "text": "hardening an evolving CPU long before tape-out."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s01",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "Why Probabilistic 'LLM Lottery' RTL Cannot Tape Out",
+      "onScreenBullets": [
+        "Raw LLM Verilog = Non-Deterministic Output",
+        "Re-Prompting Breaks Verified Sub-Modules",
+        "Zero Auditability or Regression Stability"
+      ],
+      "startFrame": 17792,
+      "durationInFrames": 979,
+      "startSec": 593.0667,
+      "durationSec": 32.6333,
+      "zhDurationSec": 30.816,
+      "enDurationSec": 30.816,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch05_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 6.45,
+          "text": "With architecture and security locked down, it is time to generate synthesizable RTL."
+        },
+        {
+          "start": 6.45,
+          "end": 9.841,
+          "text": "Here, every seasoned chip engineer asks the toughest question:"
+        },
+        {
+          "start": 9.841,
+          "end": 13.232,
+          "text": "LLMs are probabilistic— if a module passes verification today,"
+        },
+        {
+          "start": 13.232,
+          "end": 16.186,
+          "text": "and tomorrow I tweak one small feature and regenerate,"
+        },
+        {
+          "start": 16.186,
+          "end": 19.413,
+          "text": "what happens if the rest of the Verilog completely mutates?"
+        },
+        {
+          "start": 19.413,
+          "end": 22.388,
+          "text": "Who would dare tape out lottery-ticket RTL?"
+        },
+        {
+          "start": 22.388,
+          "end": 25.621,
+          "text": "That is the fatal flaw of naive model-centric AI:"
+        },
+        {
+          "start": 25.621,
+          "end": 31.099,
+          "text": "non-deterministic generation breaks previously verified micro-architecture on every"
+        },
+        {
+          "start": 31.099,
+          "end": 31.363,
+          "text": "run."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s02",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Deterministic LLM RTL Generation",
+      "onScreenBullets": [
+        "Unchanged Spec Section -> Bit-Identical RTL Output",
+        "Structured IR + Canonical Constraints + Locked Seeds",
+        "Reproducible Diffs for Real Engineering Teams"
+      ],
+      "startFrame": 18771,
+      "durationInFrames": 1208,
+      "startSec": 625.7,
+      "durationSec": 40.2667,
+      "zhDurationSec": 38.448,
+      "enDurationSec": 38.448,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.099,
+          "text": "To eliminate that risk at the root,"
+        },
+        {
+          "start": 3.099,
+          "end": 7.787,
+          "text": "modern AI design pipelines enable Deterministic LLM RTL Generation."
+        },
+        {
+          "start": 7.787,
+          "end": 10.503,
+          "text": "Instead of throwing free-form prompts at a model,"
+        },
+        {
+          "start": 10.503,
+          "end": 12.83,
+          "text": "specifications are decomposed into hashed,"
+        },
+        {
+          "start": 12.83,
+          "end": 17.374,
+          "text": "strictly typed structural contracts paired with canonical intermediate constraints"
+        },
+        {
+          "start": 17.374,
+          "end": 18.925,
+          "text": "and locked generation rules."
+        },
+        {
+          "start": 18.925,
+          "end": 24.617,
+          "text": "The result is transformative: whenever a specification section remains unchanged,"
+        },
+        {
+          "start": 24.617,
+          "end": 29.325,
+          "text": "the LLM produces bit-for-bit identical RTL across every single run."
+        },
+        {
+          "start": 29.325,
+          "end": 33.979,
+          "text": "When you update one requirement, only that localized block produces a clean,"
+        },
+        {
+          "start": 33.979,
+          "end": 39.0,
+          "text": "diffable RTL change— restoring full version control and regression predictability."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Harness Is the Core: Run -> QA -> Enhance",
+      "onScreenBullets": [
+        "LLM Is a Swappable Engine; Harness Is the Core",
+        "De-Correlation: Generator Never Grades Itself",
+        "Hard Gates: Spec SVA -> UVM -> Equiv -> Lint/CDC -> PPA"
+      ],
+      "startFrame": 19979,
+      "durationInFrames": 1143,
+      "startSec": 665.9667,
+      "durationSec": 38.1,
+      "zhDurationSec": 36.288,
+      "enDurationSec": 36.288,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.275,
+          "text": "Beyond determinism sits a second iron rule: the LLM is a swappable engine;"
+        },
+        {
+          "start": 5.275,
+          "end": 8.65,
+          "text": "the Acceptance Harness wrapping it is the core system."
+        },
+        {
+          "start": 8.65,
+          "end": 12.5,
+          "text": "An AI model is never allowed to grade its own homework."
+        },
+        {
+          "start": 12.5,
+          "end": 15.805,
+          "text": "An acceptance harness enforces strict de-correlation,"
+        },
+        {
+          "start": 15.805,
+          "end": 20.357,
+          "text": "placing hard correctness gates first: spec-derived formal SVA properties,"
+        },
+        {
+          "start": 20.357,
+          "end": 25.657,
+          "text": "Unified UVM coverage, formal equivalence checking, structural Lint and CDC/RDC rules,"
+        },
+        {
+          "start": 25.657,
+          "end": 28.9,
+          "text": "followed by PPA thresholds and final human sign-off."
+        },
+        {
+          "start": 28.9,
+          "end": 34.004,
+          "text": "Any failure routes exact EDA diagnostic logs straight back into the Run, QA,"
+        },
+        {
+          "start": 34.004,
+          "end": 36.825,
+          "text": "Enhance loop until every gate turns green."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s04",
+      "chapterNum": 5,
+      "chapterTitleEn": "Deterministic LLM RTL & The Acceptance Harness",
+      "chapterTitleZh": "AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架",
+      "visualType": "diagram",
+      "onScreenTitle": "Two-Stage Hybrid EDA: Open Extensibility, Commercial Sign-Off",
+      "onScreenBullets": [
+        "Stage 1: Open EDA (Verilator / Yosys / OpenSTA) 24/7 Parallel AI Loop",
+        "AI + Open EDA: Customize Specialized Checks & Analysis Passes",
+        "Stage 2: Commercial EDA (Synopsys / Cadence) Final Sign-Off"
+      ],
+      "startFrame": 21122,
+      "durationInFrames": 1135,
+      "startSec": 704.0667,
+      "durationSec": 37.8333,
+      "zhDurationSec": 36.0,
+      "enDurationSec": 36.0,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 6.7,
+          "text": "To sustain round-the-clock AI iteration, teams adopt a two-stage hybrid EDA flow."
+        },
+        {
+          "start": 6.7,
+          "end": 9.392,
+          "text": "In Stage 1, parallel lint, regression runs,"
+        },
+        {
+          "start": 9.392,
+          "end": 14.274,
+          "text": "and early timing checks execute on lightweight open-source EDA tools for rapid"
+        },
+        {
+          "start": 14.274,
+          "end": 15.025,
+          "text": "convergence."
+        },
+        {
+          "start": 15.025,
+          "end": 16.984,
+          "text": "Because open EDA is extensible,"
+        },
+        {
+          "start": 16.984,
+          "end": 22.292,
+          "text": "engineers can also pair AI with open tools to build specialized custom capabilities—"
+        },
+        {
+          "start": 22.292,
+          "end": 26.4,
+          "text": "like architecture rule checks or cross-module coverage analyzers."
+        },
+        {
+          "start": 26.4,
+          "end": 27.913,
+          "text": "Once RTL stabilizes,"
+        },
+        {
+          "start": 27.913,
+          "end": 33.133,
+          "text": "Stage 2 hands off into Synopsys or Cadence flows for final synthesis,"
+        },
+        {
+          "start": 33.133,
+          "end": 36.538,
+          "text": "multi-corner STA, and clean netlist sign-off."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s01",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "Unified UVM: One Testbench Across Every Chip Double",
+      "onScreenBullets": [
+        "Same Sequences, Scoreboard & Coverage Model",
+        "SystemC VP <-> RTL Sim <-> Emulator / FPGA",
+        "AI Failure Triage & Coverage Hole Closure"
+      ],
+      "startFrame": 22257,
+      "durationInFrames": 1148,
+      "startSec": 741.9,
+      "durationSec": 38.2667,
+      "zhDurationSec": 36.456,
+      "enDurationSec": 36.456,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.631,
+          "text": "In traditional SoC projects,"
+        },
+        {
+          "start": 2.631,
+          "end": 7.937,
+          "text": "design verification devours over sixty percent of total engineering effort."
+        },
+        {
+          "start": 7.938,
+          "end": 10.743,
+          "text": "Teams write ad-hoc tests for system models,"
+        },
+        {
+          "start": 10.743,
+          "end": 15.05,
+          "text": "then rebuild separate environments for RTL and hardware platforms."
+        },
+        {
+          "start": 15.05,
+          "end": 19.733,
+          "text": "With a Unified UVM architecture, the exact same test sequences, scoreboards,"
+        },
+        {
+          "start": 19.733,
+          "end": 21.273,
+          "text": "golden DPI-C comparators,"
+        },
+        {
+          "start": 21.273,
+          "end": 26.326,
+          "text": "and coverage databases run continuously from the Pre-RTL SystemC model through RTL"
+        },
+        {
+          "start": 26.326,
+          "end": 27.743,
+          "text": "and emulators or FPGAs—"
+        },
+        {
+          "start": 27.743,
+          "end": 29.9,
+          "text": "swapping only a thin adapter layer."
+        },
+        {
+          "start": 29.9,
+          "end": 30.54,
+          "text": "Meanwhile,"
+        },
+        {
+          "start": 30.54,
+          "end": 35.465,
+          "text": "AI agents triage failing regressions and synthesize targeted stimuli to close"
+        },
+        {
+          "start": 35.465,
+          "end": 37.0,
+          "text": "stubborn coverage holes."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s02",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "The Waveform Nightmare: Silent Spec Violations in a Million Signals",
+      "onScreenBullets": [
+        "Clean 0/1 Waveforms with Zero Obvious 'X' States",
+        "Subtle Protocol & Boundary Violations Buried in Spec",
+        "Days Cross-Checking Spec Pages Against Massive Dumps"
+      ],
+      "startFrame": 23405,
+      "durationInFrames": 719,
+      "startSec": 780.1667,
+      "durationSec": 23.9667,
+      "zhDurationSec": 22.152,
+      "enDurationSec": 22.152,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch06_s02.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.837,
+          "text": "Remember that rare one-in-two-thousand failure?"
+        },
+        {
+          "start": 3.837,
+          "end": 8.475,
+          "text": "The toughest bugs rarely announce themselves with an obvious unknown state."
+        },
+        {
+          "start": 8.475,
+          "end": 8.988,
+          "text": "Instead,"
+        },
+        {
+          "start": 8.988,
+          "end": 14.115,
+          "text": "every signal stays clean zero or one while silently violating a protocol rule or"
+        },
+        {
+          "start": 14.115,
+          "end": 16.55,
+          "text": "boundary condition buried in the spec."
+        },
+        {
+          "start": 16.55,
+          "end": 21.517,
+          "text": "Engineers end up cross-checking hundreds of spec pages against hundreds of thousands"
+        },
+        {
+          "start": 21.517,
+          "end": 22.7,
+          "text": "of signals for days."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "Spec-Driven AI Debug: Extract Rules & Catch Silent Violations",
+      "onScreenBullets": [
+        "Extract Executable Rules Directly from Spec & Timing Diagrams",
+        "Case 1 (AXI4 A3.2.1): Reset Drops ARVALID Before ARREADY",
+        "Case 2 (PLIC 1.0.0): Max Threshold Overflows & Leaks IRQs"
+      ],
+      "startFrame": 24124,
+      "durationInFrames": 863,
+      "startSec": 804.1333,
+      "durationSec": 28.7667,
+      "zhDurationSec": 26.952,
+      "enDurationSec": 26.952,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.736,
+          "text": "AI debugging shines by extracting executable rules from specs to catch silent"
+        },
+        {
+          "start": 5.736,
+          "end": 6.462,
+          "text": "violations."
+        },
+        {
+          "start": 6.462,
+          "end": 8.155,
+          "text": "Take two real cases: first,"
+        },
+        {
+          "start": 8.155,
+          "end": 13.359,
+          "text": "a reset drops an active read before the AXI4 handshake finishes— no unknown states,"
+        },
+        {
+          "start": 13.359,
+          "end": 16.432,
+          "text": "yet it breaks spec and deadlocks the bus; second,"
+        },
+        {
+          "start": 16.432,
+          "end": 20.319,
+          "text": "setting an interrupt threshold to max seven overflows to zero,"
+        },
+        {
+          "start": 20.319,
+          "end": 22.263,
+          "text": "letting masked interrupts fire."
+        },
+        {
+          "start": 22.263,
+          "end": 27.525,
+          "text": "Spec-extracted checkers flag both in seconds and pinpoint the offending RTL line."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "chapterNum": 6,
+      "chapterTitleEn": "AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug",
+      "chapterTitleZh": "AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯",
+      "visualType": "diagram",
+      "onScreenTitle": "VP HW/SW Co-Debug: Bridging Firmware & Hardware Traces",
+      "onScreenBullets": [
+        "Correlate C/Assembly Execution with Bus & IRQ Events",
+        "Catch Driver-Hardware Timing Mismatches in Seconds",
+        "One Unified View from App Stack to Gate Activity"
+      ],
+      "startFrame": 24987,
+      "durationInFrames": 859,
+      "startSec": 832.9,
+      "durationSec": 28.6333,
+      "zhDurationSec": 26.808,
+      "enDurationSec": 26.808,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 1.314,
+          "text": "Crucially,"
+        },
+        {
+          "start": 1.314,
+          "end": 6.762,
+          "text": "this intelligence extends directly to virtual-platform hardware-software co-debug."
+        },
+        {
+          "start": 6.762,
+          "end": 11.356,
+          "text": "When a driver writes a control register and misses an expected interrupt,"
+        },
+        {
+          "start": 11.356,
+          "end": 16.706,
+          "text": "the VP Debug Platform correlates C-code execution traces, interrupt controller state,"
+        },
+        {
+          "start": 16.706,
+          "end": 19.538,
+          "text": "and bus transactions on one unified timeline."
+        },
+        {
+          "start": 19.538,
+          "end": 24.578,
+          "text": "Whether software forgot to clear a status bit or hardware dropped a handshake cycle,"
+        },
+        {
+          "start": 24.578,
+          "end": 27.338,
+          "text": "root cause emerges in seconds instead of days."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s01",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "hybrid",
+      "onScreenTitle": "Enterprise Guardrails: Zero IP Leakage & Total Neutrality",
+      "onScreenBullets": [
+        "On-Premise Inference: Confidential IP Never Leaves Your Site",
+        "Tool-Neutral: Fits Synopsys / Cadence / Siemens Flows",
+        "Model-Neutral & Full Ownership of All Artifacts"
+      ],
+      "startFrame": 25846,
+      "durationInFrames": 1045,
+      "startSec": 861.5333,
+      "durationSec": 34.8333,
+      "zhDurationSec": 33.024,
+      "enDurationSec": 33.024,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.569,
+          "text": "At this point, every VP of Engineering and CISO asks the critical question:"
+        },
+        {
+          "start": 5.569,
+          "end": 10.75,
+          "text": "if we bring AI into chip design, will our proprietary IP leak to public clouds?"
+        },
+        {
+          "start": 10.75,
+          "end": 14.9,
+          "text": "Enterprise adoption requires an uncompromising boundary."
+        },
+        {
+          "start": 14.9,
+          "end": 20.65,
+          "text": "All inference touching confidential IP runs strictly on-premises for zero IP leakage."
+        },
+        {
+          "start": 20.65,
+          "end": 25.069,
+          "text": "At the same time, the framework stays completely tool-neutral and model-neutral—"
+        },
+        {
+          "start": 25.069,
+          "end": 29.543,
+          "text": "plugging natively into Synopsys, Cadence, or Siemens flows without cloud lock-in,"
+        },
+        {
+          "start": 29.543,
+          "end": 33.575,
+          "text": "while engineering teams retain full ownership of all generated artifacts."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "diagram",
+      "onScreenTitle": "Scaling Beyond One SoC: FuSa, Chiplets & Digital Twins",
+      "onScreenBullets": [
+        "Automotive FuSa Modeling & Fault Injection",
+        "Chiplet Partitioning & UCIe / BoW Interconnect",
+        "Multi-Domain Digital Twins Across Verticals"
+      ],
+      "startFrame": 26891,
+      "durationInFrames": 777,
+      "startSec": 896.3667,
+      "durationSec": 25.9,
+      "zhDurationSec": 24.072,
+      "enDurationSec": 24.072,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.228,
+          "text": "Once this spine— AI modeling, deterministic generation,"
+        },
+        {
+          "start": 4.228,
+          "end": 7.35,
+          "text": "and an ironclad acceptance harness— is in place,"
+        },
+        {
+          "start": 7.35,
+          "end": 10.213,
+          "text": "its leverage scales far beyond a single SoC."
+        },
+        {
+          "start": 10.213,
+          "end": 14.865,
+          "text": "It extends into automotive functional safety modeling and automated fault injection,"
+        },
+        {
+          "start": 14.865,
+          "end": 19.296,
+          "text": "scales outward into Chiplet virtual partitioning and UCIe interconnect analysis,"
+        },
+        {
+          "start": 19.296,
+          "end": 23.56,
+          "text": "and climbs into multi-physics digital twins for software-defined vehicles and"
+        },
+        {
+          "start": 23.56,
+          "end": 24.613,
+          "text": "hyperscale systems."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "ai_illustration",
+      "onScreenTitle": "AI Is the Co-Pilot — Engineers Are the Architects",
+      "onScreenBullets": [
+        "Free Pre-Silicon & DV Teams from Spec-Churn Rework",
+        "Focus Human Minds on System Architecture & Innovation",
+        "Lean Teams Building Far Larger Worlds"
+      ],
+      "startFrame": 27668,
+      "durationInFrames": 1039,
+      "startSec": 922.2667,
+      "durationSec": 34.6333,
+      "zhDurationSec": 32.808,
+      "enDurationSec": 32.808,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s03.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.152,
+          "text": "To close this walkthrough, here is the mindset shift that matters most:"
+        },
+        {
+          "start": 5.152,
+          "end": 9.083,
+          "text": "AI is never about replacing Pre-Silicon or hardware engineers—"
+        },
+        {
+          "start": 9.083,
+          "end": 12.888,
+          "text": "it is about giving every engineer an extraordinary co-pilot."
+        },
+        {
+          "start": 12.887,
+          "end": 13.694,
+          "text": "For decades,"
+        },
+        {
+          "start": 13.694,
+          "end": 18.8,
+          "text": "brilliant engineers burned their best energy chasing weekly spec-churn model"
+        },
+        {
+          "start": 18.8,
+          "end": 19.405,
+          "text": "rewrites,"
+        },
+        {
+          "start": 19.405,
+          "end": 23.1,
+          "text": "boilerplate testbenches, and midnight waveform hunting."
+        },
+        {
+          "start": 23.1,
+          "end": 27.649,
+          "text": "When AI absorbs that mechanical grind under strict verification guardrails,"
+        },
+        {
+          "start": 27.649,
+          "end": 32.562,
+          "text": "human engineers are freed to orchestrate vastly larger systems and build bold new"
+        },
+        {
+          "start": 32.562,
+          "end": 33.35,
+          "text": "applications."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "chapterNum": 7,
+      "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
+      "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
+      "visualType": "diagram",
+      "onScreenTitle": "SoC Front-End Design, from Quarters to Weeks",
+      "onScreenBullets": [
+        "Pre-Silicon + AI VP: Real SW Runs Before RTL",
+        "Deterministic LLM + Acceptance Harness",
+        "AI-Automated DV, Spec-Driven Debug & Human Sign-Off"
+      ],
+      "startFrame": 28707,
+      "durationInFrames": 808,
+      "startSec": 956.9,
+      "durationSec": 26.9333,
+      "zhDurationSec": 25.128,
+      "enDurationSec": 25.128,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.74,
+          "text": "Remember the three core shifts: first,"
+        },
+        {
+          "start": 2.74,
+          "end": 7.194,
+          "text": "start at a Pre-Silicon virtual platform so real software boots before RTL without"
+        },
+        {
+          "start": 7.194,
+          "end": 8.624,
+          "text": "breaking under spec churn;"
+        },
+        {
+          "start": 8.624,
+          "end": 9.009,
+          "text": "second,"
+        },
+        {
+          "start": 9.009,
+          "end": 13.683,
+          "text": "govern AI with deterministic generation and an independent acceptance harness instead"
+        },
+        {
+          "start": 13.683,
+          "end": 14.123,
+          "text": "of luck;"
+        },
+        {
+          "start": 14.123,
+          "end": 14.673,
+          "text": "and third,"
+        },
+        {
+          "start": 14.673,
+          "end": 19.293,
+          "text": "let Unified UVM and AI spec-driven debug handle the grind while humans hold ultimate"
+        },
+        {
+          "start": 19.293,
+          "end": 20.338,
+          "text": "sign-off authority."
+        },
+        {
+          "start": 20.338,
+          "end": 24.225,
+          "text": "SoC front-end design is moving from quarters to weeks."
+        },
+        {
+          "start": 24.225,
+          "end": 25.675,
+          "text": "Thanks for watching!"
+        }
+      ]
+    }
+  ]
+}

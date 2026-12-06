@@ -161,6 +161,8 @@ def main() -> int:
     parser.add_argument("--hardware-acceleration", default="if-possible", help="Remotion hardware acceleration mode")
     parser.add_argument("--scene-timeout", type=int, default=3600, help="Per-chunk timeout in seconds")
     parser.add_argument("--no-bundle", action="store_true", help="Reuse existing video/build bundle")
+    parser.add_argument("--composition", default="MainVideo", help="Remotion composition ID (e.g. MainVideo or MainVideoEn)")
+    parser.add_argument("--timeline", default=str(TIMELINE_PATH), help="Path to timeline JSON manifest")
     args = parser.parse_args()
 
     if not args.no_bundle:
@@ -169,7 +171,8 @@ def main() -> int:
     elif not (VIDEO_DIR / "build").exists():
         raise SystemExit("--no-bundle specified but video/build does not exist.")
 
-    manifest = json.loads(TIMELINE_PATH.read_text(encoding="utf-8"))
+    timeline_path = Path(args.timeline) if Path(args.timeline).is_absolute() else (ROOT / args.timeline)
+    manifest = json.loads(timeline_path.read_text(encoding="utf-8"))
     chunks_dir = Path(args.chunks_dir) if Path(args.chunks_dir).is_absolute() else (ROOT / args.chunks_dir)
     chunks_dir.mkdir(parents=True, exist_ok=True)
 
@@ -202,7 +205,7 @@ def main() -> int:
             "remotion",
             "render",
             "build",
-            "MainVideo",
+            args.composition,
             f"../{rel_chunk}",
             f"--frames={sp['start_frame']}-{sp['end_frame']}",
             "--codec=h264",

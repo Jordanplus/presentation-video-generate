@@ -23,6 +23,7 @@ export interface TimelineScene {
   leadInSec: number;
   illustrationFile: string | null;
   zhCues?: SceneCue[];
+  enCues?: SceneCue[];
 }
 
 export interface TimelineManifest {

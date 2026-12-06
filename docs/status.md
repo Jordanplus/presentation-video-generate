@@ -1,7 +1,7 @@
 # 目前進度與狀態（Status）
 
 **最後更新**：2026-12-06  
-**目前階段**：V2.1 修訂版全片（7 章節、28 幕、63+ 子鏡位）已完成局部音畫重算、雙層 QA 閉環與雙軌封裝驗收（`output/ai-driven-chip-design.mkv` / `.mp4`）
+**目前階段**：V2.2 雙獨立語系成片已全數完工並於 YouTube 公開上架（純繁體中文版 `https://youtu.be/B0BUfI9m0BE` ＋ 純英文版 `https://youtu.be/7lxsjCk7Chk`，已互掛連結）
 
 ## 1. 進度清單
 
@@ -20,6 +20,9 @@
 | **V2.1 修訂** | **2A 移除 EDA 成本段落並加入 AI × Open EDA 客製化特化功能（`ch05_s04`）** | **已完成** | 徹底刪除成本／授權費／60%–70% 說法，聚焦開源高並行、AI 客製化特化 EDA 與商用簽核分工 |
 | **V2.1 修訂** | **3A-1/3A-2 以「Spec 萃取規則抓無 X 違規」取代 Trace X（Ch 6 & Ch 7）** | **已完成** | 納入 AMBA AXI4 A3.2.1（Reset 撤回 `ARVALID`）與 RISC-V PLIC 1.0.0（3-bit 門檻溢位）雙真實案例與雙 SVG 波形動畫，並完成高潮影格視覺 QA |
 | **V2.1 修訂** | **R1 鎖時槽（`timeline_v2_locked.json`）7 幕增量算圖與雙軌封裝驗收** | **已完成** | 保留 21 幕快取、僅重算 7 幕並完成拼接與 `.mkv`/`.mp4` 封裝驗收 |
+| **V2.2 純英版** | **獨立純英文時間軸、單軌音訊與英文字幕管線（`build_en_standalone.py`）** | **已完成** | `timeline_en.json` 全片 `983.833s`（`29,515 frames @ 30fps`），`ai-driven-chip-design-en_en.m4a` 誤差 `0.0001s` |
+| **V2.2 純英版** | **純英文 28 幕場景（`MainVideoEn`）與視覺 QA／GPU 算圖／封裝驗收** | **已完成** | 0 CJK、12 張高潮影格 QA 通過；17 分 14 秒完成 29,515 幀算圖並封裝 [ai-driven-chip-design_en_standalone.mp4](file:///C:/Users/jorda/gemini/presentation-video-generate/output/youtube/ai-driven-chip-design_en_standalone.mp4)（`983.833s`）與 `.mkv` |
+| **V2.2 上架** | **純中文版＋純英文版雙獨立影片 YouTube 公開上架與刪除 `HDC5802eZ3Y`** | **已完成** | 純繁中版 `https://youtu.be/B0BUfI9m0BE`（`B0BUfI9m0BE`）與純英文版 `https://youtu.be/7lxsjCk7Chk`（`7lxsjCk7Chk`）皆已設為公開、各附對應語言字幕並於說明欄互掛連結；舊混合版 `HDC5802eZ3Y` 已永久刪除 |
 
 ## 2. 已知風險與對策
 

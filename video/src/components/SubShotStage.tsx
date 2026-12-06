@@ -128,3 +128,65 @@ export const BilingualHeader: React.FC<BilingualHeaderProps> = ({
     </div>
   );
 };
+
+interface EnglishHeaderProps {
+  eyebrow: string;
+  eyebrowColor?: string;
+  titleEn: string;
+  subtitleEn?: string;
+  align?: "left" | "center";
+  opacity?: number;
+}
+
+/**
+ * Pure-English header keeping crisp hierarchy with zero CJK characters.
+ */
+export const EnglishHeader: React.FC<EnglishHeaderProps> = ({
+  eyebrow,
+  eyebrowColor = THEME.cyan,
+  titleEn,
+  subtitleEn,
+  align = "left",
+  opacity = 1,
+}) => {
+  return (
+    <div style={{ opacity, textAlign: align }}>
+      <div
+        style={{
+          fontFamily: THEME.fontMono,
+          fontSize: 15,
+          fontWeight: 800,
+          letterSpacing: "0.1em",
+          color: eyebrowColor,
+          marginBottom: 6,
+        }}
+      >
+        {eyebrow}
+      </div>
+      <h1
+        style={{
+          margin: 0,
+          fontSize: 44,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          color: THEME.textPrimary,
+        }}
+      >
+        {titleEn}
+      </h1>
+      {subtitleEn ? (
+        <div
+          style={{
+            marginTop: 6,
+            fontSize: 24,
+            fontWeight: 600,
+            color: eyebrowColor,
+            lineHeight: 1.25,
+          }}
+        >
+          {subtitleEn}
+        </div>
+      ) : null}
+    </div>
+  );
+};
