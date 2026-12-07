@@ -5,6 +5,21 @@
       "display": "RTOS",
       "tts": "R-toss",
       "note": "ch03_s03/ch04_s01: natural 'R-toss' readout instead of 'retuse'"
+    },
+    {
+      "display": "QEMU",
+      "tts": "Q emu",
+      "note": "ch02_s01: natural 'Q-emu' readout instead of spelling out 'Q-E-M-U'"
+    },
+    {
+      "display": "HAPS",
+      "tts": "Haps",
+      "note": "ch02_s01: natural word-like acronym 'Haps' instead of spelling out 'H-A-P-S'"
+    },
+    {
+      "display": "ZeBu",
+      "tts": "Zeeboo",
+      "note": "ch02_s01: standard Synopsys /ziːbuː/ ('Zee-boo') instead of /ziːbjuː/ ('Zee-byoo')"
     }
   ]
 }

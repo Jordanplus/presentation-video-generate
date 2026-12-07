@@ -7,14 +7,14 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：7 章、共 28 幕
-- **預估總時長**：中文約 `16:22`、英文約 `15:23`、雙語對齊成片約 **`17:35`**
+- **預估總時長**：中文約 `16:27`、英文約 `15:26`、雙語對齊成片約 **`17:40`**
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 | 雙語對齊時長 |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | Ch 1 | 晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer（Before Silicon Exists: Meet the Pre-Silicon Engineer） | 3 | 02:19 | 01:58 | 02:23 |
-| Ch 2 | 傳統四大「晶片替身」與規格變更噩夢（The Four Chip Doubles & The Spec-Churn Trap） | 4 | 02:59 | 02:38 | 03:05 |
+| Ch 2 | 傳統四大「晶片替身」與規格變更噩夢（The Four Chip Doubles & The Spec-Churn Trap） | 4 | 03:03 | 02:41 | 03:09 |
 | Ch 3 | AI 破局起點：LLM 驅動的軟體導向虛擬平台（AI Breakthrough: LLM-Driven Software-First Virtual Platform） | 5 | 02:49 | 02:31 | 02:58 |
 | Ch 4 | 超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動（Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot） | 4 | 02:30 | 02:24 | 02:41 |
 | Ch 5 | AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架（Deterministic LLM RTL & The Acceptance Harness） | 4 | 02:10 | 02:16 | 02:25 |
@@ -68,17 +68,17 @@ You might wonder: why go to all this trouble to build stand-ins before real hard
 
 ## Chapter 2｜傳統四大「晶片替身」與規格變更噩夢（The Four Chip Doubles & The Spec-Churn Trap）
 
-### `ch02_s01` — Traditional Pre-Silicon: The Four Chip Doubles (`hybrid` · ZH ~42.0s / EN ~35.4s · 比例 1.18x)
+### `ch02_s01` — Traditional Pre-Silicon: The Four Chip Doubles (`hybrid` · ZH ~46.6s / EN ~38.3s · 比例 1.22x)
 
-- **畫面英文重點字卡**：1. Virtual Platform: QEMU / SystemC / Arm Fast Models / 2. RTL Simulation: VCS / Xcelium / Verilator / 3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce / 4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA
-- **程式化動畫規格**：4-column annotated hardware-software showcase over panoramic illustration: callout lines connect top header cards cleanly to the 4 physical/virtual tiers below, listing exact industry platforms (Virtual Platform: QEMU/SystemC/Fast Models; RTL Sim: VCS/Xcelium/Verilator; Emulators: Synopsys ZeBu, Cadence Palladium, Siemens Veloce; FPGA Prototyping: Synopsys ZeBu EP & HAPS, Cadence Protium, Siemens Veloce proFPGA).
+- **畫面英文重點字卡**：1. Virtual Platform (SystemC / TLM-2.0): QEMU / Synopsys VDK / Cadence Helium / Siemens PAVE360 / Arm FVP / 2. RTL Simulation: VCS / Xcelium / Verilator / 3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce / 4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA
+- **程式化動畫規格**：4-column annotated hardware-software showcase over panoramic illustration: callout lines connect top header cards cleanly to the 4 physical/virtual tiers below, listing exact industry platforms (Virtual Platform [SystemC / TLM-2.0]: QEMU, Synopsys VDK, Cadence Helium, Siemens PAVE360, Arm FVP [Fast Models]; RTL Sim: VCS/Xcelium/Verilator; Emulators: Synopsys ZeBu, Cadence Palladium, Siemens Veloce; FPGA Prototyping: Synopsys ZeBu EP & HAPS, Cadence Protium, Siemens Veloce proFPGA).
 - **AI 插畫提示詞**：`Detailed dark-tech engineering showcase on deep navy background (#0B1020) presenting 4 distinct Pre-Silicon hardware and software verification tiers arranged evenly across the lower-middle horizontal panorama in 4 equal columns (with calm dark breathing room above each column for Remotion callout headers): column 1 shows a sleek dual-monitor workstation displaying glowing virtual chip waveforms; column 2 shows a high-density blue-lit simulation server blade rack; column 3 shows towering enterprise hardware emulation cabinets with dense cobalt and cyan LED arrays; column 4 shows a modular multi-FPGA desktop prototyping board packed with glowing high-speed interconnect cables; ultra-crisp isometric vector-editorial look, 16:9 widescreen, strictly no text`
 
 **【中文旁白】**  
-那麼在傳統業界，Pre-Silicon 工程師究竟是用哪四種工具來當晶片的「替身」呢？第一種是純軟體搭建的 Virtual Platform 虛擬平台，常見工具包含 QEMU、SystemC 與 Arm Fast Models，直接照著規格書在工作站上模擬晶片行為。第二種是 RTL Simulation，直接執行硬體程式碼。第三種是企業級硬體模擬器 Hardware Emulator，像一整排發光的大型機櫃——業界三大主力就是 Synopsys ZeBu、Cadence Palladium 與 Siemens Veloce。第四種則是 FPGA Prototyping 原型平台，代表系統包括 Synopsys ZeBu EP 與 HAPS、Cadence Protium，以及 Siemens Veloce proFPGA。
+那麼在傳統業界，Pre-Silicon 工程師究竟是用哪四種工具來當晶片的「替身」呢？第一種是純軟體搭建的 Virtual Platform 虛擬平台，常以 SystemC 建模，代表平台包含 QEMU、Synopsys VDK、Cadence Helium、Siemens PAVE360，以及基於 Fast Models 的 Arm FVP，直接照著規格書在工作站上模擬晶片行為。第二種是 RTL Simulation，直接執行硬體程式碼。第三種是企業級硬體模擬器 Hardware Emulator，像一整排發光的大型機櫃——業界三大主力就是 Synopsys ZeBu、Cadence Palladium 與 Siemens Veloce。第四種則是 FPGA Prototyping 原型平台，代表系統包括 Synopsys ZeBu EP 與 HAPS、Cadence Protium，以及 Siemens Veloce proFPGA。
 
 **【English Narration】**  
-So in traditional chip houses, what four tools do Pre-Silicon Engineers use as stand-ins? First is the pure-software Virtual Platform, built with tools like QEMU, SystemC, and Arm Fast Models to mimic chip behavior straight from the spec. Second is RTL Simulation, executing actual hardware code on servers. Third are enterprise Hardware Emulators—rows of towering cabinets led by Synopsys ZeBu, Cadence Palladium, and Siemens Veloce. Fourth is FPGA Prototyping, featuring platforms such as Synopsys ZeBu EP and HAPS, Cadence Protium, and Siemens Veloce proFPGA.
+So in traditional chip houses, what four tools do Pre-Silicon Engineers use as stand-ins? First is the pure-software Virtual Platform—often modeled in SystemC—spanning QEMU, Synopsys VDK, Cadence Helium, Siemens PAVE360, and Fast Models-based Arm FVP to mimic chip behavior straight from the spec. Second is RTL Simulation, executing actual hardware code on servers. Third are enterprise Hardware Emulators—rows of towering cabinets led by Synopsys ZeBu, Cadence Palladium, and Siemens Veloce. Fourth is FPGA Prototyping, featuring platforms such as Synopsys ZeBu EP and HAPS, Cadence Protium, and Siemens Veloce proFPGA.
 
 ---
 

@@ -103,14 +103,14 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.1: Double #1 — Virtual Platform (6.5s - 15.8s) */}
-      <SubShot startSec={6.5} endSec={15.8} sceneDurationInFrames={dur}>
+      {/* Shot 4.1: Double #1 — Virtual Platform (6.5s - 19.75s) */}
+      <SubShot startSec={6.5} endSec={19.75} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_vp.png"
-          durationInFrames={secToFrame(9.5)}
-          overlayGradient="linear-gradient(90deg, rgba(11,16,32,0.95) 0%, rgba(11,16,32,0.70) 48%, rgba(11,16,32,0.06) 100%)"
+          durationInFrames={secToFrame(14)}
+          overlayGradient="linear-gradient(90deg, rgba(11,16,32,0.95) 0%, rgba(11,16,32,0.72) 50%, rgba(11,16,32,0.06) 100%)"
         />
-        <div style={{ position: "relative", zIndex: 2, padding: "110px 68px 154px 68px", width: 830, display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ position: "relative", zIndex: 2, padding: "104px 68px 154px 68px", width: 870, display: "flex", flexDirection: "column", gap: 14 }}>
           <StepBar activeIdx={0} />
           <EnglishHeader
             eyebrow="DOUBLE 01 · PURE SOFTWARE"
@@ -118,11 +118,34 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
             titleEn="Virtual Platform (VP)"
             subtitleEn="Mimic chip behavior straight from the architecture spec"
           />
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {(() => {
+            const sCore = spring({ frame: Math.max(0, frame - secToFrame(9.0)), fps, config: { damping: 16, stiffness: 125 } });
+            return (
+              <div
+                style={{
+                  opacity: sCore,
+                  transform: `translateX(${(1 - sCore) * -14}px)`,
+                  padding: "9px 16px",
+                  borderRadius: 10,
+                  backgroundColor: "rgba(15, 23, 42, 0.90)",
+                  border: "1px solid rgba(56, 189, 248, 0.45)",
+                  fontFamily: THEME.fontMono,
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: "#BAE6FD",
+                }}
+              >
+                CORE STANDARD: SystemC / TLM-2.0 (C++ System-Level & Bus Modeling)
+              </div>
+            );
+          })()}
+          <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
             {[
-              { name: "QEMU", sub: "Fast instruction-set & full-system emulator", cueSec: 9.8 },
-              { name: "SystemC / TLM-2.0", sub: "Standard C++ SoC & bus-level modeling", cueSec: 11.0 },
-              { name: "Arm Fast Models", sub: "Licensed high-speed CPU software models", cueSec: 12.1 },
+              { name: "QEMU", sub: "Open-source fast ISA & full-system emulator", cueSec: 10.8 },
+              { name: "Synopsys VDK", sub: "Enterprise Virtualizer Development Kits", cueSec: 11.9 },
+              { name: "Cadence Helium", sub: "Virtual & Hybrid Studio simulation platform", cueSec: 12.9 },
+              { name: "Siemens PAVE360", sub: "Pre-silicon digital twin & system simulation", cueSec: 13.9 },
+              { name: "Arm FVP (Fast Models)", sub: "Official Fixed Virtual Platforms on Fast Models", cueSec: 15.2 },
             ].map((tool) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(tool.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (
@@ -131,8 +154,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
                   style={{
                     opacity: s,
                     transform: `translateX(${(1 - s) * -18}px)`,
-                    padding: "16px 22px",
-                    borderRadius: 14,
+                    padding: "11px 18px",
+                    borderRadius: 12,
                     backgroundColor: "rgba(11, 18, 34, 0.94)",
                     border: `1.5px solid ${THEME.cyan}`,
                     display: "flex",
@@ -141,22 +164,22 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
                     gap: 16,
                   }}
                 >
-                  <span style={{ fontFamily: THEME.fontMono, fontSize: 22, fontWeight: 800, color: THEME.cyan }}>{tool.name}</span>
-                  <span style={{ fontSize: 17, color: THEME.textSecondary }}>{tool.sub}</span>
+                  <span style={{ fontFamily: THEME.fontMono, fontSize: 20, fontWeight: 800, color: THEME.cyan, whiteSpace: "nowrap" }}>{tool.name}</span>
+                  <span style={{ fontSize: 17, color: THEME.textSecondary, whiteSpace: "nowrap" }}>{tool.sub}</span>
                 </div>
               );
             })}
           </div>
-          {frame >= secToFrame(13.2) && (
-            <div style={{ padding: "12px 18px", borderRadius: 12, backgroundColor: THEME.cyanBg, borderLeft: `4px solid ${THEME.cyan}`, fontSize: 18, fontWeight: 700, color: THEME.textPrimary }}>
+          {frame >= secToFrame(17.0) && (
+            <div style={{ padding: "10px 16px", borderRadius: 12, backgroundColor: THEME.cyanBg, borderLeft: `4px solid ${THEME.cyan}`, fontSize: 17, fontWeight: 700, color: THEME.textPrimary }}>
               Key Trait: Zero hardware required — simulates chip behavior directly from the spec.
             </div>
           )}
         </div>
       </SubShot>
 
-      {/* Shot 4.2: Double #2 — RTL Simulation (15.8s - 21.2s) */}
-      <SubShot startSec={15.8} endSec={21.2} sceneDurationInFrames={dur}>
+      {/* Shot 4.2: Double #2 — RTL Simulation (19.75s - 25.2s) */}
+      <SubShot startSec={19.75} endSec={25.2} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_rtl.png"
           durationInFrames={secToFrame(6)}
@@ -184,8 +207,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.3: Double #3 — Hardware Emulator (21.2s - 29.8s) */}
-      <SubShot startSec={21.2} endSec={29.8} sceneDurationInFrames={dur}>
+      {/* Shot 4.3: Double #3 — Hardware Emulator (25.2s - 33.8s) */}
+      <SubShot startSec={25.2} endSec={33.8} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_emu.png"
           durationInFrames={secToFrame(9)}
@@ -201,9 +224,9 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
           />
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              { name: "Synopsys ZeBu", desc: "High-density emulation & full-chip waveform debug", cueSec: 25.0 },
-              { name: "Cadence Palladium", desc: "Data-center enterprise hardware accelerator", cueSec: 26.8 },
-              { name: "Siemens Veloce", desc: "Enterprise HW/SW co-simulation platform", cueSec: 28.4 },
+              { name: "Synopsys ZeBu", desc: "High-density emulation & full-chip waveform debug", cueSec: 29.2 },
+              { name: "Cadence Palladium", desc: "Data-center enterprise hardware accelerator", cueSec: 31.0 },
+              { name: "Siemens Veloce", desc: "Enterprise HW/SW co-simulation platform", cueSec: 32.5 },
             ].map((item) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(item.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (
@@ -231,8 +254,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.4: Double #4 — FPGA Prototyping (29.8s - 41.33s) */}
-      <SubShot startSec={29.8} endSec={41.33} sceneDurationInFrames={dur}>
+      {/* Shot 4.4: Double #4 — FPGA Prototyping (33.8s - 45.03s) */}
+      <SubShot startSec={33.8} endSec={45.03} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_fpga.png"
           durationInFrames={secToFrame(12)}
@@ -248,9 +271,9 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
           />
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              { name: "Synopsys ZeBu EP & HAPS", desc: "Scalable multi-FPGA modular prototyping", cueSec: 33.5 },
-              { name: "Cadence Protium", desc: "Shared-compile flow with Palladium", cueSec: 36.4 },
-              { name: "Siemens Veloce proFPGA", desc: "Modular high-speed system & peripheral validation", cueSec: 38.0 },
+              { name: "Synopsys ZeBu EP & HAPS", desc: "Scalable multi-FPGA modular prototyping", cueSec: 37.4 },
+              { name: "Cadence Protium", desc: "Shared-compile flow with Palladium", cueSec: 40.3 },
+              { name: "Siemens Veloce proFPGA", desc: "Modular high-speed system & peripheral validation", cueSec: 41.9 },
             ].map((item) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(item.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (

@@ -370,6 +370,21 @@
       "display": "著重",
       "tts": "卓重",
       "note": "ch07_s04: read as zhuó zhòng, not zhe zhòng"
+    },
+    {
+      "display": "Synopsys VDK",
+      "tts": "新思科技 V-D-K",
+      "note": "ch02_s01: match Synopsys ZeBu Taiwanese vendor readout + crisp V-D-K"
+    },
+    {
+      "display": "PAVE360",
+      "tts": "Pave three sixty",
+      "note": "ch02_s01: pronounce Siemens PAVE360 cleanly as Pave three sixty"
+    },
+    {
+      "display": "FVP",
+      "tts": "F-V-P",
+      "note": "ch02_s01: crisp three-letter readout for Arm FVP"
     }
   ]
 }

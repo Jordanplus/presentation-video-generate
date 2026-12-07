@@ -29,6 +29,7 @@ def build_english_standalone(
     lead_in: float = 0.6,
     tail_pad: float = 1.2,
     lock_timeline: str | None = None,
+    unlock_scenes: list[str] | None = None,
 ) -> int:
     """Assemble English-only timeline, concatenated M4A, SRT subtitles, and cue summary."""
     data = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
@@ -36,13 +37,14 @@ def build_english_standalone(
     voice_en = meta["voices"]["en"]
 
     locked_map: dict[str, dict[str, Any]] = {}
+    unlocked_set = set(unlock_scenes or [])
     if lock_timeline:
         lock_path = Path(lock_timeline)
         if not lock_path.exists():
             raise SystemExit(f"Locked timeline file not found: {lock_path}")
         lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
         locked_map = {s["id"]: s for s in lock_data.get("scenes", [])}
-        print(f"[INFO] Locking EN scene durations to {lock_path} ({len(locked_map)} scenes).")
+        print(f"[INFO] Locking EN scene durations to {lock_path} ({len(locked_map)} scenes; unlocked={sorted(unlocked_set)}).")
 
     en_mp3s: list[Path] = []
     scene_durations: list[float] = []
@@ -72,7 +74,7 @@ def build_english_standalone(
 
             raw_en_cues = json.loads(cues_json.read_text(encoding="utf-8"))
             dur_en = ffprobe_duration(en_mp3)
-            if locked_map:
+            if locked_map and sid not in unlocked_set:
                 if sid not in locked_map:
                     raise SystemExit(f"Scene {sid} not found in locked EN timeline.")
                 dur_frames = int(locked_map[sid]["durationInFrames"])
@@ -188,8 +190,9 @@ def main() -> int:
     parser.add_argument("--lead-in", type=float, default=0.6)
     parser.add_argument("--tail-pad", type=float, default=1.2)
     parser.add_argument("--lock-timeline", help="Path to existing timeline_en.json to keep scene frames fixed")
+    parser.add_argument("--unlock-scenes", nargs="*", default=[], help="Scene IDs allowed to recompute duration when --lock-timeline is set")
     args = parser.parse_args()
-    return build_english_standalone(args.tag, args.fps, args.lead_in, args.tail_pad, args.lock_timeline)
+    return build_english_standalone(args.tag, args.fps, args.lead_in, args.tail_pad, args.lock_timeline, args.unlock_scenes)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # 目前進度與狀態（Status）
 
 **最後更新**：2026-12-07  
-**目前階段**：V2.4.1 改版、置中品牌謝幕頁與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/CzC2LH0UXwA` ＋ 純英文版 `https://youtu.be/WACglQVDD3U`，已發布字幕、互掛連結並永久刪除 V2.3 舊片）
+**目前階段**：V2.5 改版與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/__uxKyPJb88` ＋ 純英文版 `https://youtu.be/1xoPcE9GjFg`，已發布字幕、更新 V2.5 章節與互掛連結並永久刪除 V2.4.1 舊片）
 
 ## 1. 進度清單
 
@@ -28,6 +28,8 @@
 | **V2.4 改版** | **重寫 `ch07_s01`（開源模型＋任務切分＋驗收框架→本地 LLM 杜絕外洩）與 `ch07_s04`（方案 2 純願景結尾）** | **已完成** | 中、英雙版本同步改版（方案 A）；`zh_pronunciation.json` 新增 `著重`→`卓重` 與 `本地部署的 LLM`→`本地部署的，El, El, M`（74 條 0 碰撞）；4 支新音檔經獨立唯讀稽核員實聽 4/4 PASS；8 張高潮影格視覺 QA 通過；未改動區段無損復用＋僅重算 2 幕完成雙語母片（`1108.700s` / `33,261f`）、YouTube 純繁中版（`1108.700s`）與純英文版（`983.833s` / `29,515f`）全量 `ffprobe` 驗收（依方案 I 暫未更新 YouTube 線上影片） |
 | **V2.4.1 謝幕** | **結尾 `ch07_s04` 新增置中 Arvinsa 品牌謝幕頁（方案 A2：+3s 靜音停留，中英雙版同步）** | **已完成** | `VideoFrame.tsx` 於謝幕段自動淡出右上角重複浮水印；`Ch07S04Scene` 新增 Shot C 置中展示 Arvinsa Logo、`https://www.arvinsa.ai/en` 與 `Contact Info: mcgrady.chen@arvinsa.ai`（中文版 `903f / 30.10s`，總長 `1111.700s` / `33,351f`；純英版 `898f / 29.93s`，總長 `986.833s` / `29,605f`）；4 張影格視覺 QA 與 5 支成片 `ffprobe` 驗收全過 |
 | **V2.4.1 上架** | **YouTube 新版公開上架與刪除 V2.3 舊片（`1HMcRS4aDuw`、`XqOBzR0m3KU`）** | **已完成** | 新版純繁中版 `https://youtu.be/CzC2LH0UXwA`（`CzC2LH0UXwA`，`18:32`）與純英文版 `https://youtu.be/WACglQVDD3U`（`WACglQVDD3U`，`16:27`）皆已設為公開、發布對應 `.srt` 字幕、填入 Arvinsa 官網／聯絡資訊與 V2.4.1 章節時間軸並互掛連結；舊片 `1HMcRS4aDuw` 與 `XqOBzR0m3KU` 已依精準 ID 永久刪除 |
+| **V2.5 修訂** | **擴充 `ch02_s01` Virtual Platform（並列 `QEMU / Synopsys VDK / Cadence Helium / Siemens PAVE360 / Arm FVP`）＋ 雙語增量算圖封裝** | **已完成** | `zh_pronunciation.json`（77 條）新增 `Synopsys VDK`、`PAVE360`、`FVP`；`en_pronunciation.json`（4 條）新增 `QEMU`、`HAPS`、`ZeBu`，0 碰撞／0 外洩；獨立唯讀稽核員實聽 `ch02_s01_zh.mp3` 與 `ch02_s01_en.mp3` 2/2 PASS；2 張 Shot 4.1 高潮影格視覺 QA 通過；無損切段＋單幕增量算圖完成 5 支成片 `ffprobe` 驗收（中文母片與 YT 純中版 `1118.300s / 33,549f`；純英版 `990.533s / 29,716f`） |
+| **V2.5 上架** | **YouTube 新版公開上架與刪除 V2.4.1 舊片（`CzC2LH0UXwA`、`WACglQVDD3U`）** | **已完成** | 新版純繁中版 `https://youtu.be/__uxKyPJb88`（`__uxKyPJb88`，`18:38`）與純英文版 `https://youtu.be/1xoPcE9GjFg`（`1xoPcE9GjFg`，`16:31`）皆已設為公開、發布對應 `.srt` 字幕、更新 V2.5 章節時間軸與 Arvinsa 資訊並互掛連結；舊片 `CzC2LH0UXwA` 與 `WACglQVDD3U` 已依精準 ID 永久刪除 |
 
 ## 2. 已知風險與對策
 

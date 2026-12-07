@@ -324,13 +324,14 @@ async def async_main(args: argparse.Namespace) -> None:
     print(f"[INFO] Loaded {len(zh_overrides)} ZH and {len(en_overrides)} EN pronunciation overrides.")
 
     locked_map: dict[str, dict[str, Any]] = {}
+    unlocked_set = set(args.unlock_scenes or [])
     if args.lock_timeline:
         lock_path = Path(args.lock_timeline)
         if not lock_path.exists():
             raise SystemExit(f"Locked timeline file not found: {lock_path}")
         lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
         locked_map = {s["id"]: s for s in lock_data.get("scenes", [])}
-        print(f"[INFO] Locking scene durations to {lock_path} ({len(locked_map)} scenes).")
+        print(f"[INFO] Locking scene durations to {lock_path} ({len(locked_map)} scenes; unlocked={sorted(unlocked_set)}).")
 
     meta = data["meta"]
     voice_zh = meta["voices"]["zh"]
@@ -405,7 +406,7 @@ async def async_main(args: argparse.Namespace) -> None:
                 dur_zh = ffprobe_duration(zh_mp3)
                 dur_en = ffprobe_duration(en_mp3)
 
-            if locked_map:
+            if locked_map and sid not in unlocked_set:
                 if sid not in locked_map:
                     raise SystemExit(f"Scene {sid} not found in locked timeline.")
                 dur_frames = int(locked_map[sid]["durationInFrames"])
@@ -537,6 +538,7 @@ def main() -> int:
     parser.add_argument("--lead-in", type=float, default=0.6)
     parser.add_argument("--tail-pad", type=float, default=1.2)
     parser.add_argument("--lock-timeline", help="Path to existing timeline.json to keep scene frames fixed")
+    parser.add_argument("--unlock-scenes", nargs="*", default=[], help="Scene IDs allowed to recompute duration when --lock-timeline is set")
     parser.add_argument("--only-zh", action="store_true", help="Only re-synthesize ZH audio and ZH SRT")
     parser.add_argument("--skip-existing", action="store_true", help="Reuse cached MP3 and cues.json when present")
     args = parser.parse_args()

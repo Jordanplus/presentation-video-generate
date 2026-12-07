@@ -50,8 +50,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
 
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      {/* Shot 4.0: Overview of 4 Chip Doubles (0.0s - 7.9s) */}
-      <SubShot startSec={0} endSec={7.9} sceneDurationInFrames={dur}>
+      {/* Shot 4.0: Overview of 4 Chip Doubles (0.0s - 8.1s) */}
+      <SubShot startSec={0} endSec={8.1} sceneDurationInFrames={dur}>
         <div
           style={{
             width: "100%",
@@ -103,14 +103,14 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.1: Double #1 — Virtual Platform (7.9s - 20.9s) */}
-      <SubShot startSec={7.9} endSec={20.9} sceneDurationInFrames={dur}>
+      {/* Shot 4.1: Double #1 — Virtual Platform (8.1s - 27.6s) */}
+      <SubShot startSec={8.1} endSec={27.6} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_vp.png"
-          durationInFrames={secToFrame(13)}
-          overlayGradient="linear-gradient(90deg, rgba(11,16,32,0.95) 0%, rgba(11,16,32,0.70) 48%, rgba(11,16,32,0.06) 100%)"
+          durationInFrames={secToFrame(20)}
+          overlayGradient="linear-gradient(90deg, rgba(11,16,32,0.95) 0%, rgba(11,16,32,0.72) 50%, rgba(11,16,32,0.06) 100%)"
         />
-        <div style={{ position: "relative", zIndex: 2, padding: "110px 68px 154px 68px", width: 820, display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ position: "relative", zIndex: 2, padding: "104px 68px 154px 68px", width: 860, display: "flex", flexDirection: "column", gap: 14 }}>
           <StepBar activeIdx={0} />
           <BilingualHeader
             eyebrow="DOUBLE 01 · 純軟體搭建"
@@ -118,11 +118,34 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
             titleEn="Virtual Platform (VP)"
             titleZh="純軟體虛擬平台：在工作站照規格書模擬晶片"
           />
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {(() => {
+            const sCore = spring({ frame: Math.max(0, frame - secToFrame(12.2)), fps, config: { damping: 16, stiffness: 125 } });
+            return (
+              <div
+                style={{
+                  opacity: sCore,
+                  transform: `translateX(${(1 - sCore) * -14}px)`,
+                  padding: "9px 16px",
+                  borderRadius: 10,
+                  backgroundColor: "rgba(15, 23, 42, 0.90)",
+                  border: "1px solid rgba(56, 189, 248, 0.45)",
+                  fontFamily: THEME.fontMono,
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: "#BAE6FD",
+                }}
+              >
+                底層標準：SystemC / TLM-2.0（C++ 系統級晶片與匯流排建模）
+              </div>
+            );
+          })()}
+          <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
             {[
-              { name: "QEMU", sub: "高速指令集／全系統軟體模擬", cueSec: 12.7 },
-              { name: "SystemC / TLM-2.0", sub: "標準 C++ 系統級晶片與匯流排建模", cueSec: 14.2 },
-              { name: "Arm Fast Models", sub: "官方授權高效能處理器軟體模型", cueSec: 15.6 },
+              { name: "QEMU", sub: "開源高速指令集／全系統軟體模擬", cueSec: 14.5 },
+              { name: "Synopsys VDK", sub: "企業級 Virtualizer 虛擬開發套件", cueSec: 15.7 },
+              { name: "Cadence Helium", sub: "商用虛擬與混合模擬整合平台", cueSec: 17.5 },
+              { name: "Siemens PAVE360", sub: "數位分身與系統級軟硬體整合模擬", cueSec: 19.5 },
+              { name: "Arm FVP (Fast Models)", sub: "基於 Fast Models 的官方標準虛擬平台", cueSec: 22.2 },
             ].map((tool) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(tool.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (
@@ -131,31 +154,32 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
                   style={{
                     opacity: s,
                     transform: `translateX(${(1 - s) * -18}px)`,
-                    padding: "16px 22px",
-                    borderRadius: 14,
+                    padding: "11px 18px",
+                    borderRadius: 12,
                     backgroundColor: "rgba(11, 18, 34, 0.94)",
                     border: `1.5px solid ${THEME.cyan}`,
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
+                    gap: 16,
                   }}
                 >
-                  <span style={{ fontFamily: THEME.fontMono, fontSize: 22, fontWeight: 800, color: THEME.cyan }}>{tool.name}</span>
-                  <span style={{ fontSize: 18, color: THEME.textSecondary }}>{tool.sub}</span>
+                  <span style={{ fontFamily: THEME.fontMono, fontSize: 20, fontWeight: 800, color: THEME.cyan, whiteSpace: "nowrap" }}>{tool.name}</span>
+                  <span style={{ fontSize: 17, color: THEME.textSecondary, whiteSpace: "nowrap" }}>{tool.sub}</span>
                 </div>
               );
             })}
           </div>
-          {frame >= secToFrame(18.0) && (
-            <div style={{ padding: "12px 18px", borderRadius: 12, backgroundColor: THEME.cyanBg, borderLeft: `4px solid ${THEME.cyan}`, fontSize: 18, fontWeight: 700, color: THEME.textPrimary }}>
+          {frame >= secToFrame(25.0) && (
+            <div style={{ padding: "10px 16px", borderRadius: 12, backgroundColor: THEME.cyanBg, borderLeft: `4px solid ${THEME.cyan}`, fontSize: 17, fontWeight: 700, color: THEME.textPrimary }}>
               特色：完全不需要硬體實作，直接照著規格書在工作站上模擬晶片行為
             </div>
           )}
         </div>
       </SubShot>
 
-      {/* Shot 4.2: Double #2 — RTL Simulation (20.9s - 26.2s) */}
-      <SubShot startSec={20.9} endSec={26.2} sceneDurationInFrames={dur}>
+      {/* Shot 4.2: Double #2 — RTL Simulation (27.6s - 32.85s) */}
+      <SubShot startSec={27.6} endSec={32.85} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_rtl.png"
           durationInFrames={secToFrame(6)}
@@ -183,8 +207,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.3: Double #3 — Hardware Emulator (26.2s - 38.4s) */}
-      <SubShot startSec={26.2} endSec={38.4} sceneDurationInFrames={dur}>
+      {/* Shot 4.3: Double #3 — Hardware Emulator (32.85s - 45.15s) */}
+      <SubShot startSec={32.85} endSec={45.15} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_emu.png"
           durationInFrames={secToFrame(13)}
@@ -200,9 +224,9 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
           />
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              { name: "Synopsys ZeBu", desc: "高密度架構，全晶片訊號波形除錯", cueSec: 31.5 },
-              { name: "Cadence Palladium", desc: "大型資料中心級硬體加速模擬機櫃", cueSec: 34.3 },
-              { name: "Siemens Veloce", desc: "企業級軟硬體協同模擬加速系統", cueSec: 36.6 },
+              { name: "Synopsys ZeBu", desc: "高密度架構，全晶片訊號波形除錯", cueSec: 38.2 },
+              { name: "Cadence Palladium", desc: "大型資料中心級硬體加速模擬機櫃", cueSec: 41.0 },
+              { name: "Siemens Veloce", desc: "企業級軟硬體協同模擬加速系統", cueSec: 43.3 },
             ].map((item) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(item.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (
@@ -229,8 +253,8 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 4.4: Double #4 — FPGA Prototyping (38.4s - 51.67s) */}
-      <SubShot startSec={38.4} endSec={51.67} sceneDurationInFrames={dur}>
+      {/* Shot 4.4: Double #4 — FPGA Prototyping (45.15s - 58.27s) */}
+      <SubShot startSec={45.15} endSec={58.27} sceneDurationInFrames={dur}>
         <AiIllustrationBackdrop
           src="assets/illustrations/ch02_s01_fpga.png"
           durationInFrames={secToFrame(14)}
@@ -246,9 +270,9 @@ export const Ch02S01Scene: React.FC<Props> = ({ scene }) => {
           />
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              { name: "Synopsys ZeBu EP & HAPS", desc: "可擴展多顆 FPGA 模組化原型平台", cueSec: 42.5 },
-              { name: "Cadence Protium", desc: "與 Palladium 共享編譯流程之高速原型", cueSec: 45.4 },
-              { name: "Siemens Veloce proFPGA", desc: "模組化高速系統軟體與週邊驗證平台", cueSec: 47.3 },
+              { name: "Synopsys ZeBu EP & HAPS", desc: "可擴展多顆 FPGA 模組化原型平台", cueSec: 49.1 },
+              { name: "Cadence Protium", desc: "與 Palladium 共享編譯流程之高速原型", cueSec: 52.0 },
+              { name: "Siemens Veloce proFPGA", desc: "模組化高速系統軟體與週邊驗證平台", cueSec: 54.0 },
             ].map((item) => {
               const s = spring({ frame: Math.max(0, frame - secToFrame(item.cueSec)), fps, config: { damping: 16, stiffness: 125 } });
               return (

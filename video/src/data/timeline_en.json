@@ -3,8 +3,8 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 29605,
-  "totalDurationSec": 986.8333,
+  "totalFrames": 29716,
+  "totalDurationSec": 990.5333,
   "voices": {
     "zh": "en-US-BrianMultilingualNeural",
     "en": "en-US-BrianMultilingualNeural"
@@ -258,17 +258,17 @@
       "visualType": "hybrid",
       "onScreenTitle": "Traditional Pre-Silicon: The Four Chip Doubles",
       "onScreenBullets": [
-        "1. Virtual Platform: QEMU / SystemC / Arm Fast Models",
+        "1. Virtual Platform (SystemC / TLM-2.0): QEMU / Synopsys VDK / Cadence Helium / Siemens PAVE360 / Arm FVP",
         "2. RTL Simulation: VCS / Xcelium / Verilator",
         "3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce",
         "4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA"
       ],
       "startFrame": 3490,
-      "durationInFrames": 1240,
+      "durationInFrames": 1351,
       "startSec": 116.3333,
-      "durationSec": 41.3333,
-      "zhDurationSec": 39.528,
-      "enDurationSec": 39.528,
+      "durationSec": 45.0333,
+      "zhDurationSec": 43.2,
+      "enDurationSec": 43.2,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch02_s01.png",
       "enCues": [
@@ -284,42 +284,47 @@
         },
         {
           "start": 6.475,
-          "end": 11.593,
-          "text": "First is the pure-software Virtual Platform, built with tools like QEMU, SystemC,"
+          "end": 11.926,
+          "text": "First is the pure-software Virtual Platform— often modeled in SystemC— spanning QEMU,"
         },
         {
-          "start": 11.593,
-          "end": 15.762,
-          "text": "and Arm Fast Models to mimic chip behavior straight from the spec."
+          "start": 11.926,
+          "end": 14.876,
+          "text": "Synopsys VDK, Cadence Helium, Siemens PAVE360,"
         },
         {
-          "start": 15.762,
-          "end": 21.2,
+          "start": 14.876,
+          "end": 19.75,
+          "text": "and Fast Models-based Arm FVP to mimic chip behavior straight from the spec."
+        },
+        {
+          "start": 19.75,
+          "end": 25.188,
           "text": "Second is RTL Simulation, executing actual hardware code on servers."
         },
         {
-          "start": 21.2,
-          "end": 23.94,
+          "start": 25.188,
+          "end": 27.948,
           "text": "Third are enterprise Hardware Emulators—"
         },
         {
-          "start": 23.94,
-          "end": 28.461,
+          "start": 27.948,
+          "end": 32.502,
           "text": "rows of towering cabinets led by Synopsys ZeBu, Cadence Palladium,"
         },
         {
-          "start": 28.461,
-          "end": 29.763,
+          "start": 32.502,
+          "end": 33.812,
           "text": "and Siemens Veloce."
         },
         {
-          "start": 29.763,
-          "end": 36.466,
+          "start": 33.812,
+          "end": 40.28,
           "text": "Fourth is FPGA Prototyping, featuring platforms such as Synopsys ZeBu EP and HAPS,"
         },
         {
-          "start": 36.466,
-          "end": 40.063,
+          "start": 40.28,
+          "end": 43.75,
           "text": "Cadence Protium, and Siemens Veloce proFPGA."
         }
       ]
@@ -337,9 +342,9 @@
         "Emulator & FPGA: MHz Speed, High Cost & Partitioning Effort",
         "Hybrid Platform: 10x+ Faster via Manual CPU/IP Partitioning"
       ],
-      "startFrame": 4730,
+      "startFrame": 4841,
       "durationInFrames": 1307,
-      "startSec": 157.6667,
+      "startSec": 161.3667,
       "durationSec": 43.5667,
       "zhDurationSec": 41.76,
       "enDurationSec": 41.76,
@@ -430,9 +435,9 @@
         "Manual VP, Ref Model, FW & Driver Drift Out of Sync",
         "Months of Rework Force Teams Back to Whiteboard Guessing"
       ],
-      "startFrame": 6037,
+      "startFrame": 6148,
       "durationInFrames": 1321,
-      "startSec": 201.2333,
+      "startSec": 204.9333,
       "durationSec": 44.0333,
       "zhDurationSec": 42.216,
       "enDurationSec": 42.216,
@@ -508,9 +513,9 @@
         "Right Path: Automated Pre-RTL Modeling + Deterministic RTL + AI Debug",
         "Compressing Front-End Exploration from Quarters to Weeks"
       ],
-      "startFrame": 7358,
+      "startFrame": 7469,
       "durationInFrames": 1106,
-      "startSec": 245.2667,
+      "startSec": 248.9667,
       "durationSec": 36.8667,
       "zhDurationSec": 35.04,
       "enDurationSec": 35.04,
@@ -580,9 +585,9 @@
         "Traditional: HW First -> SW Waits 9+ Months",
         "AI-Driven: Spec In -> VP + Ref + FW + Driver Together"
       ],
-      "startFrame": 8464,
+      "startFrame": 8575,
       "durationInFrames": 849,
-      "startSec": 282.1333,
+      "startSec": 285.8333,
       "durationSec": 28.3,
       "zhDurationSec": 26.496,
       "enDurationSec": 26.496,
@@ -639,9 +644,9 @@
         "3. Bare-Metal Firmware & Bootloader",
         "4. OS Drivers & HAL"
       ],
-      "startFrame": 9313,
+      "startFrame": 9424,
       "durationInFrames": 1165,
-      "startSec": 310.4333,
+      "startSec": 314.1333,
       "durationSec": 38.8333,
       "zhDurationSec": 37.008,
       "enDurationSec": 37.008,
@@ -707,9 +712,9 @@
         "Boots RTOS / Linux to Shell in Weeks",
         "Runs Real Application Binaries"
       ],
-      "startFrame": 10478,
+      "startFrame": 10589,
       "durationInFrames": 945,
-      "startSec": 349.2667,
+      "startSec": 352.9667,
       "durationSec": 31.5,
       "zhDurationSec": 29.76,
       "enDurationSec": 29.76,
@@ -770,9 +775,9 @@
         "Size SRAM, FIFOs & NoC Bandwidth by Data",
         "Lock Architecture Before RTL"
       ],
-      "startFrame": 11423,
+      "startFrame": 11534,
       "durationInFrames": 1134,
-      "startSec": 380.7667,
+      "startSec": 384.4667,
       "durationSec": 37.8,
       "zhDurationSec": 35.976,
       "enDurationSec": 35.976,
@@ -848,9 +853,9 @@
         "Identical Real Software Binary & Pass/Fail Criteria",
         "Zero Spec Drift"
       ],
-      "startFrame": 12557,
+      "startFrame": 12668,
       "durationInFrames": 689,
-      "startSec": 418.5667,
+      "startSec": 422.2667,
       "durationSec": 22.9667,
       "zhDurationSec": 21.144,
       "enDurationSec": 21.144,
@@ -906,9 +911,9 @@
         "SRAM Overflow Caught Before RTL",
         "Cost: Days vs. Multi-Million Respin"
       ],
-      "startFrame": 13246,
+      "startFrame": 13357,
       "durationInFrames": 1075,
-      "startSec": 441.5333,
+      "startSec": 445.2333,
       "durationSec": 35.8333,
       "zhDurationSec": 34.368,
       "enDurationSec": 34.368,
@@ -979,9 +984,9 @@
         "System Security Cannot Wait Until Tape-Out",
         "Dual-Platform Co-Verification: Golden VP + RTL"
       ],
-      "startFrame": 14321,
+      "startFrame": 14432,
       "durationInFrames": 1025,
-      "startSec": 477.3667,
+      "startSec": 481.0667,
       "durationSec": 34.1667,
       "zhDurationSec": 32.352,
       "enDurationSec": 32.352,
@@ -1047,9 +1052,9 @@
         "Boot ROM: Header + SHA-512 Hash + Ed25519 Verify",
         "PMP L-bit Lock: Enforces M-Mode & U-Mode Isolation"
       ],
-      "startFrame": 15346,
+      "startFrame": 15457,
       "durationInFrames": 1375,
-      "startSec": 511.5333,
+      "startSec": 515.2333,
       "durationSec": 45.8333,
       "zhDurationSec": 44.016,
       "enDurationSec": 44.016,
@@ -1135,9 +1140,9 @@
         "Instruction-by-Instruction Tandem Lockstep (VP vs RTL)",
         "Bug-Injection Negative Tests Prove the Checker Works"
       ],
-      "startFrame": 16721,
+      "startFrame": 16832,
       "durationInFrames": 1071,
-      "startSec": 557.3667,
+      "startSec": 561.0667,
       "durationSec": 35.7,
       "zhDurationSec": 33.888,
       "enDurationSec": 33.888,
@@ -1208,9 +1213,9 @@
         "Re-Prompting Breaks Verified Sub-Modules",
         "Zero Auditability or Regression Stability"
       ],
-      "startFrame": 17792,
+      "startFrame": 17903,
       "durationInFrames": 979,
-      "startSec": 593.0667,
+      "startSec": 596.7667,
       "durationSec": 32.6333,
       "zhDurationSec": 30.816,
       "enDurationSec": 30.816,
@@ -1276,9 +1281,9 @@
         "Structured IR + Canonical Constraints + Locked Seeds",
         "Reproducible Diffs for Real Engineering Teams"
       ],
-      "startFrame": 18771,
+      "startFrame": 18882,
       "durationInFrames": 1208,
-      "startSec": 625.7,
+      "startSec": 629.4,
       "durationSec": 40.2667,
       "zhDurationSec": 38.448,
       "enDurationSec": 38.448,
@@ -1349,9 +1354,9 @@
         "De-Correlation: Generator Never Grades Itself",
         "Hard Gates: Spec SVA -> UVM -> Equiv -> Lint/CDC -> PPA"
       ],
-      "startFrame": 19979,
+      "startFrame": 20090,
       "durationInFrames": 1143,
-      "startSec": 665.9667,
+      "startSec": 669.6667,
       "durationSec": 38.1,
       "zhDurationSec": 36.288,
       "enDurationSec": 36.288,
@@ -1417,9 +1422,9 @@
         "AI + Open EDA: Customize Specialized Checks & Analysis Passes",
         "Stage 2: Commercial EDA (Synopsys / Cadence) Final Sign-Off"
       ],
-      "startFrame": 21122,
+      "startFrame": 21233,
       "durationInFrames": 1135,
-      "startSec": 704.0667,
+      "startSec": 707.7667,
       "durationSec": 37.8333,
       "zhDurationSec": 36.0,
       "enDurationSec": 36.0,
@@ -1490,9 +1495,9 @@
         "SystemC VP <-> RTL Sim <-> Emulator / FPGA",
         "AI Failure Triage & Coverage Hole Closure"
       ],
-      "startFrame": 22257,
+      "startFrame": 22368,
       "durationInFrames": 1148,
-      "startSec": 741.9,
+      "startSec": 745.6,
       "durationSec": 38.2667,
       "zhDurationSec": 36.456,
       "enDurationSec": 36.456,
@@ -1573,9 +1578,9 @@
         "Subtle Protocol & Boundary Violations Buried in Spec",
         "Days Cross-Checking Spec Pages Against Massive Dumps"
       ],
-      "startFrame": 23405,
+      "startFrame": 23516,
       "durationInFrames": 719,
-      "startSec": 780.1667,
+      "startSec": 783.8667,
       "durationSec": 23.9667,
       "zhDurationSec": 22.152,
       "enDurationSec": 22.152,
@@ -1631,9 +1636,9 @@
         "Case 1 (AXI4 A3.2.1): Reset Drops ARVALID Before ARREADY",
         "Case 2 (PLIC 1.0.0): Max Threshold Overflows & Leaks IRQs"
       ],
-      "startFrame": 24124,
+      "startFrame": 24235,
       "durationInFrames": 863,
-      "startSec": 804.1333,
+      "startSec": 807.8333,
       "durationSec": 28.7667,
       "zhDurationSec": 26.952,
       "enDurationSec": 26.952,
@@ -1694,9 +1699,9 @@
         "Catch Driver-Hardware Timing Mismatches in Seconds",
         "One Unified View from App Stack to Gate Activity"
       ],
-      "startFrame": 24987,
+      "startFrame": 25098,
       "durationInFrames": 859,
-      "startSec": 832.9,
+      "startSec": 836.6,
       "durationSec": 28.6333,
       "zhDurationSec": 26.808,
       "enDurationSec": 26.808,
@@ -1752,9 +1757,9 @@
         "Structured Task Decomposition + Experience-Driven Harness",
         "Core Secrets Never Leave Your Network — Zero Cloud Leakage"
       ],
-      "startFrame": 25846,
+      "startFrame": 25957,
       "durationInFrames": 1045,
-      "startSec": 861.5333,
+      "startSec": 865.2333,
       "durationSec": 34.8333,
       "zhDurationSec": 30.504,
       "enDurationSec": 30.504,
@@ -1820,9 +1825,9 @@
         "Chiplet Partitioning & UCIe / BoW Interconnect",
         "Multi-Domain Digital Twins Across Verticals"
       ],
-      "startFrame": 26891,
+      "startFrame": 27002,
       "durationInFrames": 777,
-      "startSec": 896.3667,
+      "startSec": 900.0667,
       "durationSec": 25.9,
       "zhDurationSec": 24.072,
       "enDurationSec": 24.072,
@@ -1878,9 +1883,9 @@
         "Focus Human Minds on System Architecture & Innovation",
         "Lean Teams Building Far Larger Worlds"
       ],
-      "startFrame": 27668,
+      "startFrame": 27779,
       "durationInFrames": 1039,
-      "startSec": 922.2667,
+      "startSec": 925.9667,
       "durationSec": 34.6333,
       "zhDurationSec": 32.808,
       "enDurationSec": 32.808,
@@ -1951,9 +1956,9 @@
         "Focus on Innovation, Higher Complexity & Safer System Integration",
         "Standing on the Shoulders of AI"
       ],
-      "startFrame": 28707,
+      "startFrame": 28818,
       "durationInFrames": 898,
-      "startSec": 956.9,
+      "startSec": 960.6,
       "durationSec": 29.9333,
       "zhDurationSec": 24.0,
       "enDurationSec": 24.0,

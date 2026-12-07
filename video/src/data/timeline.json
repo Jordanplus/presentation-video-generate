@@ -3,8 +3,8 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 33351,
-  "totalDurationSec": 1111.7,
+  "totalFrames": 33549,
+  "totalDurationSec": 1118.3,
   "voices": {
     "zh": "en-US-BrianMultilingualNeural",
     "en": "en-US-BrianMultilingualNeural"
@@ -308,17 +308,17 @@
       "visualType": "hybrid",
       "onScreenTitle": "Traditional Pre-Silicon: The Four Chip Doubles",
       "onScreenBullets": [
-        "1. Virtual Platform: QEMU / SystemC / Arm Fast Models",
+        "1. Virtual Platform (SystemC / TLM-2.0): QEMU / Synopsys VDK / Cadence Helium / Siemens PAVE360 / Arm FVP",
         "2. RTL Simulation: VCS / Xcelium / Verilator",
         "3. Emulator: Synopsys ZeBu / Cadence Palladium / Siemens Veloce",
         "4. FPGA: Synopsys ZeBu EP & HAPS / Cadence Protium / Siemens Veloce proFPGA"
       ],
       "startFrame": 4379,
-      "durationInFrames": 1550,
+      "durationInFrames": 1748,
       "startSec": 145.9667,
-      "durationSec": 51.6667,
-      "zhDurationSec": 49.704,
-      "enDurationSec": 39.528,
+      "durationSec": 58.2667,
+      "zhDurationSec": 56.448,
+      "enDurationSec": 43.2,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch02_s01.png",
       "zhCues": [
@@ -339,97 +339,117 @@
         },
         {
           "start": 8.088,
-          "end": 9.521,
+          "end": 9.414,
           "text": "第一種是純軟體搭建的"
         },
         {
-          "start": 9.521,
-          "end": 12.676,
+          "start": 9.414,
+          "end": 12.332,
           "text": "Virtual Platform 虛擬平台，"
         },
         {
-          "start": 12.676,
-          "end": 14.397,
-          "text": "常見工具包含 QEMU、"
+          "start": 12.332,
+          "end": 15.781,
+          "text": "常以 SystemC 建模，代表平台包含 QEMU、"
         },
         {
-          "start": 14.397,
-          "end": 18.125,
-          "text": "SystemC 與 Arm Fast Models，"
+          "start": 15.781,
+          "end": 17.506,
+          "text": "Synopsys VDK、"
         },
         {
-          "start": 18.125,
-          "end": 20.85,
+          "start": 17.506,
+          "end": 19.496,
+          "text": "Cadence Helium、"
+        },
+        {
+          "start": 19.496,
+          "end": 21.618,
+          "text": "Siemens PAVE360，"
+        },
+        {
+          "start": 21.618,
+          "end": 23.741,
+          "text": "以及基於 Fast Models"
+        },
+        {
+          "start": 23.741,
+          "end": 25.067,
+          "text": "的 Arm FVP，"
+        },
+        {
+          "start": 25.067,
+          "end": 27.588,
           "text": "直接照著規格書在工作站上模擬晶片行為。"
         },
         {
-          "start": 20.85,
-          "end": 24.35,
+          "start": 27.588,
+          "end": 31.087,
           "text": "第二種是 RTL Simulation，"
         },
         {
-          "start": 24.35,
-          "end": 26.1,
+          "start": 31.087,
+          "end": 32.837,
           "text": "直接執行硬體程式碼。"
         },
         {
-          "start": 26.1,
-          "end": 27.575,
+          "start": 32.837,
+          "end": 34.312,
           "text": "第三種是企業級硬體模擬器"
         },
         {
-          "start": 27.575,
-          "end": 29.786,
+          "start": 34.312,
+          "end": 36.524,
           "text": "Hardware Emulator，"
         },
         {
-          "start": 29.786,
-          "end": 31.384,
+          "start": 36.524,
+          "end": 38.121,
           "text": "像一整排發光的大型機櫃——"
         },
         {
-          "start": 31.384,
-          "end": 34.21,
+          "start": 38.121,
+          "end": 40.947,
           "text": "業界三大主力就是 Synopsys ZeBu、"
         },
         {
-          "start": 34.21,
-          "end": 36.544,
+          "start": 40.947,
+          "end": 43.282,
           "text": "Cadence Palladium 與"
         },
         {
-          "start": 36.544,
-          "end": 38.388,
+          "start": 43.282,
+          "end": 45.125,
           "text": "Siemens Veloce。"
         },
         {
-          "start": 38.388,
-          "end": 38.989,
+          "start": 45.125,
+          "end": 45.727,
           "text": "第四種則是"
         },
         {
-          "start": 38.989,
-          "end": 41.636,
+          "start": 45.727,
+          "end": 48.374,
           "text": "FPGA Prototyping 原型平台，"
         },
         {
-          "start": 41.636,
-          "end": 42.358,
+          "start": 48.374,
+          "end": 49.096,
           "text": "代表系統包括"
         },
         {
-          "start": 42.358,
-          "end": 45.246,
+          "start": 49.096,
+          "end": 51.984,
           "text": "Synopsys ZeBu EP 與 HAPS、"
         },
         {
-          "start": 45.246,
-          "end": 47.171,
+          "start": 51.984,
+          "end": 53.909,
           "text": "Cadence Protium，"
         },
         {
-          "start": 47.171,
-          "end": 50.3,
+          "start": 53.909,
+          "end": 57.038,
           "text": "以及 Siemens Veloce proFPGA。"
         }
       ]
@@ -447,9 +467,9 @@
         "Emulator & FPGA: MHz Speed, High Cost & Partitioning Effort",
         "Hybrid Platform: 10x+ Faster via Manual CPU/IP Partitioning"
       ],
-      "startFrame": 5929,
+      "startFrame": 6127,
       "durationInFrames": 1588,
-      "startSec": 197.6333,
+      "startSec": 204.2333,
       "durationSec": 52.9333,
       "zhDurationSec": 51.12,
       "enDurationSec": 41.76,
@@ -545,9 +565,9 @@
         "Manual VP, Ref Model, FW & Driver Drift Out of Sync",
         "Months of Rework Force Teams Back to Whiteboard Guessing"
       ],
-      "startFrame": 7517,
+      "startFrame": 7715,
       "durationInFrames": 1454,
-      "startSec": 250.5667,
+      "startSec": 257.1667,
       "durationSec": 48.4667,
       "zhDurationSec": 46.656,
       "enDurationSec": 42.216,
@@ -638,9 +658,9 @@
         "Right Path: Automated Pre-RTL Modeling + Deterministic RTL + AI Debug",
         "Compressing Front-End Exploration from Quarters to Weeks"
       ],
-      "startFrame": 8971,
+      "startFrame": 9169,
       "durationInFrames": 1331,
-      "startSec": 299.0333,
+      "startSec": 305.6333,
       "durationSec": 44.3667,
       "zhDurationSec": 42.552,
       "enDurationSec": 35.04,
@@ -725,9 +745,9 @@
         "Traditional: HW First -> SW Waits 9+ Months",
         "AI-Driven: Spec In -> VP + Ref + FW + Driver Together"
       ],
-      "startFrame": 10302,
+      "startFrame": 10500,
       "durationInFrames": 1129,
-      "startSec": 343.4,
+      "startSec": 350.0,
       "durationSec": 37.6333,
       "zhDurationSec": 35.808,
       "enDurationSec": 26.496,
@@ -794,9 +814,9 @@
         "3. Bare-Metal Firmware & Bootloader",
         "4. OS Drivers & HAL"
       ],
-      "startFrame": 11431,
+      "startFrame": 11629,
       "durationInFrames": 1392,
-      "startSec": 381.0333,
+      "startSec": 387.6333,
       "durationSec": 46.4,
       "zhDurationSec": 44.568,
       "enDurationSec": 37.008,
@@ -882,9 +902,9 @@
         "Boots RTOS / Linux to Shell in Weeks",
         "Runs Real Application Binaries"
       ],
-      "startFrame": 12823,
+      "startFrame": 13021,
       "durationInFrames": 1037,
-      "startSec": 427.4333,
+      "startSec": 434.0333,
       "durationSec": 34.5667,
       "zhDurationSec": 32.496,
       "enDurationSec": 29.76,
@@ -950,9 +970,9 @@
         "Size SRAM, FIFOs & NoC Bandwidth by Data",
         "Lock Architecture Before RTL"
       ],
-      "startFrame": 13860,
+      "startFrame": 14058,
       "durationInFrames": 1327,
-      "startSec": 462.0,
+      "startSec": 468.6,
       "durationSec": 44.2333,
       "zhDurationSec": 42.024,
       "enDurationSec": 35.976,
@@ -1033,9 +1053,9 @@
         "Identical Real Software Binary & Pass/Fail Criteria",
         "Zero Spec Drift"
       ],
-      "startFrame": 15187,
+      "startFrame": 15385,
       "durationInFrames": 798,
-      "startSec": 506.2333,
+      "startSec": 512.8333,
       "durationSec": 26.6,
       "zhDurationSec": 24.768,
       "enDurationSec": 21.144,
@@ -1091,9 +1111,9 @@
         "SRAM Overflow Caught Before RTL",
         "Cost: Days vs. Multi-Million Respin"
       ],
-      "startFrame": 15985,
+      "startFrame": 16183,
       "durationInFrames": 1272,
-      "startSec": 532.8333,
+      "startSec": 539.4333,
       "durationSec": 42.4,
       "zhDurationSec": 39.984,
       "enDurationSec": 34.368,
@@ -1174,9 +1194,9 @@
         "System Security Cannot Wait Until Tape-Out",
         "Dual-Platform Co-Verification: Golden VP + RTL"
       ],
-      "startFrame": 17257,
+      "startFrame": 17455,
       "durationInFrames": 1161,
-      "startSec": 575.2333,
+      "startSec": 581.8333,
       "durationSec": 38.7,
       "zhDurationSec": 36.888,
       "enDurationSec": 32.352,
@@ -1257,9 +1277,9 @@
         "Boot ROM: Header + SHA-512 Hash + Ed25519 Verify",
         "PMP L-bit Lock: Enforces M-Mode & U-Mode Isolation"
       ],
-      "startFrame": 18418,
+      "startFrame": 18616,
       "durationInFrames": 1431,
-      "startSec": 613.9333,
+      "startSec": 620.5333,
       "durationSec": 47.7,
       "zhDurationSec": 45.336,
       "enDurationSec": 44.016,
@@ -1350,9 +1370,9 @@
         "Instruction-by-Instruction Tandem Lockstep (VP vs RTL)",
         "Bug-Injection Negative Tests Prove the Checker Works"
       ],
-      "startFrame": 19849,
+      "startFrame": 20047,
       "durationInFrames": 1071,
-      "startSec": 661.6333,
+      "startSec": 668.2333,
       "durationSec": 35.7,
       "zhDurationSec": 30.12,
       "enDurationSec": 33.888,
@@ -1423,9 +1443,9 @@
         "Re-Prompting Breaks Verified Sub-Modules",
         "Zero Auditability or Regression Stability"
       ],
-      "startFrame": 20920,
+      "startFrame": 21118,
       "durationInFrames": 979,
-      "startSec": 697.3333,
+      "startSec": 703.9333,
       "durationSec": 32.6333,
       "zhDurationSec": 28.608,
       "enDurationSec": 30.816,
@@ -1481,9 +1501,9 @@
         "Structured IR + Canonical Constraints + Locked Seeds",
         "Reproducible Diffs for Real Engineering Teams"
       ],
-      "startFrame": 21899,
+      "startFrame": 22097,
       "durationInFrames": 1208,
-      "startSec": 729.9667,
+      "startSec": 736.5667,
       "durationSec": 40.2667,
       "zhDurationSec": 36.096,
       "enDurationSec": 38.448,
@@ -1549,9 +1569,9 @@
         "De-Correlation: Generator Never Grades Itself",
         "Hard Gates: Spec SVA -> UVM -> Equiv -> Lint/CDC -> PPA"
       ],
-      "startFrame": 23107,
+      "startFrame": 23305,
       "durationInFrames": 1171,
-      "startSec": 770.2333,
+      "startSec": 776.8333,
       "durationSec": 39.0333,
       "zhDurationSec": 37.128,
       "enDurationSec": 36.288,
@@ -1637,9 +1657,9 @@
         "AI + Open EDA: Customize Specialized Checks & Analysis Passes",
         "Stage 2: Commercial EDA (Synopsys / Cadence) Final Sign-Off"
       ],
-      "startFrame": 24278,
+      "startFrame": 24476,
       "durationInFrames": 1301,
-      "startSec": 809.2667,
+      "startSec": 815.8667,
       "durationSec": 43.3667,
       "zhDurationSec": 40.104,
       "enDurationSec": 36.0,
@@ -1735,9 +1755,9 @@
         "SystemC VP <-> RTL Sim <-> Emulator / FPGA",
         "AI Failure Triage & Coverage Hole Closure"
       ],
-      "startFrame": 25579,
+      "startFrame": 25777,
       "durationInFrames": 1148,
-      "startSec": 852.6333,
+      "startSec": 859.2333,
       "durationSec": 38.2667,
       "zhDurationSec": 31.656,
       "enDurationSec": 36.456,
@@ -1803,9 +1823,9 @@
         "Subtle Protocol & Boundary Violations Buried in Spec",
         "Days Cross-Checking Spec Pages Against Massive Dumps"
       ],
-      "startFrame": 26727,
+      "startFrame": 26925,
       "durationInFrames": 777,
-      "startSec": 890.9,
+      "startSec": 897.5,
       "durationSec": 25.9,
       "zhDurationSec": 19.032,
       "enDurationSec": 22.152,
@@ -1851,9 +1871,9 @@
         "Case 1 (AXI4 A3.2.1): Reset Drops ARVALID Before ARREADY",
         "Case 2 (PLIC 1.0.0): Max Threshold Overflows & Leaks IRQs"
       ],
-      "startFrame": 27504,
+      "startFrame": 27702,
       "durationInFrames": 1016,
-      "startSec": 916.8,
+      "startSec": 923.4,
       "durationSec": 33.8667,
       "zhDurationSec": 31.176,
       "enDurationSec": 26.952,
@@ -1914,9 +1934,9 @@
         "Catch Driver-Hardware Timing Mismatches in Seconds",
         "One Unified View from App Stack to Gate Activity"
       ],
-      "startFrame": 28520,
+      "startFrame": 28718,
       "durationInFrames": 859,
-      "startSec": 950.6667,
+      "startSec": 957.2667,
       "durationSec": 28.6333,
       "zhDurationSec": 21.408,
       "enDurationSec": 26.808,
@@ -1967,9 +1987,9 @@
         "Structured Task Decomposition + Experience-Driven Harness",
         "Core Secrets Never Leave Your Network — Zero Cloud Leakage"
       ],
-      "startFrame": 29379,
+      "startFrame": 29577,
       "durationInFrames": 1078,
-      "startSec": 979.3,
+      "startSec": 985.9,
       "durationSec": 35.9333,
       "zhDurationSec": 34.104,
       "enDurationSec": 30.504,
@@ -2040,9 +2060,9 @@
         "Chiplet Partitioning & UCIe / BoW Interconnect",
         "Multi-Domain Digital Twins Across Verticals"
       ],
-      "startFrame": 30457,
+      "startFrame": 30655,
       "durationInFrames": 893,
-      "startSec": 1015.2333,
+      "startSec": 1021.8333,
       "durationSec": 29.7667,
       "zhDurationSec": 27.96,
       "enDurationSec": 24.072,
@@ -2113,9 +2133,9 @@
         "Focus Human Minds on System Architecture & Innovation",
         "Lean Teams Building Far Larger Worlds"
       ],
-      "startFrame": 31350,
+      "startFrame": 31548,
       "durationInFrames": 1098,
-      "startSec": 1045.0,
+      "startSec": 1051.6,
       "durationSec": 36.6,
       "zhDurationSec": 34.776,
       "enDurationSec": 32.808,
@@ -2191,9 +2211,9 @@
         "Focus on Innovation, Higher Complexity & Safer System Integration",
         "Standing on the Shoulders of AI"
       ],
-      "startFrame": 32448,
+      "startFrame": 32646,
       "durationInFrames": 903,
-      "startSec": 1081.6,
+      "startSec": 1088.2,
       "durationSec": 30.1,
       "zhDurationSec": 25.296,
       "enDurationSec": 24.0,
