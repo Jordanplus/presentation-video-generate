@@ -1,5 +1,5 @@
 import React from "react";
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { AiIllustrationBackdrop } from "../components/AiIllustrationBackdrop";
 import { EnglishHeader, secToFrame, SubShot } from "../components/SubShotStage";
 import { THEME } from "../theme";
@@ -15,12 +15,12 @@ export const Ch07S01Scene: React.FC<Props> = ({ scene }) => {
   const dur = scene.durationInFrames;
 
   const s1Header = spring({ frame: Math.max(0, frame - secToFrame(0.65)), fps, config: { damping: 18, stiffness: 115 } });
-  const s1Ans = spring({ frame: Math.max(0, frame - secToFrame(10.75)), fps, config: { damping: 16, stiffness: 120 } });
+  const s1Ans = spring({ frame: Math.max(0, frame - secToFrame(7.21)), fps, config: { damping: 16, stiffness: 120 } });
 
-  const s2Header = spring({ frame: Math.max(0, frame - secToFrame(14.90)), fps, config: { damping: 16, stiffness: 120 } });
-  const s2P1 = spring({ frame: Math.max(0, frame - secToFrame(15.20)), fps, config: { damping: 16, stiffness: 125 } });
-  const s2P2 = spring({ frame: Math.max(0, frame - secToFrame(20.65)), fps, config: { damping: 16, stiffness: 125 } });
-  const s2P3 = spring({ frame: Math.max(0, frame - secToFrame(29.54)), fps, config: { damping: 16, stiffness: 125 } });
+  const s2Header = spring({ frame: Math.max(0, frame - secToFrame(14.60)), fps, config: { damping: 16, stiffness: 120 } });
+  const s2P1 = spring({ frame: Math.max(0, frame - secToFrame(14.65)), fps, config: { damping: 16, stiffness: 125 } });
+  const s2P2 = spring({ frame: Math.max(0, frame - secToFrame(17.50)), fps, config: { damping: 16, stiffness: 125 } });
+  const s2P3 = spring({ frame: Math.max(0, frame - secToFrame(20.10)), fps, config: { damping: 16, stiffness: 125 } });
 
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
@@ -30,37 +30,37 @@ export const Ch07S01Scene: React.FC<Props> = ({ scene }) => {
         overlayGradient="linear-gradient(90deg, rgba(11,16,32,0.95) 0%, rgba(11,16,32,0.82) 52%, rgba(11,16,32,0.20) 100%)"
       />
 
-      {/* Shot A: Zero IP Leakage Boundary (0.0s - 14.90s) */}
-      <SubShot startSec={0} endSec={14.90} sceneDurationInFrames={dur}>
+      {/* Shot A: Open-Source AI & Off-Cloud Security (0.0s - 14.60s) */}
+      <SubShot startSec={0} endSec={14.60} sceneDurationInFrames={dur}>
         <div style={{ position: "relative", zIndex: 2, padding: "118px 68px 154px 68px", width: 840, display: "flex", flexDirection: "column", gap: 24 }}>
           <EnglishHeader
-            eyebrow="ENTERPRISE SECURITY BOUNDARY"
+            eyebrow="OPEN-SOURCE AI & DATA PRIVACY"
             eyebrowColor={THEME.amber}
-            titleEn="Zero Proprietary IP Leakage"
-            subtitleEn="The critical question every VP of Engineering and CISO asks"
+            titleEn="Local Open-Source LLMs: Keep Core IP Off the Cloud"
+            subtitleEn="Confidential architectures and core IP never need to leave your perimeter"
             opacity={s1Header}
           />
           <div style={{ opacity: s1Ans, padding: "26px 28px", borderRadius: 18, backgroundColor: "rgba(8, 51, 68, 0.92)", border: `2px solid ${THEME.cyan}`, fontSize: 22, fontWeight: 800, color: THEME.textPrimary, lineHeight: 1.45 }}>
-            ON-PREMISE BOUNDARY: Confidential specs, RTL, and verification assets never touch public clouds!
+            MATURING OPEN-SOURCE MODELS: Reliable local LLMs without relying on external public clouds!
           </div>
         </div>
       </SubShot>
 
-      {/* Shot B: Three Guardrail Pillars (14.90s - 34.83s) */}
-      <SubShot startSec={14.90} endSec={34.83} sceneDurationInFrames={dur}>
+      {/* Shot B: Three Keys for Local LLM Adoption (14.60s - 34.83s) */}
+      <SubShot startSec={14.60} endSec={34.84} sceneDurationInFrames={dur}>
         <div style={{ position: "relative", zIndex: 2, width: "100%", height: "100%", padding: "106px 68px 154px 68px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <EnglishHeader
-            eyebrow="ENTERPRISE GUARDRAILS"
+            eyebrow="LOCAL LLM METHODOLOGY"
             eyebrowColor={THEME.cyan}
-            titleEn="Zero Leakage · Tool-Neutral · Full Ownership"
-            subtitleEn="On-premise inference without cloud or vendor lock-in"
+            titleEn="Task Decomposition + Acceptance Harness = Zero Cloud Exposure"
+            subtitleEn="Three engineering pillars for keeping core secrets strictly on-premises"
             opacity={s2Header}
           />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
             {[
-              { tag: "PILLAR 01", title: "On-Prem Zero Leakage", sub: "AIR-GAPPED INFERENCE", desc: "All inference touching confidential IP runs strictly on-premises inside your perimeter.", s: s2P1, col: THEME.cyan },
-              { tag: "PILLAR 02", title: "Tool & Model Neutral", sub: "SYNOPSYS · CADENCE · SIEMENS", desc: "Plugs natively into Synopsys, Cadence, or Siemens flows with zero cloud lock-in.", s: s2P2, col: THEME.cobalt },
-              { tag: "PILLAR 03", title: "100% Artifact Ownership", sub: "FULL IP SOVEREIGNTY", desc: "Engineering teams retain complete ownership of all generated VP, RTL, and Netlist artifacts.", s: s2P3, col: THEME.emerald },
+              { tag: "KEY 01", title: "Task Decomposition", sub: "SCOPED SUBTASKS", desc: "Break complex chip workflows into well-scoped engineering subtasks for focused local execution.", s: s2P1, col: THEME.cyan },
+              { tag: "KEY 02", title: "Experience-Driven Harness", sub: "PROVEN VERIFICATION", desc: "Capture senior engineering judgment into an automated acceptance loop that validates every subtask.", s: s2P2, col: THEME.cobalt },
+              { tag: "KEY 03", title: "Local Deployment, Never Cloud", sub: "ZERO CLOUD LEAKAGE", desc: "Run maturing open-source LLMs strictly inside your network — core secrets never touch public clouds.", s: s2P3, col: THEME.emerald },
             ].map((p) => (
               <div key={p.tag} style={{ opacity: p.s, padding: "24px 22px", borderRadius: 18, backgroundColor: "rgba(11, 18, 34, 0.95)", border: `2px solid ${p.col}` }}>
                 <div style={{ fontFamily: THEME.fontMono, fontSize: 13, fontWeight: 800, color: p.col }}>{p.tag}</div>
@@ -246,72 +246,100 @@ export const Ch07S04Scene: React.FC<Props> = ({ scene }) => {
   const dur = scene.durationInFrames;
 
   const s1Header = spring({ frame: Math.max(0, frame - secToFrame(0.65)), fps, config: { damping: 18, stiffness: 115 } });
-  const c1 = spring({ frame: Math.max(0, frame - secToFrame(2.74)), fps, config: { damping: 16, stiffness: 120 } });
-  const c2 = spring({ frame: Math.max(0, frame - secToFrame(9.01)), fps, config: { damping: 16, stiffness: 120 } });
-  const c3 = spring({ frame: Math.max(0, frame - secToFrame(14.67)), fps, config: { damping: 16, stiffness: 120 } });
+  const s1Left = spring({ frame: Math.max(0, frame - secToFrame(5.25)), fps, config: { damping: 16, stiffness: 120 } });
+  const s1Right = spring({ frame: Math.max(0, frame - secToFrame(9.91)), fps, config: { damping: 15, stiffness: 120 } });
 
-  const s2Hero = spring({ frame: Math.max(0, frame - secToFrame(20.34)), fps, config: { damping: 15, stiffness: 115 } });
-  const s2Thanks = spring({ frame: Math.max(0, frame - secToFrame(24.23)), fps, config: { damping: 16, stiffness: 120 } });
+  const s2Hero = spring({ frame: Math.max(0, frame - secToFrame(15.12)), fps, config: { damping: 15, stiffness: 115 } });
+  const f1 = spring({ frame: Math.max(0, frame - secToFrame(17.20)), fps, config: { damping: 16, stiffness: 125 } });
+  const f2 = spring({ frame: Math.max(0, frame - secToFrame(19.57)), fps, config: { damping: 16, stiffness: 125 } });
+  const f3 = spring({ frame: Math.max(0, frame - secToFrame(21.10)), fps, config: { damping: 16, stiffness: 125 } });
+
+  const s3Logo = spring({ frame: Math.max(0, frame - secToFrame(23.10)), fps, config: { damping: 16, stiffness: 115 } });
+  const s3Card = spring({ frame: Math.max(0, frame - secToFrame(23.60)), fps, config: { damping: 16, stiffness: 120 } });
 
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      {/* Shot A: 3 Key Shifts Recap (0.0s - 20.34s) */}
-      <SubShot startSec={0} endSec={20.34} sceneDurationInFrames={dur}>
-        <div style={{ width: "100%", height: "100%", padding: "108px 68px 154px 68px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      {/* Shot A: The Paradigm Shift (0.0s - 15.10s) */}
+      <SubShot startSec={0} endSec={15.10} sceneDurationInFrames={dur}>
+        <div style={{ width: "100%", height: "100%", padding: "112px 68px 154px 68px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <EnglishHeader
-            eyebrow="KEY TAKEAWAYS"
+            eyebrow="THE PARADIGM SHIFT"
             eyebrowColor={THEME.cyan}
-            titleEn="Three Core Shifts in AI-Driven Chip Design"
-            subtitleEn="A new architectural blueprint for SoC front-end engineering"
+            titleEn="AI-Driven Chip Design Transforms the Entire Flow"
+            subtitleEn="Far more than a tool upgrade — a fundamental transformation"
             align="center"
             opacity={s1Header}
           />
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 22 }}>
-            {[
-              {
-                num: "SHIFT 01",
-                title: "AI Virtual Platform First",
-                sub: "PRE-SILICON ANCHOR",
-                desc: "Start at a Pre-Silicon virtual platform so real software boots before RTL without breaking under spec churn.",
-                s: c1,
-                col: THEME.cyan,
-              },
-              {
-                num: "SHIFT 02",
-                title: "Deterministic + Harness",
-                sub: "GOVERNANCE OVER LUCK",
-                desc: "Govern AI with deterministic generation and an independent acceptance harness instead of luck.",
-                s: c2,
-                col: THEME.cobalt,
-              },
-              {
-                num: "SHIFT 03",
-                title: "Unified DV + Spec Debug",
-                sub: "HUMAN SIGN-OFF AUTHORITY",
-                desc: "Let Unified UVM and AI spec-driven debug handle the grind while humans hold ultimate sign-off authority.",
-                s: c3,
-                col: THEME.emerald,
-              },
-            ].map((item) => (
-              <div key={item.num} style={{ opacity: item.s, padding: "26px 22px", borderRadius: 18, backgroundColor: "rgba(11, 18, 34, 0.94)", border: `2px solid ${item.col}` }}>
-                <div style={{ fontFamily: THEME.fontMono, fontSize: 14, fontWeight: 800, color: item.col }}>{item.num}</div>
-                <div style={{ marginTop: 8, fontSize: 25, fontWeight: 800, color: THEME.textPrimary }}>{item.title}</div>
-                <div style={{ marginTop: 4, fontFamily: THEME.fontMono, fontSize: 13, color: item.col }}>{item.sub}</div>
-                <div style={{ marginTop: 10, fontSize: 17, color: THEME.textSecondary, lineHeight: 1.45 }}>{item.desc}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, alignItems: "stretch" }}>
+            <div style={{ opacity: s1Left, padding: "28px 30px", borderRadius: 18, backgroundColor: "rgba(11, 18, 34, 0.94)", border: `2px solid ${THEME.cobalt}` }}>
+              <div style={{ fontFamily: THEME.fontMono, fontSize: 13, fontWeight: 800, color: THEME.cobalt }}>FOUNDATION · DISCIPLINED AI FRAMEWORKS</div>
+              <div style={{ marginTop: 10, fontSize: 28, fontWeight: 800, color: THEME.textPrimary }}>Modeling & Verification Grind</div>
+              <div style={{ marginTop: 10, fontSize: 18, color: THEME.textSecondary, lineHeight: 1.5 }}>
+                Task decomposition, deterministic generation, and acceptance harnesses reliably absorb the heavy lifting.
               </div>
-            ))}
+            </div>
+            <div style={{ opacity: s1Right, padding: "28px 30px", borderRadius: 18, backgroundColor: "rgba(8, 51, 68, 0.90)", border: `2.5px solid ${THEME.cyan}` }}>
+              <div style={{ fontFamily: THEME.fontMono, fontSize: 13, fontWeight: 800, color: THEME.cyan }}>ELEVATION · SYSTEM ARCHITECTS</div>
+              <div style={{ marginTop: 10, fontSize: 28, fontWeight: 800, color: THEME.textPrimary }}>Elevated Human Architects</div>
+              <div style={{ marginTop: 10, fontSize: 18, color: "#CFEAF7", lineHeight: 1.5 }}>
+                Freed from repetitive rework, engineers focus their minds on high-leverage system architecture decisions.
+              </div>
+            </div>
           </div>
           <div style={{ height: 8 }} />
         </div>
       </SubShot>
 
-      {/* Shot B: Finale Compression Headline & Closing Sign-Off (20.34s - 26.93s) */}
-      <SubShot startSec={20.34} endSec={26.93} sceneDurationInFrames={dur}>
+      {/* Shot B: Standing on the Shoulders of AI (15.10s - 23.05s) */}
+      <SubShot startSec={15.10} endSec={23.05} sceneDurationInFrames={dur}>
         <div
           style={{
             width: "100%",
             height: "100%",
-            padding: "112px 68px 154px 68px",
+            padding: "102px 68px 154px 68px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 36,
+            textAlign: "center",
+          }}
+        >
+          <div style={{ opacity: s2Hero, transform: `scale(${0.95 + s2Hero * 0.05})` }}>
+            <div style={{ fontFamily: THEME.fontMono, fontSize: 16, fontWeight: 800, color: THEME.cyan, letterSpacing: "0.14em" }}>
+              THE NEW HORIZON OF SILICON ENGINEERING
+            </div>
+            <h1 style={{ margin: "12px 0 0 0", fontSize: 56, fontWeight: 800, color: THEME.textPrimary, lineHeight: 1.15 }}>
+              Standing on the{" "}
+              <span style={{ color: THEME.emerald }}>Shoulders of AI</span>
+            </h1>
+          </div>
+
+          <div style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 22, textAlign: "left" }}>
+            {[
+              { num: "01", title: "Drive Innovation", sub: "CREATIVE ARCHITECTURE", desc: "Channel human creativity into breakthrough architectures and novel silicon capabilities.", s: f1, col: THEME.cyan },
+              { num: "02", title: "Higher Complexity", sub: "LARGER SYSTEM SCALE", desc: "Tackle vastly more complex SoCs, multi-die chiplets, and cross-domain workloads.", s: f2, col: THEME.cobalt },
+              { num: "03", title: "Safer System Integration", sub: "END-TO-END SECURITY", desc: "Verify security boundaries and system reliability continuously from day one.", s: f3, col: THEME.emerald },
+            ].map((item) => (
+              <div key={item.num} style={{ opacity: item.s, padding: "24px 22px", borderRadius: 18, backgroundColor: "rgba(11, 18, 34, 0.94)", border: `2px solid ${item.col}` }}>
+                <div style={{ fontFamily: THEME.fontMono, fontSize: 14, fontWeight: 800, color: item.col }}>{item.num}</div>
+                <div style={{ marginTop: 6, fontSize: 25, fontWeight: 800, color: THEME.textPrimary }}>{item.title}</div>
+                <div style={{ marginTop: 4, fontFamily: THEME.fontMono, fontSize: 13, color: item.col }}>{item.sub}</div>
+                <div style={{ marginTop: 8, fontSize: 17, color: THEME.textSecondary, lineHeight: 1.45 }}>{item.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SubShot>
+
+      {/* Shot C: Centered Brand Closing Card (23.05s - 29.94s) */}
+      <SubShot startSec={23.05} endSec={29.94} sceneDurationInFrames={dur}>
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            padding: "96px 68px 154px 68px",
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
@@ -321,30 +349,36 @@ export const Ch07S04Scene: React.FC<Props> = ({ scene }) => {
             textAlign: "center",
           }}
         >
-          <div style={{ opacity: s2Hero, transform: `scale(${0.94 + s2Hero * 0.06})` }}>
-            <div style={{ fontFamily: THEME.fontMono, fontSize: 18, fontWeight: 800, color: THEME.cyan, letterSpacing: "0.14em" }}>
-              THE NEW ERA OF SILICON ENGINEERING
-            </div>
-            <h1 style={{ margin: "14px 0 0 0", fontSize: 60, fontWeight: 800, color: THEME.textPrimary, lineHeight: 1.15 }}>
-              SoC Front-End Design:
-              <br />
-              <span style={{ color: THEME.emerald }}>From Quarters to Weeks</span>
-            </h1>
+          <div style={{ opacity: s3Logo, transform: `scale(${0.95 + s3Logo * 0.05})` }}>
+            <Img
+              src={staticFile("assets/brand/arvinsa-logo-reverse.png")}
+              style={{ width: 360, height: "auto", display: "block", margin: "0 auto" }}
+            />
+          </div>
+
+          <div style={{ opacity: s3Logo, fontSize: 30, fontWeight: 800, color: THEME.textPrimary, letterSpacing: "0.02em" }}>
+            Thanks for Watching!
           </div>
 
           <div
             style={{
-              opacity: s2Thanks,
-              padding: "16px 36px",
-              borderRadius: 999,
-              backgroundColor: "rgba(8, 51, 68, 0.90)",
-              border: `2px solid ${THEME.cyan}`,
-              fontSize: 24,
-              fontWeight: 800,
-              color: THEME.textPrimary,
+              opacity: s3Card,
+              padding: "26px 48px",
+              borderRadius: 20,
+              backgroundColor: "rgba(11, 18, 34, 0.94)",
+              border: "2px solid rgba(56, 189, 248, 0.50)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 12,
             }}
           >
-            Thanks for Watching!
+            <div style={{ fontFamily: THEME.fontMono, fontSize: 26, fontWeight: 700, color: THEME.cyan }}>
+              https://www.arvinsa.ai/en
+            </div>
+            <div style={{ fontFamily: THEME.fontMono, fontSize: 24, fontWeight: 600, color: THEME.textPrimary }}>
+              Contact Info: mcgrady.chen@arvinsa.ai
+            </div>
           </div>
         </div>
       </SubShot>

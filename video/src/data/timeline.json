@@ -3,8 +3,8 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 33559,
-  "totalDurationSec": 1118.6333,
+  "totalFrames": 33351,
+  "totalDurationSec": 1111.7,
   "voices": {
     "zh": "en-US-BrianMultilingualNeural",
     "en": "en-US-BrianMultilingualNeural"
@@ -1961,70 +1961,70 @@
       "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
       "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
       "visualType": "hybrid",
-      "onScreenTitle": "Enterprise Guardrails: Zero IP Leakage & Total Neutrality",
+      "onScreenTitle": "Local Open-Source LLMs: Keep Core IP Off the Cloud",
       "onScreenBullets": [
-        "On-Premise Inference: Confidential IP Never Leaves Your Site",
-        "Tool-Neutral: Fits Synopsys / Cadence / Siemens Flows",
-        "Model-Neutral & Full Ownership of All Artifacts"
+        "Maturing Open-Source Models Run Locally On-Premise",
+        "Structured Task Decomposition + Experience-Driven Harness",
+        "Core Secrets Never Leave Your Network — Zero Cloud Leakage"
       ],
       "startFrame": 29379,
-      "durationInFrames": 1045,
+      "durationInFrames": 1078,
       "startSec": 979.3,
-      "durationSec": 34.8333,
-      "zhDurationSec": 28.632,
-      "enDurationSec": 33.024,
+      "durationSec": 35.9333,
+      "zhDurationSec": 34.104,
+      "enDurationSec": 30.504,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch07_s01.png",
       "zhCues": [
         {
           "start": 0.65,
-          "end": 3.482,
-          "text": "幾乎每家晶片廠的資安長都會問："
+          "end": 3.27,
+          "text": "提到晶片設計導入 AI，"
         },
         {
-          "start": 3.482,
-          "end": 7.259,
-          "text": "「導入 AI 會不會讓機密 IP 外洩？"
+          "start": 3.27,
+          "end": 6.762,
+          "text": "企業最常擔心的就是核心機密外洩。"
         },
         {
-          "start": 7.259,
-          "end": 9.525,
-          "text": "」這是絕不能退讓的底線。"
+          "start": 6.762,
+          "end": 10.051,
+          "text": "其實，隨著開源模型日漸成熟，"
         },
         {
-          "start": 9.525,
-          "end": 12.691,
-          "text": "所有觸及企業機密架構與 RTL 的推"
+          "start": 10.051,
+          "end": 13.575,
+          "text": "我們已經不必依賴公有雲端模型。"
         },
         {
-          "start": 12.691,
-          "end": 14.626,
-          "text": "論都能部署在地端算力，"
+          "start": 13.575,
+          "end": 16.783,
+          "text": "只要建立完善的任務切分規劃，"
         },
         {
-          "start": 14.626,
-          "end": 18.847,
-          "text": "實現零 IP 外洩；同時維持工具中立與模型中立，"
+          "start": 16.783,
+          "end": 20.908,
+          "text": "再搭配由工程經驗積累而成的驗收框架，"
         },
         {
-          "start": 18.847,
-          "end": 21.31,
-          "text": "無縫銜接 Synopsys、"
+          "start": 20.908,
+          "end": 24.575,
+          "text": "就能直接使用本地部署的 LLM，"
         },
         {
-          "start": 21.31,
-          "end": 24.3,
-          "text": "Cadence 或 Siemens"
+          "start": 24.575,
+          "end": 27.325,
+          "text": "在每個子任務上穩定達標。"
         },
         {
-          "start": 24.3,
-          "end": 26.059,
-          "text": "簽核與硬體模擬流程，"
+          "start": 27.325,
+          "end": 31.927,
+          "text": "如此一來，公司的核心機密完全不需要上雲，"
         },
         {
-          "start": 26.059,
-          "end": 29.225,
-          "text": "且設計團隊百分之百掌控所有產出資產。"
+          "start": 31.927,
+          "end": 34.688,
+          "text": "就能從根本徹底杜絕外洩。"
         }
       ]
     },
@@ -2040,9 +2040,9 @@
         "Chiplet Partitioning & UCIe / BoW Interconnect",
         "Multi-Domain Digital Twins Across Verticals"
       ],
-      "startFrame": 30424,
+      "startFrame": 30457,
       "durationInFrames": 893,
-      "startSec": 1014.1333,
+      "startSec": 1015.2333,
       "durationSec": 29.7667,
       "zhDurationSec": 27.96,
       "enDurationSec": 24.072,
@@ -2113,9 +2113,9 @@
         "Focus Human Minds on System Architecture & Innovation",
         "Lean Teams Building Far Larger Worlds"
       ],
-      "startFrame": 31317,
+      "startFrame": 31350,
       "durationInFrames": 1098,
-      "startSec": 1043.9,
+      "startSec": 1045.0,
       "durationSec": 36.6,
       "zhDurationSec": 34.776,
       "enDurationSec": 32.808,
@@ -2185,79 +2185,49 @@
       "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
       "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
       "visualType": "diagram",
-      "onScreenTitle": "SoC Front-End Design, from Quarters to Weeks",
+      "onScreenTitle": "Standing on the Shoulders of AI",
       "onScreenBullets": [
-        "Pre-Silicon + AI VP: Real SW Runs Before RTL",
-        "Deterministic LLM + Acceptance Harness",
-        "AI-Automated DV, Spec-Driven Debug & Human Sign-Off"
+        "AI-Driven Chip Design Will Fundamentally Transform the Flow",
+        "Focus on Innovation, Higher Complexity & Safer System Integration",
+        "Standing on the Shoulders of AI"
       ],
-      "startFrame": 32415,
-      "durationInFrames": 1144,
-      "startSec": 1080.5,
-      "durationSec": 38.1333,
-      "zhDurationSec": 35.76,
-      "enDurationSec": 25.128,
+      "startFrame": 32448,
+      "durationInFrames": 903,
+      "startSec": 1081.6,
+      "durationSec": 30.1,
+      "zhDurationSec": 25.296,
+      "enDurationSec": 24.0,
       "leadInSec": 0.6,
       "illustrationFile": null,
       "zhCues": [
         {
           "start": 0.65,
-          "end": 3.058,
-          "text": "記住這三個關鍵轉折：第一，"
+          "end": 5.006,
+          "text": "走完這堂課，我們看見的不只是工具升級——"
         },
         {
-          "start": 3.058,
-          "end": 6.948,
-          "text": "從 Pre-Silicon 虛擬平台起跑，"
+          "start": 5.006,
+          "end": 9.363,
+          "text": "AI 驅動下的晶片設計流程，將徹底改變。"
         },
         {
-          "start": 6.948,
-          "end": 10.838,
-          "text": "讓真實軟體在寫 RTL 之前就開機跑起來，"
+          "start": 9.362,
+          "end": 14.17,
+          "text": "當繁瑣的前端建構與驗證交給嚴謹框架下的 AI，"
         },
         {
-          "start": 10.838,
-          "end": 13.431,
-          "text": "再也不怕規格持續變更；第二，"
+          "start": 14.17,
+          "end": 18.769,
+          "text": "我們將站在 AI 的肩膀上，著重於發揮創新，"
         },
         {
-          "start": 13.431,
-          "end": 17.135,
-          "text": "用確定式生成加上獨立驗收框架駕馭 AI，"
+          "start": 18.769,
+          "end": 22.95,
+          "text": "並挑戰更複雜、以及更安全的系統設計整合。"
         },
         {
-          "start": 17.135,
-          "end": 18.988,
-          "text": "不靠運氣投片；第三，"
-        },
-        {
-          "start": 18.988,
-          "end": 21.766,
-          "text": "讓 Unified UVM 與"
-        },
-        {
-          "start": 21.766,
-          "end": 23.989,
-          "text": "AI 規格除錯接管苦工，"
-        },
-        {
-          "start": 23.989,
-          "end": 27.138,
-          "text": "把最終架構與簽核主導權留在人手上。"
-        },
-        {
-          "start": 27.138,
-          "end": 28.652,
-          "text": "晶片前端設計，"
-        },
-        {
-          "start": 28.652,
-          "end": 33.413,
-          "text": "正式從「以季計算」走向「以週完成」的新時代。"
-        },
-        {
-          "start": 33.413,
-          "end": 36.35,
+          "start": 22.95,
+          "end": 25.888,
           "text": "感謝收看，我們下次見！"
         }
       ]

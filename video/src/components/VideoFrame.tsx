@@ -43,6 +43,13 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
   const globalFrame = scene.startFrame + frame;
   const globalProgress = Math.min(1, Math.max(0, globalFrame / Math.max(1, totalFrames)));
   const chapterTag = `CH ${String(scene.chapterNum).padStart(2, "0")} · ${scene.chapterTitleEn.toUpperCase()}`;
+  const cornerLogoOpacity =
+    scene.id === "ch07_s04"
+      ? interpolate(frame, [684, 696], [0.75, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0.75;
 
   return (
     <AbsoluteFill
@@ -137,7 +144,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
           position: "absolute",
           top: 28,
           right: 56,
-          opacity: 0.75,
+          opacity: cornerLogoOpacity,
           display: "flex",
           alignItems: "center",
         }}

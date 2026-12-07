@@ -7,7 +7,7 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：7 章、共 28 幕
-- **預估總時長**：中文約 `16:27`、英文約 `15:30`、雙語對齊成片約 **`17:42`**
+- **預估總時長**：中文約 `16:22`、英文約 `15:23`、雙語對齊成片約 **`17:35`**
 
 ## 章節時長總覽
 
@@ -19,7 +19,7 @@
 | Ch 4 | 超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動（Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot） | 4 | 02:30 | 02:24 | 02:41 |
 | Ch 5 | AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架（Deterministic LLM RTL & The Acceptance Harness） | 4 | 02:10 | 02:16 | 02:25 |
 | Ch 6 | AI 終結除錯惡夢：Unified UVM 與 AI 規格除錯（AI-Automated DV, Spec-Driven Debug & HW/SW Co-Debug） | 4 | 01:38 | 01:49 | 01:56 |
-| Ch 7 | 企業防線、擴展版圖與人機協作未來（Enterprise Guardrails, Scaling Up & Human Architects） | 4 | 02:04 | 01:54 | 02:15 |
+| Ch 7 | 企業防線、擴展版圖與人機協作未來（Enterprise Guardrails, Scaling Up & Human Architects） | 4 | 01:59 | 01:48 | 02:08 |
 
 ---
 
@@ -355,17 +355,17 @@ Crucially, this intelligence extends directly to virtual-platform hardware-softw
 
 ## Chapter 7｜企業防線、擴展版圖與人機協作未來（Enterprise Guardrails, Scaling Up & Human Architects）
 
-### `ch07_s01` — Enterprise Guardrails: Zero IP Leakage & Total Neutrality (`hybrid` · ZH ~28.3s / EN ~32.5s · 比例 1.15x)
+### `ch07_s01` — Local Open-Source LLMs: Keep Core IP Off the Cloud (`hybrid` · ZH ~32.4s / EN ~27.5s · 比例 1.18x)
 
-- **畫面英文重點字卡**：On-Premise Inference: Confidential IP Never Leaves Your Site / Tool-Neutral: Fits Synopsys / Cadence / Siemens Flows / Model-Neutral & Full Ownership of All Artifacts
-- **程式化動畫規格**：Three-pillar glowing enterprise shield diagram: Pillar 1 'On-Prem Zero IP Leakage' (air-gapped/local inference icon); Pillar 2 'Tool-Neutral' (plugs cleanly into Synopsys/Cadence/Siemens flows); Pillar 3 'Model-Neutral & Full IP Ownership' (swappable LLM slot + team owns VP, RTL, UVM, Netlist).
+- **畫面英文重點字卡**：Maturing Open-Source Models Run Locally On-Premise / Structured Task Decomposition + Experience-Driven Harness / Core Secrets Never Leave Your Network — Zero Cloud Leakage
+- **程式化動畫規格**：Two-shot educational overlay over on-premise vault illustration: Shot A explains that maturing open-source models eliminate the need to send confidential chip IP to public clouds; Shot B presents the 3-part engineering methodology for reliable local LLM adoption: (01) Structured Task Decomposition, (02) Experience-Driven Acceptance Harness, and (03) On-Premise Local Deployment with Zero Cloud Exposure.
 - **AI 插畫提示詞**：`Clean dark-tech architectural illustration of a luminous cobalt security vault shield enclosing glowing microchip blueprints on-premises, isolated from external clouds, crisp metallic and glass aesthetic on deep navy background, 16:9, no text`
 
 **【中文旁白】**  
-幾乎每家晶片廠的資安長都會問：「導入 AI 會不會讓機密 IP 外洩？」這是絕不能退讓的底線。所有觸及企業機密架構與 RTL 的推論都能部署在地端算力，實現零 IP 外洩；同時維持工具中立與模型中立，無縫銜接 Synopsys、Cadence 或 Siemens 簽核與硬體模擬流程，且設計團隊百分之百掌控所有產出資產。
+提到晶片設計導入 AI，企業最常擔心的就是核心機密外洩。其實，隨著開源模型日漸成熟，我們已經不必依賴公有雲端模型。只要建立完善的任務切分規劃，再搭配由工程經驗積累而成的驗收框架，就能直接使用本地部署的 LLM，在每個子任務上穩定達標。如此一來，公司的核心機密完全不需要上雲，就能從根本徹底杜絕外洩。
 
 **【English Narration】**  
-At this point, every VP of Engineering and CISO asks the critical question: if we bring AI into chip design, will our proprietary IP leak to public clouds? Enterprise adoption requires an uncompromising boundary. All inference touching confidential IP runs strictly on-premises for zero IP leakage. At the same time, the framework stays completely tool-neutral and model-neutral—plugging natively into Synopsys, Cadence, or Siemens flows without cloud lock-in, while engineering teams retain full ownership of all generated artifacts.
+When bringing AI into chip design, enterprises naturally worry about leaking core proprietary IP. Fortunately, as open-source models rapidly mature, teams no longer have to rely on external public clouds. With well-structured task decomposition paired with an experience-driven acceptance harness, locally deployed LLMs can reliably execute every well-scoped engineering subtask. Your company's core secrets never need to touch the cloud, eliminating leakage risk at the source.
 
 ---
 
@@ -395,15 +395,15 @@ To close this walkthrough, here is the mindset shift that matters most: AI is ne
 
 ---
 
-### `ch07_s04` — SoC Front-End Design, from Quarters to Weeks (`diagram` · ZH ~33.2s / EN ~27.9s · 比例 1.19x)
+### `ch07_s04` — Standing on the Shoulders of AI (`diagram` · ZH ~23.9s / EN ~26.2s · 比例 1.10x)
 
-- **畫面英文重點字卡**：Pre-Silicon + AI VP: Real SW Runs Before RTL / Deterministic LLM + Acceptance Harness / AI-Automated DV, Spec-Driven Debug & Human Sign-Off
-- **程式化動畫規格**：Clean summary recap card displaying the 3 pillars glowing sequentially (Software-First Pre-Silicon VP -> Deterministic Harness -> AI DV & Spec-Driven Debug), resolving cleanly into the closing headline 'SoC Front-End Design: From Quarters to Weeks' while keeping only the subtle Arvinsa logo in the corner.
+- **畫面英文重點字卡**：AI-Driven Chip Design Will Fundamentally Transform the Flow / Focus on Innovation, Higher Complexity & Safer System Integration / Standing on the Shoulders of AI
+- **程式化動畫規格**：Clean two-shot cinematic vision finale (no dense recap bullets): Shot A presents the fundamental transformation of the AI-driven chip design flow; Shot B resolves into the hero headline 'Standing on the Shoulders of AI' with three luminous focus badges (Drive Innovation, Higher Complexity, Safer System Integration) and a clean closing sign-off pill.
 
 **【中文旁白】**  
-記住這三個關鍵轉折：第一，從 Pre-Silicon 虛擬平台起跑，讓真實軟體在寫 RTL 之前就開機跑起來，再也不怕規格持續變更；第二，用確定式生成加上獨立驗收框架駕馭 AI，不靠運氣投片；第三，讓 Unified UVM 與 AI 規格除錯接管苦工，把最終架構與簽核主導權留在人手上。晶片前端設計，正式從「以季計算」走向「以週完成」的新時代。感謝收看，我們下次見！
+走完這堂課，我們看見的不只是工具升級——AI 驅動下的晶片設計流程，將徹底改變。當繁瑣的前端建構與驗證交給嚴謹框架下的 AI，我們將站在 AI 的肩膀上，著重於發揮創新，並挑戰更複雜、以及更安全的系統設計整合。感謝收看，我們下次見！
 
 **【English Narration】**  
-Remember the three core shifts: first, start at a Pre-Silicon virtual platform so real software boots before RTL without breaking under spec churn; second, govern AI with deterministic generation and an independent acceptance harness instead of luck; and third, let Unified UVM and AI spec-driven debug handle the grind while humans hold ultimate sign-off authority. SoC front-end design is moving from quarters to weeks. Thanks for watching!
+Stepping back from everything we covered, this is far more than a tool upgrade—AI-driven chip design is fundamentally transforming the entire development flow. With disciplined AI frameworks handling the heavy lifting across modeling and verification, we will stand on the shoulders of AI—focusing our energy on true innovation, and integrating far more complex and far more secure systems. Thanks for watching!
 
 ---

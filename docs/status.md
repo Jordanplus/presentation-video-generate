@@ -1,7 +1,7 @@
 # 目前進度與狀態（Status）
 
 **最後更新**：2026-12-07  
-**目前階段**：V2.3 中英發音修正、免重算無損重封裝與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/1HMcRS4aDuw` ＋ 純英文版 `https://youtu.be/XqOBzR0m3KU`，已互掛連結並永久刪除舊版）
+**目前階段**：V2.4.1 改版、置中品牌謝幕頁與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/CzC2LH0UXwA` ＋ 純英文版 `https://youtu.be/WACglQVDD3U`，已發布字幕、互掛連結並永久刪除 V2.3 舊片）
 
 ## 1. 進度清單
 
@@ -25,6 +25,9 @@
 | **V2.2 上架** | **純中文版＋純英文版雙獨立影片 YouTube 公開上架與刪除 `HDC5802eZ3Y`** | **已完成** | 純繁中版 `https://youtu.be/B0BUfI9m0BE`（`B0BUfI9m0BE`）與純英文版 `https://youtu.be/7lxsjCk7Chk`（`7lxsjCk7Chk`）皆已設為公開、各附對應語言字幕並於說明欄互掛連結；舊混合版 `HDC5802eZ3Y` 已永久刪除 |
 | **V2.3 修訂** | **中英發音精修（`沒收到`、`資安長`、`RTOS`、`Boot ROM`）＋ 鎖時槽無損重封裝** | **已完成** | `zh_pronunciation.json`（72 條）新增 `沒收到`→`梅收到`、`資安長`→`資安掌`，改版 `RTOS`→`R-tawce`、`Boot ROM`→`Boot Rome，`；新增 `en_pronunciation.json`（`RTOS`→`R-toss`）並於 `build_audio.py`／`build_en_standalone.py` 支援英文覆寫與 `--lock-timeline`。僅重產 7 幕快取音檔並由獨立唯讀稽核員實聽 7/7 PASS；免重算畫面無損重封雙語版（`1118.633s`）、YouTube 純中版（`1118.633s`）與純英版（`983.833s`）並通過 `ffprobe`／SRT 零外洩驗收 |
 | **V2.3 上架** | **YouTube 新版公開上架與刪除 V2.2 舊片（`B0BUfI9m0BE`、`7lxsjCk7Chk`）** | **已完成** | 新版純繁中版 `https://youtu.be/1HMcRS4aDuw`（`1HMcRS4aDuw`）與純英文版 `https://youtu.be/XqOBzR0m3KU`（`XqOBzR0m3KU`）皆已公開、發布對應 `.srt` 字幕並互掛連結；舊片 `B0BUfI9m0BE` 與 `7lxsjCk7Chk` 已依精準網址永久刪除 |
+| **V2.4 改版** | **重寫 `ch07_s01`（開源模型＋任務切分＋驗收框架→本地 LLM 杜絕外洩）與 `ch07_s04`（方案 2 純願景結尾）** | **已完成** | 中、英雙版本同步改版（方案 A）；`zh_pronunciation.json` 新增 `著重`→`卓重` 與 `本地部署的 LLM`→`本地部署的，El, El, M`（74 條 0 碰撞）；4 支新音檔經獨立唯讀稽核員實聽 4/4 PASS；8 張高潮影格視覺 QA 通過；未改動區段無損復用＋僅重算 2 幕完成雙語母片（`1108.700s` / `33,261f`）、YouTube 純繁中版（`1108.700s`）與純英文版（`983.833s` / `29,515f`）全量 `ffprobe` 驗收（依方案 I 暫未更新 YouTube 線上影片） |
+| **V2.4.1 謝幕** | **結尾 `ch07_s04` 新增置中 Arvinsa 品牌謝幕頁（方案 A2：+3s 靜音停留，中英雙版同步）** | **已完成** | `VideoFrame.tsx` 於謝幕段自動淡出右上角重複浮水印；`Ch07S04Scene` 新增 Shot C 置中展示 Arvinsa Logo、`https://www.arvinsa.ai/en` 與 `Contact Info: mcgrady.chen@arvinsa.ai`（中文版 `903f / 30.10s`，總長 `1111.700s` / `33,351f`；純英版 `898f / 29.93s`，總長 `986.833s` / `29,605f`）；4 張影格視覺 QA 與 5 支成片 `ffprobe` 驗收全過 |
+| **V2.4.1 上架** | **YouTube 新版公開上架與刪除 V2.3 舊片（`1HMcRS4aDuw`、`XqOBzR0m3KU`）** | **已完成** | 新版純繁中版 `https://youtu.be/CzC2LH0UXwA`（`CzC2LH0UXwA`，`18:32`）與純英文版 `https://youtu.be/WACglQVDD3U`（`WACglQVDD3U`，`16:27`）皆已設為公開、發布對應 `.srt` 字幕、填入 Arvinsa 官網／聯絡資訊與 V2.4.1 章節時間軸並互掛連結；舊片 `1HMcRS4aDuw` 與 `XqOBzR0m3KU` 已依精準 ID 永久刪除 |
 
 ## 2. 已知風險與對策
 

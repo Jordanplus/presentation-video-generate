@@ -3,8 +3,8 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalFrames": 29515,
-  "totalDurationSec": 983.8333,
+  "totalFrames": 29605,
+  "totalDurationSec": 986.8333,
   "voices": {
     "zh": "en-US-BrianMultilingualNeural",
     "en": "en-US-BrianMultilingualNeural"
@@ -1746,55 +1746,65 @@
       "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
       "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
       "visualType": "hybrid",
-      "onScreenTitle": "Enterprise Guardrails: Zero IP Leakage & Total Neutrality",
+      "onScreenTitle": "Local Open-Source LLMs: Keep Core IP Off the Cloud",
       "onScreenBullets": [
-        "On-Premise Inference: Confidential IP Never Leaves Your Site",
-        "Tool-Neutral: Fits Synopsys / Cadence / Siemens Flows",
-        "Model-Neutral & Full Ownership of All Artifacts"
+        "Maturing Open-Source Models Run Locally On-Premise",
+        "Structured Task Decomposition + Experience-Driven Harness",
+        "Core Secrets Never Leave Your Network — Zero Cloud Leakage"
       ],
       "startFrame": 25846,
       "durationInFrames": 1045,
       "startSec": 861.5333,
       "durationSec": 34.8333,
-      "zhDurationSec": 33.024,
-      "enDurationSec": 33.024,
+      "zhDurationSec": 30.504,
+      "enDurationSec": 30.504,
       "leadInSec": 0.6,
       "illustrationFile": "assets/illustrations/ch07_s01.png",
       "enCues": [
         {
           "start": 0.65,
-          "end": 5.569,
-          "text": "At this point, every VP of Engineering and CISO asks the critical question:"
+          "end": 2.974,
+          "text": "When bringing AI into chip design,"
         },
         {
-          "start": 5.569,
-          "end": 10.75,
-          "text": "if we bring AI into chip design, will our proprietary IP leak to public clouds?"
+          "start": 2.974,
+          "end": 7.212,
+          "text": "enterprises naturally worry about leaking core proprietary IP."
         },
         {
-          "start": 10.75,
-          "end": 14.9,
-          "text": "Enterprise adoption requires an uncompromising boundary."
+          "start": 7.212,
+          "end": 10.73,
+          "text": "Fortunately, as open-source models rapidly mature,"
         },
         {
-          "start": 14.9,
-          "end": 20.65,
-          "text": "All inference touching confidential IP runs strictly on-premises for zero IP leakage."
+          "start": 10.73,
+          "end": 14.6,
+          "text": "teams no longer have to rely on external public clouds."
         },
         {
-          "start": 20.65,
-          "end": 25.069,
-          "text": "At the same time, the framework stays completely tool-neutral and model-neutral—"
+          "start": 14.6,
+          "end": 19.613,
+          "text": "With well-structured task decomposition paired with an experience-driven acceptance"
         },
         {
-          "start": 25.069,
-          "end": 29.543,
-          "text": "plugging natively into Synopsys, Cadence, or Siemens flows without cloud lock-in,"
+          "start": 19.613,
+          "end": 20.096,
+          "text": "harness,"
         },
         {
-          "start": 29.543,
-          "end": 33.575,
-          "text": "while engineering teams retain full ownership of all generated artifacts."
+          "start": 20.096,
+          "end": 24.988,
+          "text": "locally deployed LLMs can reliably execute every well-scoped engineering subtask."
+        },
+        {
+          "start": 24.988,
+          "end": 28.613,
+          "text": "Your company's core secrets never need to touch the cloud,"
+        },
+        {
+          "start": 28.613,
+          "end": 31.05,
+          "text": "eliminating leakage risk at the source."
         }
       ]
     },
@@ -1935,74 +1945,54 @@
       "chapterTitleEn": "Enterprise Guardrails, Scaling Up & Human Architects",
       "chapterTitleZh": "企業防線、擴展版圖與人機協作未來",
       "visualType": "diagram",
-      "onScreenTitle": "SoC Front-End Design, from Quarters to Weeks",
+      "onScreenTitle": "Standing on the Shoulders of AI",
       "onScreenBullets": [
-        "Pre-Silicon + AI VP: Real SW Runs Before RTL",
-        "Deterministic LLM + Acceptance Harness",
-        "AI-Automated DV, Spec-Driven Debug & Human Sign-Off"
+        "AI-Driven Chip Design Will Fundamentally Transform the Flow",
+        "Focus on Innovation, Higher Complexity & Safer System Integration",
+        "Standing on the Shoulders of AI"
       ],
       "startFrame": 28707,
-      "durationInFrames": 808,
+      "durationInFrames": 898,
       "startSec": 956.9,
-      "durationSec": 26.9333,
-      "zhDurationSec": 25.128,
-      "enDurationSec": 25.128,
+      "durationSec": 29.9333,
+      "zhDurationSec": 24.0,
+      "enDurationSec": 24.0,
       "leadInSec": 0.6,
       "illustrationFile": null,
       "enCues": [
         {
           "start": 0.65,
-          "end": 2.74,
-          "text": "Remember the three core shifts: first,"
+          "end": 5.252,
+          "text": "Stepping back from everything we covered, this is far more than a tool upgrade—"
         },
         {
-          "start": 2.74,
-          "end": 7.194,
-          "text": "start at a Pre-Silicon virtual platform so real software boots before RTL without"
+          "start": 5.252,
+          "end": 9.912,
+          "text": "AI-driven chip design is fundamentally transforming the entire development flow."
         },
         {
-          "start": 7.194,
-          "end": 8.624,
-          "text": "breaking under spec churn;"
+          "start": 9.912,
+          "end": 14.366,
+          "text": "With disciplined AI frameworks handling the heavy lifting across modeling and"
         },
         {
-          "start": 8.624,
-          "end": 9.009,
-          "text": "second,"
+          "start": 14.366,
+          "end": 15.118,
+          "text": "verification,"
         },
         {
-          "start": 9.009,
-          "end": 13.683,
-          "text": "govern AI with deterministic generation and an independent acceptance harness instead"
+          "start": 15.118,
+          "end": 19.572,
+          "text": "we will stand on the shoulders of AI— focusing our energy on true innovation,"
         },
         {
-          "start": 13.683,
-          "end": 14.123,
-          "text": "of luck;"
+          "start": 19.572,
+          "end": 23.1,
+          "text": "and integrating far more complex and far more secure systems."
         },
         {
-          "start": 14.123,
-          "end": 14.673,
-          "text": "and third,"
-        },
-        {
-          "start": 14.673,
-          "end": 19.293,
-          "text": "let Unified UVM and AI spec-driven debug handle the grind while humans hold ultimate"
-        },
-        {
-          "start": 19.293,
-          "end": 20.338,
-          "text": "sign-off authority."
-        },
-        {
-          "start": 20.338,
-          "end": 24.225,
-          "text": "SoC front-end design is moving from quarters to weeks."
-        },
-        {
-          "start": 24.225,
-          "end": 25.675,
+          "start": 23.1,
+          "end": 24.55,
           "text": "Thanks for watching!"
         }
       ]

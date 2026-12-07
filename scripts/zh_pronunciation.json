@@ -247,6 +247,11 @@
       "note": "ch02_s04: read as sāi zài, not sài/sè"
     },
     {
+      "display": "本地部署的 LLM",
+      "tts": "本地部署的，El, El, M",
+      "note": "ch07_s01: prevent 'LLM' after 中文 '的' from slurring into 'OOM'"
+    },
+    {
       "display": "LLM",
       "tts": "L-L-M",
       "note": "ch02_s04+: spell out L-L-M clearly instead of O-L-M"
@@ -360,6 +365,11 @@
       "display": "資安長",
       "tts": "資安掌",
       "note": "ch07_s01: read 長 as zhǎng (3rd tone chief), not cháng"
+    },
+    {
+      "display": "著重",
+      "tts": "卓重",
+      "note": "ch07_s04: read as zhuó zhòng, not zhe zhòng"
     }
   ]
 }
