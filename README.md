@@ -12,6 +12,7 @@
 
 - [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md)：中英雙語 TTS 破音字預審、70 條覆寫碰撞檢查、SRT 還原檢查與獨立實聽稽核。
 - [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)：TTS 時間軸鎖定分鏡、插圖同步與 TSX 靜態守護檢查（`verify_video_assets.py`）、高潮影格視覺 QA、Windows 分場景 GPU ANGLE 渲染與雙軌封裝驗收。
+- [yt-front-page-skill](.agents/skills/yt-front-page-skill/SKILL.md)：影片定案上架 YouTube 前的封面企劃、3 款無字 3D 底圖＋程式疊字候選圖產出、雙語目視 QA 與 `1280×720` `< 2MB` 自動檢核（`verify_thumbnail.py`）。
 
 ## 目錄結構
 
@@ -19,7 +20,8 @@
 yt-readout/
 ├── .agents/skills/
 │   ├── audio-readout-qa-skill/            # 雙層語音／破音字 QA 技能與 check_overrides.py
-│   └── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
+│   ├── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
+│   └── yt-front-page-skill/               # YouTube 定案封面企劃、3D 底圖疊字與 verify_thumbnail.py
 ├── assets/
 │   ├── brand/arvinsa-logo-reverse.png     # Arvinsa 角落浮水印標誌
 │   └── illustrations/                     # 16 張深海藍科技風格 PNG 分鏡插畫
