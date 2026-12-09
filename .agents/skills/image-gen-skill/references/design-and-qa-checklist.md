@@ -1,6 +1,6 @@
-# YouTube 封面設計規範、Prompt 範本與實戰踩雷清單
+# 視覺生成、YouTube 封面規範、Nano Banana 3 設定與踩雷清單
 
-本參考文件彙整實戰驗證的 16:9 YouTube 高點擊率封面版型、無字 3D 底圖提示詞範本、Windows / Remotion 渲染防呆細節，以及跨專案備援流程。
+本參考文件彙整 YouTube 高點擊率封面版型、無字 3D 底圖與分鏡插畫提示詞範本、Nano Banana 3（`gemini-nano-banana-3`）與 Google 訂閱額度串接方式，以及 Windows / Remotion 渲染防呆細節。
 
 ---
 
@@ -27,7 +27,7 @@
 
 ---
 
-## 3. 無字 3D 主視覺底圖 Prompt 範本（供 `image-generator` 平行生成）
+## 3. 無字 3D 主視覺底圖 Prompt 範本（封面 3 選 1 平行生成）
 
 **共通負向約束（務必附加於每段 Prompt 結尾）**：
 > `STRICT NEGATIVE CONSTRAINT: ABSOLUTELY NO text, NO letters, NO words, NO numbers, NO code characters, NO logos, and NO watermarks anywhere in the image. Left 52% of the frame must remain clean dark deep-sea navy (#060A15) negative space with soft vignette for typography overlay. Bottom-right corner must stay dark and subdued.`
@@ -57,3 +57,37 @@
 若將本技能用於沒有 Remotion 的影片專案：
 1. **備援路線 A（推薦，效果等同 Remotion）**：撰寫單一獨立 `1280×720` HTML/CSS/SVG 檔（嵌入本地底圖、Logo 與 `@font-face` / 本機 `Noto Sans TC`），以 Playwright 或本機 Edge/Chrome `--headless --screenshot --window-size=1280,720` 截圖輸出 PNG，再用 `ffmpeg -q:v 2` 轉 JPG 並執行 `verify_thumbnail.py`。
 2. **備援路線 B（輕量腳本）**：使用 Python `Pillow`（`ImageFont.truetype("NotoSansTC-VF.ttf", ...)` 並設定 variation axis `wght=900`）合成底圖、暗化遮罩、斜切色塊與文字，輸出後同樣執行目視 QA 與 `verify_thumbnail.py`。
+
+---
+
+## 6. Nano Banana 3（`gemini-nano-banana-3`）與 Google 訂閱串接指南
+
+本技能生圖工具 [generate_image.py](../scripts/generate_image.py) 優先使用官方 `google-genai` SDK 呼叫 **`gemini-nano-banana-3`**，並在失敗時依序自動降級至 `gemini-3-pro-image`、`gemini-nano-banana-2.1`。
+
+### 6A. 取得 API 存取權限（善用 Google AI Pro / Ultra 訂閱額度）
+1. **Google AI Studio 路徑（推薦）**：
+   - 使用持有 Google AI Pro / Ultra 訂閱的同一組 Google 帳號登入 `ai.google.dev`。
+   - 於左側選單領取每月 Developer / Google Cloud 促銷額度（Monthly Credits），完成 Cloud Billing 綁定後產生 **Paid Tier `GEMINI_API_KEY`**。
+   - 在終端機匯出環境變數：`export GEMINI_API_KEY="AIza..."`。
+2. **GCP Vertex AI 路徑**：
+   - 執行 `gcloud auth application-default login` 並設定專案：`export GOOGLE_GENAI_USE_VERTEXAI=true`、`export GOOGLE_CLOUD_PROJECT="<YOUR_PROJECT_ID>"`。
+3. **安裝現代 SDK**：
+   - `python3 -m pip install -U google-genai`（切勿安裝已棄用之 `google-generativeai`）。
+4. **檢查環境狀態**：
+   - `python3 .agents/skills/image-gen-skill/scripts/generate_image.py --check-env`
+   - 若顯示 `RECOMMENDED_BACKEND=subagent`，代表本機尚未設定 Key 或未安裝 SDK，流程會自動改由 Antigravity 內建 `image-generator` subagent 產圖。
+
+### 6B. Nano Banana 3 參數備忘
+- **API 版本**：透明背景（`--transparent`）與 `8K` 解析度需使用 `v1beta`（腳本已自動套用）。
+- **逾時保護**：生成 `8K` 圖片時建議逾時拉長至 `300s`（腳本於 `--resolution 8K` 時自動將預設逾時調高為 `300s`）。
+
+---
+
+## 7. 分鏡情境插畫與透明元件規範
+
+1. **分鏡插畫（`assets/illustrations/*.png`）**：
+   - 比例固定 `16:9`，基調統一為深海藍 `#0B1020` 搭配電光青 `#22D3EE`／鈷藍／暖琥珀金 `#F59E0B` 光效。
+   - 若搭配 Remotion 文字圖卡（`visual_type: "hybrid"`），必須明確指定留白區（例如 `calm darker left 42% for annotated callouts` 或 `clean darker upper and lower bands`）。
+   - 嚴禁出現任何文字、字母、數字或浮水印；產出後立即複製同步至 `video/public/assets/illustrations/`，並執行 `verify_video_assets.py`。
+2. **透明底元件（`--transparent`）**：
+   - 僅建議於 `api` 後端呼叫 `gemini-nano-banana-3` 時使用，Prompt 需清楚描述主體輪廓與光影邊緣，勿描述背景環境細節（避免模型強行畫出實心背景）。

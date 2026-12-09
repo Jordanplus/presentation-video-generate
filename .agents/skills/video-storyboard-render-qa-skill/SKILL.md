@@ -8,7 +8,7 @@ description: >-
 
 # Video Storyboard & Render QA Skill
 
-本技能規範 Remotion 雙語教學長片的**分鏡切點對齊、渲染前資產檢核、Windows GPU ANGLE 穩定分段渲染與雙音軌/雙字幕封裝驗收**流程，與 `.agents/skills/audio-readout-qa-skill/SKILL.md` 配對使用（先完成音訊 QA，再執行本技能）。
+本技能規範 Remotion 雙語教學長片的**分鏡切點對齊、渲染前資產檢核、Windows GPU ANGLE 穩定分段渲染與雙音軌/雙字幕封裝驗收**流程，與 [srt-wording-qa-skill](../srt-wording-qa-skill/SKILL.md)、[audio-readout-qa-skill](../audio-readout-qa-skill/SKILL.md) 及 [image-gen-skill](../image-gen-skill/SKILL.md) 串接使用（依序完成用語 QA、音訊 QA 與插畫生成後，再執行本技能）。
 
 ---
 

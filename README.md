@@ -10,18 +10,20 @@
 
 ## 專案專屬技能（`.agents/skills/`）
 
-- [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md)：中英雙語 TTS 破音字預審、70 條覆寫碰撞檢查、SRT 還原檢查與獨立實聽稽核。
+- [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md)：台美半導體與 IC 設計雙語用語稽核（台灣業界 `zh-TW` 慣用語＋美國矽谷 `en-US` 工程用語，含 `check_wording.py` 與唯讀審稿員閉環）。
+- [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md)：中英雙語 TTS 破音字預審、70+ 條覆寫碰撞檢查、SRT 還原檢查與獨立實聽稽核。
+- [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md)：統一雙後端 AI 生圖（`google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 備援），涵蓋分鏡情境插畫、透明元件與 YouTube 定案封面（3 款無字 3D 底圖＋程式疊字、`1280×720` `< 2MB` `verify_thumbnail.py`）。
 - [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)：TTS 時間軸鎖定分鏡、插圖同步與 TSX 靜態守護檢查（`verify_video_assets.py`）、高潮影格視覺 QA、Windows 分場景 GPU ANGLE 渲染與雙軌封裝驗收。
-- [yt-front-page-skill](.agents/skills/yt-front-page-skill/SKILL.md)：影片定案上架 YouTube 前的封面企劃、3 款無字 3D 底圖＋程式疊字候選圖產出、雙語目視 QA 與 `1280×720` `< 2MB` 自動檢核（`verify_thumbnail.py`）。
 
 ## 目錄結構
 
 ```text
 yt-readout/
 ├── .agents/skills/
+│   ├── srt-wording-qa-skill/              # 台美半導體／IC 設計雙語用語 QA 技能與 check_wording.py
 │   ├── audio-readout-qa-skill/            # 雙層語音／破音字 QA 技能與 check_overrides.py
-│   ├── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
-│   └── yt-front-page-skill/               # YouTube 定案封面企劃、3D 底圖疊字與 verify_thumbnail.py
+│   ├── image-gen-skill/                   # 雙後端 AI 生圖（Nano Banana 3／image-generator）與 YouTube 封面 QA
+│   └── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
 ├── assets/
 │   ├── brand/arvinsa-logo-reverse.png     # Arvinsa 角落浮水印標誌
 │   └── illustrations/                     # 16 張深海藍科技風格 PNG 分鏡插畫
@@ -50,10 +52,11 @@ yt-readout/
 # 載入系統與使用者 PATH（確保 ffmpeg/ffprobe 可用）
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 
-# 驗證雙語腳本、TTS 覆寫碰撞與場景靜態資產守護
-python scripts/validate_script.py
-python .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --overrides scripts/zh_pronunciation.json --script scripts/script.json
-python .agents/skills/video-storyboard-render-qa-skill/scripts/verify_video_assets.py
+# 驗證雙語腳本、台美半導體用語、TTS 覆寫碰撞與場景靜態資產守護
+python3 scripts/validate_script.py
+python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script scripts/script.json
+python3 .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --overrides scripts/zh_pronunciation.json --script scripts/script.json
+python3 .agents/skills/video-storyboard-render-qa-skill/scripts/verify_video_assets.py
 
 # 全片 28 幕雙語音軌／字幕／時間軸、Windows GPU ANGLE 算圖與封裝
 python scripts/build_audio.py --all --tag ai-driven-chip-design --skip-existing
