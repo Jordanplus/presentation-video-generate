@@ -467,7 +467,7 @@ export const Ch02S02Scene: React.FC<Props> = ({ scene }) => {
         </div>
       </SubShot>
 
-      {/* Shot 5B: Dedicated Hybrid Platform Cutaway (32.9s - 43.57s) */}
+      {/* Shot 5B: Dedicated Hybrid Emulation Cutaway (32.9s - 43.57s) */}
       <SubShot startSec={32.9} endSec={43.57} sceneDurationInFrames={dur}>
         <div
           style={{
@@ -483,7 +483,7 @@ export const Ch02S02Scene: React.FC<Props> = ({ scene }) => {
           <EnglishHeader
             eyebrow="INDUSTRY WORKAROUND · HYBRID CO-SIMULATION"
             eyebrowColor={THEME.amber}
-            titleEn="Hybrid Platform: 10x+ Faster Co-Simulation"
+            titleEn="Hybrid Emulation: 10x+ Faster Co-Simulation"
             subtitleEn="Virtual proven CPUs paired with new IPs inside an emulator"
             align="center"
             opacity={s5bHeader}

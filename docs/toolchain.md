@@ -33,11 +33,13 @@
 
 ## 3. 視覺生成、專案技能與封裝工具鏈
 
-- **AI 情境插畫**：透過 `image-generator` 生成統一深色科技風格的 16:9 關鍵分鏡圖，並轉存同步至 `assets/illustrations/` 與 `video/public/assets/illustrations/`（共 16 張 PNG）。
+- **AI 情境插畫與封面生圖（`image-gen-skill` 雙後端）**：優先使用 `google-genai` SDK 呼叫 **Nano Banana 3（`gemini-nano-banana-3`）**（透過 `scripts/generate_image.py` 產圖，支援 16:9 深海藍分鏡圖、透明底元件與 YouTube 封面底圖）；若環境未設定 `GEMINI_API_KEY`／Vertex AI 則自動退回 Antigravity 內建 `image-generator` Subagent 產出，並同步至 `assets/illustrations/` 與 `video/public/assets/illustrations/`（目前共 16 張分鏡 PNG）。
 - **程式化架構圖與動畫**：**Remotion 4.0**（React 18 + TypeScript + SVG，專案位於 `video/`），搭配 `SubShotStage.tsx` 依旁白 `zhCues` 秒數切鏡，並以 Remotion `chrome-headless-shell` 啟用 GPU ANGLE 分場景無頭算圖輸出 `1920x1080 @ 30fps` H.264 視訊。
 - **音訊與字幕管線**：`scripts/build_audio.py`（Edge TTS `SentenceBoundary` + `scripts/zh_pronunciation.json` 發音修正與字幕還原層 + `ffprobe` 量測 + `ffmpeg` `adelay`/`apad` 精準 30fps 對齊＋輸出場景相對 `zhCues`）。
 - **專案專屬技能（`.agents/skills/`）**：
+  - `srt-wording-qa-skill`：台灣半導體／IC 設計中文用語與美國矽谷英文用語審查，含 `check_wording.py` 與雙語唯讀 Subagent 稽核。
   - `audio-readout-qa-skill`：獨立 `zh-polyphone-reviewer`（文本預審）＋ `zh-audio-qa-auditor`（MP3 實聽稽核）與 `check_overrides.py`（碰撞與 SRT 外洩驗收）。
+  - `image-gen-skill`：整合 Nano Banana 3 API 與 `image-generator` 雙後端生圖、分鏡插畫、透明元件與 YouTube 封面產製／`verify_thumbnail.py` 檢核。
   - `video-storyboard-render-qa-skill`：分鏡時間軸與高潮影格視覺 QA、Windows GPU ANGLE 踩雷清單與 `verify_video_assets.py`（插圖同步＋`timeline.json`＋TSX 守護檢查）。
 - **斷點續算與雙軌／獨立封裝管線**：`scripts/render_chapters.py`（支援 `--composition` / `--timeline` 切換 `MainVideo` 與 `MainVideoEn`，搭配 `--by-scene --skip-existing --browser auto --gl angle`＋每場景 `ffprobe` 檢查）、`scripts/mux_video.py`（封裝雙 AAC 音軌＋雙軟字幕 `.mkv` / `.mp4`），以及 `scripts/build_en_standalone.py`＋`scripts/mux_video_en.py`（從快取 `*_en.mp3` 與 `*_en.cues.json` 建置獨立純英文時間軸、單軌英文 MP4/MKV 與 `.en.srt`）。
 
@@ -45,11 +47,13 @@
 
 ```powershell
 # 驗證腳本結構、機密字詞過濾並生成雙語審稿文件
-python scripts/validate_script.py
+python3 scripts/validate_script.py
 
-# 驗證 TTS 覆寫規則碰撞與場景靜態資源守護
-python .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --overrides scripts/zh_pronunciation.json --script scripts/script.json
-python .agents/skills/video-storyboard-render-qa-skill/scripts/verify_video_assets.py
+# 驗證台美半導體專業用語、TTS 覆寫規則碰撞、生圖環境與場景靜態資源守護
+python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script scripts/script.json
+python3 .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --overrides scripts/zh_pronunciation.json --script scripts/script.json
+python3 .agents/skills/image-gen-skill/scripts/generate_image.py --check-env
+python3 .agents/skills/video-storyboard-render-qa-skill/scripts/verify_video_assets.py
 
 # 若於新開啟的 PowerShell 找不到 ffmpeg，先重新載入系統與使用者 PATH
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")

@@ -8,7 +8,7 @@ description: >-
 
 # Audio Readout QA Skill（雙層去相關配音品質稽核閉環）
 
-本技能封裝「**唯讀文本預審 ＋ 獨立實聽稽核**」的四階段閉環流程，確保生成長篇教學／簡報旁白時，TTS（特別是多語系神經網路語音如 `en-US-BrianMultilingualNeural`）不會念錯中文破音字或把英文技術縮寫連讀成怪詞，同時維持 `.srt` 字幕原文 100% 正確。
+本技能封裝「**唯讀文本預審 ＋ 獨立實聽稽核**」的四階段閉環流程，確保生成長篇教學／簡報旁白時，TTS（特別是多語系神經網路語音如 `en-US-BrianMultilingualNeural`）不會念錯中文破音字或把英文技術縮寫連讀成怪詞，同時維持 `.srt` 字幕原文 100% 正確。**執行順序**：本技能應於 [srt-wording-qa-skill](../srt-wording-qa-skill/SKILL.md) 完成台美專業用語審查定稿後執行，確保文稿字詞先通過產業慣用語檢查再調整發音。
 
 ## 核心原則（De-Correlation Principles）
 

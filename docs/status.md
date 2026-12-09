@@ -1,6 +1,6 @@
 # 目前進度與狀態（Status）
 
-**最後更新**：2026-12-08  
+**最後更新**：2026-12-09  
 **目前階段**：V2.5 改版與 YouTube 汰舊換新全數完工（純繁體中文版 `https://youtu.be/__uxKyPJb88` ＋ 純英文版 `https://youtu.be/1xoPcE9GjFg`），並已產出中／英雙語高點擊率自訂封面（`output/youtube/thumbnail_zh.jpg`、`thumbnail_en.jpg`）待套用
 
 ## 1. 進度清單
@@ -31,7 +31,8 @@
 | **V2.5 修訂** | **擴充 `ch02_s01` Virtual Platform（並列 `QEMU / Synopsys VDK / Cadence Helium / Siemens PAVE360 / Arm FVP`）＋ 雙語增量算圖封裝** | **已完成** | `zh_pronunciation.json`（77 條）新增 `Synopsys VDK`、`PAVE360`、`FVP`；`en_pronunciation.json`（4 條）新增 `QEMU`、`HAPS`、`ZeBu`，0 碰撞／0 外洩；獨立唯讀稽核員實聽 `ch02_s01_zh.mp3` 與 `ch02_s01_en.mp3` 2/2 PASS；2 張 Shot 4.1 高潮影格視覺 QA 通過；無損切段＋單幕增量算圖完成 5 支成片 `ffprobe` 驗收（中文母片與 YT 純中版 `1118.300s / 33,549f`；純英版 `990.533s / 29,716f`） |
 | **V2.5 上架** | **YouTube 新版公開上架與刪除 V2.4.1 舊片（`CzC2LH0UXwA`、`WACglQVDD3U`）** | **已完成** | 新版純繁中版 `https://youtu.be/__uxKyPJb88`（`__uxKyPJb88`，`18:38`）與純英文版 `https://youtu.be/1xoPcE9GjFg`（`1xoPcE9GjFg`，`16:31`）皆已設為公開、發布對應 `.srt` 字幕、更新 V2.5 章節時間軸與 Arvinsa 資訊並互掛連結；舊片 `CzC2LH0UXwA` 與 `WACglQVDD3U` 已依精準 ID 永久刪除 |
 | **V2.5 封面** | **YouTube 高點擊率中／英雙語自訂封面（V1 文案圖解 × V3 3D 光橋底圖）** | **已完成** | 以 AI 無字 3D 底圖（`assets/thumbnails/thumb_bg_v3.png`）結合 Remotion `YouTubeThumbnail`（`ThumbFinalZh`／`ThumbFinalEn`）精準疊加 `Noto Sans TC` 極粗標題、`OS BOOTED` 終端、`AI 矽前引擎` 與 `Virtual Platform` 架構圖解，輸出 `1280×720` 成圖 `output/youtube/thumbnail_zh.jpg`（`240,771 bytes`）／`.png` 與 `output/youtube/thumbnail_en.jpg`（`226,639 bytes`）／`.png`，通過雙語視覺 QA（待上傳套用至 `__uxKyPJb88` 與 `1xoPcE9GjFg`） |
-| **Skill** | **建立專案專屬技能 `yt-front-page-skill`（影片定案 YouTube 封面產製與 QA）** | **已完成** | 收錄 4 階段 SOP（`SKILL.md`）、3 大風格無字 3D Prompt 範本與 Windows/Remotion 踩雷清單（`references/design-and-qa-checklist.md`）及零相依縮圖檢核腳本 `scripts/verify_thumbnail.py`（`1280×720` / `<= 2MB` 實測通過） |
+| **Skill** | **建立專案專屬技能 `yt-front-page-skill`（影片定案 YouTube 封面產製與 QA，已整合升級為 `image-gen-skill`）** | **已完成** | 收錄 4 階段 SOP（`SKILL.md`）、3 大風格無字 3D Prompt 範本與 Windows/Remotion 踩雷清單（`references/design-and-qa-checklist.md`）及零相依縮圖檢核腳本 `scripts/verify_thumbnail.py`（`1280×720` / `<= 2MB` 實測通過） |
+| **Skill** | **新增 `srt-wording-qa-skill` ＋ 整合升級 `image-gen-skill`（Nano Banana 3 雙後端）＋ 套用台美半導體專業用語修訂** | **已完成（待重產音影）** | 建立台美半導體用語雙語 QA 技能與 `check_wording.py`；整合原 `yt-front-page-skill` 為 `image-gen-skill`（支援 `google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 自動備援）；完成全 28 幕唯讀稽核報告 `docs/wording-qa-report.md` 並已依報告全面修訂 `scripts/script.json`（含 `Hybrid Emulation` 修正）、重產 `docs/bilingual-script.md`、同步 `scripts/zh_pronunciation.json`（81 條 0 碰撞）與 `V2Chapter02Scenes.tsx` / `V2EnChapter02Scenes.tsx`，通過 `validate_script.py`、`check_wording.py`（0 ERROR）與 `verify_video_assets.py`（尚未重產音訊與畫面） |
 
 ## 2. 已知風險與對策
 

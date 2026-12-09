@@ -103,7 +103,7 @@
     },
     {
       "display": "與 Secure Boot 信任鏈",
-      "tts": "與安全啟動的信任鏈",
+      "tts": "與安全開機的信任鏈",
       "note": "ch04_s02: clean collision-free Mandarin equivalent avoiding Brian Secure-Boot slur while restoring exact EN term in SRT"
     },
     {
@@ -247,8 +247,8 @@
       "note": "ch02_s04: read as sāi zài, not sài/sè"
     },
     {
-      "display": "本地部署的 LLM",
-      "tts": "本地部署的，El, El, M",
+      "display": "地端部署的 LLM",
+      "tts": "地端部署的，El, El, M",
       "note": "ch07_s01: prevent 'LLM' after 中文 '的' from slurring into 'OOM'"
     },
     {
@@ -312,9 +312,9 @@
       "note": "ch04_s03: crisp three-letter readout"
     },
     {
-      "display": "LOCK",
-      "tts": "Lock",
-      "note": "ch04_s03: read as word Lock instead of spelling L-O-C-K"
+      "display": "寫入 LOCK 鎖死",
+      "tts": "寫入 Lock 鎖死",
+      "note": "ch04_s03: phrase-scoped to read LOCK as word Lock without colliding with Lockstep"
     },
     {
       "display": "Ed25519",
@@ -385,6 +385,26 @@
       "display": "FVP",
       "tts": "F-V-P",
       "note": "ch02_s01: crisp three-letter readout for Arm FVP"
+    },
+    {
+      "display": "EVB",
+      "tts": "E-V-B",
+      "note": "ch01_s01: crisp three-letter readout for evaluation board"
+    },
+    {
+      "display": "LEC",
+      "tts": "L-E-C",
+      "note": "ch05_s03: crisp three-letter readout for Logic Equivalence Check"
+    },
+    {
+      "display": "X-state",
+      "tts": "X, state",
+      "note": "ch06_s02: prevent slurring X-state across hyphen"
+    },
+    {
+      "display": "得翻",
+      "tts": "須翻",
+      "note": "ch06_s02: avoid dé fān in 往往得翻, read as děi/xū fān"
     }
   ]
 }

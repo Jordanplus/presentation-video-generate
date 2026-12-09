@@ -26,8 +26,10 @@
 
 ## 3. 技術管線與 V2 高詳細度多鏡位視覺標準
 
-1. **單一腳本中心（`scripts/script.json`）**＋ **雙重專案技能規範**：
-   - `.agents/skills/audio-readout-qa-skill/`：70 條破音字／跨語系校正覆寫、雙層獨立審核閉環與 `check_overrides.py` 碰撞／SRT 驗收。
+1. **單一腳本中心（`scripts/script.json`）**＋ **四大專案技能規範**：
+   - `.agents/skills/srt-wording-qa-skill/`：台灣半導體／IC 設計慣用語與美國矽谷英文專業用語雙語稽核（`check_wording.py`＋唯讀審稿員閉環）。
+   - `.agents/skills/audio-readout-qa-skill/`：70+ 條破音字／跨語系校正覆寫、雙層獨立審核閉環與 `check_overrides.py` 碰撞／SRT 驗收。
+   - `.agents/skills/image-gen-skill/`：雙後端 AI 生圖（`google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 備援）、分鏡插畫、透明元件與 YouTube 定案封面（`verify_thumbnail.py`）。
    - `.agents/skills/video-storyboard-render-qa-skill/`：TTS `zhCues` 時間軸鎖定多鏡位、插圖同步與高潮影格視覺 QA、Windows 分場景 GPU ANGLE 斷點續算與雙軌封裝驗收。
 2. **V2 基礎科普插畫＋TTS Cue-Locked 63 子鏡位程式化動畫**：結合 16 張深海藍科技風格 PNG 插畫與 Remotion 精準架構圖／時序引線標註，全部文字由 React/SVG 算圖確保零亂碼。
 3. **雙語同步與安全區**：每幕以真實語音取 `max(T_zh, T_en) + 緩衝`（30fps），頂部保留 `105px`（章節膠囊＋右上角 Arvinsa Logo），底部保留 `150px` 乾淨字幕安全區。
