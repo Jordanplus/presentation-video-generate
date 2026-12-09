@@ -1,0 +1,310 @@
+{
+  "description": "English TTS pronunciation overrides for Edge TTS (Ep.1: applied before synthesis, restored in reverse order before writing .en.srt).",
+  "overrides": [
+    {
+      "display": "int32_mul_pipe",
+      "tts": "int 32 mul pipe",
+      "note": "ch08_s02: strip underscores and keep disjoint from int32_mul.sv"
+    },
+    {
+      "display": "int16_mul_pipe",
+      "tts": "int 16 mul pipe",
+      "note": "ch08_s02: strip underscores and separate tokens"
+    },
+    {
+      "display": "int32_mul.sv",
+      "tts": "int 32 mul dot S-V",
+      "note": "ch08_s03: strip underscore and pronounce .sv cleanly"
+    },
+    {
+      "display": "recmul8_core",
+      "tts": "rec mul 8 core",
+      "note": "ch03_s03/ch04_s01/ch06_s01/ch07_s03/ch08_s03: split glued RTL core name"
+    },
+    {
+      "display": "reconfig_mul8",
+      "tts": "reconfig mul 8",
+      "note": "ch06_s01/ch08_s02: strip underscore and separate tokens"
+    },
+    {
+      "display": "cst_sign_ext",
+      "tts": "C-S-T sign E-X-T",
+      "note": "ch04_s02: spell vowelless cst & ext"
+    },
+    {
+      "display": "bitmatrix.py",
+      "tts": "bit matrix dot P-Y",
+      "note": "ch04_s02/ch04_s03: split bitmatrix and spell .py"
+    },
+    {
+      "display": "report_checks",
+      "tts": "report checks",
+      "note": "ch06_s02: strip underscore in OpenSTA command"
+    },
+    {
+      "display": "spatial_csa",
+      "tts": "spatial, C, S, A",
+      "note": "ch05_s01/ch05_s03/ch06_s04: strip underscore and keep disjoint from CSA"
+    },
+    {
+      "display": "temporal_cs",
+      "tts": "temporal, C-S",
+      "note": "ch05_s02: strip underscore and spell CS"
+    },
+    {
+      "display": "Ah-times-Bh",
+      "tts": "A-H times B-H",
+      "note": "ch04_s01: prevent 'ahh'/'buh'"
+    },
+    {
+      "display": "Al-times-Bl",
+      "tts": "A-Elle times B-Elle",
+      "note": "ch04_s01: prevent 'Al'/'bull' and dark-L weakening"
+    },
+    {
+      "display": "Kogge-Stone",
+      "tts": "Koggy Stone",
+      "note": "ch06_s04/ch07_s01: phoneticize Kogge (/kɒɡi/)"
+    },
+    {
+      "display": "SymbiYosys",
+      "tts": "Symbi Yosys",
+      "note": "ch08_s01: split compound name to avoid 'symbiosis'"
+    },
+    {
+      "display": "all_fanin",
+      "tts": "all fan-in",
+      "note": "ch07_s02: strip underscore in Tcl command"
+    },
+    {
+      "display": "stages=1",
+      "tts": "stages equals 1",
+      "note": "ch07_s04: verbalize equals sign"
+    },
+    {
+      "display": "SKILL.md",
+      "tts": "Skill dot M-D",
+      "note": "ch07_s04: pronounce .md cleanly"
+    },
+    {
+      "display": "regen.sh",
+      "tts": "regen dot S-H",
+      "note": "ch08_s03: pronounce .sh cleanly"
+    },
+    {
+      "display": "II values",
+      "tts": "I-I values",
+      "note": "ch05_s01: prevent reading II as 'two'"
+    },
+    {
+      "display": "II=1",
+      "tts": "I-I equals 1",
+      "note": "ch06_s02/ch08_s02: spell II and verbalize equals sign"
+    },
+    {
+      "display": "cv32e40p",
+      "tts": "C-V 32 E 40 P",
+      "note": "ch02_s02: spell core identifier cleanly"
+    },
+    {
+      "display": "XpulpNN",
+      "tts": "X pulp N-N",
+      "note": "ch01_s03/ch02_s02: preserve word 'pulp' + spell X/NN"
+    },
+    {
+      "display": "OpenSTA",
+      "tts": "Open-S-T-A",
+      "note": "ch06_s02/ch07_s01/ch07_s02: prevent 'Open-stah'; hyphen keeps disjoint from ' STA '"
+    },
+    {
+      "display": "PIPELINE",
+      "tts": "Pipeline",
+      "note": "ch03_s03/ch06_s01: avoid spelling; title case stays disjoint from 'pipeline'"
+    },
+    {
+      "display": "sgn_a_i",
+      "tts": "S-G-N A-I",
+      "note": "ch03_s03/ch03_s04: spell RTL port name cleanly"
+    },
+    {
+      "display": "sgn_b_i",
+      "tts": "S-G-N B-I",
+      "note": "ch03_s03/ch03_s04: spell RTL port name cleanly"
+    },
+    {
+      "display": "frac_i",
+      "tts": "frac I",
+      "note": "ch03_s03: avoid underscore pause"
+    },
+    {
+      "display": "_NNN_",
+      "tts": "underscore N-N-N",
+      "note": "ch07_s02: pronounce anonymous pattern cleanly"
+    },
+    {
+      "display": "_20872_",
+      "tts": "2-0-8-7-2",
+      "note": "ch07_s02: read netlist FF ID digit-by-digit"
+    },
+    {
+      "display": "_20594_",
+      "tts": "2-0-5-9-4",
+      "note": "ch07_s02: read netlist FF ID digit-by-digit"
+    },
+    {
+      "display": "2xINT4",
+      "tts": "2 by INT4",
+      "note": "ch02_s02/ch03_s01/ch03_s03/ch08_s02: natural '2 by INT4'"
+    },
+    {
+      "display": "netlists",
+      "tts": "net-lists",
+      "note": "ch06_s02/ch08_s04: plural form before singular 'netlist'"
+    },
+    {
+      "display": "netlist",
+      "tts": "net-list",
+      "note": "ch06_s02: prevent 'Netflix'"
+    },
+    {
+      "display": "NVDLA",
+      "tts": "N-V-D-L-A",
+      "note": "ch01_s03/ch02_s01/ch08_s04: spell cleanly"
+    },
+    {
+      "display": "DVAFS",
+      "tts": "D-V-A-F-S",
+      "note": "ch02_s03: spell cleanly"
+    },
+    {
+      "display": "ASAP7",
+      "tts": "A-S-A-P 7",
+      "note": "ch01_s03/ch03_s03/ch08_s02/ch08_s04: prevent 'uh-sap-seven'"
+    },
+    {
+      "display": "RISC-V",
+      "tts": "RISC-five",
+      "note": "ch02_s02: prevent reading V as letter V"
+    },
+    {
+      "display": "MCUs",
+      "tts": "M-C-U's",
+      "note": "ch02_s02: plural initialism"
+    },
+    {
+      "display": "CMAC",
+      "tts": "C Mac",
+      "note": "ch02_s01: hybrid 'C' + 'Mac'"
+    },
+    {
+      "display": "IEEE",
+      "tts": "I-triple-E",
+      "note": "ch02_s03: natural 'I-triple-E'"
+    },
+    {
+      "display": "SIMD",
+      "tts": "Sim-D",
+      "note": "ch03_s02/ch08_s03: natural /sim-dee/ instead of 'simmed'"
+    },
+    {
+      "display": "UNPU",
+      "tts": "U-N-P-U",
+      "note": "ch02_s03: prevent 'un-poo'"
+    },
+    {
+      "display": "FP16",
+      "tts": "F-P 16",
+      "note": "ch02_s01: separate letters from 16"
+    },
+    {
+      "display": "Fmax",
+      "tts": "F-max",
+      "note": "ch05_s03/ch06_s01/ch06_s03/ch06_s04: prevent 'fuh-max'"
+    },
+    {
+      "display": "ABC ",
+      "tts": "A-B-C ",
+      "note": "ch06_s03: letter-by-letter ABC mapper"
+    },
+    {
+      "display": " STA ",
+      "tts": " S-T-A ",
+      "note": "ch07_s04: spell STA cleanly without matching OpenSTA"
+    },
+    {
+      "display": "RTL",
+      "tts": "R-T-Elle",
+      "note": "ch01_s02/ch06_s03/ch07_s04: crisp /el/ ending"
+    },
+    {
+      "display": "EDA",
+      "tts": "E-D-A",
+      "note": "ch07_s02: prevent 'ee-dah'"
+    },
+    {
+      "display": "TVM",
+      "tts": "T-V-M",
+      "note": "ch01_s03/ch02_s01: spell cleanly"
+    },
+    {
+      "display": "VTA",
+      "tts": "V-T-A",
+      "note": "ch01_s03/ch02_s01/ch08_s04: prevent 'vuh-tah'"
+    },
+    {
+      "display": "DSE",
+      "tts": "D-S-E",
+      "note": "ch05_s01: prevent 'DSC'"
+    },
+    {
+      "display": "CSA",
+      "tts": "C-S-A",
+      "note": "ch06_s04+: spell cleanly"
+    },
+    {
+      "display": "CPA",
+      "tts": "C-P-A",
+      "note": "ch07_s01+: spell cleanly"
+    },
+    {
+      "display": "DRY",
+      "tts": "D-R-Y",
+      "note": "ch03_s04/ch06_s01: spell cleanly"
+    },
+    {
+      "display": "OAI",
+      "tts": "O-A-I",
+      "note": "ch07_s03: prevent 'oh-eye'"
+    },
+    {
+      "display": "AOI",
+      "tts": "A-O-I",
+      "note": "ch07_s03: prevent 'ah-oy'"
+    },
+    {
+      "display": "SDC",
+      "tts": "S-D-C",
+      "note": "ch08_s03: spell cleanly"
+    },
+    {
+      "display": "PPA",
+      "tts": "P-P-A",
+      "note": "ch08_s03: prevent 'pah'"
+    },
+    {
+      "display": " PE ",
+      "tts": " P-E ",
+      "note": "ch02_s01: spaced key avoids PIPELINE"
+    },
+    {
+      "display": "p_o",
+      "tts": "P-O",
+      "note": "ch07_s02: prevent 'poh'"
+    },
+    {
+      "display": "7nm",
+      "tts": "7 nanometer",
+      "note": "ch03_s03: expand glued unit"
+    }
+  ]
+}

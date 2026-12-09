@@ -1,0 +1,1931 @@
+{
+  "tag": "ep01_en",
+  "lang": "en",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 33412,
+  "totalDurationSec": 1113.7333,
+  "voice": "en-US-BrianMultilingualNeural",
+  "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "chapterNum": 1,
+      "chapterTitle": "Why an NPU Needs a Precision-Reconfigurable INT-MAC",
+      "visualType": "hybrid",
+      "onScreenTitle": "One Compute Core, Four Conflicting AI Precisions",
+      "onScreenBullets": [
+        "Edge Quantized Weights: INT4 & INT8 Throughput",
+        "High Dynamic Range Layers: INT16 & INT32",
+        "Can One Shared Cell Physically Scale Both Ways?"
+      ],
+      "startFrame": 0,
+      "durationInFrames": 1280,
+      "startSec": 0.0,
+      "durationSec": 42.6667,
+      "audioDurationSec": 41.16,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.938,
+          "text": "Welcome to this deep-dive IC design walkthrough."
+        },
+        {
+          "start": 3.938,
+          "end": 7.764,
+          "text": "Modern edge AI accelerators face a fundamental tension:"
+        },
+        {
+          "start": 7.764,
+          "end": 13.12,
+          "text": "quantized inference layers push down to INT4 and INT8 for maximum throughput,"
+        },
+        {
+          "start": 13.12,
+          "end": 15.973,
+          "text": "while sensitive residual layers, scaling,"
+        },
+        {
+          "start": 15.973,
+          "end": 20.425,
+          "text": "and accumulation still demand INT16 or full INT32 dynamic range."
+        },
+        {
+          "start": 20.425,
+          "end": 25.788,
+          "text": "Instantiating separate multiplier arrays for every bit width blows up silicon area."
+        },
+        {
+          "start": 25.788,
+          "end": 31.001,
+          "text": "What if one shared compute cell could fracture down into dual INT4 lanes and"
+        },
+        {
+          "start": 31.001,
+          "end": 33.95,
+          "text": "physically compose up into INT16 and INT32?"
+        },
+        {
+          "start": 33.95,
+          "end": 34.308,
+          "text": "Today,"
+        },
+        {
+          "start": 34.308,
+          "end": 39.017,
+          "text": "we walk through building that precision-reconfigurable INT-MAC IP from scratch—"
+        },
+        {
+          "start": 39.017,
+          "end": 41.7,
+          "text": "all the way through STA-guided timing tuning."
+        }
+      ]
+    },
+    {
+      "id": "ch01_s02",
+      "chapterNum": 1,
+      "chapterTitle": "Why an NPU Needs a Precision-Reconfigurable INT-MAC",
+      "visualType": "diagram",
+      "onScreenTitle": "Design Contract: 4 Modes, 1 Shared Cell, Zero-Escape Verification",
+      "onScreenBullets": [
+        "INT8 Atomic -> Fractures to 2xINT4 Inner Product",
+        "Composes Up: INT16 (4x INT8) & INT32 (16x INT8)",
+        "Sign-Off Gate: Pure-Python Oracle + Mutant Gate (0 Escapes)"
+      ],
+      "startFrame": 1280,
+      "durationInFrames": 1131,
+      "startSec": 42.6667,
+      "durationSec": 37.7,
+      "audioDurationSec": 36.168,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.135,
+          "text": "Before writing a single line of RTL,"
+        },
+        {
+          "start": 3.135,
+          "end": 6.587,
+          "text": "we lock down our design contract and sign-off bar."
+        },
+        {
+          "start": 6.587,
+          "end": 10.429,
+          "text": "One shared hardware architecture must support four modes:"
+        },
+        {
+          "start": 10.429,
+          "end": 13.26,
+          "text": "exposing INT8 as the headline atomic unit,"
+        },
+        {
+          "start": 13.26,
+          "end": 17.169,
+          "text": "fracturing down into a two-lane INT4 vector inner product,"
+        },
+        {
+          "start": 17.169,
+          "end": 22.292,
+          "text": "and physically composing up into INT16 and INT32 multipliers using real cell"
+        },
+        {
+          "start": 22.292,
+          "end": 22.966,
+          "text": "instances—"
+        },
+        {
+          "start": 22.966,
+          "end": 25.325,
+          "text": "not behavioral a-times-b shortcuts."
+        },
+        {
+          "start": 25.325,
+          "end": 27.84,
+          "text": "Just as critical is verification discipline:"
+        },
+        {
+          "start": 27.84,
+          "end": 32.07,
+          "text": "every variant across every mode must pass bit-exact equivalence against an"
+        },
+        {
+          "start": 32.07,
+          "end": 36.7,
+          "text": "independent pure-Python oracle and catch every injected mutant with zero escapes."
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "chapterNum": 1,
+      "chapterTitle": "Why an NPU Needs a Precision-Reconfigurable INT-MAC",
+      "visualType": "diagram",
+      "onScreenTitle": "Two-Episode Roadmap: IP Architecture & Timing Tuning First",
+      "onScreenBullets": [
+        "Ep.1 (~15%): 4 Famous Open-NPU MACs for Architectural Context",
+        "Ep.1 (~85%): Building NPU_INT8_16_32 & STA-Guided Timing Tuning",
+        "Ep.2 Preview: Same-Process ASAP7 Head-to-Head Benchmark"
+      ],
+      "startFrame": 2411,
+      "durationInFrames": 1132,
+      "startSec": 80.3667,
+      "durationSec": 37.7333,
+      "audioDurationSec": 36.216,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.239,
+          "text": "Before diving into our microarchitecture and timing tuning,"
+        },
+        {
+          "start": 4.239,
+          "end": 7.037,
+          "text": "let's spend two minutes mapping the landscape."
+        },
+        {
+          "start": 7.037,
+          "end": 14.733,
+          "text": "How do four of the most famous open-source NPUs— NVIDIA NVDLA, UC Berkeley Gemmini,"
+        },
+        {
+          "start": 14.733,
+          "end": 21.688,
+          "text": "Apache TVM VTA, and ETH Zurich PULP XpulpNN— implement their INT-MAC cores?"
+        },
+        {
+          "start": 21.688,
+          "end": 26.313,
+          "text": "About eighty-five percent of this episode focuses on building our own IP from scratch"
+        },
+        {
+          "start": 26.313,
+          "end": 28.925,
+          "text": "and tuning its timing to the pre-layout ceiling."
+        },
+        {
+          "start": 28.925,
+          "end": 30.163,
+          "text": "Then in Episode 2,"
+        },
+        {
+          "start": 30.163,
+          "end": 35.456,
+          "text": "we will extract those open-source MAC units and run a true same-process ASAP7"
+        },
+        {
+          "start": 35.456,
+          "end": 36.763,
+          "text": "benchmark showdown."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s01",
+      "chapterNum": 2,
+      "chapterTitle": "The Open-NPU Landscape: Four Reference INT-MAC Architectures",
+      "visualType": "hybrid",
+      "onScreenTitle": "Industry & Systolic Baselines: NVDLA, Gemmini & VTA",
+      "onScreenBullets": [
+        "NVDLA (CMAC): INT8/INT16/FP16 via DW02_multp + Wallace Tree",
+        "Gemmini (Chisel PE): Compile-Time INT8->INT32, WS/OS Mesh",
+        "TVM VTA (TensorGemm): Fixed INT8xINT8->INT32 for Clean Scheduling"
+      ],
+      "startFrame": 3543,
+      "durationInFrames": 1195,
+      "startSec": 118.1,
+      "durationSec": 39.8333,
+      "audioDurationSec": 38.328,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.625,
+          "text": "Let's look at three classic baselines first."
+        },
+        {
+          "start": 3.625,
+          "end": 10.18,
+          "text": "NVIDIA NVDLA instantiates DesignWare multiplier primitives with Wallace trees and"
+        },
+        {
+          "start": 10.18,
+          "end": 13.578,
+          "text": "deep retiming stages inside its CMAC core,"
+        },
+        {
+          "start": 13.578,
+          "end": 19.0,
+          "text": "supporting INT8, INT16, and FP16— without sub-word INT4 fracturing."
+        },
+        {
+          "start": 19.0,
+          "end": 23.476,
+          "text": "UC Berkeley Gemmini excels as a Chisel generator for weight-stationary and"
+        },
+        {
+          "start": 23.476,
+          "end": 25.532,
+          "text": "output-stationary systolic arrays,"
+        },
+        {
+          "start": 25.532,
+          "end": 28.375,
+          "text": "yet each PE width is fixed at elaboration time."
+        },
+        {
+          "start": 28.375,
+          "end": 29.141,
+          "text": "Similarly,"
+        },
+        {
+          "start": 29.141,
+          "end": 35.571,
+          "text": "Apache TVM VTA keeps TensorGemm fixed at INT8-by-INT8 into INT32 accumulators so the"
+        },
+        {
+          "start": 35.571,
+          "end": 38.863,
+          "text": "compiler stack stays clean and predictable."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "chapterNum": 2,
+      "chapterTitle": "The Open-NPU Landscape: Four Reference INT-MAC Architectures",
+      "visualType": "diagram",
+      "onScreenTitle": "Sub-Word Peer & Our Niche: PULP XpulpNN vs. NPU_INT8_16_32",
+      "onScreenBullets": [
+        "PULP / XpulpNN (cv32e40p_mult.sv): 4xINT8 / 8xINT4 / 16xINT2 SIMD",
+        "Focuses on Sub-Byte Down-Scaling Inside a RISC-V MCU",
+        "Our IP: 1 Shared Cell Fractures Down (2xINT4) & Composes Up (INT16/32)"
+      ],
+      "startFrame": 4738,
+      "durationInFrames": 1377,
+      "startSec": 157.9333,
+      "durationSec": 45.9,
+      "audioDurationSec": 44.376,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 6.065,
+          "text": "The closest open-source peer to our design is ETH Zurich and Bologna's PULP platform"
+        },
+        {
+          "start": 6.065,
+          "end": 7.612,
+          "text": "with XpulpNN extensions."
+        },
+        {
+          "start": 7.612,
+          "end": 10.645,
+          "text": "Inside the cv32e40p multiplier,"
+        },
+        {
+          "start": 10.645,
+          "end": 17.982,
+          "text": "packed SIMD instructions slice 32-bit registers into four INT8, eight INT4,"
+        },
+        {
+          "start": 17.982,
+          "end": 23.95,
+          "text": "or sixteen INT2 dot products for ultra-low-power RISC-V MCUs."
+        },
+        {
+          "start": 23.95,
+          "end": 24.519,
+          "text": "However,"
+        },
+        {
+          "start": 24.519,
+          "end": 30.276,
+          "text": "XpulpNN targets sub-byte scaling inside an execution stage rather than physically"
+        },
+        {
+          "start": 30.276,
+          "end": 34.613,
+          "text": "composing shared cells into INT16 or INT32 array multipliers."
+        },
+        {
+          "start": 34.613,
+          "end": 37.493,
+          "text": "That defines our IP's sweet spot:"
+        },
+        {
+          "start": 37.493,
+          "end": 44.913,
+          "text": "one shared cell bridging both 2xINT4 fracturing and physical INT16/INT32 composition."
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "chapterNum": 2,
+      "chapterTitle": "The Open-NPU Landscape: Four Reference INT-MAC Architectures",
+      "visualType": "diagram",
+      "onScreenTitle": "Academic Landscape: Camus Taxonomy & Sum-Together",
+      "onScreenBullets": [
+        "Data-Gated: Saves Power, Zero Low-Precision Throughput Gain",
+        "Bit-Serial (Stripes/UNPU): Tiny Area, Diverges from Parallel Engines",
+        "Sub-Word Sum-Together (Bit Fusion/DVAFS): Best PPA Balance"
+      ],
+      "startFrame": 6115,
+      "durationInFrames": 1053,
+      "startSec": 203.8333,
+      "durationSec": 35.1,
+      "audioDurationSec": 33.6,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.29,
+          "text": "In academic benchmarks,"
+        },
+        {
+          "start": 2.29,
+          "end": 7.993,
+          "text": "Camus and Verhelst's 2019 IEEE JETCAS survey groups precision-scalable MACs into"
+        },
+        {
+          "start": 7.993,
+          "end": 9.062,
+          "text": "three families."
+        },
+        {
+          "start": 9.062,
+          "end": 13.775,
+          "text": "Data-gated designs save power at low precision without doubling throughput."
+        },
+        {
+          "start": 13.775,
+          "end": 19.025,
+          "text": "Bit-serial designs like Stripes and UNPU minimize area by sweeping one bit-plane per"
+        },
+        {
+          "start": 19.025,
+          "end": 19.4,
+          "text": "cycle,"
+        },
+        {
+          "start": 19.4,
+          "end": 22.588,
+          "text": "yet diverge sharply from parallel datapath engines."
+        },
+        {
+          "start": 22.588,
+          "end": 27.552,
+          "text": "That leaves the Sub-Word Sum-Together family— exemplified by Bit Fusion and DVAFS—"
+        },
+        {
+          "start": 27.552,
+          "end": 32.516,
+          "text": "which delivers the strongest area-energy balance while letting us reuse our proven"
+        },
+        {
+          "start": 32.516,
+          "end": 34.15,
+          "text": "weighted dot-matrix engine."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s01",
+      "chapterNum": 3,
+      "chapterTitle": "Atomic Truth: Headline INT8, INT4-Tiled Inside",
+      "visualType": "hybrid",
+      "onScreenTitle": "Why Headline INT8 Must Be 2x2 INT4-Tiled Inside",
+      "onScreenBullets": [
+        "Split Operands: A = a_hi * 16 + a_lo, B = b_hi * 16 + b_lo",
+        "INT8 Mode: Sum All 4 Sub-Products Weighted by 256, 16, 1",
+        "2xINT4 Mode: Gate Cross-Terms to Zero, Sum Diagonal Pair"
+      ],
+      "startFrame": 7168,
+      "durationInFrames": 1195,
+      "startSec": 238.9333,
+      "durationSec": 39.8333,
+      "audioDurationSec": 38.328,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch03_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.538,
+          "text": "Now let's jump into the first core insight of building our IP from scratch:"
+        },
+        {
+          "start": 5.538,
+          "end": 11.013,
+          "text": "while we expose INT8 as the headline unit, the true atomic tile inside must be INT4."
+        },
+        {
+          "start": 11.012,
+          "end": 14.885,
+          "text": "Split each 8-bit operand into high and low 4-bit nibbles,"
+        },
+        {
+          "start": 14.885,
+          "end": 18.35,
+          "text": "and multiplication yields four 4-by-4 sub-products:"
+        },
+        {
+          "start": 18.35,
+          "end": 21.0,
+          "text": "two diagonal terms and two cross-terms."
+        },
+        {
+          "start": 21.0,
+          "end": 26.95,
+          "text": "In INT8 mode, we keep all four weighted by 256, 16, and 1."
+        },
+        {
+          "start": 26.95,
+          "end": 32.114,
+          "text": "Switch into 2xINT4 mode, gate the two cross-terms to zero, drop the shifts,"
+        },
+        {
+          "start": 32.114,
+          "end": 35.833,
+          "text": "and add the two diagonal sub-products at equal weight—"
+        },
+        {
+          "start": 35.833,
+          "end": 38.863,
+          "text": "giving an exact two-lane INT4 inner product."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s02",
+      "chapterNum": 3,
+      "chapterTitle": "Atomic Truth: Headline INT8, INT4-Tiled Inside",
+      "visualType": "diagram",
+      "onScreenTitle": "Hand-Verified 2xINT4 Fracture & Guard-Bit SIMD Option",
+      "onScreenBullets": [
+        "Example: (3)(-2) + (-4)(5) = -6 + (-20) = -26",
+        "Cross-Terms (15 & 8) Gated Out -> Clean Sum-Together",
+        "Optional SIMD Split Readout Needs Guard Bits >= ceil(log2(N))"
+      ],
+      "startFrame": 8363,
+      "durationInFrames": 1147,
+      "startSec": 278.7667,
+      "durationSec": 38.2333,
+      "audioDurationSec": 36.72,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 6.535,
+          "text": "Let's verify this with concrete signed numbers: take 3 times minus 2,"
+        },
+        {
+          "start": 6.535,
+          "end": 13.188,
+          "text": "which is minus 6, plus minus 4 times 5, which is minus 20, targeting minus 26."
+        },
+        {
+          "start": 13.188,
+          "end": 17.994,
+          "text": "Mapping the two pairs onto the high and low diagonal nibbles gates off the"
+        },
+        {
+          "start": 17.994,
+          "end": 19.552,
+          "text": "cross-terms of 15 and 8,"
+        },
+        {
+          "start": 19.552,
+          "end": 22.475,
+          "text": "leaving the diagonal sum at exactly minus 26."
+        },
+        {
+          "start": 22.475,
+          "end": 23.778,
+          "text": "Note one subtle detail:"
+        },
+        {
+          "start": 23.778,
+          "end": 28.256,
+          "text": "if you ever wanted separate SIMD lane outputs instead of a fused inner product,"
+        },
+        {
+          "start": 28.256,
+          "end": 31.713,
+          "text": "you would need guard bits between lanes to block carry bleed."
+        },
+        {
+          "start": 31.713,
+          "end": 35.197,
+          "text": "Because a sum-together inner product adds them natively,"
+        },
+        {
+          "start": 35.197,
+          "end": 37.25,
+          "text": "we avoid that guard-bit overhead."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s03",
+      "chapterNum": 3,
+      "chapterTitle": "Atomic Truth: Headline INT8, INT4-Tiled Inside",
+      "visualType": "diagram",
+      "onScreenTitle": "One Shared Cell, Three Roles: recmul8_core (57.8 um2)",
+      "onScreenBullets": [
+        "recmul8_core: 57.8 um2 Combinational Core (ASAP7 RVT TT 0.7V)",
+        "Signals: frac_i (INT8/2xINT4) + Runtime sgn_a_i / sgn_b_i",
+        "Drives Standalone, Spatial Array & Temporal Reuse"
+      ],
+      "startFrame": 9510,
+      "durationInFrames": 1282,
+      "startSec": 317.0,
+      "durationSec": 42.7333,
+      "audioDurationSec": 41.232,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.55,
+          "text": "Everything converges onto one shared compute cell: recmul8_core."
+        },
+        {
+          "start": 5.55,
+          "end": 13.4,
+          "text": "In ASAP7 7nm technology, this combinational core measures just 57.8 square microns."
+        },
+        {
+          "start": 13.4,
+          "end": 18.929,
+          "text": "It exposes four key controls: frac_i to toggle INT8 versus 2xINT4,"
+        },
+        {
+          "start": 18.929,
+          "end": 23.62,
+          "text": "runtime sign flags sgn_a_i and sgn_b_i for each operand,"
+        },
+        {
+          "start": 23.62,
+          "end": 27.725,
+          "text": "and a PIPELINE parameter we will examine shortly."
+        },
+        {
+          "start": 27.725,
+          "end": 30.863,
+          "text": "Why do we need runtime sign control on the core?"
+        },
+        {
+          "start": 30.863,
+          "end": 35.923,
+          "text": "Because the exact same cell will serve both standalone reconfigurable mode and"
+        },
+        {
+          "start": 35.923,
+          "end": 39.362,
+          "text": "physical multi-cell composition into INT16 and INT32,"
+        },
+        {
+          "start": 39.362,
+          "end": 41.763,
+          "text": "where sub-products carry mixed signs."
+        }
+      ]
+    },
+    {
+      "id": "ch03_s04",
+      "chapterNum": 3,
+      "chapterTitle": "Atomic Truth: Headline INT8, INT4-Tiled Inside",
+      "visualType": "diagram",
+      "onScreenTitle": "Why Mixed-Sign Runtime Control Eliminates Code Duplication",
+      "onScreenBullets": [
+        "4 Byte-Product Flavors: SxS, SxU, UxS, UxU",
+        "524,288 Exhaustive Vectors Verified on recmul8_core",
+        "Zero Mutant Escapes Across 9 Injected Cell Mutants"
+      ],
+      "startFrame": 10792,
+      "durationInFrames": 1118,
+      "startSec": 359.7333,
+      "durationSec": 37.2667,
+      "audioDurationSec": 35.736,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.585,
+          "text": "Without runtime sgn_a_i and sgn_b_i ports on one shared module,"
+        },
+        {
+          "start": 5.585,
+          "end": 11.538,
+          "text": "you would have to maintain four nearly identical 8-by-8 multiplier variants—"
+        },
+        {
+          "start": 11.538,
+          "end": 14.75,
+          "text": "violating the DRY principle from day one."
+        },
+        {
+          "start": 14.75,
+          "end": 18.222,
+          "text": "By feeding both sign flags into one unified engine,"
+        },
+        {
+          "start": 18.222,
+          "end": 23.873,
+          "text": "we exhaustively verified all four sign combinations across byte and fracture modes—"
+        },
+        {
+          "start": 23.873,
+          "end": 28.775,
+          "text": "524,288 vectors in total— while catching all nine injected cell mutants."
+        },
+        {
+          "start": 28.775,
+          "end": 32.803,
+          "text": "Once this 57.8-square-micron building block is rock solid,"
+        },
+        {
+          "start": 32.803,
+          "end": 36.275,
+          "text": "we can stack it like verified silicon Lego bricks."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s01",
+      "chapterNum": 4,
+      "chapterTitle": "Composition Math & Solving Mixed-Sign Cross-Terms",
+      "visualType": "hybrid",
+      "onScreenTitle": "Physical Composition: INT16 (2x2 Grid) & INT32 (4x4 Grid)",
+      "onScreenBullets": [
+        "INT16 = 4x INT8 Sub-Products Weighted by 2^16, 2^8, 2^0",
+        "INT32 = 16x INT8 Sub-Products Over a 4x4 Byte Grid",
+        "Verified Example: -12,345 x 6,789 = -83,810,205"
+      ],
+      "startFrame": 11910,
+      "durationInFrames": 1494,
+      "startSec": 397.0,
+      "durationSec": 49.8,
+      "audioDurationSec": 48.288,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch04_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.561,
+          "text": "With a verified INT8 core in hand,"
+        },
+        {
+          "start": 3.561,
+          "end": 8.012,
+          "text": "composing up to INT16 and INT32 is pure byte tiling."
+        },
+        {
+          "start": 8.012,
+          "end": 12.978,
+          "text": "For INT16, A times B splits into Ah-times-Bh shifted by 16 bits,"
+        },
+        {
+          "start": 12.978,
+          "end": 16.625,
+          "text": "cross-terms shifted by 8 bits, and Al-times-Bl—"
+        },
+        {
+          "start": 16.625,
+          "end": 21.125,
+          "text": "mapped directly onto four physical recmul8_core instances."
+        },
+        {
+          "start": 21.125,
+          "end": 30.29,
+          "text": "Checking minus 12,345 times 6,789: signed high bytes minus 49 and 26,"
+        },
+        {
+          "start": 30.29,
+          "end": 40.65,
+          "text": "combined with unsigned low bytes 199 and 133, sum exactly to minus 83,810,205."
+        },
+        {
+          "start": 40.65,
+          "end": 44.694,
+          "text": "Extend that pattern across a 4-by-4 byte grid,"
+        },
+        {
+          "start": 44.694,
+          "end": 48.825,
+          "text": "and 16 physical INT8 cells assemble into INT32."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "chapterNum": 4,
+      "chapterTitle": "Composition Math & Solving Mixed-Sign Cross-Terms",
+      "visualType": "diagram",
+      "onScreenTitle": "The Real Arithmetic Trap: Mixed-Sign Cross-Terms",
+      "onScreenBullets": [
+        "Only the Most Significant Byte Is Signed; Lower Bytes Unsigned",
+        "Corner Cell = SxS, Borders = SxU / UxS, Interior = UxU",
+        "Solved via Weighted Dot-Matrix & Mode-Dependent cst_sign_ext"
+      ],
+      "startFrame": 13404,
+      "durationInFrames": 1121,
+      "startSec": 446.8,
+      "durationSec": 37.3667,
+      "audioDurationSec": 35.856,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.332,
+          "text": "Hidden inside that 4-by-4 grid is the hardest arithmetic trap in composable"
+        },
+        {
+          "start": 5.332,
+          "end": 6.082,
+          "text": "multipliers:"
+        },
+        {
+          "start": 6.082,
+          "end": 9.952,
+          "text": "only the most significant byte carries a negative sign weight,"
+        },
+        {
+          "start": 9.952,
+          "end": 12.138,
+          "text": "while every lower byte is unsigned."
+        },
+        {
+          "start": 12.137,
+          "end": 15.209,
+          "text": "That means the top-left corner cell is signed-by-signed,"
+        },
+        {
+          "start": 15.209,
+          "end": 18.993,
+          "text": "the border cells are mixed signed-by-unsigned and unsigned-by-signed,"
+        },
+        {
+          "start": 18.993,
+          "end": 21.625,
+          "text": "and the remaining nine are unsigned-by-unsigned."
+        },
+        {
+          "start": 21.625,
+          "end": 23.819,
+          "text": "Rather than ad-hoc sign patching,"
+        },
+        {
+          "start": 23.819,
+          "end": 28.94,
+          "text": "we feed the full decomposition into bitmatrix.py's weighted dot-matrix with a"
+        },
+        {
+          "start": 28.94,
+          "end": 32.398,
+          "text": "mode-dependent Baugh-Wooley sign-extension constant,"
+        },
+        {
+          "start": 32.398,
+          "end": 36.387,
+          "text": "cst_sign_ext, resolving every sign rule in one clean matrix."
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "chapterNum": 4,
+      "chapterTitle": "Composition Math & Solving Mixed-Sign Cross-Terms",
+      "visualType": "diagram",
+      "onScreenTitle": "From Bit-Matrix to Silicon: Booth, Dadda & Kogge-Stone",
+      "onScreenBullets": [
+        "Bit-Matrix Generator Already Proven Up to Width=32",
+        "Cross-Term Reduction: Dadda / Wallace / CSA Reduction Trees",
+        "Final Carry-Propagate Adder: Kogge-Stone for High Fmax"
+      ],
+      "startFrame": 14525,
+      "durationInFrames": 953,
+      "startSec": 484.1667,
+      "durationSec": 31.7667,
+      "audioDurationSec": 30.264,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.752,
+          "text": "This design unlocks massive engineering leverage:"
+        },
+        {
+          "start": 3.752,
+          "end": 9.069,
+          "text": "our existing bitmatrix.py engine is already proven up to width 32 with Booth radix-4"
+        },
+        {
+          "start": 9.069,
+          "end": 9.639,
+          "text": "encoding,"
+        },
+        {
+          "start": 9.639,
+          "end": 14.45,
+          "text": "Dadda and Wallace reduction trees, and a high-speed Kogge-Stone final adder."
+        },
+        {
+          "start": 14.45,
+          "end": 17.757,
+          "text": "Instead of hand-coding fragile carry networks from scratch,"
+        },
+        {
+          "start": 17.757,
+          "end": 22.466,
+          "text": "composition simply places byte-weighted sub-products into the dot-matrix columns and"
+        },
+        {
+          "start": 22.466,
+          "end": 25.325,
+          "text": "parameterizes the sign-extension constant per mode."
+        },
+        {
+          "start": 25.325,
+          "end": 30.422,
+          "text": "Extending a battle-tested arithmetic generator keeps functional risk dramatically"
+        },
+        {
+          "start": 30.422,
+          "end": 30.8,
+          "text": "lower."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s01",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial vs. Temporal DSE Knobs & Carry-Save Speedups",
+      "visualType": "diagram",
+      "onScreenTitle": "Don't Hardcode the Tradeoff: Budget-Driven DSE Knobs",
+      "onScreenBullets": [
+        "Spatial: 4 or 16 Parallel Cells, II=1, Maximum Throughput",
+        "Temporal: 1 Shared Cell Time-Multiplexed (II=6 / II=18)",
+        "Temporal Saves 40% Area on INT16 & 73% on INT32"
+      ],
+      "startFrame": 15478,
+      "durationInFrames": 1201,
+      "startSec": 515.9333,
+      "durationSec": 40.0333,
+      "audioDurationSec": 38.52,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.704,
+          "text": "Once you compose INT16 and INT32, a classic hardware dilemma appears:"
+        },
+        {
+          "start": 5.704,
+          "end": 9.952,
+          "text": "instantiate 16 parallel cells for single-cycle throughput,"
+        },
+        {
+          "start": 9.952,
+          "end": 13.175,
+          "text": "or time-multiplex one cell over many cycles?"
+        },
+        {
+          "start": 13.175,
+          "end": 15.433,
+          "text": "Rather than hardcoding one choice,"
+        },
+        {
+          "start": 15.433,
+          "end": 19.55,
+          "text": "we expose spatial versus temporal as a budget-driven DSE knob."
+        },
+        {
+          "start": 19.55,
+          "end": 23.962,
+          "text": "Spatial achieves an Initiation Interval of 1 for peak throughput."
+        },
+        {
+          "start": 23.963,
+          "end": 26.396,
+          "text": "Temporal reuses a single cell,"
+        },
+        {
+          "start": 26.396,
+          "end": 33.047,
+          "text": "shrinking INT16 down to 114 square microns and INT32 to just 189.6 square microns—"
+        },
+        {
+          "start": 33.047,
+          "end": 39.05,
+          "text": "73 percent smaller than spatial_csa— at the cost of II values of 6 and 18."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s02",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial vs. Temporal DSE Knobs & Carry-Save Speedups",
+      "visualType": "diagram",
+      "onScreenTitle": "Carry-Save Accumulator Rescues Temporal Fmax (+28% / +40%)",
+      "onScreenBullets": [
+        "Plain Temporal Pays Full Carry Propagation Every Cycle",
+        "temporal_cs Keeps Accumulator in Sum + Carry Form",
+        "INT16: 0.71->0.91 GHz (+28%) | INT32: 0.47->0.66 GHz (+40%)"
+      ],
+      "startFrame": 16679,
+      "durationInFrames": 1177,
+      "startSec": 555.9667,
+      "durationSec": 39.2333,
+      "audioDurationSec": 37.728,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 6.599,
+          "text": "Yet early measurements of our plain temporal variants hit an immediate speed wall:"
+        },
+        {
+          "start": 6.599,
+          "end": 12.694,
+          "text": "propagating a full carry every accumulation cycle dragged INT16 down to 0.71 GHz and"
+        },
+        {
+          "start": 12.694,
+          "end": 14.0,
+          "text": "INT32 to 0.47 GHz."
+        },
+        {
+          "start": 14.0,
+          "end": 19.275,
+          "text": "The fix is a classic hardware upgrade—our temporal_cs carry-save accumulator."
+        },
+        {
+          "start": 19.275,
+          "end": 23.038,
+          "text": "Instead of resolving full carries inside every loop iteration,"
+        },
+        {
+          "start": 23.038,
+          "end": 26.863,
+          "text": "we hold sum and carry vectors separately until the final cycle."
+        },
+        {
+          "start": 26.863,
+          "end": 35.372,
+          "text": "That boosts INT16 by 28 percent to 0.91 GHz and lifts INT32 by 40 percent to 0.66 GHz"
+        },
+        {
+          "start": 35.372,
+          "end": 38.275,
+          "text": "for modest register overhead."
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial vs. Temporal DSE Knobs & Carry-Save Speedups",
+      "visualType": "diagram",
+      "onScreenTitle": "Structured CSA Reduction: Spatial INT32 +36% Fmax & Half Power",
+      "onScreenBullets": [
+        "Flat Tree Summation -> Structured Carry-Save Reduction (spatial_csa)",
+        "INT32 Fmax: 0.77 GHz -> 1.05 GHz (+36%)",
+        "INT32 Power Drops 4,174.6 uW -> 2,169.4 uW (-48%)"
+      ],
+      "startFrame": 17856,
+      "durationInFrames": 1249,
+      "startSec": 595.2,
+      "durationSec": 41.6333,
+      "audioDurationSec": 40.128,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.625,
+          "text": "Applying structured reduction to our spatial variants paid off just as dramatically."
+        },
+        {
+          "start": 5.625,
+          "end": 12.128,
+          "text": "Plain INT32 spatial fed all 16 sub-products into a flat adder tree,"
+        },
+        {
+          "start": 12.128,
+          "end": 17.562,
+          "text": "capping Fmax at 0.77 GHz and burning 4,174.6 microwatts."
+        },
+        {
+          "start": 17.562,
+          "end": 23.867,
+          "text": "Reorganizing that network into a structured carry-save tree— spatial_csa—"
+        },
+        {
+          "start": 23.867,
+          "end": 27.84,
+          "text": "trimmed area slightly to 704.9 square microns,"
+        },
+        {
+          "start": 27.84,
+          "end": 31.208,
+          "text": "boosted Fmax by 36 percent to 1.05 GHz,"
+        },
+        {
+          "start": 31.208,
+          "end": 35.613,
+          "text": "and cut power nearly in half to 2,169.4 microwatts."
+        },
+        {
+          "start": 35.613,
+          "end": 40.675,
+          "text": "With the structural baseline solid, the real timing-tuning battle begins next."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s01",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning Part 1: Cell PIPELINE & Cut A vs. Cut B",
+      "visualType": "hybrid",
+      "onScreenTitle": "Core Insight: Parameterized PIPELINE Reverses 49% Fmax Drop",
+      "onScreenBullets": [
+        "Combinational Cell Crammed ~25 Levels into reconfig_mul8",
+        "Fmax Collapsed: 1.93 GHz -> 0.99 GHz (-49%)",
+        "PIPELINE=1 Registers Sub-Products -> 1.81 GHz (DRY Preserved)"
+      ],
+      "startFrame": 19105,
+      "durationInFrames": 1164,
+      "startSec": 636.8333,
+      "durationSec": 38.8,
+      "audioDurationSec": 37.296,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch06_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.925,
+          "text": "Now we hit the hardcore timing-tuning centerpiece!"
+        },
+        {
+          "start": 3.925,
+          "end": 7.1,
+          "text": "Our first crisis struck the shared cell itself."
+        },
+        {
+          "start": 7.1,
+          "end": 11.557,
+          "text": "Keeping recmul8_core purely combinational helped composed wrappers,"
+        },
+        {
+          "start": 11.557,
+          "end": 16.812,
+          "text": "yet inside standalone reconfig_mul8 it crammed roughly 25 logic levels into one"
+        },
+        {
+          "start": 16.812,
+          "end": 17.211,
+          "text": "cycle—"
+        },
+        {
+          "start": 17.211,
+          "end": 20.87,
+          "text": "crashing Fmax by 49 percent from 1.93 down to 0.99 GHz."
+        },
+        {
+          "start": 20.87,
+          "end": 24.463,
+          "text": "Forking a second cell would violate the DRY principle."
+        },
+        {
+          "start": 24.463,
+          "end": 29.851,
+          "text": "Instead, we added a PIPELINE parameter to recmul8_core: composed wrappers set zero,"
+        },
+        {
+          "start": 29.851,
+          "end": 31.734,
+          "text": "while reconfig_mul8 sets one—"
+        },
+        {
+          "start": 31.734,
+          "end": 37.253,
+          "text": "inserting registers between nibble sub-products and summation to recover Fmax back to"
+        },
+        {
+          "start": 37.253,
+          "end": 37.837,
+          "text": "1.81 GHz."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s02",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning Part 1: Cell PIPELINE & Cut A vs. Cut B",
+      "visualType": "diagram",
+      "onScreenTitle": "STA Baseline: Deep Combinational Cones & High-Fanout Launch",
+      "onScreenBullets": [
+        "OpenSTA report_checks on ASAP7 Gate Netlist (TT 0.7V 25C)",
+        "INT16 Spatial: 766.7 ps (21 Levels, Launch Fanout=29 -> 105.4 ps)",
+        "INT32 Spatial: 1,276.5 ps (39 Levels) -> Ideal for Feed-Forward Cuts"
+      ],
+      "startFrame": 20269,
+      "durationInFrames": 1346,
+      "startSec": 675.6333,
+      "durationSec": 44.8667,
+      "audioDurationSec": 43.344,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.837,
+          "text": "Next, we ran OpenSTA `report_checks` on the synthesized spatial gate netlists."
+        },
+        {
+          "start": 5.837,
+          "end": 11.87,
+          "text": "INT16 spatial measured 766.7 picoseconds across 21 logic levels,"
+        },
+        {
+          "start": 11.87,
+          "end": 19.788,
+          "text": "with a launch flip-flop fanout of 29 dragging clock-to-Q delay to 105.4 picoseconds."
+        },
+        {
+          "start": 19.788,
+          "end": 27.45,
+          "text": "INT32 spatial stacked 39 logic levels into a 1,276.5-picosecond mountain."
+        },
+        {
+          "start": 27.45,
+          "end": 33.023,
+          "text": "Because delay accumulates evenly along a feed-forward DAG with no single outlier gate"
+        },
+        {
+          "start": 33.023,
+          "end": 33.547,
+          "text": "hotspot,"
+        },
+        {
+          "start": 33.547,
+          "end": 37.087,
+          "text": "mid-cone pipelining preserves II=1 throughput cleanly."
+        },
+        {
+          "start": 37.087,
+          "end": 41.33,
+          "text": "That gave us two parameterized cut points: Cut A inside the cell,"
+        },
+        {
+          "start": 41.33,
+          "end": 43.875,
+          "text": "and Cut B right before the final adder."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning Part 1: Cell PIPELINE & Cut A vs. Cut B",
+      "visualType": "diagram",
+      "onScreenTitle": "INT16 Is Cell-Bound: Cut B Alone Hurts, Cut A+B Hits 1.76 GHz",
+      "onScreenBullets": [
+        "Cut B Only (stages=1): 1.23 GHz (-2% vs Plain Spatial!)",
+        "Cut A+B (stages=2): 1.32 -> 1.76 GHz (Yosys 0.69; +33% vs CSA)",
+        "Note: Yosys 0.66 Mapped Same RTL to 1.95 GHz; Area 263.2 um2, +27% Power"
+      ],
+      "startFrame": 21615,
+      "durationInFrames": 1215,
+      "startSec": 720.5,
+      "durationSec": 40.5,
+      "audioDurationSec": 38.976,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.71,
+          "text": "Testing those two cuts revealed a crucial insight:"
+        },
+        {
+          "start": 3.71,
+          "end": 7.137,
+          "text": "cutting the wrong stage actually slows the circuit down."
+        },
+        {
+          "start": 7.137,
+          "end": 9.991,
+          "text": "INT16 has a shallow four-term reduction tree,"
+        },
+        {
+          "start": 9.991,
+          "end": 14.05,
+          "text": "so its bottleneck sits inside the shared cell— it is cell-bound."
+        },
+        {
+          "start": 14.05,
+          "end": 18.925,
+          "text": "Enabling only Cut B dropped Fmax slightly to 1.23 GHz."
+        },
+        {
+          "start": 18.925,
+          "end": 27.0,
+          "text": "Only enabling Cut A plus Cut B pushed Fmax from 1.32 up to 1.76 GHz on Yosys 0.69."
+        },
+        {
+          "start": 27.0,
+          "end": 29.975,
+          "text": "Note one transparent toolchain detail:"
+        },
+        {
+          "start": 29.975,
+          "end": 36.315,
+          "text": "the exact same RTL hit 1.95 GHz on earlier Yosys 0.66 purely due to different ABC"
+        },
+        {
+          "start": 36.315,
+          "end": 38.038,
+          "text": "standard-cell mapping,"
+        },
+        {
+          "start": 38.038,
+          "end": 39.525,
+          "text": "not any RTL change."
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning Part 1: Cell PIPELINE & Cut A vs. Cut B",
+      "visualType": "diagram",
+      "onScreenTitle": "INT32 Is Tree-Bound: Cut B Alone Jumps +48% to 1.14 GHz",
+      "onScreenBullets": [
+        "Cut A+B (stages=2): Bloats to 953.6 um2 & Drops to 1.07 GHz",
+        "Cut B Only (stages=1): 0.77 -> 1.14 GHz (+48% vs Plain Spatial)",
+        "Area Only +7% vs CSA (752.3 um2) & Power -15% (1,844.9 uW)"
+      ],
+      "startFrame": 22830,
+      "durationInFrames": 1286,
+      "startSec": 761.0,
+      "durationSec": 42.8667,
+      "audioDurationSec": 41.352,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.475,
+          "text": "Flip over to INT32, and the exact opposite happens!"
+        },
+        {
+          "start": 5.475,
+          "end": 11.688,
+          "text": "With 16 sub-products feeding a deep CSA tree and a 64-bit final adder,"
+        },
+        {
+          "start": 11.688,
+          "end": 14.262,
+          "text": "baseline INT32 is tree-bound."
+        },
+        {
+          "start": 14.262,
+          "end": 21.727,
+          "text": "Forcing Cut A inside the cell bloats area to 953.6 square microns and regresses Fmax"
+        },
+        {
+          "start": 21.727,
+          "end": 22.794,
+          "text": "to 1.07 GHz."
+        },
+        {
+          "start": 22.794,
+          "end": 30.347,
+          "text": "Enabling only Cut B between CSA reduction and the Kogge-Stone adder pushes Fmax up 48"
+        },
+        {
+          "start": 30.347,
+          "end": 33.013,
+          "text": "percent from 0.77 to 1.14 GHz,"
+        },
+        {
+          "start": 33.013,
+          "end": 40.212,
+          "text": "adding just 7 percent area over spatial_csa while reducing power by 15 percent to"
+        },
+        {
+          "start": 40.212,
+          "end": 41.9,
+          "text": "1,844.9 microwatts."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s01",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning Part 2: Two Wrong Guesses, Netlist Forensics & the 1.14 GHz Ceiling",
+      "visualType": "hybrid",
+      "onScreenTitle": "Plot Twist: Two Intuition-Based Cuts Both Missed the Bottleneck",
+      "onScreenBullets": [
+        "Guess 1: 'CSA Tree Is Still Bottleneck' -> Built stages=3 -> 917 ps (1.09 GHz)",
+        "Guess 2: '64-Bit CPA Is Next Bottleneck' -> Planned CPA-Split",
+        "Wake-Up Question: 'Did OpenSTA Actually Confirm That?'"
+      ],
+      "startFrame": 24116,
+      "durationInFrames": 1215,
+      "startSec": 803.8667,
+      "durationSec": 40.5,
+      "audioDurationSec": 38.976,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s01.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.188,
+          "text": "Think the story peaks at 1.14 GHz?"
+        },
+        {
+          "start": 4.188,
+          "end": 7.612,
+          "text": "Not even close—the biggest plot twist happens right here."
+        },
+        {
+          "start": 7.612,
+          "end": 12.6,
+          "text": "Trying to push INT32 below 851 picoseconds toward 1.5 or 2 GHz,"
+        },
+        {
+          "start": 12.6,
+          "end": 16.638,
+          "text": "we made two intuition-driven mistakes back to back."
+        },
+        {
+          "start": 16.638,
+          "end": 20.623,
+          "text": "First, guessing CSA reduction was still the bottleneck,"
+        },
+        {
+          "start": 20.623,
+          "end": 25.696,
+          "text": "we implemented a deeper three-stage cut— and measured 917 picoseconds,"
+        },
+        {
+          "start": 25.696,
+          "end": 27.363,
+          "text": "regressing to 1.09 GHz!"
+        },
+        {
+          "start": 27.363,
+          "end": 31.576,
+          "text": "Second, assuming the 64-bit Kogge-Stone CPA was next,"
+        },
+        {
+          "start": 31.576,
+          "end": 36.743,
+          "text": "we planned a CPA split until one question stopped us cold: 'Wait—"
+        },
+        {
+          "start": 36.743,
+          "end": 39.525,
+          "text": "did OpenSTA actually confirm that?'"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning Part 2: Two Wrong Guesses, Netlist Forensics & the 1.14 GHz Ceiling",
+      "visualType": "diagram",
+      "onScreenTitle": "Flattened Netlist Forensics: Tracing `_NNN_` with `all_fanin`",
+      "onScreenBullets": [
+        "Yosys Flattens Stage Registers to Anonymous `_NNN_` Names",
+        "Step 1: Measure Paths Driving `p_o` -> CPA Segment = 803.5 ps (2nd!)",
+        "Step 2: Trace 851 ps Endpoint `_20872_` via `all_fanin` -> Not `p_o`!"
+      ],
+      "startFrame": 25331,
+      "durationInFrames": 1412,
+      "startSec": 844.3667,
+      "durationSec": 47.0667,
+      "audioDurationSec": 45.552,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 3.778,
+          "text": "Here we hit a practical EDA obstacle:"
+        },
+        {
+          "start": 3.778,
+          "end": 10.118,
+          "text": "Yosys flattens stage registers into anonymous `_NNN_` names like `_20872_`,"
+        },
+        {
+          "start": 10.118,
+          "end": 13.838,
+          "text": "hiding which pipeline stage owns which path."
+        },
+        {
+          "start": 13.838,
+          "end": 18.863,
+          "text": "So we stopped guessing and ran netlist connectivity forensics in OpenSTA."
+        },
+        {
+          "start": 18.863,
+          "end": 19.321,
+          "text": "First,"
+        },
+        {
+          "start": 19.321,
+          "end": 25.822,
+          "text": "isolating paths ending at the 64 registers driving output `p_o` proved the entire CPA"
+        },
+        {
+          "start": 25.822,
+          "end": 28.651,
+          "text": "segment takes only 803.5 picoseconds—"
+        },
+        {
+          "start": 28.651,
+          "end": 31.175,
+          "text": "second place, not the bottleneck!"
+        },
+        {
+          "start": 31.175,
+          "end": 31.793,
+          "text": "Second,"
+        },
+        {
+          "start": 31.793,
+          "end": 39.028,
+          "text": "tracing downstream from the critical 851-picosecond endpoint `_20872_` and running"
+        },
+        {
+          "start": 39.028,
+          "end": 46.087,
+          "text": "`all_fanin` back to `_20594_` revealed it never touches the output ports at all."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning Part 2: Two Wrong Guesses, Netlist Forensics & the 1.14 GHz Ceiling",
+      "visualType": "diagram",
+      "onScreenTitle": "True Culprit: Shared Cell's 22-Level Carry Chain (851 ps)",
+      "onScreenBullets": [
+        "851 ps Path = Operand Reg -> recmul8_core -> Sub-Product Reg",
+        "22 Logic Levels of Compound OAI/AOI Gates in Cell Adder",
+        "Why CPA-Split & stages=3 Failed: Neither Touched the Cell!"
+      ],
+      "startFrame": 26743,
+      "durationInFrames": 981,
+      "startSec": 891.4333,
+      "durationSec": 32.7,
+      "audioDurationSec": 31.176,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.634,
+          "text": "The truth snapped into focus:"
+        },
+        {
+          "start": 2.634,
+          "end": 8.451,
+          "text": "that 851-picosecond path starts at an operand register fed by input ports and ends at"
+        },
+        {
+          "start": 8.451,
+          "end": 10.025,
+          "text": "a sub-product register."
+        },
+        {
+          "start": 10.025,
+          "end": 14.6,
+          "text": "In other words, the critical path is the shared recmul8_core itself—"
+        },
+        {
+          "start": 14.6,
+          "end": 19.175,
+          "text": "22 levels of compound OAI and AOI carry gates inside the cell adder!"
+        },
+        {
+          "start": 19.175,
+          "end": 22.394,
+          "text": "That immediately explains why both earlier attempts failed:"
+        },
+        {
+          "start": 22.394,
+          "end": 26.487,
+          "text": "swapping the adder or splitting CSA reduction never touched the cell stage,"
+        },
+        {
+          "start": 26.487,
+          "end": 30.525,
+          "text": "while existing Cut A sliced the lighter nibble side instead of the heavier"
+        },
+        {
+          "start": 30.525,
+          "end": 31.725,
+          "text": "partial-product adder."
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning Part 2: Two Wrong Guesses, Netlist Forensics & the 1.14 GHz Ceiling",
+      "visualType": "diagram",
+      "onScreenTitle": "851 ps Delay Floor (1.14 GHz Ceiling) & The STA-First Rule",
+      "onScreenBullets": [
+        "Balanced ~800-850 ps Floor: Cell 851 | CPA 803.5 | Reduction <800 ps",
+        "Cutting One Stage Hits the Next Wall; Multi-Cuts Add Flop Overhead",
+        "New Law in SKILL.md: Measure STA First, Cut Second, Re-Measure"
+      ],
+      "startFrame": 27724,
+      "durationInFrames": 1221,
+      "startSec": 924.1333,
+      "durationSec": 40.7,
+      "audioDurationSec": 39.192,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.567,
+          "text": "Even more revealing,"
+        },
+        {
+          "start": 2.567,
+          "end": 10.524,
+          "text": "all three pipeline stages sit in tight equilibrium between 800 and 850 picoseconds:"
+        },
+        {
+          "start": 10.524,
+          "end": 15.412,
+          "text": "cell at 851, CPA at 803.5, and reduction below 800."
+        },
+        {
+          "start": 15.412,
+          "end": 20.754,
+          "text": "That makes 1.14 GHz the true pre-layout equilibrium ceiling of this RTL topology—"
+        },
+        {
+          "start": 20.754,
+          "end": 25.437,
+          "text": "cutting any single stage immediately hits the next 800-picosecond wall,"
+        },
+        {
+          "start": 25.437,
+          "end": 28.075,
+          "text": "while deeper cuts add register overhead."
+        },
+        {
+          "start": 28.075,
+          "end": 33.446,
+          "text": "So we ship INT32 at stages=1 and codify one golden rule into SKILL.md:"
+        },
+        {
+          "start": 33.446,
+          "end": 39.738,
+          "text": "always verify critical-path ownership in STA before cutting, and re-measure after."
+        }
+      ]
+    },
+    {
+      "id": "ch08_s01",
+      "chapterNum": 8,
+      "chapterTitle": "Zero-Escape Verification, Variant Guide & Episode 2 Preview",
+      "visualType": "diagram",
+      "onScreenTitle": "100% Equivalence: Pure-Python Oracle + Latency + Mutant Gate",
+      "onScreenBullets": [
+        "All 12 Modules Pass Bit-Exact Check vs. Pure-Python Oracle",
+        "Pipelined Variants Assert Exact Latency == 3 + Stages",
+        "Zero Mutant Escapes (5-9 Mutants/Module) + SymbiYosys Width=8"
+      ],
+      "startFrame": 28945,
+      "durationInFrames": 1017,
+      "startSec": 964.8333,
+      "durationSec": 33.9,
+      "audioDurationSec": 32.376,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 2.949,
+          "text": "With so many modes and pipeline cuts,"
+        },
+        {
+          "start": 2.949,
+          "end": 6.987,
+          "text": "how do we guarantee no edit broke arithmetic or pipeline latency?"
+        },
+        {
+          "start": 6.987,
+          "end": 10.344,
+          "text": "Because wide multipliers choke open-source SAT solvers,"
+        },
+        {
+          "start": 10.344,
+          "end": 15.532,
+          "text": "our primary sign-off relies on a pure-Python constructive oracle paired with a mutant"
+        },
+        {
+          "start": 15.532,
+          "end": 15.837,
+          "text": "gate—"
+        },
+        {
+          "start": 15.837,
+          "end": 18.95,
+          "text": "backed by SymbiYosys formal equivalence at width 8."
+        },
+        {
+          "start": 18.95,
+          "end": 22.956,
+          "text": "Every variant must match an independent Python oracle bit for bit,"
+        },
+        {
+          "start": 22.956,
+          "end": 27.084,
+          "text": "pipelined variants must assert exact latency equal to 3 plus stages,"
+        },
+        {
+          "start": 27.084,
+          "end": 29.513,
+          "text": "and all injected mutants must be caught."
+        },
+        {
+          "start": 29.513,
+          "end": 32.913,
+          "text": "All 12 modules passed with zero mutant escapes."
+        }
+      ]
+    },
+    {
+      "id": "ch08_s02",
+      "chapterNum": 8,
+      "chapterTitle": "Zero-Escape Verification, Variant Guide & Episode 2 Preview",
+      "visualType": "diagram",
+      "onScreenTitle": "Complete ASAP7 PPA Guide: Pick the Variant for Your Budget",
+      "onScreenBullets": [
+        "Standalone INT8 / 2xINT4: reconfig_mul8 (72.7 um2, 1.81 GHz)",
+        "Peak Throughput (II=1): int16_mul_pipe (1.76 GHz) / int32_mul_pipe (1.14 GHz)",
+        "Minimum Area: temporal (INT16 114.0 um2 / INT32 189.6 um2)"
+      ],
+      "startFrame": 29962,
+      "durationInFrames": 1335,
+      "startSec": 998.7333,
+      "durationSec": 44.5,
+      "audioDurationSec": 42.984,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.625,
+          "text": "Here is your complete ASAP7 decision guide across all variants."
+        },
+        {
+          "start": 5.625,
+          "end": 8.838,
+          "text": "For standalone INT8 and 2xINT4,"
+        },
+        {
+          "start": 8.838,
+          "end": 14.537,
+          "text": "pick reconfig_mul8 at 72.7 square microns and 1.81 GHz."
+        },
+        {
+          "start": 14.537,
+          "end": 17.216,
+          "text": "For peak II=1 clock speed,"
+        },
+        {
+          "start": 17.216,
+          "end": 23.913,
+          "text": "choose int16_mul_pipe at 1.76 GHz and int32_mul_pipe at 1.14 GHz."
+        },
+        {
+          "start": 23.913,
+          "end": 26.494,
+          "text": "If die area is tightest,"
+        },
+        {
+          "start": 26.494,
+          "end": 35.312,
+          "text": "switch to temporal at just 114.0 square microns for INT16 and 189.6 square microns"
+        },
+        {
+          "start": 35.312,
+          "end": 36.388,
+          "text": "for INT32."
+        },
+        {
+          "start": 36.388,
+          "end": 41.45,
+          "text": "One parameterized generator automatically ranks and emits the exact synthesizable"
+        },
+        {
+          "start": 41.45,
+          "end": 43.513,
+          "text": "variant your spec budget demands."
+        }
+      ]
+    },
+    {
+      "id": "ch08_s03",
+      "chapterNum": 8,
+      "chapterTitle": "Zero-Escape Verification, Variant Guide & Episode 2 Preview",
+      "visualType": "diagram",
+      "onScreenTitle": "Standalone Deliverable & Open Roadmap",
+      "onScreenBullets": [
+        "Self-Contained IP Package: tools/ + regen.sh (Zero External Dependencies)",
+        "Drop-In Integration: Use int32_mul.sv Directly or Tile recmul8_core",
+        "Next Engineering Frontier: Finer Cell Re-Cut & OpenROAD P&R"
+      ],
+      "startFrame": 31297,
+      "durationInFrames": 1069,
+      "startSec": 1043.2333,
+      "durationSec": 35.6333,
+      "audioDurationSec": 34.104,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 5.86,
+          "text": "The final deliverable is packaged as a completely self-contained IP drop:"
+        },
+        {
+          "start": 5.86,
+          "end": 9.999,
+          "text": "synthesizable SystemVerilog, single-clock SDC constraints,"
+        },
+        {
+          "start": 9.999,
+          "end": 11.997,
+          "text": "PPA and equivalence reports,"
+        },
+        {
+          "start": 11.997,
+          "end": 16.85,
+          "text": "plus standalone Python generators and a one-command regen.sh script."
+        },
+        {
+          "start": 16.85,
+          "end": 22.648,
+          "text": "You can instantiate modules like int32_mul.sv directly or tile recmul8_core into"
+        },
+        {
+          "start": 22.648,
+          "end": 23.663,
+          "text": "custom arrays."
+        },
+        {
+          "start": 23.663,
+          "end": 28.963,
+          "text": "Pushing past the 1.14 GHz ceiling next requires rebalancing the partial-product adder"
+        },
+        {
+          "start": 28.963,
+          "end": 29.961,
+          "text": "inside the cell,"
+        },
+        {
+          "start": 29.961,
+          "end": 34.638,
+          "text": "running OpenROAD place-and-route, and adding wide-array SIMD split readout."
+        }
+      ]
+    },
+    {
+      "id": "ch08_s04",
+      "chapterNum": 8,
+      "chapterTitle": "Zero-Escape Verification, Variant Guide & Episode 2 Preview",
+      "visualType": "hybrid",
+      "onScreenTitle": "Coming in Episode 2: Same-Process ASAP7 Open-NPU Showdown",
+      "onScreenBullets": [
+        "Extracting NVDLA, Gemmini, VTA & PULP MAC Units to Pure Verilog",
+        "Matched I/O Wrappers + Identical Yosys 0.69 & OpenSTA ASAP7 Flow",
+        "Who Wins on Area, Fmax, Power & Ops/um2? Subscribe for Ep.2!"
+      ],
+      "startFrame": 32366,
+      "durationInFrames": 1046,
+      "startSec": 1078.8667,
+      "durationSec": 34.8667,
+      "audioDurationSec": 33.36,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch08_s04.png",
+      "enCues": [
+        {
+          "start": 0.65,
+          "end": 4.718,
+          "text": "From mapping open-source NPUs and uncovering the INT4 atomic tile,"
+        },
+        {
+          "start": 4.718,
+          "end": 9.958,
+          "text": "to solving mixed-sign math and tracing flattened netlists to the 1.14 GHz equilibrium"
+        },
+        {
+          "start": 9.958,
+          "end": 10.451,
+          "text": "ceiling,"
+        },
+        {
+          "start": 10.451,
+          "end": 13.225,
+          "text": "we have built and tuned this IP from scratch."
+        },
+        {
+          "start": 13.225,
+          "end": 15.769,
+          "text": "Yet one thrilling question remains:"
+        },
+        {
+          "start": 15.769,
+          "end": 21.948,
+          "text": "what happens when we extract the actual MAC units from NVDLA, Gemmini, VTA, and PULP,"
+        },
+        {
+          "start": 21.948,
+          "end": 25.219,
+          "text": "wrap them with identical register boundaries,"
+        },
+        {
+          "start": 25.219,
+          "end": 29.363,
+          "text": "and benchmark them head-to-head on this exact ASAP7 flow?"
+        },
+        {
+          "start": 29.363,
+          "end": 33.9,
+          "text": "Subscribe and stay tuned for our same-process showdown in Episode 2!"
+        }
+      ]
+    }
+  ]
+}

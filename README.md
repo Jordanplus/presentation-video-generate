@@ -227,3 +227,9 @@ python3 .agents/skills/image-gen-skill/scripts/verify_thumbnail.py --dir output/
 - [專案文件規劃（docs-plan.md）](docs/docs-plan.md)
 - [完整中英雙語腳本審稿版（bilingual-script.md）](docs/bilingual-script.md)
 - [台美半導體專業用語稽核報告（wording-qa-report.md）](docs/wording-qa-report.md)
+
+---
+
+## 延伸專題專案
+
+- [Reconfigurable INT8-MAC 開源對標與 Timing Tuning 雙集教學系列](projects/reconfigurable-int8-mac/README.md)：基於本專案 7 階段自動化雙語製片管線建置的獨立子專案（上集 Ep.1 開源 NPU 實碼對標＋Timing Tuning 實戰；下集 Ep.2 同製程 ASAP7 實跑對決）。

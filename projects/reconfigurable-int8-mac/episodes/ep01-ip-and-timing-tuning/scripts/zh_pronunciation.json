@@ -1,0 +1,605 @@
+{
+  "description": "Traditional Chinese TTS pronunciation overrides for Edge TTS (Ep.1: updated after 4-way real MP3 audit; applied before synthesis, restored in reverse order before writing .zh.srt).",
+  "overrides": [
+    {
+      "display": "12345 乘 6789",
+      "tts": "一萬兩千三百四十五乘六千七百八十九",
+      "note": "ch04_s01: read large integers naturally instead of digit-by-digit"
+    },
+    {
+      "display": "8381 萬 0205",
+      "tts": "8381 萬零 205",
+      "note": "ch04_s01: prevent leading-zero digit-by-digit readout"
+    },
+    {
+      "display": "ASAP7 7 奈米",
+      "tts": "A-S-A-P seven，七奈米",
+      "note": "ch01_s03/ch03_s03: prevent '7 7 奈米' merging; disjoint from ASAP7"
+    },
+    {
+      "display": "真相徹底大白",
+      "tts": "真相，徹底大白了",
+      "note": "ch07_s03: prevent Brian from switching to Japanese readout"
+    },
+    {
+      "display": "開源 NPU",
+      "tts": "開源 N P U",
+      "note": "ch01_s03/ch08_s04: prevent yuán nasalizing N without staccato commas; disjoint from NPU"
+    },
+    {
+      "display": "還在 CSA ",
+      "tts": "還在，C, S, A ",
+      "note": "ch07_s01: prevent '在+CSA' reading as '謝C'; commas/spaces keep disjoint from CSA and C S A"
+    },
+    {
+      "display": "同一份 RTL",
+      "tts": "同一份, are, T, L,",
+      "note": "ch06_s03: stressed standalone L prevents dark-L 'O' and keeps crisp R-T-L; disjoint from RTL"
+    },
+    {
+      "display": "並不是 RTL",
+      "tts": "並不是, are, T, L,",
+      "note": "ch06_s03: stressed standalone L prevents dark-L 'O' and keeps crisp R-T-L; disjoint from RTL"
+    },
+    {
+      "display": "把子乘法格",
+      "tts": "將子乘法格",
+      "note": "ch02_s03: fix wrong 4th-tone 'bà' on 把"
+    },
+    {
+      "display": "Weight-Stationary",
+      "tts": "Weight Stationary",
+      "note": "ch02_s01: preserve final /t/ without comma pause"
+    },
+    {
+      "display": "recmul8_core",
+      "tts": "rec M-U-L 8 core",
+      "note": "ch03_s03/ch04_s01/ch06_s01/ch07_s03/ch08_s03: spell M-U-L crisply instead of 'mo'"
+    },
+    {
+      "display": "reconfig_mul8 時",
+      "tts": "reconfig M-U-L eight, 時",
+      "note": "ch06_s01: spell M-U-L and prevent 8+時 merging into 80; disjoint from reconfig_mul8"
+    },
+    {
+      "display": "reconfig_mul8",
+      "tts": "reconfig M-U-L 8",
+      "note": "ch08_s02: spell M-U-L crisply instead of 'mo'"
+    },
+    {
+      "display": "int32_mul.sv",
+      "tts": "I-N-T-32 M-U-L dot S-V",
+      "note": "ch08_s03: pronounce INT32, M-U-L, and .sv cleanly; disjoint from INT32"
+    },
+    {
+      "display": "cst_sign_ext",
+      "tts": "C-S-T 符號延伸",
+      "note": "ch04_s02: Taiwan zh-TW TTS fallback prevents Mandarin '山'; disjoint in script"
+    },
+    {
+      "display": "sign extension",
+      "tts": "正負號延伸",
+      "note": "ch04_s02: Taiwan zh-TW TTS fallback prevents Mandarin '山'; disjoint in script"
+    },
+    {
+      "display": "sign 常數",
+      "tts": "符號常數",
+      "note": "ch04_s03: Taiwan zh-TW TTS fallback prevents Mandarin '山'; disjoint in script"
+    },
+    {
+      "display": "Sign-off",
+      "tts": "簽核",
+      "note": "ch01_s02/ch08_s01: Taiwan zh-TW TTS fallback prevents 'shan-off'/'shine-off'; disjoint in script"
+    },
+    {
+      "display": "unsigned",
+      "tts": "無號整數",
+      "note": "ch04_s02: ordered before 'signed'; prevents Mandarin '安順'; disjoint in script"
+    },
+    {
+      "display": "signed",
+      "tts": "有號整數",
+      "note": "ch04_s02: prevents Mandarin '山'; disjoint in script"
+    },
+    {
+      "display": "bitmatrix.py",
+      "tts": "bit matrix dot P-Y",
+      "note": "ch04_s02/ch04_s03: split bitmatrix and spell .py"
+    },
+    {
+      "display": "spatial_csa",
+      "tts": "spay-shal-c-s-a",
+      "note": "ch05_s01/ch05_s03: smooth English readout without '數'; hyphen keeps disjoint from ' spay-shal ' and CSA"
+    },
+    {
+      "display": "spatial_pipe",
+      "tts": "spatial, pipe",
+      "note": "ch08_s02: verified clean spatial readout; disjoint from ' spatial '"
+    },
+    {
+      "display": " spatial ",
+      "tts": " spay-shal ",
+      "note": "ch05_s01/ch05_s03/ch06_s02: prevent 'spay-數' and 'special' slurring"
+    },
+    {
+      "display": "temporal_cs",
+      "tts": "temporal, C-S",
+      "note": "ch05_s02: remove underscore and spell CS"
+    },
+    {
+      "display": "Booth radix-4",
+      "tts": "Booth radix four",
+      "note": "ch04_s03: avoid awkward mixed-script pause before 4"
+    },
+    {
+      "display": "pure-Python",
+      "tts": "pure Python",
+      "note": "ch01_s02/ch08_s01: clear 'pure Python' without comma pause"
+    },
+    {
+      "display": "DSP-packing",
+      "tts": "D-S-P packing",
+      "note": "ch03_s02: spell DSP cleanly"
+    },
+    {
+      "display": "Kogge-Stone",
+      "tts": "Cogg-uh Stone",
+      "note": "ch04_s03/ch07_s01: hard-g 'Cogg-uh' prevents soft-g '卡吉斯通'"
+    },
+    {
+      "display": "Data-Gated",
+      "tts": "Data Gated",
+      "note": "ch02_s03: preserve '-ed' ending without comma pause"
+    },
+    {
+      "display": "SymbiYosys",
+      "tts": "Symbi Yosys",
+      "note": "ch08_s01: split compound name to avoid 'symbiosis'"
+    },
+    {
+      "display": "TensorGemm",
+      "tts": "Tensor Gem",
+      "note": "ch02_s01: keep Gemm open instead of 'Tensor-gam'"
+    },
+    {
+      "display": "dot-matrix",
+      "tts": "dott matrix",
+      "note": "ch02_s03/ch04_s02/ch04_s03: double-t prevents Edge TTS normalizing 'dot' into period pause"
+    },
+    {
+      "display": "carry-save",
+      "tts": "carry, save",
+      "note": "ch05_s02: prevent 'carry shave'"
+    },
+    {
+      "display": "ETH Zurich",
+      "tts": "E-T-H Zurich",
+      "note": "ch01_s03: spell E-T-H cleanly instead of 'S-Zurich'"
+    },
+    {
+      "display": "all_fanin",
+      "tts": "all fan-in",
+      "note": "ch07_s02: smooth without staccato commas"
+    },
+    {
+      "display": "bit-plane",
+      "tts": "位元平面",
+      "note": "ch02_s03: Taiwan zh-TW fallback prevents dropping final /n/ before 面積"
+    },
+    {
+      "display": "cell-bound",
+      "tts": "單顆單元 bound",
+      "note": "ch06_s03: ordered before 'cell'; disjoint from '運算單元'"
+    },
+    {
+      "display": "tree-bound",
+      "tts": "tree, bound",
+      "note": "ch06_s04: isolate 'tree' cleanly"
+    },
+    {
+      "display": "切 tree ",
+      "tts": "切, tree, ",
+      "note": "ch06_s03/ch06_s04: prevent '切 tree' slurring into '切區'"
+    },
+    {
+      "display": "SKILL.md",
+      "tts": "Skill dot M-D",
+      "note": "ch07_s04: pronounce .md cleanly"
+    },
+    {
+      "display": "regen.sh",
+      "tts": "re-jen dot S-H",
+      "note": "ch08_s03: soft /j/ avoids hard-g 'regan'"
+    },
+    {
+      "display": "cv32e40p",
+      "tts": "C-V thirty-two E forty P",
+      "note": "ch02_s02: verified crisp English readout without Polish or '一'"
+    },
+    {
+      "display": "XpulpNN",
+      "tts": "X P U L P N-N",
+      "note": "ch01_s03/ch02_s02: verified crisp spelling; spaces keep disjoint from P-U-L-P"
+    },
+    {
+      "display": "PULP",
+      "tts": "P-U-L-P",
+      "note": "ch02_s02/ch08_s04: spell cleanly instead of 'Pope'"
+    },
+    {
+      "display": "OpenSTA",
+      "tts": "Open-S-T-A",
+      "note": "ch06_s02/ch07_s02/ch08_s04: disjoint from ' STA '"
+    },
+    {
+      "display": "PIPELINE",
+      "tts": "Pipeline",
+      "note": "ch03_s03/ch06_s01: read parameter as word"
+    },
+    {
+      "display": "UC Berkeley",
+      "tts": "U-C Berkeley",
+      "note": "ch02_s01: prevent 'uck'"
+    },
+    {
+      "display": "2×INT4",
+      "tts": "2 乘 I-N-T-4",
+      "note": "ch03_s01/ch03_s03/ch08_s02: spell INT cleanly; hyphen disjoint from INT4"
+    },
+    {
+      "display": "INT-MAC",
+      "tts": "I-N-T MAC",
+      "note": "ch01_s01/ch01_s03: preserve final /t/ instead of 'in-Mac'"
+    },
+    {
+      "display": "INT32",
+      "tts": "I-N-T 32",
+      "note": "All chapters: preserve final /t/ instead of 'in 32'"
+    },
+    {
+      "display": "INT16",
+      "tts": "I-N-T 16",
+      "note": "All chapters: preserve final /t/ instead of 'in 16'"
+    },
+    {
+      "display": "INT8",
+      "tts": "I-N-T 8",
+      "note": "All chapters: preserve final /t/ instead of 'in 8'"
+    },
+    {
+      "display": "INT4",
+      "tts": "I-N-T 4",
+      "note": "All chapters: preserve final /t/ instead of 'in 4'"
+    },
+    {
+      "display": "INT2",
+      "tts": "I-N-T 2",
+      "note": "ch02_s02: preserve final /t/ instead of 'in 2'"
+    },
+    {
+      "display": "mutant",
+      "tts": "mew-tant",
+      "note": "ch01_s02/ch03_s04/ch08_s01: clean English 'mutant'"
+    },
+    {
+      "display": "sgn_a_i",
+      "tts": "S-G-N A-I",
+      "note": "ch03_s03/ch03_s04: spell RTL port name cleanly"
+    },
+    {
+      "display": "sgn_b_i",
+      "tts": "S-G-N B-I",
+      "note": "ch03_s03/ch03_s04: spell RTL port name cleanly"
+    },
+    {
+      "display": "frac_i",
+      "tts": "frac I",
+      "note": "ch03_s03: avoid underscore pause"
+    },
+    {
+      "display": "_20872_",
+      "tts": "底線 2-0-8-7-2",
+      "note": "ch07_s02: preserve underscore cue in flattened netlist ID"
+    },
+    {
+      "display": "Ah 乘 Bh",
+      "tts": "A-H 乘 B-H",
+      "note": "ch04_s01: prevent 'ahh'/'buh'"
+    },
+    {
+      "display": "Al 乘 Bl",
+      "tts": "A-L 乘 B-ell",
+      "note": "ch04_s01: force crisp A-L and B-L instead of B-O"
+    },
+    {
+      "display": "Netlist",
+      "tts": "Net-list",
+      "note": "ch07_s02/ch08_s04: prevent 'Netflix'"
+    },
+    {
+      "display": "netlist",
+      "tts": "net-list",
+      "note": "ch06_s02: prevent 'Netflix'"
+    },
+    {
+      "display": "JETCAS",
+      "tts": "jet-cass",
+      "note": "ch02_s03: preserve final -s instead of 'jet-cat'"
+    },
+    {
+      "display": "NVDLA",
+      "tts": "N-V-D-L-A",
+      "note": "ch01_s03/ch02_s01/ch08_s04: spell cleanly"
+    },
+    {
+      "display": "DVAFS",
+      "tts": "D-V-A-F-S",
+      "note": "ch02_s03: spell cleanly"
+    },
+    {
+      "display": "ASAP7",
+      "tts": "A-S-A-P 7",
+      "note": "ch03_s03/ch08_s02/ch08_s04: prevent 'uh-sap-seven'"
+    },
+    {
+      "display": "CMAC",
+      "tts": "C Mac",
+      "note": "ch02_s01: hybrid 'C' + 'Mac'"
+    },
+    {
+      "display": "IEEE",
+      "tts": "I-triple-E",
+      "note": "ch02_s03: natural 'I-triple-E'"
+    },
+    {
+      "display": "SIMD",
+      "tts": "S-I-M-D",
+      "note": "ch03_s02/ch08_s03: crisp letter spelling prevents Mandarin '聲低'"
+    },
+    {
+      "display": "FPGA",
+      "tts": "F-P-G-A",
+      "note": "ch03_s02: spell cleanly"
+    },
+    {
+      "display": "FP16",
+      "tts": "F-P 16",
+      "note": "ch02_s01: separate letters from 16"
+    },
+    {
+      "display": "Fmax",
+      "tts": "F-max",
+      "note": "ch05_s03/ch06_s01/ch06_s03/ch06_s04: prevent 'fuh-max'"
+    },
+    {
+      "display": "Cut A",
+      "tts": "cut A,",
+      "note": "ch06_s03/ch06_s04/ch07_s03: trailing comma keeps /eɪ/ clear before 沒有效"
+    },
+    {
+      "display": "Cut B",
+      "tts": "cut B,",
+      "note": "ch06_s03/ch06_s04: smooth 'cut B' without mid-phrase chop"
+    },
+    {
+      "display": "CP 值",
+      "tts": "C-P 值",
+      "note": "ch06_s02: spell C-P cleanly"
+    },
+    {
+      "display": "，STA ",
+      "tts": "，S-T-A ",
+      "note": "ch07_s01: spell STA cleanly without matching OpenSTA"
+    },
+    {
+      "display": " STA ",
+      "tts": " S-T-A ",
+      "note": "ch07_s04: spell STA cleanly without matching OpenSTA"
+    },
+    {
+      "display": "abc ",
+      "tts": "A-B-C ",
+      "note": "ch06_s03: prevent 'abk'"
+    },
+    {
+      "display": "tune 上",
+      "tts": "拉上",
+      "note": "ch01_s03: Taiwan zh-TW TTS fallback prevents Mandarin '吞'; disjoint in script"
+    },
+    {
+      "display": "cell",
+      "tts": "運算單元",
+      "note": "ch02_s02-ch08_s04: Taiwan zh-TW TTS fallback prevents Brian reading 'cell' as Mandarin '手/少/燒'"
+    },
+    {
+      "display": "byte。",
+      "tts": "bite。",
+      "note": "ch04_s01: sentence-end byte ordered before 'byte'"
+    },
+    {
+      "display": "byte",
+      "tts": "bite,",
+      "note": "ch03_s04/ch04_s01-03/ch05_s02: trailing comma keeps crisp final /t/"
+    },
+    {
+      "display": " sum ",
+      "tts": " some ",
+      "note": "ch05_s02: prevent reading 'sum' as Mandarin '生'"
+    },
+    {
+      "display": "NPU",
+      "tts": "N-P-U",
+      "note": "ch01_s03+: spell cleanly"
+    },
+    {
+      "display": "RTL",
+      "tts": "R-T-ell",
+      "note": "ch01_s02/ch06_s03/ch07_s04: force crisp L instead of R-T-O or comma pause"
+    },
+    {
+      "display": "PPA",
+      "tts": "P-P-A",
+      "note": "ch01_s03/ch08_s03/ch08_s04: prevent 'pah'"
+    },
+    {
+      "display": "TVM",
+      "tts": "T-V-M",
+      "note": "ch01_s03/ch02_s01: spell cleanly"
+    },
+    {
+      "display": "VTA",
+      "tts": "V-T-A",
+      "note": "ch01_s03/ch02_s01/ch08_s04: prevent 'vuh-tah'"
+    },
+    {
+      "display": "MCU",
+      "tts": "M-C-U",
+      "note": "ch02_s02: prevent 'em-koo'"
+    },
+    {
+      "display": "DSE",
+      "tts": "D-S-E",
+      "note": "ch05_s01: prevent 'DSC'"
+    },
+    {
+      "display": "CSA",
+      "tts": "C-S-A",
+      "note": "ch05_s03+: spell cleanly"
+    },
+    {
+      "display": " csa ",
+      "tts": " C S A ",
+      "note": "ch06_s04: lowercase csa disjoint from CSA/spatial_csa"
+    },
+    {
+      "display": "CPA",
+      "tts": "C-P-A",
+      "note": "ch06_s04+: spell cleanly"
+    },
+    {
+      "display": "DRY",
+      "tts": "D-R-Y",
+      "note": "ch03_s04/ch06_s01: spell cleanly"
+    },
+    {
+      "display": "OAI",
+      "tts": "O-A-I",
+      "note": "ch07_s03: prevent 'oh-eye'"
+    },
+    {
+      "display": "AOI",
+      "tts": "A-O-I",
+      "note": "ch07_s03: prevent 'ah-oy'"
+    },
+    {
+      "display": "SDC",
+      "tts": "S-D-C",
+      "note": "ch08_s03: spell cleanly"
+    },
+    {
+      "display": " PE ",
+      "tts": " Pee-Ee ",
+      "note": "ch02_s01: spaced key avoids PIPELINE; Pee-Ee prevents dropping E"
+    },
+    {
+      "display": "p_o",
+      "tts": "P-O",
+      "note": "ch07_s02: prevent 'poh'"
+    },
+    {
+      "display": " ps",
+      "tts": " P-S",
+      "note": "ch06_s02/ch07_s01-s04: prevent 'pees'"
+    },
+    {
+      "display": "II",
+      "tts": "I-I",
+      "note": "ch05_s01/ch05_s03/ch08_s02: prevent reading as 'two'"
+    },
+    {
+      "display": "GHz",
+      "tts": "giga hertz",
+      "note": "ch05_s02-ch08_s04: pronounce crisp English giga hertz instead of Mandarin 吉赫"
+    },
+    {
+      "display": "獨立重生",
+      "tts": "獨立崇生",
+      "note": "ch08_s03: force chóng shēng"
+    },
+    {
+      "display": "一量竟然",
+      "tts": "一良竟然",
+      "note": "ch07_s01: force yì liáng"
+    },
+    {
+      "display": "可調參數",
+      "tts": "可條參數",
+      "note": "ch05_s01: force kě tiáo"
+    },
+    {
+      "display": "再量確認",
+      "tts": "再良確認",
+      "note": "ch07_s04: force liáng"
+    },
+    {
+      "display": "長一樣",
+      "tts": "掌一樣",
+      "note": "ch03_s04: force zhǎng"
+    },
+    {
+      "display": "量歸屬",
+      "tts": "良歸屬",
+      "note": "ch07_s04: force liáng"
+    },
+    {
+      "display": "調校",
+      "tts": "條效",
+      "note": "ch01_s01/ch01_s03: force 2nd-tone tiáo + 4th-tone xiào instead of diào xiào"
+    },
+    {
+      "display": "重構",
+      "tts": "崇構",
+      "note": "ch01_s01/s02: force chóng gòu"
+    },
+    {
+      "display": "重寫",
+      "tts": "崇寫",
+      "note": "ch04_s03: force chóng xiě"
+    },
+    {
+      "display": "重整",
+      "tts": "崇整",
+      "note": "ch05_s03: force chóng zhěng"
+    },
+    {
+      "display": "重切",
+      "tts": "崇切",
+      "note": "ch08_s03: force chóng qiē"
+    },
+    {
+      "display": "一行",
+      "tts": "一航",
+      "note": "ch01_s02/ch04_s02: force háng"
+    },
+    {
+      "display": "切進",
+      "tts": "切換進",
+      "note": "ch03_s01: force qiē instead of qiè"
+    },
+    {
+      "display": "可調",
+      "tts": "可條",
+      "note": "ch02_s03: force kě tiáo"
+    },
+    {
+      "display": "得寫",
+      "tts": "須寫",
+      "note": "ch03_s04: force děi meaning"
+    },
+    {
+      "display": "量到",
+      "tts": "良到",
+      "note": "ch06_s02: force liáng dào"
+    }
+  ]
+}

@@ -3,9 +3,9 @@ output/
 
 # Node / Remotion dependencies and build artifacts
 node_modules/
-video/node_modules/
-video/build/
-video/out/
+**/video/node_modules/
+**/video/build/
+**/video/out/
 *.tsbuildinfo
 
 # Python caches and virtual environments

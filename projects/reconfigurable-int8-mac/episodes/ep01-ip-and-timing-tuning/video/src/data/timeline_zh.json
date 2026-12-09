@@ -1,0 +1,2771 @@
+{
+  "tag": "ep01_zh",
+  "lang": "zh",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 39358,
+  "totalDurationSec": 1311.9333,
+  "voice": "en-US-BrianMultilingualNeural",
+  "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "chapterNum": 1,
+      "chapterTitle": "為什麼 NPU 需要精度可重構 INT-MAC？",
+      "visualType": "hybrid",
+      "onScreenTitle": "一顆核心、四種精度：AI 推論的兩難",
+      "onScreenBullets": [
+        "邊緣量化權重：追求 INT4 與 INT8 極致吞吐",
+        "高動態範圍層：仍須保留 INT16 與 INT32",
+        "單一共用 cell 如何同時向下拆、向上組？"
+      ],
+      "startFrame": 0,
+      "durationInFrames": 1549,
+      "startSec": 0.0,
+      "durationSec": 51.6333,
+      "audioDurationSec": 50.112,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch01_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.637,
+          "text": "歡迎來到這堂深度晶片設計實戰課。"
+        },
+        {
+          "start": 4.637,
+          "end": 9.396,
+          "text": "現代邊緣 AI 加速器每天都要面對一個矛盾的需求："
+        },
+        {
+          "start": 9.396,
+          "end": 11.49,
+          "text": "推論層為了拼極致吞吐，"
+        },
+        {
+          "start": 11.49,
+          "end": 15.488,
+          "text": "恨不得把權重壓到 INT4 與 INT8；"
+        },
+        {
+          "start": 15.488,
+          "end": 19.295,
+          "text": "但遇到對量化敏感的殘差層、累加與前處理，"
+        },
+        {
+          "start": 19.295,
+          "end": 22.341,
+          "text": "系統又必須保有 INT16 甚至"
+        },
+        {
+          "start": 22.341,
+          "end": 24.625,
+          "text": "INT32 的動態範圍。"
+        },
+        {
+          "start": 24.625,
+          "end": 30.538,
+          "text": "如果每種精度都獨立放一套乘加器，晶片面積立刻爆炸。"
+        },
+        {
+          "start": 30.538,
+          "end": 34.007,
+          "text": "我們能不能只設計一顆共用核心單元，"
+        },
+        {
+          "start": 34.007,
+          "end": 36.864,
+          "text": "既能往下拆成兩組 INT4、"
+        },
+        {
+          "start": 36.864,
+          "end": 41.763,
+          "text": "又能實體往上組合成 INT16 與 INT32？"
+        },
+        {
+          "start": 41.763,
+          "end": 43.155,
+          "text": "今天這支影片，"
+        },
+        {
+          "start": 43.155,
+          "end": 45.939,
+          "text": "就帶你從零走完這顆精度可重構"
+        },
+        {
+          "start": 45.939,
+          "end": 50.712,
+          "text": "INT-MAC IP 的完整設計與時序調校之旅。"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s02",
+      "chapterNum": 1,
+      "chapterTitle": "為什麼 NPU 需要精度可重構 INT-MAC？",
+      "visualType": "diagram",
+      "onScreenTitle": "設計規格契約：4 模式、1 共用單元、零逃逸",
+      "onScreenBullets": [
+        "INT8 主打單元 → 向下重構為 2×INT4 內積",
+        "實體向上組合：INT16（4×INT8）與 INT32（16×INT8）",
+        "Sign-off 關卡：Pure-Python Oracle + Mutant（0 逃逸）"
+      ],
+      "startFrame": 1549,
+      "durationInFrames": 1294,
+      "startSec": 51.6333,
+      "durationSec": 43.1333,
+      "audioDurationSec": 41.616,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.125,
+          "text": "在動手寫任何一行 RTL 之前，"
+        },
+        {
+          "start": 4.125,
+          "end": 7.6,
+          "text": "我們先把設計規格與驗收底線釘死。"
+        },
+        {
+          "start": 7.6,
+          "end": 9.992,
+          "text": "同一份硬體必須支援四種模式："
+        },
+        {
+          "start": 9.992,
+          "end": 13.237,
+          "text": "對外以 INT8 作為主打的原子單元，"
+        },
+        {
+          "start": 13.237,
+          "end": 15.8,
+          "text": "往下能重構成兩組 INT4 的"
+        },
+        {
+          "start": 15.8,
+          "end": 19.387,
+          "text": "vector inner product；"
+        },
+        {
+          "start": 19.387,
+          "end": 22.462,
+          "text": "往上則必須透過這顆共用單元實體組合成"
+        },
+        {
+          "start": 22.462,
+          "end": 25.537,
+          "text": "INT16 與 INT32 乘法器，"
+        },
+        {
+          "start": 25.537,
+          "end": 28.1,
+          "text": "絕對不是寫個行為層級寫法交差。"
+        },
+        {
+          "start": 28.1,
+          "end": 31.284,
+          "text": "更重要的是驗證紀律：四種模式的每一顆變體，"
+        },
+        {
+          "start": 31.284,
+          "end": 32.345,
+          "text": "都必須通過獨立"
+        },
+        {
+          "start": 32.345,
+          "end": 36.287,
+          "text": "pure-Python oracle 的位元級等價檢"
+        },
+        {
+          "start": 36.287,
+          "end": 36.59,
+          "text": "查，"
+        },
+        {
+          "start": 36.59,
+          "end": 39.926,
+          "text": "而且預埋的 mutant 測試必須全部抓到、"
+        },
+        {
+          "start": 39.926,
+          "end": 42.2,
+          "text": "零逃逸才能 Sign-off。"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "chapterNum": 1,
+      "chapterTitle": "為什麼 NPU 需要精度可重構 INT-MAC？",
+      "visualType": "diagram",
+      "onScreenTitle": "雙集藍圖：本集聚焦自研 IP 與 Timing Tuning",
+      "onScreenBullets": [
+        "Ep.1（~15%）：4 大開源 NPU MAC 架構座標對照",
+        "Ep.1（~85%）：從零打造 NPU_INT8_16_32 與 STA 調校",
+        "Ep.2 預告：同製程 ASAP7 7nm 硬派 PPA 跑分對決"
+      ],
+      "startFrame": 2843,
+      "durationInFrames": 1385,
+      "startSec": 94.7667,
+      "durationSec": 46.1667,
+      "audioDurationSec": 44.664,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.843,
+          "text": "在正式深入我們的架構與時序調校之前，"
+        },
+        {
+          "start": 4.843,
+          "end": 8.338,
+          "text": "我們先花兩分鐘看清楚業界座標。"
+        },
+        {
+          "start": 8.338,
+          "end": 11.789,
+          "text": "你可能會好奇：市面上最著名的四套開源 NPU——"
+        },
+        {
+          "start": 11.789,
+          "end": 13.658,
+          "text": "NVIDIA NVDLA、"
+        },
+        {
+          "start": 13.658,
+          "end": 16.534,
+          "text": "UC Berkeley Gemmini、"
+        },
+        {
+          "start": 16.534,
+          "end": 18.691,
+          "text": "Apache TVM VTA，"
+        },
+        {
+          "start": 18.691,
+          "end": 20.848,
+          "text": "以及 ETH Zurich 的"
+        },
+        {
+          "start": 20.848,
+          "end": 22.862,
+          "text": "PULP XpulpNN——"
+        },
+        {
+          "start": 22.862,
+          "end": 25.45,
+          "text": "它們的 INT-MAC 是怎麼做的？"
+        },
+        {
+          "start": 25.45,
+          "end": 27.995,
+          "text": "今天這集大約有八成五的篇幅，"
+        },
+        {
+          "start": 27.995,
+          "end": 31.267,
+          "text": "會聚焦在我們如何從零打造這顆 IP，"
+        },
+        {
+          "start": 31.267,
+          "end": 34.538,
+          "text": "並把時序一路 tune 上架構極限；"
+        },
+        {
+          "start": 34.538,
+          "end": 37.447,
+          "text": "至於把這四家開源 MAC 抽出、"
+        },
+        {
+          "start": 37.447,
+          "end": 40.9,
+          "text": "丟進同一套 ASAP7 7 奈米流程實"
+        },
+        {
+          "start": 40.9,
+          "end": 43.081,
+          "text": "測 PPA 的硬派對決，"
+        },
+        {
+          "start": 43.081,
+          "end": 45.263,
+          "text": "我們會留到下集完整揭曉。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s01",
+      "chapterNum": 2,
+      "chapterTitle": "業界座標地圖：四大開源 NPU INT-MAC 橫評",
+      "visualType": "hybrid",
+      "onScreenTitle": "業界與脈動陣列基準：NVDLA、Gemmini 與 VTA",
+      "onScreenBullets": [
+        "NVDLA（CMAC）：DW02_multp + Wallace Tree（INT8/16/FP16）",
+        "Gemmini（Chisel PE）：編譯期固定 INT8→INT32（WS/OS）",
+        "TVM VTA（TensorGemm）：固定 INT8×INT8→INT32 簡化排程"
+      ],
+      "startFrame": 4228,
+      "durationInFrames": 1398,
+      "startSec": 140.9333,
+      "durationSec": 46.6,
+      "audioDurationSec": 45.096,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch02_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.312,
+          "text": "先看工業與系統級的三套經典。"
+        },
+        {
+          "start": 4.312,
+          "end": 6.875,
+          "text": "第一套是 NVIDIA NVDLA，"
+        },
+        {
+          "start": 6.875,
+          "end": 8.868,
+          "text": "在 CMAC 核心裡直接呼叫"
+        },
+        {
+          "start": 8.868,
+          "end": 11.146,
+          "text": "DesignWare 基礎元件，"
+        },
+        {
+          "start": 11.146,
+          "end": 13.851,
+          "text": "搭配 Wallace Tree 與深層"
+        },
+        {
+          "start": 13.851,
+          "end": 15.56,
+          "text": "retiming 管線，"
+        },
+        {
+          "start": 15.56,
+          "end": 18.549,
+          "text": "支援 INT8、INT16 與 FP16，"
+        },
+        {
+          "start": 18.549,
+          "end": 20.4,
+          "text": "但並不往下拆成 INT4。"
+        },
+        {
+          "start": 20.4,
+          "end": 23.334,
+          "text": "第二套 UC Berkeley Gemmini 用"
+        },
+        {
+          "start": 23.334,
+          "end": 24.508,
+          "text": "Chisel 寫成，"
+        },
+        {
+          "start": 24.508,
+          "end": 25.681,
+          "text": "強項在於自動生成整片"
+        },
+        {
+          "start": 25.681,
+          "end": 27.911,
+          "text": "Weight-Stationary 或"
+        },
+        {
+          "start": 27.911,
+          "end": 30.61,
+          "text": "Output-Stationary 脈動陣列，"
+        },
+        {
+          "start": 30.61,
+          "end": 33.075,
+          "text": "但單顆 PE 的位元寬度在編譯期就固定了。"
+        },
+        {
+          "start": 33.075,
+          "end": 36.348,
+          "text": "第三套 Apache TVM VTA 的"
+        },
+        {
+          "start": 36.348,
+          "end": 40.111,
+          "text": "TensorGemm 更是刻意把計算核心固定在"
+        },
+        {
+          "start": 40.111,
+          "end": 43.711,
+          "text": "INT8 乘 INT8 累加進 INT32，"
+        },
+        {
+          "start": 43.711,
+          "end": 45.675,
+          "text": "換取最乾淨的編譯器排程。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "chapterNum": 2,
+      "chapterTitle": "業界座標地圖：四大開源 NPU INT-MAC 橫評",
+      "visualType": "diagram",
+      "onScreenTitle": "Sub-word 同業與切入點：PULP XpulpNN vs. 自研 IP",
+      "onScreenBullets": [
+        "PULP / XpulpNN（cv32e40p_mult.sv）：4×INT8 / 8×INT4 / 16×INT2",
+        "聚焦 RISC-V MCU 內部 sub-byte 向下切分",
+        "自研 IP：單一 cell 兼顧向下拆 2×INT4 與向上組 INT16/32"
+      ],
+      "startFrame": 5626,
+      "durationInFrames": 1478,
+      "startSec": 187.5333,
+      "durationSec": 49.2667,
+      "audioDurationSec": 47.76,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.264,
+          "text": "跟我們血緣最近的開源設計，"
+        },
+        {
+          "start": 3.264,
+          "end": 6.681,
+          "text": "是蘇黎世聯邦理工學院與波隆那大學的"
+        },
+        {
+          "start": 6.681,
+          "end": 10.3,
+          "text": "PULP 與 XpulpNN 擴充。"
+        },
+        {
+          "start": 10.3,
+          "end": 13.242,
+          "text": "在 cv32e40p 乘法器裡，"
+        },
+        {
+          "start": 13.242,
+          "end": 17.103,
+          "text": "它把 32 位元暫存器切成四組 INT8、"
+        },
+        {
+          "start": 17.103,
+          "end": 21.884,
+          "text": "八組 INT4 甚至十六組 INT2 做單週期內積，"
+        },
+        {
+          "start": 21.884,
+          "end": 24.826,
+          "text": "在超低功耗 MCU 裡非常強悍；"
+        },
+        {
+          "start": 24.826,
+          "end": 27.216,
+          "text": "但它的重心是往低位元切分，"
+        },
+        {
+          "start": 27.216,
+          "end": 31.078,
+          "text": "並沒有設計把同一顆 cell 實體往上拼成"
+        },
+        {
+          "start": 31.078,
+          "end": 34.387,
+          "text": "INT16 或 INT32 乘法器。"
+        },
+        {
+          "start": 34.388,
+          "end": 37.406,
+          "text": "這正是我們這顆 IP 的切入點："
+        },
+        {
+          "start": 37.406,
+          "end": 40.237,
+          "text": "用一顆共用的 INT8 核心，"
+        },
+        {
+          "start": 40.237,
+          "end": 43.822,
+          "text": "同時打通向下拆成兩組 INT4 與向上"
+        },
+        {
+          "start": 43.822,
+          "end": 46.086,
+          "text": "實體組合成 INT16、"
+        },
+        {
+          "start": 46.086,
+          "end": 48.35,
+          "text": "INT32 的雙向路徑。"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "chapterNum": 2,
+      "chapterTitle": "業界座標地圖：四大開源 NPU INT-MAC 橫評",
+      "visualType": "diagram",
+      "onScreenTitle": "學界座標：Camus 分類法與 Sum-Together 路線",
+      "onScreenBullets": [
+        "Data-Gated：低精度只省功耗、吞吐無法翻倍",
+        "Bit-Serial（Stripes/UNPU）：面積極小、難沿用平行引擎",
+        "Sub-Word Sum-Together（Bit Fusion/DVAFS）：PPA 最均衡"
+      ],
+      "startFrame": 7104,
+      "durationInFrames": 1173,
+      "startSec": 236.8,
+      "durationSec": 39.1,
+      "audioDurationSec": 37.584,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.082,
+          "text": "把視角拉回學術基準，"
+        },
+        {
+          "start": 2.082,
+          "end": 5.661,
+          "text": "Camus 與 Verhelst 在 2019 年"
+        },
+        {
+          "start": 5.661,
+          "end": 7.952,
+          "text": "IEEE JETCAS 論文裡，"
+        },
+        {
+          "start": 7.952,
+          "end": 10.386,
+          "text": "把精度可調的 MAC 分成三大類："
+        },
+        {
+          "start": 10.386,
+          "end": 13.966,
+          "text": "第一類 Data-Gated 只把高位元關掉省電，"
+        },
+        {
+          "start": 13.966,
+          "end": 15.684,
+          "text": "低精度吞吐量卻不會翻倍；"
+        },
+        {
+          "start": 15.684,
+          "end": 18.547,
+          "text": "第二類 Bit-Serial 每次算一個"
+        },
+        {
+          "start": 18.547,
+          "end": 20.695,
+          "text": "bit-plane 面積最省，"
+        },
+        {
+          "start": 20.695,
+          "end": 22.843,
+          "text": "但跟現有平行引擎架構相差太遠；"
+        },
+        {
+          "start": 22.843,
+          "end": 26.565,
+          "text": "第三類 Sub-Word Sum-Together—"
+        },
+        {
+          "start": 26.565,
+          "end": 26.708,
+          "text": "—"
+        },
+        {
+          "start": 26.708,
+          "end": 28.999,
+          "text": "也就是 Bit Fusion 與"
+        },
+        {
+          "start": 28.999,
+          "end": 30.431,
+          "text": "DVAFS 路線——"
+        },
+        {
+          "start": 30.431,
+          "end": 32.722,
+          "text": "把子乘法格依模式融合或拆開求和，"
+        },
+        {
+          "start": 32.722,
+          "end": 34.297,
+          "text": "在面積與能效間最均衡，"
+        },
+        {
+          "start": 34.297,
+          "end": 36.158,
+          "text": "也正好能直接沿用我們既有的"
+        },
+        {
+          "start": 36.158,
+          "end": 38.163,
+          "text": "dot-matrix 引擎。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s01",
+      "chapterNum": 3,
+      "chapterTitle": "主打 INT8、底層 INT4：從需求反推原子單元",
+      "visualType": "hybrid",
+      "onScreenTitle": "為何主打 INT8 骨子裡必然是 2×2 INT4 網格",
+      "onScreenBullets": [
+        "運算元高低切半：A = a_hi·16 + a_lo，B = b_hi·16 + b_lo",
+        "INT8 模式：4 個子積按 256、16、1 加權融合求和",
+        "2×INT4 模式：交叉項閘控歸零、對角兩積同權重相加"
+      ],
+      "startFrame": 8277,
+      "durationInFrames": 1499,
+      "startSec": 275.9,
+      "durationSec": 49.9667,
+      "audioDurationSec": 48.456,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch03_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.42,
+          "text": "現在正式進到從零設計我們這顆"
+        },
+        {
+          "start": 3.42,
+          "end": 5.794,
+          "text": "IP 的第一個核心洞見："
+        },
+        {
+          "start": 5.794,
+          "end": 8.564,
+          "text": "對外主打的規格是 INT8，"
+        },
+        {
+          "start": 8.564,
+          "end": 13.312,
+          "text": "但乘法器骨子裡真正的原子單元，必須是 INT4。"
+        },
+        {
+          "start": 13.312,
+          "end": 14.588,
+          "text": "為什麼？"
+        },
+        {
+          "start": 14.588,
+          "end": 19.363,
+          "text": "把兩個 8 位元運算元切成高低各 4 個 bit，"
+        },
+        {
+          "start": 19.363,
+          "end": 22.992,
+          "text": "展開乘積會出現四個 4 乘 4 子積："
+        },
+        {
+          "start": 22.992,
+          "end": 26.049,
+          "text": "對角線是高位乘高位、低位乘低位，"
+        },
+        {
+          "start": 26.049,
+          "end": 28.15,
+          "text": "交叉項則是高低交錯乘。"
+        },
+        {
+          "start": 28.15,
+          "end": 33.273,
+          "text": "在 INT8 模式下，我們把四個子積按二的八次方、"
+        },
+        {
+          "start": 33.273,
+          "end": 36.551,
+          "text": "四次方與零次方權重全部融合相加；"
+        },
+        {
+          "start": 36.551,
+          "end": 39.625,
+          "text": "一旦切進 2×INT4 模式，"
+        },
+        {
+          "start": 39.625,
+          "end": 42.903,
+          "text": "只要把交叉項閘控歸零並收掉移位，"
+        },
+        {
+          "start": 42.903,
+          "end": 45.772,
+          "text": "對角兩個子積直接同權重相加，"
+        },
+        {
+          "start": 45.772,
+          "end": 49.05,
+          "text": "自然就成了兩路 INT4 內積！"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s02",
+      "chapterNum": 3,
+      "chapterTitle": "主打 INT8、底層 INT4：從需求反推原子單元",
+      "visualType": "diagram",
+      "onScreenTitle": "2×INT4 手算驗證與可選配 Guard-Bit SIMD",
+      "onScreenBullets": [
+        "手算範例：(3)(-2) + (-4)(5) = -6 + (-20) = -26",
+        "交叉項（15 與 8）閘控歸零 → 純淨 Sum-Together 內積",
+        "若需獨立 SIMD 輸出：須留 Guard Bits ≥ ceil(log2(N))"
+      ],
+      "startFrame": 9776,
+      "durationInFrames": 1388,
+      "startSec": 325.8667,
+      "durationSec": 46.2667,
+      "audioDurationSec": 44.736,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.334,
+          "text": "我們拿一組有號數手算核對看看："
+        },
+        {
+          "start": 3.334,
+          "end": 6.555,
+          "text": "假設第一組 INT4 輸入是 3 乘"
+        },
+        {
+          "start": 6.555,
+          "end": 8.344,
+          "text": "負 2 等於負 6，"
+        },
+        {
+          "start": 8.344,
+          "end": 11.744,
+          "text": "第二組是負 4 乘 5 等於負 20，"
+        },
+        {
+          "start": 11.744,
+          "end": 13.713,
+          "text": "期望內積和是負 26。"
+        },
+        {
+          "start": 13.713,
+          "end": 18.479,
+          "text": "透過把兩組運算元排進高低 nibble 的對角位置，"
+        },
+        {
+          "start": 18.479,
+          "end": 21.779,
+          "text": "交叉項算出的 15 與 8 在控制訊"
+        },
+        {
+          "start": 21.779,
+          "end": 23.613,
+          "text": "號下直接被閘控歸零，"
+        },
+        {
+          "start": 23.613,
+          "end": 25.812,
+          "text": "對角和正好算出負 26。"
+        },
+        {
+          "start": 25.812,
+          "end": 27.392,
+          "text": "這裡也補一個工程細節："
+        },
+        {
+          "start": 27.392,
+          "end": 30.119,
+          "text": "如果是要做分開讀取的 SIMD 模式，"
+        },
+        {
+          "start": 30.119,
+          "end": 32.704,
+          "text": "低位通道的進位會溢位污染到高位通道，"
+        },
+        {
+          "start": 32.704,
+          "end": 36.006,
+          "text": "必須比照 FPGA DSP-packing 規"
+        },
+        {
+          "start": 36.006,
+          "end": 38.159,
+          "text": "則留出 guard bits；"
+        },
+        {
+          "start": 38.159,
+          "end": 39.451,
+          "text": "但因為我們的目標是"
+        },
+        {
+          "start": 39.451,
+          "end": 42.466,
+          "text": "inner product 本來就要相加，"
+        },
+        {
+          "start": 42.466,
+          "end": 45.337,
+          "text": "反而完全不需額外 guard bits。"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s03",
+      "chapterNum": 3,
+      "chapterTitle": "主打 INT8、底層 INT4：從需求反推原子單元",
+      "visualType": "diagram",
+      "onScreenTitle": "一顆共用單元、三種角色：recmul8_core（57.8 µm²）",
+      "onScreenBullets": [
+        "recmul8_core：57.8 µm² 純組合核心（ASAP7 RVT TT 0.7V）",
+        "控制腳位：frac_i（INT8/2×INT4）+ 動態 sgn_a_i / sgn_b_i",
+        "同時支撐獨立重構、Spatial 陣列與 Temporal 分時複用"
+      ],
+      "startFrame": 11164,
+      "durationInFrames": 1501,
+      "startSec": 372.1333,
+      "durationSec": 50.0333,
+      "audioDurationSec": 48.528,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 1.587,
+          "text": "收斂下來，"
+        },
+        {
+          "start": 1.587,
+          "end": 5.15,
+          "text": "整顆 IP 的關鍵核心就是這顆共用單元"
+        },
+        {
+          "start": 5.15,
+          "end": 7.587,
+          "text": "recmul8_core。"
+        },
+        {
+          "start": 7.587,
+          "end": 11.049,
+          "text": "在 ASAP7 7 奈米製程下，"
+        },
+        {
+          "start": 11.049,
+          "end": 16.025,
+          "text": "純組合邏輯的核心面積只有 57.8 平方微米。"
+        },
+        {
+          "start": 16.025,
+          "end": 17.847,
+          "text": "它對外提供四個關鍵控制："
+        },
+        {
+          "start": 17.847,
+          "end": 21.796,
+          "text": "切換 INT8 與 2×INT4 的 frac_i、"
+        },
+        {
+          "start": 21.796,
+          "end": 25.592,
+          "text": "獨立決定兩個運算元是否帶號的 runtime 訊號"
+        },
+        {
+          "start": 25.592,
+          "end": 28.325,
+          "text": "sgn_a_i 與 sgn_b_i，"
+        },
+        {
+          "start": 28.325,
+          "end": 31.363,
+          "text": "以及待會要講的 PIPELINE 參數。"
+        },
+        {
+          "start": 31.363,
+          "end": 35.575,
+          "text": "為什麼需要 runtime 動態控制有號或無號呢？"
+        },
+        {
+          "start": 35.575,
+          "end": 37.898,
+          "text": "因為這同一顆 cell，"
+        },
+        {
+          "start": 37.898,
+          "end": 42.544,
+          "text": "接下來不僅要單獨跑 INT8 與 2×INT4，"
+        },
+        {
+          "start": 42.544,
+          "end": 46.028,
+          "text": "還要被拿去實體組合成 INT16 與"
+        },
+        {
+          "start": 46.028,
+          "end": 49.125,
+          "text": "INT32 的四種混合有號子積！"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s04",
+      "chapterNum": 3,
+      "chapterTitle": "主打 INT8、底層 INT4：從需求反推原子單元",
+      "visualType": "diagram",
+      "onScreenTitle": "Runtime 動態有號控制：消除重複程式碼、守住 DRY",
+      "onScreenBullets": [
+        "涵蓋 4 種位元組乘積組合：S×S、S×U、U×S、U×U",
+        "recmul8_core 完成 524,288 筆向量窮舉驗證",
+        "9 個預埋 cell mutant 100% 抓出、零逃逸"
+      ],
+      "startFrame": 12665,
+      "durationInFrames": 1245,
+      "startSec": 422.1667,
+      "durationSec": 41.5,
+      "audioDurationSec": 39.984,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.197,
+          "text": "如果沒有把 sgn_a_i 與"
+        },
+        {
+          "start": 3.197,
+          "end": 6.593,
+          "text": "sgn_b_i 做成單一模組的輸入腳位，"
+        },
+        {
+          "start": 6.593,
+          "end": 11.008,
+          "text": "設計者往往得寫四份幾乎長一樣的 8 乘 8 乘法器，"
+        },
+        {
+          "start": 11.008,
+          "end": 13.725,
+          "text": "立刻破壞 DRY 單一維護原則。"
+        },
+        {
+          "start": 13.725,
+          "end": 17.012,
+          "text": "我們讓同一份算術引擎吃進兩個帶號位元，"
+        },
+        {
+          "start": 17.012,
+          "end": 19.952,
+          "text": "並在驗證階段把四種有號無號組合乘上"
+        },
+        {
+          "start": 19.952,
+          "end": 23.239,
+          "text": "byte 與 fracture 模式，"
+        },
+        {
+          "start": 23.239,
+          "end": 27.217,
+          "text": "一共窮舉掃過 52 萬 4288 筆測試向量，"
+        },
+        {
+          "start": 27.217,
+          "end": 30.85,
+          "text": "同時抓出全部 9 個預埋的 mutant。"
+        },
+        {
+          "start": 30.85,
+          "end": 33.625,
+          "text": "把這顆 57.8 平方微米的"
+        },
+        {
+          "start": 33.625,
+          "end": 36.796,
+          "text": "cell 打磨到百分之百可靠後，"
+        },
+        {
+          "start": 36.796,
+          "end": 40.562,
+          "text": "我們就能放心地把它當樂高積木往上組合。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s01",
+      "chapterNum": 4,
+      "chapterTitle": "Compose-up 數學與最棘手的混合有號運算",
+      "visualType": "hybrid",
+      "onScreenTitle": "實體組合：INT16（2×2 網格）與 INT32（4×4 網格）",
+      "onScreenBullets": [
+        "INT16 = 4 顆 INT8 子積按 2¹⁶、2⁸、2⁰ 加權組合",
+        "INT32 = 16 顆 INT8 子積展開於 4×4 byte 網格",
+        "手算驗證：-12,345 × 6,789 = -83,810,205 ✓"
+      ],
+      "startFrame": 13910,
+      "durationInFrames": 1627,
+      "startSec": 463.6667,
+      "durationSec": 54.2333,
+      "audioDurationSec": 52.728,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch04_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.64,
+          "text": "有了穩固的 INT8 cell，"
+        },
+        {
+          "start": 3.64,
+          "end": 6.069,
+          "text": "往上組合成 INT16 與"
+        },
+        {
+          "start": 6.069,
+          "end": 8.685,
+          "text": "INT32 的數學就很直觀："
+        },
+        {
+          "start": 8.685,
+          "end": 11.675,
+          "text": "把寬運算元切成一個個 byte。"
+        },
+        {
+          "start": 11.675,
+          "end": 13.466,
+          "text": "以 INT16 為例，"
+        },
+        {
+          "start": 13.466,
+          "end": 15.745,
+          "text": "A 乘 B 展開成 Ah 乘"
+        },
+        {
+          "start": 15.745,
+          "end": 17.698,
+          "text": "Bh 左移 16 位元、"
+        },
+        {
+          "start": 17.698,
+          "end": 21.768,
+          "text": "加上交叉項左移 8 位元，再加上 Al 乘 Bl，"
+        },
+        {
+          "start": 21.768,
+          "end": 25.675,
+          "text": "剛好由四顆 recmul8_core 實體完成。"
+        },
+        {
+          "start": 25.675,
+          "end": 29.955,
+          "text": "我們拿負 12345 乘 6789 驗算："
+        },
+        {
+          "start": 29.955,
+          "end": 34.642,
+          "text": "高 byte 當作有號數取負 49 與 26，"
+        },
+        {
+          "start": 34.642,
+          "end": 39.534,
+          "text": "低 byte 當作無號數取 199 與 133，"
+        },
+        {
+          "start": 39.534,
+          "end": 44.425,
+          "text": "四項加權求和精確算出負 8381 萬 0205。"
+        },
+        {
+          "start": 44.425,
+          "end": 48.381,
+          "text": "同理擴展到 4 乘 4 的 byte grid，"
+        },
+        {
+          "start": 48.381,
+          "end": 51.512,
+          "text": "就是 16 顆 INT8 cell 實"
+        },
+        {
+          "start": 51.512,
+          "end": 53.325,
+          "text": "體組成的 INT32！"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "chapterNum": 4,
+      "chapterTitle": "Compose-up 數學與最棘手的混合有號運算",
+      "visualType": "diagram",
+      "onScreenTitle": "Compose-up 真正陷阱：混合有號交叉項",
+      "onScreenBullets": [
+        "僅最高位 byte 帶負號權重，其餘低位 byte 皆為無號數",
+        "角落為 S×S、邊界為 S×U / U×S、內部 9 顆為 U×U",
+        "透過加權 dot-matrix ＋ 隨模式切換之 cst_sign_ext 一次解決"
+      ],
+      "startFrame": 15537,
+      "durationInFrames": 1403,
+      "startSec": 517.9,
+      "durationSec": 46.7667,
+      "audioDurationSec": 45.264,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.583,
+          "text": "不過這張 4 乘 4 格子底下，"
+        },
+        {
+          "start": 3.583,
+          "end": 6.7,
+          "text": "藏著整個算術設計最容易寫錯的陷阱："
+        },
+        {
+          "start": 6.7,
+          "end": 10.0,
+          "text": "只有最高位的 byte 帶負號權重，"
+        },
+        {
+          "start": 10.0,
+          "end": 13.3,
+          "text": "其餘低位 byte 全部都是無號數。"
+        },
+        {
+          "start": 13.3,
+          "end": 14.065,
+          "text": "也就是說，"
+        },
+        {
+          "start": 14.065,
+          "end": 17.582,
+          "text": "左上角那顆是 signed 乘 signed，"
+        },
+        {
+          "start": 17.582,
+          "end": 20.487,
+          "text": "第一列與第一行邊界是 signed 乘"
+        },
+        {
+          "start": 20.487,
+          "end": 23.087,
+          "text": "unsigned 的混合有號運算，"
+        },
+        {
+          "start": 23.087,
+          "end": 25.686,
+          "text": "其餘九顆則是 unsigned 乘"
+        },
+        {
+          "start": 25.686,
+          "end": 27.062,
+          "text": "unsigned。"
+        },
+        {
+          "start": 27.062,
+          "end": 29.121,
+          "text": "這四種帶號方式混在一起，"
+        },
+        {
+          "start": 29.121,
+          "end": 33.237,
+          "text": "sign extension 一不小心就會算爆。"
+        },
+        {
+          "start": 33.238,
+          "end": 35.039,
+          "text": "我們的做法是把整個展開塞進"
+        },
+        {
+          "start": 35.039,
+          "end": 37.257,
+          "text": "bitmatrix.py 的加權"
+        },
+        {
+          "start": 37.257,
+          "end": 39.059,
+          "text": "dot-matrix 裡，"
+        },
+        {
+          "start": 39.059,
+          "end": 42.524,
+          "text": "搭配隨模式切換的全域 Baugh-Wooley 補"
+        },
+        {
+          "start": 42.524,
+          "end": 44.88,
+          "text": "償常數 cst_sign_ext，"
+        },
+        {
+          "start": 44.88,
+          "end": 45.85,
+          "text": "一次乾淨解決。"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "chapterNum": 4,
+      "chapterTitle": "Compose-up 數學與最棘手的混合有號運算",
+      "visualType": "diagram",
+      "onScreenTitle": "從 Bit-Matrix 到可合成矽智財：Booth、Dadda 與 Kogge-Stone",
+      "onScreenBullets": [
+        "Bit-Matrix 產生器已於 width=32 驗證完備",
+        "交叉項縮減樹：支援 Dadda / Wallace / CSA 架構軸",
+        "末端進位傳播加法器：採用 Kogge-Stone 衝刺高頻"
+      ],
+      "startFrame": 16940,
+      "durationInFrames": 1115,
+      "startSec": 564.6667,
+      "durationSec": 37.1667,
+      "audioDurationSec": 35.64,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.61,
+          "text": "這麼做還能帶來極大的開發綜效："
+        },
+        {
+          "start": 2.61,
+          "end": 5.484,
+          "text": "我們原本的 bitmatrix.py 引擎，"
+        },
+        {
+          "start": 5.484,
+          "end": 8.619,
+          "text": "已經在 width 等於 32 的有號乘法器上驗"
+        },
+        {
+          "start": 8.619,
+          "end": 10.84,
+          "text": "證過 Booth radix-4、"
+        },
+        {
+          "start": 10.84,
+          "end": 13.452,
+          "text": "Dadda 與 Wallace 縮減樹，"
+        },
+        {
+          "start": 13.452,
+          "end": 16.588,
+          "text": "以及末端的 Kogge-Stone 快速加法器。"
+        },
+        {
+          "start": 16.588,
+          "end": 19.148,
+          "text": "因此 compose-up 並不需"
+        },
+        {
+          "start": 19.148,
+          "end": 20.654,
+          "text": "要重寫一套算術底層，"
+        },
+        {
+          "start": 20.654,
+          "end": 23.967,
+          "text": "只是在既有 dot-matrix 上把不同權"
+        },
+        {
+          "start": 23.967,
+          "end": 26.226,
+          "text": "重的 byte 子積擺對欄位、"
+        },
+        {
+          "start": 26.226,
+          "end": 29.238,
+          "text": "再把 sign 常數換成依精度模式查表。"
+        },
+        {
+          "start": 29.238,
+          "end": 32.971,
+          "text": "站在已經驗證過的算術引擎上延伸，"
+        },
+        {
+          "start": 32.971,
+          "end": 36.238,
+          "text": "風險遠低於從頭手寫進位邏輯。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s01",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial ↔ Temporal DSE 旋鈕與 Carry-Save 初步提速",
+      "visualType": "diagram",
+      "onScreenTitle": "不在設計期寫死折衷：Budget-Driven DSE 可調參數",
+      "onScreenBullets": [
+        "Spatial：平行擺放 4 或 16 顆 cell、II=1、極致吞吐",
+        "Temporal：單顆 cell 分時多工複用（II=6 / II=18）",
+        "Temporal 面積劇降：INT16 省 40%、INT32 省 73%"
+      ],
+      "startFrame": 18055,
+      "durationInFrames": 1467,
+      "startSec": 601.8333,
+      "durationSec": 48.9,
+      "audioDurationSec": 47.376,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.932,
+          "text": "當你同時有 INT16 跟 INT32 需求時，"
+        },
+        {
+          "start": 4.932,
+          "end": 7.073,
+          "text": "一個經典的架構問題來了："
+        },
+        {
+          "start": 7.073,
+          "end": 11.355,
+          "text": "到底要放滿 16 顆 cell 拼單週期吞吐量，"
+        },
+        {
+          "start": 11.355,
+          "end": 15.638,
+          "text": "還是只放一顆 cell 分 16 個週期慢慢算？"
+        },
+        {
+          "start": 15.637,
+          "end": 17.856,
+          "text": "我們的答案是不在設計期寫死，"
+        },
+        {
+          "start": 17.856,
+          "end": 20.707,
+          "text": "而是做成 budget-driven"
+        },
+        {
+          "start": 20.707,
+          "end": 22.45,
+          "text": "的 DSE 可調參數！"
+        },
+        {
+          "start": 22.45,
+          "end": 24.59,
+          "text": "選 spatial 變體時，"
+        },
+        {
+          "start": 24.59,
+          "end": 28.411,
+          "text": "Initiation Interval 等於 1，"
+        },
+        {
+          "start": 28.411,
+          "end": 32.079,
+          "text": "每拍吐出一筆結果；選 temporal 變體時，"
+        },
+        {
+          "start": 32.079,
+          "end": 34.372,
+          "text": "只用單顆 cell 分時多工，"
+        },
+        {
+          "start": 34.372,
+          "end": 37.734,
+          "text": "INT16 面積直接砍到 114 平方微米，"
+        },
+        {
+          "start": 37.734,
+          "end": 41.097,
+          "text": "INT32 更是只要 189.6 平方微米，"
+        },
+        {
+          "start": 41.097,
+          "end": 45.071,
+          "text": "比 spatial_csa 足足省下 73% 面積，"
+        },
+        {
+          "start": 45.071,
+          "end": 47.975,
+          "text": "代價則是 II 拉長到 6 與 18。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s02",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial ↔ Temporal DSE 旋鈕與 Carry-Save 初步提速",
+      "visualType": "diagram",
+      "onScreenTitle": "Carry-Save 累加器拉回 Temporal 頻率（+28% / +40%）",
+      "onScreenBullets": [
+        "基本 Temporal 每週期皆須走完長進位鏈加法",
+        "temporal_cs 以 Sum + Carry 雙向量暫存器保留累加",
+        "INT16：0.71→0.91 GHz（+28%）｜INT32：0.47→0.66 GHz（+40%）"
+      ],
+      "startFrame": 19522,
+      "durationInFrames": 1389,
+      "startSec": 650.7333,
+      "durationSec": 46.3,
+      "audioDurationSec": 44.784,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.212,
+          "text": "不過實測早期的 temporal 變體時，"
+        },
+        {
+          "start": 4.212,
+          "end": 6.417,
+          "text": "我們立刻看到一個速度瓶頸："
+        },
+        {
+          "start": 6.417,
+          "end": 8.961,
+          "text": "它每累積一個 byte 子積，"
+        },
+        {
+          "start": 8.961,
+          "end": 11.166,
+          "text": "就要跑一次長進位傳播加法，"
+        },
+        {
+          "start": 11.166,
+          "end": 14.727,
+          "text": "導致 INT16 只有 0.71 GHz，"
+        },
+        {
+          "start": 14.727,
+          "end": 17.95,
+          "text": "INT32 更跌到 0.47 GHz。"
+        },
+        {
+          "start": 17.95,
+          "end": 19.133,
+          "text": "解法也很經典："
+        },
+        {
+          "start": 19.133,
+          "end": 23.189,
+          "text": "在累加迴圈裡導入 carry-save 暫存器，"
+        },
+        {
+          "start": 23.189,
+          "end": 26.4,
+          "text": "也就是 temporal_cs 變體！"
+        },
+        {
+          "start": 26.4,
+          "end": 31.144,
+          "text": "在迴圈中間只保存 sum 與 carry 兩條向量、"
+        },
+        {
+          "start": 31.144,
+          "end": 33.516,
+          "text": "延後到最後一拍才做總進位，"
+        },
+        {
+          "start": 33.516,
+          "end": 35.705,
+          "text": "立刻把 INT16 拉到"
+        },
+        {
+          "start": 35.705,
+          "end": 38.624,
+          "text": "0.91 GHz 提升 28%，"
+        },
+        {
+          "start": 38.624,
+          "end": 43.368,
+          "text": "INT32 更衝到 0.66 GHz 大漲 40%，"
+        },
+        {
+          "start": 43.368,
+          "end": 45.375,
+          "text": "而且面積只增加約兩成。"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "chapterNum": 5,
+      "chapterTitle": "Spatial ↔ Temporal DSE 旋鈕與 Carry-Save 初步提速",
+      "visualType": "diagram",
+      "onScreenTitle": "結構化 CSA 縮減樹：Spatial INT32 頻率 +36%、功耗腰斬",
+      "onScreenBullets": [
+        "平坦樹狀加法重整為結構化 Carry-Save 縮減樹（spatial_csa）",
+        "INT32 Fmax：0.77 GHz → 1.05 GHz（+36%）",
+        "INT32 功耗大幅下降：4,174.6 µW → 2,169.4 µW（-48%）"
+      ],
+      "startFrame": 20911,
+      "durationInFrames": 1348,
+      "startSec": 697.0333,
+      "durationSec": 44.9333,
+      "audioDurationSec": 43.416,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.85,
+          "text": "同樣的結構化思維也用在 spatial 變體上。"
+        },
+        {
+          "start": 4.85,
+          "end": 8.366,
+          "text": "原本 INT32 spatial 直接把"
+        },
+        {
+          "start": 8.366,
+          "end": 11.002,
+          "text": "16 顆子積餵進平坦樹狀加法，"
+        },
+        {
+          "start": 11.002,
+          "end": 12.936,
+          "text": "雖然 II 等於 1，"
+        },
+        {
+          "start": 12.936,
+          "end": 16.1,
+          "text": "Fmax 卻只有 0.77 GHz，"
+        },
+        {
+          "start": 16.1,
+          "end": 18.913,
+          "text": "功耗更高達 4174.6 微瓦。"
+        },
+        {
+          "start": 18.913,
+          "end": 22.308,
+          "text": "當我們把縮減樹重整為結構化 CSA 的"
+        },
+        {
+          "start": 22.308,
+          "end": 24.81,
+          "text": "spatial_csa 後，"
+        },
+        {
+          "start": 24.81,
+          "end": 28.205,
+          "text": "不只面積小降到 704.9 平方微米，"
+        },
+        {
+          "start": 28.205,
+          "end": 32.851,
+          "text": "Fmax 一舉跳上 1.05 GHz 大增 36%，"
+        },
+        {
+          "start": 32.851,
+          "end": 36.425,
+          "text": "功耗更是幾乎腰斬到 2169.4 微瓦！"
+        },
+        {
+          "start": 36.425,
+          "end": 41.836,
+          "text": "做到這裡，基本結構都對了，但這還遠不是它的極限——"
+        },
+        {
+          "start": 41.836,
+          "end": 44.0,
+          "text": "真正的硬仗在下一章。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s01",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning 實戰（上）：PIPELINE 參數與 Cut A/B 精準切刀",
+      "visualType": "hybrid",
+      "onScreenTitle": "核心洞見：參數化 PIPELINE 救回 49% 掉速危機",
+      "onScreenBullets": [
+        "純組合邏輯 cell 使 reconfig_mul8 單級擠進 ~25 級邏輯",
+        "Fmax 慘跌：1.93 GHz → 0.99 GHz（-49%）",
+        "PIPELINE=1 暫存 nibble 子積 → 救回 1.81 GHz（守住 DRY）"
+      ],
+      "startFrame": 22259,
+      "durationInFrames": 1526,
+      "startSec": 741.9667,
+      "durationSec": 50.8667,
+      "audioDurationSec": 49.344,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch06_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.131,
+          "text": "進到整支影片最硬派的"
+        },
+        {
+          "start": 2.131,
+          "end": 4.65,
+          "text": "Timing Tuning 實戰！"
+        },
+        {
+          "start": 4.65,
+          "end": 8.45,
+          "text": "第一個危機出現在共用 cell 上。"
+        },
+        {
+          "start": 8.45,
+          "end": 12.083,
+          "text": "為了讓 compose 路徑可以彈性切管線，"
+        },
+        {
+          "start": 12.083,
+          "end": 12.908,
+          "text": "我們起初把"
+        },
+        {
+          "start": 12.908,
+          "end": 16.376,
+          "text": "recmul8_core 做成純組合邏輯；"
+        },
+        {
+          "start": 16.376,
+          "end": 20.174,
+          "text": "結果單獨包成 reconfig_mul8 時，"
+        },
+        {
+          "start": 20.174,
+          "end": 23.476,
+          "text": "大約 25 級邏輯全擠在同一個時脈週期，"
+        },
+        {
+          "start": 23.476,
+          "end": 26.448,
+          "text": "Fmax 從 1.93 GHz 慘跌"
+        },
+        {
+          "start": 26.448,
+          "end": 28.925,
+          "text": "49% 到 0.99 GHz！"
+        },
+        {
+          "start": 28.925,
+          "end": 32.867,
+          "text": "如果為此複製一份不同管線的 cell，"
+        },
+        {
+          "start": 32.867,
+          "end": 35.15,
+          "text": "又違反 DRY 原則。"
+        },
+        {
+          "start": 35.15,
+          "end": 37.478,
+          "text": "我們的解法是在共用 cell 加上"
+        },
+        {
+          "start": 37.478,
+          "end": 39.121,
+          "text": "PIPELINE 參數："
+        },
+        {
+          "start": 39.121,
+          "end": 42.544,
+          "text": "compose 設 0，reconfig 設 1，"
+        },
+        {
+          "start": 42.544,
+          "end": 45.83,
+          "text": "直接在 nibble 子積跟後段加法之間切一刀，"
+        },
+        {
+          "start": 45.83,
+          "end": 48.294,
+          "text": "一口氣把 reconfig_mul8"
+        },
+        {
+          "start": 48.294,
+          "end": 49.938,
+          "text": "救回 1.81 GHz！"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s02",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning 實戰（上）：PIPELINE 參數與 Cut A/B 精準切刀",
+      "visualType": "diagram",
+      "onScreenTitle": "OpenSTA 基線剖析：深組合路徑與高 Fanout 起點",
+      "onScreenBullets": [
+        "ASAP7 Gate Netlist 實測 report_checks（TT 0.7V 25C）",
+        "INT16 Spatial：766.7 ps（21 級、起點 Fanout=29 → 105.4 ps）",
+        "INT32 Spatial：1,276.5 ps（39 級）→ 適合前饋管線切刀"
+      ],
+      "startFrame": 23785,
+      "durationInFrames": 1504,
+      "startSec": 792.8333,
+      "durationSec": 50.1333,
+      "audioDurationSec": 48.624,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.386,
+          "text": "接著我們對 spatial 變體跑"
+        },
+        {
+          "start": 3.386,
+          "end": 5.8,
+          "text": "OpenSTA 靜態時序分析。"
+        },
+        {
+          "start": 5.8,
+          "end": 7.551,
+          "text": "在 Yosys 產出的"
+        },
+        {
+          "start": 7.551,
+          "end": 10.257,
+          "text": "gate netlist 上量到："
+        },
+        {
+          "start": 10.257,
+          "end": 13.758,
+          "text": "INT16 關鍵路徑長達 766.7 ps、"
+        },
+        {
+          "start": 13.758,
+          "end": 14.872,
+          "text": "21 級邏輯，"
+        },
+        {
+          "start": 14.872,
+          "end": 18.692,
+          "text": "其中起點暫存器的 fanout 甚至衝到 29，"
+        },
+        {
+          "start": 18.692,
+          "end": 21.557,
+          "text": "光 clock-to-Q 延遲就被拖"
+        },
+        {
+          "start": 21.557,
+          "end": 23.308,
+          "text": "到 105.4 ps；"
+        },
+        {
+          "start": 23.308,
+          "end": 25.058,
+          "text": "INT32 更是誇張，"
+        },
+        {
+          "start": 25.058,
+          "end": 29.038,
+          "text": "39 級組合邏輯擠出 1276.5 ps 的高山。"
+        },
+        {
+          "start": 29.038,
+          "end": 32.48,
+          "text": "因為整個路徑延遲是均勻累積在前饋資料流上，"
+        },
+        {
+          "start": 32.48,
+          "end": 34.612,
+          "text": "沒有單一壞掉的 gate，"
+        },
+        {
+          "start": 34.612,
+          "end": 38.055,
+          "text": "這代表中段切 register 維持 II"
+        },
+        {
+          "start": 38.055,
+          "end": 40.35,
+          "text": "等於 1 的 CP 值最高！"
+        },
+        {
+          "start": 40.35,
+          "end": 42.609,
+          "text": "我們鎖定了兩個參數化切點："
+        },
+        {
+          "start": 42.609,
+          "end": 45.216,
+          "text": "cell 內部的 Cut A，"
+        },
+        {
+          "start": 45.216,
+          "end": 49.212,
+          "text": "以及 CSA 跟末端加法器之間的 Cut B。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning 實戰（上）：PIPELINE 參數與 Cut A/B 精準切刀",
+      "visualType": "diagram",
+      "onScreenTitle": "INT16 屬於 Cell-Bound：單切 Cut B 反降，Cut A+B 衝 1.76 GHz",
+      "onScreenBullets": [
+        "僅啟用 Cut B（stages=1）：1.23 GHz（比 plain spatial 還低 2%）",
+        "Cut A+B（stages=2）：1.32 → 1.76 GHz（Yosys 0.69；+33% vs CSA）",
+        "註：同 RTL 於 Yosys 0.66 曾達 1.95 GHz；面積 263.2 µm²、功耗 +27%"
+      ],
+      "startFrame": 25289,
+      "durationInFrames": 1691,
+      "startSec": 842.9667,
+      "durationSec": 56.3667,
+      "audioDurationSec": 54.864,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 4.61,
+          "text": "實測這兩刀之後，第一個重要現象出現了："
+        },
+        {
+          "start": 4.61,
+          "end": 9.404,
+          "text": "INT16 跟 INT32 切錯刀不但沒變快，"
+        },
+        {
+          "start": 9.404,
+          "end": 10.863,
+          "text": "反而還會變慢！"
+        },
+        {
+          "start": 10.862,
+          "end": 13.92,
+          "text": "INT16 的縮減樹只有四項很淺，"
+        },
+        {
+          "start": 13.92,
+          "end": 17.157,
+          "text": "真正的瓶頸在共用 cell 裡面——"
+        },
+        {
+          "start": 17.157,
+          "end": 19.675,
+          "text": "屬於 cell-bound。"
+        },
+        {
+          "start": 19.675,
+          "end": 23.028,
+          "text": "如果我們只切 tree 後段的 Cut B，"
+        },
+        {
+          "start": 23.028,
+          "end": 26.99,
+          "text": "Fmax 反而從 1.26 掉到 1.23 GHz；"
+        },
+        {
+          "start": 26.99,
+          "end": 30.8,
+          "text": "必須開啟 Cut A 搭配 Cut B 兩級切刀，"
+        },
+        {
+          "start": 30.8,
+          "end": 33.543,
+          "text": "Fmax 才從 1.32 一口氣跳上"
+        },
+        {
+          "start": 33.543,
+          "end": 37.2,
+          "text": "Yosys 0.69 實測的 1.76 GHz！"
+        },
+        {
+          "start": 37.2,
+          "end": 39.53,
+          "text": "這裡也誠實交代工具差異："
+        },
+        {
+          "start": 39.53,
+          "end": 44.189,
+          "text": "同一份 RTL 在舊版 Yosys 0.66 的"
+        },
+        {
+          "start": 44.189,
+          "end": 47.878,
+          "text": "abc gate mapping 下曾"
+        },
+        {
+          "start": 47.878,
+          "end": 50.208,
+          "text": "跑出 1.95 GHz，"
+        },
+        {
+          "start": 50.208,
+          "end": 53.314,
+          "text": "差別純粹來自標準元件的選用差異，"
+        },
+        {
+          "start": 53.314,
+          "end": 55.45,
+          "text": "並不是 RTL 改動。"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "chapterNum": 6,
+      "chapterTitle": "Timing Tuning 實戰（上）：PIPELINE 參數與 Cut A/B 精準切刀",
+      "visualType": "diagram",
+      "onScreenTitle": "INT32 屬於 Tree-Bound：單切 Cut B 飆升 48% 達 1.14 GHz",
+      "onScreenBullets": [
+        "強開 Cut A+B（stages=2）：面積膨脹至 953.6 µm² 且退回 1.07 GHz",
+        "僅啟用 Cut B（stages=1）：0.77 → 1.14 GHz（較 plain spatial +48%）",
+        "面積較 CSA 僅 +7%（752.3 µm²），功耗反而省 15%（1,844.9 µW）"
+      ],
+      "startFrame": 26980,
+      "durationInFrames": 1547,
+      "startSec": 899.3333,
+      "durationSec": 51.5667,
+      "audioDurationSec": 50.064,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 5.362,
+          "text": "反過來看 INT32，結果完全相反！"
+        },
+        {
+          "start": 5.362,
+          "end": 8.87,
+          "text": "INT32 有 16 項子積的 CSA 樹"
+        },
+        {
+          "start": 8.87,
+          "end": 11.04,
+          "text": "跟 64 位元末端加法器，"
+        },
+        {
+          "start": 11.04,
+          "end": 13.713,
+          "text": "起初屬於 tree-bound。"
+        },
+        {
+          "start": 13.713,
+          "end": 17.513,
+          "text": "如果強迫打開 cell 裡面的 Cut A，"
+        },
+        {
+          "start": 17.513,
+          "end": 20.622,
+          "text": "面積會暴增到 953.6 平方微米，"
+        },
+        {
+          "start": 20.622,
+          "end": 24.595,
+          "text": "Fmax 反而倒退到 1.07 GHz；反之，"
+        },
+        {
+          "start": 24.595,
+          "end": 27.705,
+          "text": "只在 reduction 跟 CPA"
+        },
+        {
+          "start": 27.705,
+          "end": 29.605,
+          "text": "之間單切 Cut B，"
+        },
+        {
+          "start": 29.605,
+          "end": 33.059,
+          "text": "Fmax 就從原本的 0.77 一路爬上"
+        },
+        {
+          "start": 33.059,
+          "end": 35.823,
+          "text": "1.14 GHz 提升 48%，"
+        },
+        {
+          "start": 35.823,
+          "end": 38.242,
+          "text": "面積比 csa 只多 7%，"
+        },
+        {
+          "start": 38.242,
+          "end": 42.388,
+          "text": "功耗反而省下 15% 降到 1844.9 微瓦！"
+        },
+        {
+          "start": 42.388,
+          "end": 47.391,
+          "text": "INT16 切 cell、INT32 切 tree，"
+        },
+        {
+          "start": 47.391,
+          "end": 50.663,
+          "text": "因為它們的關鍵路徑根本在不同地方。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s01",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning 實戰（下）：兩次誤判踩雷、Netlist 鑑識與 1.14 GHz 均衡極限",
+      "visualType": "hybrid",
+      "onScreenTitle": "劇情反轉：兩次憑直覺切刀都沒打中真正瓶頸",
+      "onScreenBullets": [
+        "誤判 1：「瓶頸仍在 CSA 樹」→ 實作 stages=3 → 917 ps（1.09 GHz）",
+        "誤判 2：「64-bit CPA 是下一瓶頸」→ 規劃拆解 CPA",
+        "點醒關鍵一問：「OpenSTA 數據真的這樣說嗎？」"
+      ],
+      "startFrame": 28527,
+      "durationInFrames": 1420,
+      "startSec": 950.9,
+      "durationSec": 47.3333,
+      "audioDurationSec": 45.816,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch07_s01.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.8,
+          "text": "到這裡故事已經很精彩了嗎？"
+        },
+        {
+          "start": 3.8,
+          "end": 7.9,
+          "text": "還沒——真正的反轉現在才要上場！"
+        },
+        {
+          "start": 7.9,
+          "end": 11.124,
+          "text": "把 INT32 推到 1.14 GHz、"
+        },
+        {
+          "start": 11.124,
+          "end": 14.993,
+          "text": "critical path 851 ps 之後，"
+        },
+        {
+          "start": 14.993,
+          "end": 18.863,
+          "text": "我們當然想繼續往上衝 1.5 甚至 2 GHz。"
+        },
+        {
+          "start": 18.863,
+          "end": 22.744,
+          "text": "結果我們連續犯了兩次「先推論後動刀」的錯誤："
+        },
+        {
+          "start": 22.744,
+          "end": 25.744,
+          "text": "第一次猜瓶頸還在 CSA 縮減樹，"
+        },
+        {
+          "start": 25.744,
+          "end": 29.626,
+          "text": "真的寫出 stages 等於 3 切深管線，"
+        },
+        {
+          "start": 29.626,
+          "end": 32.273,
+          "text": "一量竟然惡化成 917 ps、"
+        },
+        {
+          "start": 32.273,
+          "end": 34.39,
+          "text": "掉回 1.09 GHz；"
+        },
+        {
+          "start": 34.39,
+          "end": 36.508,
+          "text": "第二次又猜是 64 位元"
+        },
+        {
+          "start": 36.508,
+          "end": 39.684,
+          "text": "Kogge-Stone 加法器太慢，"
+        },
+        {
+          "start": 39.684,
+          "end": 44.272,
+          "text": "正準備去拆 CPA 時，團隊被一句話點醒：「等一下，"
+        },
+        {
+          "start": 44.272,
+          "end": 46.212,
+          "text": "STA 真的這樣說嗎？"
+        },
+        {
+          "start": 46.212,
+          "end": 46.413,
+          "text": "」"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning 實戰（下）：兩次誤判踩雷、Netlist 鑑識與 1.14 GHz 均衡極限",
+      "visualType": "diagram",
+      "onScreenTitle": "Flatten Netlist 鑑識：用 `all_fanin` 追查匿名 `_NNN_`",
+      "onScreenBullets": [
+        "Yosys flatten 後將 stage register 轉為匿名 `_NNN_` 名稱",
+        "Step 1：量測驅動 `p_o` 路徑 → CPA 段僅 803.5 ps（第二名！）",
+        "Step 2：對 851 ps 終點 `_20872_` 跑 `all_fanin` → 未連往 `p_o`"
+      ],
+      "startFrame": 29947,
+      "durationInFrames": 1367,
+      "startSec": 998.2333,
+      "durationSec": 45.5667,
+      "audioDurationSec": 44.04,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.88,
+          "text": "這時候有一個真實工程難題："
+        },
+        {
+          "start": 2.88,
+          "end": 6.14,
+          "text": "Yosys 合成 flatten 後，"
+        },
+        {
+          "start": 6.14,
+          "end": 9.743,
+          "text": "所有 stage register 都變成"
+        },
+        {
+          "start": 9.743,
+          "end": 12.316,
+          "text": "_20872_ 這種匿名編號，"
+        },
+        {
+          "start": 12.316,
+          "end": 14.375,
+          "text": "根本看不出哪一段屬於誰。"
+        },
+        {
+          "start": 14.375,
+          "end": 15.754,
+          "text": "於是我們不靠猜測，"
+        },
+        {
+          "start": 15.754,
+          "end": 17.746,
+          "text": "直接用 OpenSTA 做"
+        },
+        {
+          "start": 17.746,
+          "end": 19.891,
+          "text": "Netlist 連通性鑑識："
+        },
+        {
+          "start": 19.891,
+          "end": 20.503,
+          "text": "第一步，"
+        },
+        {
+          "start": 20.503,
+          "end": 23.721,
+          "text": "找出直接驅動輸出腳位 p_o 的 64 顆"
+        },
+        {
+          "start": 23.721,
+          "end": 26.325,
+          "text": "product register，"
+        },
+        {
+          "start": 26.325,
+          "end": 29.696,
+          "text": "實測整個 CPA 段只有 803.5 ps，"
+        },
+        {
+          "start": 29.696,
+          "end": 31.075,
+          "text": "根本不是最慢那段！"
+        },
+        {
+          "start": 31.075,
+          "end": 31.885,
+          "text": "第二步，"
+        },
+        {
+          "start": 31.885,
+          "end": 35.528,
+          "text": "針對 851 ps 最關鍵路徑的終點"
+        },
+        {
+          "start": 35.528,
+          "end": 38.565,
+          "text": "_20872_ 往下游追蹤並跑"
+        },
+        {
+          "start": 38.565,
+          "end": 41.601,
+          "text": "all_fanin 反推起點，"
+        },
+        {
+          "start": 41.601,
+          "end": 44.638,
+          "text": "這才驚覺它根本沒連到輸出腳位！"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning 實戰（下）：兩次誤判踩雷、Netlist 鑑識與 1.14 GHz 均衡極限",
+      "visualType": "diagram",
+      "onScreenTitle": "真兇現形：共用 Cell 內部 22 級進位鏈（851 ps）",
+      "onScreenBullets": [
+        "851 ps 路徑 = Operand Reg → recmul8_core → Sub-Product Reg",
+        "Cell 後段加法器內含 22 級複合 OAI/AOI 邏輯閘鏈",
+        "為何 CPA 拆刀與 stages=3 全無效：兩者皆未觸及 Cell 段"
+      ],
+      "startFrame": 31314,
+      "durationInFrames": 1186,
+      "startSec": 1043.8,
+      "durationSec": 39.5333,
+      "audioDurationSec": 38.016,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.3,
+          "text": "真相徹底大白！"
+        },
+        {
+          "start": 3.3,
+          "end": 5.431,
+          "text": "這條 851 ps 的起點是吃進"
+        },
+        {
+          "start": 5.431,
+          "end": 7.03,
+          "text": "input port 的"
+        },
+        {
+          "start": 7.03,
+          "end": 9.294,
+          "text": "operand register，"
+        },
+        {
+          "start": 9.294,
+          "end": 12.758,
+          "text": "終點則是 sub-product register—"
+        },
+        {
+          "start": 12.758,
+          "end": 12.891,
+          "text": "—"
+        },
+        {
+          "start": 12.891,
+          "end": 13.557,
+          "text": "換句話說，"
+        },
+        {
+          "start": 13.557,
+          "end": 15.022,
+          "text": "這條最慢路徑就是共用的"
+        },
+        {
+          "start": 15.022,
+          "end": 17.153,
+          "text": "recmul8_core 本身，"
+        },
+        {
+          "start": 17.153,
+          "end": 19.418,
+          "text": "裡面整整串了 22 級複合 OAI"
+        },
+        {
+          "start": 19.418,
+          "end": 20.75,
+          "text": "與 AOI 進位鏈！"
+        },
+        {
+          "start": 20.75,
+          "end": 24.197,
+          "text": "這也瞬間解釋了為什麼我們前面兩刀全白忙一場："
+        },
+        {
+          "start": 24.197,
+          "end": 28.271,
+          "text": "換 adder 或切深 CSA reduction，"
+        },
+        {
+          "start": 28.271,
+          "end": 30.778,
+          "text": "打的根本不是 cell 那一段；"
+        },
+        {
+          "start": 30.778,
+          "end": 33.442,
+          "text": "而開啟原本的 Cut A 沒有效，"
+        },
+        {
+          "start": 33.442,
+          "end": 36.576,
+          "text": "則是因為它切在較輕的 nibble 端，"
+        },
+        {
+          "start": 36.576,
+          "end": 38.613,
+          "text": "真正重的是後段部分積加法。"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "chapterNum": 7,
+      "chapterTitle": "Timing Tuning 實戰（下）：兩次誤判踩雷、Netlist 鑑識與 1.14 GHz 均衡極限",
+      "visualType": "diagram",
+      "onScreenTitle": "851 ps 延遲地板（1.14 GHz 極限）與 STA-First 鐵律",
+      "onScreenBullets": [
+        "三段均衡卡在 ~800–850 ps：Cell 851｜CPA 803.5｜Reduction <800 ps",
+        "單切一段立刻撞上下一道牆；多刀反被 Flop overhead 吃掉",
+        "寫入 SKILL.md 鐵律：動刀前先用 STA 確認歸屬，改完再量一次"
+      ],
+      "startFrame": 32500,
+      "durationInFrames": 1365,
+      "startSec": 1083.3333,
+      "durationSec": 45.5,
+      "audioDurationSec": 43.992,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.012,
+          "text": "更關鍵的結論是："
+        },
+        {
+          "start": 2.012,
+          "end": 5.077,
+          "text": "三段延遲其實已經均衡卡在 800 到"
+        },
+        {
+          "start": 5.077,
+          "end": 6.95,
+          "text": "850 ps 之間——"
+        },
+        {
+          "start": 6.95,
+          "end": 11.207,
+          "text": "cell 851 ps、CPA 803.5 ps、"
+        },
+        {
+          "start": 11.207,
+          "end": 14.613,
+          "text": "reduction 不到 800 ps。"
+        },
+        {
+          "start": 14.612,
+          "end": 18.509,
+          "text": "這意味著 1.14 GHz 就是這套 RTL 架構在"
+        },
+        {
+          "start": 18.509,
+          "end": 21.207,
+          "text": "pre-layout 下的均衡極限："
+        },
+        {
+          "start": 21.207,
+          "end": 23.455,
+          "text": "單切任何一段，另一段立刻封頂；"
+        },
+        {
+          "start": 23.455,
+          "end": 26.452,
+          "text": "同時多切幾刀又會被 register 的"
+        },
+        {
+          "start": 26.452,
+          "end": 29.15,
+          "text": "overhead 與繞線複雜度吃掉。"
+        },
+        {
+          "start": 29.15,
+          "end": 31.781,
+          "text": "因此我們把 INT32 定案在"
+        },
+        {
+          "start": 31.781,
+          "end": 33.887,
+          "text": "stages 等於 1，"
+        },
+        {
+          "start": 33.887,
+          "end": 36.342,
+          "text": "並把這兩次踩雷濃縮成一條寫進"
+        },
+        {
+          "start": 36.342,
+          "end": 38.623,
+          "text": "SKILL.md 的鐵律："
+        },
+        {
+          "start": 38.623,
+          "end": 41.079,
+          "text": "動刀前先用 STA 量歸屬，"
+        },
+        {
+          "start": 41.079,
+          "end": 44.587,
+          "text": "切完再量確認瓶頸真的移動，絕不靠直覺猜！"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s01",
+      "chapterNum": 8,
+      "chapterTitle": "零逃逸驗證把關、IP 交付與下集預告",
+      "visualType": "diagram",
+      "onScreenTitle": "100% 等價驗證：Pure-Python Oracle ＋ Latency ＋ Mutant Gate",
+      "onScreenBullets": [
+        "全數 12 顆模組通過 Pure-Python Oracle 位元級比對",
+        "Pipelined 變體額外檢查精確週期延遲：latency == 3 + stages",
+        "零 Mutant 逃逸（每模組 5–9 個）＋ SymbiYosys width=8 佐證"
+      ],
+      "startFrame": 33865,
+      "durationInFrames": 1234,
+      "startSec": 1128.8333,
+      "durationSec": 41.1333,
+      "audioDurationSec": 39.624,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.944,
+          "text": "切完這麼多刀、支援這麼多模式，"
+        },
+        {
+          "start": 3.944,
+          "end": 8.775,
+          "text": "怎麼確保沒有一刀不小心把算術或管線期數改壞？"
+        },
+        {
+          "start": 8.775,
+          "end": 12.463,
+          "text": "這要看我們的雙層 Sign-off 驗收關卡。"
+        },
+        {
+          "start": 12.463,
+          "end": 13.412,
+          "text": "因為寬乘法器是開源"
+        },
+        {
+          "start": 13.412,
+          "end": 15.732,
+          "text": "formal SAT solver 的天敵，"
+        },
+        {
+          "start": 15.732,
+          "end": 18.473,
+          "text": "我們把 pure-Python constructi"
+        },
+        {
+          "start": 18.473,
+          "end": 20.899,
+          "text": "ve oracle 與 mutant gate"
+        },
+        {
+          "start": 20.899,
+          "end": 22.692,
+          "text": "當作主要 Sign-off 依據："
+        },
+        {
+          "start": 22.692,
+          "end": 25.433,
+          "text": "每一個模組都必須與獨立的 Python 乘法及內積模"
+        },
+        {
+          "start": 25.433,
+          "end": 27.437,
+          "text": "型 bit-identical 一致，"
+        },
+        {
+          "start": 27.437,
+          "end": 29.335,
+          "text": "pipelined 變體還要額外檢查"
+        },
+        {
+          "start": 29.335,
+          "end": 31.866,
+          "text": "latency 嚴格等於 3 加 stages，"
+        },
+        {
+          "start": 31.866,
+          "end": 33.659,
+          "text": "同時在 width 等於 8 接上"
+        },
+        {
+          "start": 33.659,
+          "end": 35.663,
+          "text": "SymbiYosys 窮舉等價性檢查。"
+        },
+        {
+          "start": 35.663,
+          "end": 40.225,
+          "text": "全部 12 顆模組全數通過，零 mutant 逃逸！"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s02",
+      "chapterNum": 8,
+      "chapterTitle": "零逃逸驗證把關、IP 交付與下集預告",
+      "visualType": "diagram",
+      "onScreenTitle": "ASAP7 PPA 完整選用指南：依預算精準挑選變體",
+      "onScreenBullets": [
+        "獨立 INT8 / 2×INT4：選 reconfig_mul8（72.7 µm²、1.81 GHz）",
+        "最高 II=1 吞吐：int16_mul_pipe（1.76 GHz）/ int32_mul_pipe（1.14 GHz）",
+        "極致省面積：選 temporal（INT16 114.0 µm² / INT32 189.6 µm²）"
+      ],
+      "startFrame": 35099,
+      "durationInFrames": 1537,
+      "startSec": 1169.9667,
+      "durationSec": 51.2333,
+      "audioDurationSec": 49.728,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.044,
+          "text": "最後來看整套 IP 在"
+        },
+        {
+          "start": 3.044,
+          "end": 6.962,
+          "text": "ASAP7 7 奈米下的選用速查表。"
+        },
+        {
+          "start": 6.962,
+          "end": 10.994,
+          "text": "如果只需要單顆 INT8 與 2×INT4，"
+        },
+        {
+          "start": 10.994,
+          "end": 14.11,
+          "text": "就選 reconfig_mul8，"
+        },
+        {
+          "start": 14.11,
+          "end": 18.325,
+          "text": "72.7 平方微米就能跑出 1.81 GHz。"
+        },
+        {
+          "start": 18.325,
+          "end": 20.382,
+          "text": "要最高 II 等於 1 的頻率，"
+        },
+        {
+          "start": 20.382,
+          "end": 23.081,
+          "text": "INT16 選 stages 等於 2 的"
+        },
+        {
+          "start": 23.081,
+          "end": 26.166,
+          "text": "spatial_pipe 跑 1.76 GHz，"
+        },
+        {
+          "start": 26.166,
+          "end": 28.865,
+          "text": "INT32 選 stages 等於 1 的"
+        },
+        {
+          "start": 28.865,
+          "end": 31.95,
+          "text": "spatial_pipe 跑 1.14 GHz。"
+        },
+        {
+          "start": 31.95,
+          "end": 36.45,
+          "text": "如果面積預算最緊繃，改選 temporal 變體，"
+        },
+        {
+          "start": 36.45,
+          "end": 39.69,
+          "text": "INT16 與 INT32 分別只要"
+        },
+        {
+          "start": 39.69,
+          "end": 42.75,
+          "text": "114 與 189.6 平方微米。"
+        },
+        {
+          "start": 42.75,
+          "end": 46.652,
+          "text": "同一套產生器，吃進不同的設計預算，"
+        },
+        {
+          "start": 46.652,
+          "end": 50.325,
+          "text": "就能自動挑出最對味的可合成變體。"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s03",
+      "chapterNum": 8,
+      "chapterTitle": "零逃逸驗證把關、IP 交付與下集預告",
+      "visualType": "diagram",
+      "onScreenTitle": "可獨立重生 IP 交付套件與下一步工程路線",
+      "onScreenBullets": [
+        "自含完整套件：tools/ + regen.sh（完全無外部依賴）",
+        "雙重整合方式：直接掛載 int32_mul.sv 或呼叫 recmul8_core 組陣列",
+        "下一代突破方向：重平衡 Cell 加法器 ＋ OpenROAD 實體 P&R"
+      ],
+      "startFrame": 36636,
+      "durationInFrames": 1347,
+      "startSec": 1221.2,
+      "durationSec": 44.9,
+      "audioDurationSec": 43.368,
+      "leadInSec": 0.6,
+      "illustrationFile": null,
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 3.917,
+          "text": "整份成果也已經打包成可完全脫離開發環境、"
+        },
+        {
+          "start": 3.917,
+          "end": 5.877,
+          "text": "獨立重生的 IP 套件："
+        },
+        {
+          "start": 5.877,
+          "end": 10.123,
+          "text": "裡面不只包含所有可合成 SystemVerilog、"
+        },
+        {
+          "start": 10.123,
+          "end": 14.043,
+          "text": "對應的時脈限制條件 SDC、PPA 與驗證證據，"
+        },
+        {
+          "start": 14.043,
+          "end": 16.82,
+          "text": "還附上完整的 Python 產生器"
+        },
+        {
+          "start": 16.82,
+          "end": 20.25,
+          "text": "tools 與一鍵腳本 regen.sh。"
+        },
+        {
+          "start": 20.25,
+          "end": 24.829,
+          "text": "你可以直接把 int32_mul.sv 丟進系統，"
+        },
+        {
+          "start": 24.829,
+          "end": 26.478,
+          "text": "也可以直接呼叫底層"
+        },
+        {
+          "start": 26.478,
+          "end": 29.775,
+          "text": "recmul8_core 自組陣列。"
+        },
+        {
+          "start": 29.775,
+          "end": 33.45,
+          "text": "至於未來想再突破 1.14 GHz 極限，"
+        },
+        {
+          "start": 33.45,
+          "end": 37.125,
+          "text": "下一步就會是重切 cell 內部加法結構、"
+        },
+        {
+          "start": 37.125,
+          "end": 40.1,
+          "text": "加上 OpenROAD 實體繞線，"
+        },
+        {
+          "start": 40.1,
+          "end": 43.95,
+          "text": "以及支援更寬陣列的 SIMD 獨立讀取模式。"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s04",
+      "chapterNum": 8,
+      "chapterTitle": "零逃逸驗證把關、IP 交付與下集預告",
+      "visualType": "hybrid",
+      "onScreenTitle": "下集 Ep.2 預告：同製程 ASAP7 開源 NPU 硬派對決",
+      "onScreenBullets": [
+        "抽離 NVDLA、Gemmini、VTA 與 PULP MAC 單元轉成純 Verilog",
+        "對齊相同 I/O Wrapper ＋ 同一套 Yosys 0.69 & OpenSTA ASAP7 流程",
+        "面積、頻率、功耗與 Ops/µm² 誰勝出？歡迎追蹤下集實測揭曉！"
+      ],
+      "startFrame": 37983,
+      "durationInFrames": 1375,
+      "startSec": 1266.1,
+      "durationSec": 45.8333,
+      "audioDurationSec": 44.328,
+      "leadInSec": 0.6,
+      "illustrationFile": "assets/illustrations/ch08_s04.png",
+      "zhCues": [
+        {
+          "start": 0.65,
+          "end": 2.531,
+          "text": "從一開始橫評開源架構、"
+        },
+        {
+          "start": 2.531,
+          "end": 6.292,
+          "text": "設計出骨子裡是 INT4 的共用 cell、"
+        },
+        {
+          "start": 6.292,
+          "end": 7.83,
+          "text": "解決混合有號運算，"
+        },
+        {
+          "start": 7.83,
+          "end": 11.762,
+          "text": "到透過 OpenSTA Netlist 鑑識抓"
+        },
+        {
+          "start": 11.762,
+          "end": 14.497,
+          "text": "出 1.14 GHz 均衡極限，"
+        },
+        {
+          "start": 14.497,
+          "end": 18.088,
+          "text": "我們已經把這顆 IP 從零打磨到徹底成熟。"
+        },
+        {
+          "start": 18.088,
+          "end": 21.371,
+          "text": "不過還留著一個最刺激的問題還沒回答："
+        },
+        {
+          "start": 21.371,
+          "end": 25.748,
+          "text": "如果把開頭那四家著名開源 NPU——NVDLA、"
+        },
+        {
+          "start": 25.748,
+          "end": 29.396,
+          "text": "Gemmini、VTA 與 PULP——"
+        },
+        {
+          "start": 29.396,
+          "end": 33.956,
+          "text": "的 MAC 單獨抽出來，包上相同的輸入輸出暫存器，"
+        },
+        {
+          "start": 33.956,
+          "end": 37.969,
+          "text": "丟進同一套 ASAP7 流程實跑，誰的面積、"
+        },
+        {
+          "start": 37.969,
+          "end": 39.975,
+          "text": "頻率與綜合能效會勝出？"
+        },
+        {
+          "start": 39.975,
+          "end": 44.925,
+          "text": "訂閱追蹤，我們下集同製程 PPA 實測對決見！"
+        }
+      ]
+    }
+  ]
+}
