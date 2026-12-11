@@ -35,9 +35,12 @@ description: >-
 在啟動 AI 人工語意審稿前，先執行零外部相依掃描腳本抓出明確地雷詞彙：
 ```bash
 python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script scripts/script.json
+# 若為簡報規格檔：
+python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --slides scripts/<deck>.json
 ```
-- 掃描範圍涵蓋 `meta` 標題、各章中英文標題、`on_screen_title`、`on_screen_bullets`、`narration_zh` 與 `narration_en`。
-- `ERROR` 代表明確陸式用語、錯別異體或英文技術誤用；`WARN` 代表須依語境判定的邊界用語。
+- 掃描範圍涵蓋 `meta` 標題、各章中英文標題、`on_screen_title`、`on_screen_bullets`、`narration_zh` 與 `narration_en`（以及 `slides.json` 全數 `*_zh` / `*_en` 欄位）。
+- 內建 **`ZH099` 零簡體字門檻**：只要中文欄位出現簡體專用字即回報 `ERROR`。
+- `ERROR` 代表明確簡體字、陸式用語、錯別異體或英文技術誤用；`WARN` 代表須依語境判定的邊界用語。
 
 ### Stage 2｜雙語平行唯讀 Subagent 深度審查
 定義並**平行啟動**兩個唯讀（`EnableWriteTools: false`）審稿 Subagent，逐幕檢查 `scripts/script.json`：

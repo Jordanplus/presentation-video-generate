@@ -136,6 +136,25 @@ flowchart TD
 
 ---
 
+### 選配分流｜免算圖雙語簡報產製（互動網頁 HTML ＋ 可編輯 PPTX）
+
+若本次交付僅需報告用投影片而**不需要影片算圖與配音**，可直接略過 Phase 3（TTS）、Phase 6（影片算圖封裝）與 Phase 7（YouTube 封面），改用 [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md) 由單一來源 `scripts/slides.json` 同步產出中／英雙語**互動式網頁簡報（Plan C HTML5）**與**原生可編輯簡報（`.pptx`）**：
+
+```bash
+# 選配：從既有 scripts/script.json 初始化簡報規格檔
+python3 .agents/skills/presentation-deck-skill/scripts/init_deck_from_script.py \
+  --script scripts/script.json --output scripts/slides.json --slug ai-driven-chip-design --include-dividers
+
+# 一鍵產出中英文 HTML + PPTX 並執行自動化 QA 驗收
+python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
+  --deck scripts/slides.json --output-dir output/slides --verify
+```
+
+- **產出位置（`output/slides/`）**：`<slug>_zh.html`、`<slug>_en.html`、`<slug>_zh.pptx`、`<slug>_en.pptx`（皆附帶完整中／英演講者備忘稿與雙語同步檢核）。
+- **互動網頁簡報快捷鍵**：`→`/`Space` 下一頁、`G` 全覽縮圖格線、`N` 演講者備忘稿與計時器、`L` 切換中／英文版（保留頁碼）、`P` 瀏覽器列印匯出 `16:9` 深色 PDF。
+
+---
+
 ## 專案專屬技能（`.agents/skills/`）與目錄結構
 
 ### 專案專屬技能清單
@@ -143,6 +162,7 @@ flowchart TD
 - [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md)：中英雙語 TTS 破音字預審、覆寫碰撞檢查、SRT 還原檢查與獨立實聽稽核。
 - [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md)：雙後端 AI 生圖（`google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 備援）、16:9 分鏡插畫、透明元件與 YouTube 封面產製／`verify_thumbnail.py` 驗收。
 - [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)：TTS 時間軸鎖定分鏡、插圖同步與 TSX 守護檢查（`verify_video_assets.py`）、高潮影格 QA、Windows GPU ANGLE 算圖與雙軌封裝驗收。
+- [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md)：免算圖雙語簡報產製分支，單一 `slides.json` 同步輸出 Plan C 互動網頁簡報（`.html`）與零相依原生可編輯 PowerPoint（`.pptx`），內含 `verify_deck.py` 品質閘門。
 
 ### 目錄結構
 
@@ -152,7 +172,8 @@ presentation-video-generate/
 │   ├── srt-wording-qa-skill/              # 台美半導體／IC 設計雙語用語 QA 技能與 check_wording.py
 │   ├── audio-readout-qa-skill/            # 雙層語音／破音字 QA 技能與 check_overrides.py
 │   ├── image-gen-skill/                   # 雙後端 AI 生圖（Nano Banana 3／image-generator）與 YouTube 封面 QA
-│   └── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
+│   ├── video-storyboard-render-qa-skill/  # 分鏡與 Windows GPU ANGLE 渲染 QA 技能與 verify_video_assets.py
+│   └── presentation-deck-skill/           # 免算圖雙語簡報技能（Plan C 互動 HTML ＋ 可編輯 PPTX）
 ├── assets/
 │   ├── brand/arvinsa-logo-reverse.png     # Arvinsa 角落浮水印標誌
 │   ├── illustrations/                     # 16 張深海藍科技風格 PNG 分鏡插畫
@@ -166,6 +187,7 @@ presentation-video-generate/
 │   └── wording-qa-report.md               # 台美半導體專業用語逐幕稽核報告
 ├── scripts/
 │   ├── script.json                        # 單一來源：7 章 28 幕雙語逐字稿與分鏡規格
+│   ├── slides.json                        # 單一來源：雙語報告投影片規格（38 頁含備忘稿與圖解）
 │   ├── zh_pronunciation.json              # 81 條中文 TTS 發音修正覆寫與 SRT 原字還原規則
 │   ├── en_pronunciation.json              # 4 條英文 TTS 發音修正覆寫與 SRT 原字還原規則
 │   ├── validate_script.py                 # Gate 1：腳本驗證、機密過濾與審稿文件產生器
@@ -178,6 +200,7 @@ presentation-video-generate/
 └── output/
     ├── ai-driven-chip-design.mkv          # 雙語母片 MKV（5 串流）
     ├── ai-driven-chip-design.mp4          # 雙語母片 MP4（5 串流）
+    ├── slides/                            # 雙語互動網頁簡報（_zh/_en.html）與可編輯簡報（_zh/_en.pptx）
     └── youtube/                           # YouTube 獨立單語成品與 1280x720 雙語自訂封面
 ```
 
@@ -215,6 +238,10 @@ python3 scripts/mux_video_en.py --tag ai-driven-chip-design-en
 
 # 6. YouTube 自訂封面規格驗收（Gate 7：1280x720, <= 2MB）
 python3 .agents/skills/image-gen-skill/scripts/verify_thumbnail.py --dir output/youtube --langs zh en
+
+# 7. 免算圖雙語簡報產製與 QA 驗收（互動 HTML5 ＋ 可編輯 PPTX，中英雙語）
+python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py --deck scripts/slides.json --output-dir output/slides --verify
+python3 .agents/skills/presentation-deck-skill/scripts/verify_deck.py --deck scripts/slides.json --dir output/slides
 ```
 
 ---

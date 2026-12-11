@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "slug": "sample-tech-deck",
+    "title_zh": "AI 驅動前段晶片設計架構簡報",
+    "title_en": "AI-Driven Pre-Silicon Architecture Overview",
+    "subtitle_zh": "從單一規格合約出發，打通虛擬平台、RTL 驗收與自動化除錯",
+    "subtitle_en": "From a Single Spec Contract to Virtual Platforms, Deterministic RTL, and Automated Debug",
+    "tagline_zh": "Arvinsa 技術簡報範本",
+    "tagline_en": "Arvinsa Technical Presentation Template",
+    "author_zh": "Arvinsa 技術團隊",
+    "author_en": "Arvinsa Engineering",
+    "date": "2026-12",
+    "logo_path": "assets/brand/arvinsa-logo-reverse.png",
+    "cover_image": "assets/thumbnails/thumb_bg_v3.png",
+    "website": "https://www.arvinsa.ai/en",
+    "contact": "mcgrady.chen@arvinsa.ai",
+    "theme": "dark-tech"
+  },
+  "chapters": [
+    {
+      "chapter_num": 1,
+      "title_zh": "背景挑戰與核心突破",
+      "title_en": "Core Challenges & Architectural Shift",
+      "summary_zh": "對比傳統線性開發瓶頸與 AI 驅動平行工程流程",
+      "summary_en": "Comparing legacy serial handoffs against AI-driven parallel co-engineering"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "chapter_num": null,
+      "kicker_zh": "TECHNICAL PRESENTATION · 技術報告",
+      "kicker_en": "TECHNICAL PRESENTATION",
+      "title_zh": "AI 驅動前段晶片設計架構簡報",
+      "title_en": "AI-Driven Pre-Silicon Architecture Overview",
+      "subtitle_zh": "從單一規格合約出發，打通虛擬平台、確定性 RTL 與規格驅動除錯",
+      "subtitle_en": "From a Single Spec Contract to Virtual Platforms, Deterministic RTL, and Spec-Driven Debug",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "image": "assets/thumbnails/thumb_bg_v3.png",
+      "badge_zh": "Bilingual HTML5 + Editable PPTX",
+      "badge_en": "Bilingual HTML5 + Editable PPTX",
+      "visual": null,
+      "notes_zh": "歡迎各位來到本次技術報告。本份簡報示範如何以單一資料來源同步產生中英文互動網頁簡報與原生可編輯 PowerPoint。",
+      "notes_en": "Welcome to this technical presentation. This deck demonstrates generating bilingual interactive HTML5 slides and native editable PowerPoint from a single specification."
+    },
+    {
+      "id": "agenda",
+      "layout": "agenda",
+      "chapter_num": null,
+      "kicker_zh": "AGENDA · 報告議程",
+      "kicker_en": "AGENDA",
+      "title_zh": "報告架構與核心議題",
+      "title_en": "Presentation Outline & Key Topics",
+      "subtitle_zh": "聚焦矽前驗證挑戰、AI 平行架構與落地驗收方法",
+      "subtitle_en": "Focusing on pre-silicon bottlenecks, parallel AI workflows, and deterministic sign-off",
+      "bullets_zh": [
+        "實體晶片未投片前，軟體團隊如何提前完成系統開機",
+        "規格頻繁變動下的傳統模型痛點與破局方式",
+        "從概念驗證到企業級地端部署的工程防線"
+      ],
+      "bullets_en": [
+        "Booting full OS stacks months before physical silicon returns",
+        "Eliminating spec-churn drift across modeling and verification",
+        "Enterprise guardrails with on-premise open-source LLMs"
+      ],
+      "image": null,
+      "visual": null,
+      "notes_zh": "今天報告涵蓋背景挑戰與核心架構突破，重點說明如何在不犧牲工程確定性的前提下導入 AI 加速。",
+      "notes_en": "Today's agenda covers the pre-silicon bottleneck and our architectural shift toward deterministic AI acceleration."
+    },
+    {
+      "id": "ch01_s01",
+      "layout": "hybrid",
+      "chapter_num": 1,
+      "kicker_zh": "CH 01 · PRE-SILICON SHIFT-LEFT",
+      "kicker_en": "CH 01 · PRE-SILICON SHIFT-LEFT",
+      "title_zh": "晶片還沒做出來，軟體如何提前開機？",
+      "title_en": "Booting Production Software Before Silicon Exists",
+      "subtitle_zh": "透過矽前虛擬平台（Virtual Platform），在投片前 12 個月啟動 Linux 與驅動程式開發",
+      "subtitle_en": "Virtual platforms enable bootloader, driver, and OS bring-up 12 months before tape-out",
+      "bullets_zh": [
+        "晶圓廠投片回廠後數小時內完成首次通電開機（Bring-Up）",
+        "提前於 Pre-RTL 階段暴露記憶體不足與匯流排死結問題",
+        "避免先進製程數千萬美元重開光罩（Mask Respin）風險"
+      ],
+      "bullets_en": [
+        "First silicon powers on and boots OS within hours of fab return",
+        "Catches memory shortfalls and bus deadlocks pre-RTL",
+        "Prevents multi-million-dollar advanced-node mask respins"
+      ],
+      "badge_zh": "Pre-Silicon 修復僅需數天 vs. Post-Silicon 延誤數月",
+      "badge_en": "Pre-Silicon Fix in Days vs. Months of Post-Silicon Delay",
+      "image": "assets/illustrations/ch01_s01.png",
+      "image_caption_zh": "矽前數位替身與實體評估板平行驗證示意",
+      "image_caption_en": "Pre-silicon virtual twin paired with Day-1 bring-up board",
+      "visual": null,
+      "notes_zh": "在一顆全新 SoC 剛從晶圓廠回來通電幾小時內就能跑起完整 Linux 與應用，關鍵就在矽前工程團隊提前一年建立的晶片替身。",
+      "notes_en": "When fresh silicon boots Linux within hours of returning from the fab, that milestone relies on pre-silicon stand-ins built a year in advance."
+    },
+    {
+      "id": "ch01_s02",
+      "layout": "diagram",
+      "chapter_num": 1,
+      "kicker_zh": "CH 01 · PARALLEL ENGINEERING",
+      "kicker_en": "CH 01 · PARALLEL ENGINEERING",
+      "title_zh": "從序列等待轉為 AI 驅動的平行同步",
+      "title_en": "Replacing Serial Waiting with Parallel AI Synchronization",
+      "subtitle_zh": "單一規格合約驅動模型、韌體標頭檔與驗收測試同步演化",
+      "subtitle_en": "One spec contract keeps models, firmware headers, and test suites in sync",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "image": null,
+      "visual": {
+        "kind": "compare",
+        "columns": [
+          {
+            "tag_zh": "傳統序列模式",
+            "tag_en": "LEGACY SERIAL",
+            "title_zh": "人工重寫與規格漂移",
+            "title_en": "Manual Rewrites & Spec Drift",
+            "accent": "red",
+            "points_zh": [
+              "每次規格變更需人工重寫模型與測試",
+              "RTL、軟體與驗證團隊各自維護不同版本文件",
+              "發現架構瓶頸時往往已接近投片期限"
+            ],
+            "points_en": [
+              "Every spec revision forces manual model rewrites",
+              "RTL, software, and DV teams drift out of sync",
+              "Architectural bottlenecks surface dangerously late"
+            ]
+          },
+          {
+            "tag_zh": "AI 同步架構",
+            "tag_en": "AI-SYNCHRONIZED",
+            "title_zh": "一份合約，四端同步更新",
+            "title_en": "One Contract, Four Synced Outputs",
+            "accent": "emerald",
+            "points_zh": [
+              "從規格合約自動生成虛擬平台、C 標頭與測試套件",
+              "以確定性驗收框架把關，不依賴 LLM 運氣抽獎",
+              "企業核心 IP 留存地端開源模型，杜絕外洩風險"
+            ],
+            "points_en": [
+              "Auto-generates VP models, C headers, and test suites",
+              "Enforced by a deterministic harness—never LLM luck",
+              "Core IP stays inside on-premise open-source LLMs"
+            ]
+          }
+        ],
+        "footer_zh": "核心原則：AI 負責高平行探索與草稿生成，工程師與驗收框架掌握最終確定性簽核",
+        "footer_en": "Core principle: AI accelerates parallel exploration; engineers and deterministic harnesses own sign-off"
+      },
+      "notes_zh": "傳統序列流程只要規格一改就全線重來；改以單一規格合約搭配確定性驗收框架後，軟體、架構與驗證得以從第一天起同步推進。",
+      "notes_en": "Legacy serial flows break whenever specs churn. A single spec contract paired with deterministic harnesses keeps software, architecture, and verification aligned from day one."
+    },
+    {
+      "id": "closing",
+      "layout": "closing",
+      "chapter_num": null,
+      "kicker_zh": "THANK YOU · 感謝聆聽",
+      "kicker_en": "THANK YOU",
+      "title_zh": "站在 AI 的肩膀上，加速下一代晶片架構設計",
+      "title_en": "Standing on the Shoulders of AI to Architect Next-Gen Silicon",
+      "subtitle_zh": "AI 是強大的副駕駛，而人類架構師始終掌握最終設計方向與品質簽核",
+      "subtitle_en": "AI serves as the co-pilot while human architects command design intent and sign-off",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "image": null,
+      "visual": null,
+      "notes_zh": "感謝各位的聆聽，歡迎透過螢幕上的網站與聯絡信箱與我們進一步交流。",
+      "notes_en": "Thank you for your attention. Feel free to reach out via the website or contact email shown on screen."
+    }
+  ]
+}
