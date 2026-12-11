@@ -13,6 +13,26 @@ from pathlib import Path
 SRT_TIME_RE = re.compile(
     r"^(\d{2}:\d{2}:\d{2},\d{3})\s+-->\s+(\d{2}:\d{2}:\d{2},\d{3})$"
 )
+CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+EXTRA_SIMPLIFIED_CHARS = frozenset("机网与体优万价构确赶适并没")
+
+
+def find_simplified_chars(text: str) -> list[str]:
+    """Detect Simplified Chinese characters using Big5 (cp950) vs GB2312 plus common overlaps."""
+    hits: list[str] = []
+    for ch in dict.fromkeys(CJK_CHAR_RE.findall(text)):
+        if ch in EXTRA_SIMPLIFIED_CHARS:
+            hits.append(ch)
+            continue
+        try:
+            ch.encode("cp950")
+        except UnicodeEncodeError:
+            try:
+                ch.encode("gb2312")
+                hits.append(ch)
+            except UnicodeEncodeError:
+                pass
+    return hits
 
 
 @dataclass(frozen=True)
@@ -378,6 +398,14 @@ ZH_RULES: tuple[WordingRule, ...] = (
         "Hybrid Emulation（混合模擬；若接 FPGA 則為 Hybrid Prototyping）",
         "VP 橋接 Emulator 跑 RTL IP 在業界固定稱 Hybrid Emulation，切勿籠統稱「混合平台」。",
     ),
+    WordingRule(
+        "ZH043",
+        "zh",
+        "ERROR",
+        re.compile(r"回片"),
+        "晶片從晶圓廠回來／Silicon Back",
+        "「回片」為中國大陸半導體術語；台灣 IC 設計業界慣用「Silicon Back」或「晶片從晶圓廠回來」。",
+    ),
 )
 
 EN_RULES: tuple[WordingRule, ...] = (
@@ -477,6 +505,22 @@ def extract_context(text: str, start: int, end: int, radius: int = 18) -> str:
 def scan_text(text: str, location: str, rules: tuple[WordingRule, ...]) -> list[Finding]:
     """Run wording rules against a single text field."""
     findings: list[Finding] = []
+    if rules is ZH_RULES:
+        simp = find_simplified_chars(text)
+        if simp:
+            pos = text.find(simp[0])
+            findings.append(
+                Finding(
+                    rule_id="ZH099",
+                    lang="zh",
+                    severity="ERROR",
+                    location=location,
+                    matched="".join(simp),
+                    suggestion="改用台灣繁體中文標準用字",
+                    reason="偵測到簡體中文字元，台灣繁體中文文稿與簡報嚴禁混入簡體字。",
+                    context=extract_context(text, pos, pos + 1),
+                )
+            )
     for rule in rules:
         for match in rule.pattern.finditer(text):
             findings.append(
@@ -491,6 +535,31 @@ def scan_text(text: str, location: str, rules: tuple[WordingRule, ...]) -> list[
                     context=extract_context(text, match.start(), match.end()),
                 )
             )
+    return findings
+
+
+def _iter_deck_strings(obj: object, prefix: str = "") -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    if isinstance(obj, str):
+        out.append((prefix, obj))
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            out.extend(_iter_deck_strings(item, f"{prefix}[{i}]"))
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            out.extend(_iter_deck_strings(v, f"{prefix}.{k}" if prefix else k))
+    return out
+
+
+def scan_slides_json(path: Path) -> list[Finding]:
+    """Scan all *_zh and *_en fields in a presentation slides.json deck."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    findings: list[Finding] = []
+    for loc, txt in _iter_deck_strings(data):
+        if loc.endswith("_zh") or "_zh[" in loc:
+            findings.extend(scan_text(txt, loc, ZH_RULES))
+        elif loc.endswith("_en") or "_en[" in loc:
+            findings.extend(scan_text(txt, loc, EN_RULES))
     return findings
 
 
@@ -563,6 +632,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Check script.json or .zh.srt/.en.srt for Taiwan/US semiconductor wording."
     )
     parser.add_argument("--script", type=Path, help="Path to scripts/script.json")
+    parser.add_argument("--slides", type=Path, help="Path to presentation slides.json")
     parser.add_argument("--zh-srt", type=Path, help="Path to Traditional Chinese .zh.srt")
     parser.add_argument("--en-srt", type=Path, help="Path to English .en.srt")
     parser.add_argument(
@@ -578,12 +648,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if not any([args.script, args.zh_srt, args.en_srt]):
-        parser.error("Provide at least one of --script, --zh-srt, or --en-srt.")
+    if not any([args.script, args.slides, args.zh_srt, args.en_srt]):
+        parser.error("Provide at least one of --script, --slides, --zh-srt, or --en-srt.")
 
     findings: list[Finding] = []
     for label, path in [
         ("--script", args.script),
+        ("--slides", args.slides),
         ("--zh-srt", args.zh_srt),
         ("--en-srt", args.en_srt),
     ]:
@@ -593,6 +664,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.script:
         findings.extend(scan_script_json(args.script))
+    if args.slides:
+        findings.extend(scan_slides_json(args.slides))
     if args.zh_srt:
         findings.extend(scan_srt_file(args.zh_srt, "zh"))
     if args.en_srt:
