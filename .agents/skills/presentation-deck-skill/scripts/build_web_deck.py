@@ -53,6 +53,12 @@ def collect_assets(deck: dict, root: Path, out_html: Path, embed: bool) -> tuple
             paths.append(sl["image"])
         if sl.get("backdrop_image"):
             paths.append(sl["backdrop_image"])
+        vis = sl.get("visual")
+        if isinstance(vis, dict):
+            for lk in ("steps", "cards"):
+                for item in vis.get(lk, []) or []:
+                    if isinstance(item, dict) and item.get("image"):
+                        paths.append(item["image"])
 
     embedded: dict[str, str] = {}
     rel_map: dict[str, str] = {}
@@ -519,10 +525,12 @@ def render_visual(
     visual: dict,
     lang: str,
     embed: bool = True,
+    rel_map: dict[str, str] | None = None,
     audio_embedded: dict[str, str] | None = None,
     audio_rel_map: dict[str, str] | None = None,
 ) -> str:
     kind = visual.get("kind", "grid")
+    rel_map = rel_map or {}
     audio_embedded = audio_embedded or {}
     audio_rel_map = audio_rel_map or {}
 
@@ -536,13 +544,24 @@ def render_visual(
             num = esc(st.get("num", f"{idx + 1:02d}"))
             lbl = esc(pick(st, "label", lang))
             desc = esc(pick(st, "desc", lang))
-            items_html.append(
-                f'<div class="flow-node frag{hl_cls}" style="border-color:{bd};background:{bg};">'
-                f'<div class="flow-num" style="color:{fg};">{num}</div>'
-                f'<div class="flow-lbl">{lbl}</div>'
-                f'<div class="flow-desc">{desc}</div>'
-                f"</div>"
-            )
+            st_img = st.get("image")
+            if st_img:
+                img_el = f'<div class="flow-img-wrap">{img_tag(st_img, lbl, "flow-img", embed, rel_map)}</div>'
+                items_html.append(
+                    f'<div class="flow-node frag flow-node-with-img{hl_cls}" style="border-color:{bd};background:{bg};">'
+                    f"{img_el}"
+                    f'<div class="flow-head"><span class="flow-num" style="color:{fg};">{num}</span><div class="flow-lbl">{lbl}</div></div>'
+                    f'<div class="flow-desc">{desc}</div>'
+                    f"</div>"
+                )
+            else:
+                items_html.append(
+                    f'<div class="flow-node frag{hl_cls}" style="border-color:{bd};background:{bg};">'
+                    f'<div class="flow-num" style="color:{fg};">{num}</div>'
+                    f'<div class="flow-lbl">{lbl}</div>'
+                    f'<div class="flow-desc">{desc}</div>'
+                    f"</div>"
+                )
             if idx < len(steps) - 1:
                 items_html.append('<div class="flow-arrow frag" aria-hidden="true">&#10142;</div>')
         return f'<div class="vis-flow" data-cols="{cols}">{"".join(items_html)}</div>'
@@ -810,7 +829,7 @@ def render_slide_body(
             right_col = (
                 '<div class="split-right split-stack">'
                 f'<div class="mini-ill-frame">{img_tag(img_rel, title, "ill-img", embed, rel_map)}</div>'
-                f'<div class="mini-vis">{render_visual(visual, lang, embed, audio_embedded, audio_rel_map)}</div>'
+                f'<div class="mini-vis">{render_visual(visual, lang, embed, rel_map, audio_embedded, audio_rel_map)}</div>'
                 "</div>"
             )
         elif img_rel:
@@ -821,7 +840,7 @@ def render_slide_body(
                 "</div>"
             )
         elif visual:
-            right_col = f'<div class="split-right">{render_visual(visual, lang, embed, audio_embedded, audio_rel_map)}</div>'
+            right_col = f'<div class="split-right">{render_visual(visual, lang, embed, rel_map, audio_embedded, audio_rel_map)}</div>'
         else:
             right_col = ""
         inner = f'<div class="split-layout">{left_col}{right_col}</div>'
@@ -837,7 +856,7 @@ def render_slide_body(
                 "</div>"
                 '<div class="diag-split">'
                 f'<div class="diag-side">{render_bullets(bullets, compact=True)}{badge_el}</div>'
-                f'<div class="diag-main">{render_visual(visual, lang, embed, audio_embedded, audio_rel_map)}</div>'
+                f'<div class="diag-main">{render_visual(visual, lang, embed, rel_map, audio_embedded, audio_rel_map)}</div>'
                 "</div>"
                 "</div>"
             )
@@ -848,7 +867,7 @@ def render_slide_body(
                 f'<h2 class="slide-title">{title}</h2>'
                 f'{f"<p class=slide-sub>{subtitle}</p>" if subtitle else ""}'
                 "</div>"
-                f'<div class="diag-canvas">{render_visual(visual, lang, embed, audio_embedded, audio_rel_map)}</div>'
+                f'<div class="diag-canvas">{render_visual(visual, lang, embed, rel_map, audio_embedded, audio_rel_map)}</div>'
                 f"{badge_el}"
                 "</div>"
             )
@@ -1421,6 +1440,21 @@ body.anim-off .msa2-svg .msa2-static-pill { display: block !important; }
 .flow-lbl { font-size: 24px; font-weight: 800; line-height: 1.25; color: var(--text-primary); }
 .flow-desc { font-size: 19px; line-height: 1.45; color: var(--text-secondary); }
 .flow-arrow { align-self: center; font-size: 30px; color: var(--cyan); flex: 0 0 auto; }
+.flow-node-with-img { padding: 18px 20px 22px; gap: 14px; }
+.flow-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #070b14;
+  flex-shrink: 0;
+}
+.flow-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flow-head { display: flex; align-items: baseline; gap: 12px; }
+.flow-node-with-img .flow-num { font-size: 22px; line-height: 1.2; flex-shrink: 0; }
+.flow-node-with-img .flow-lbl { font-size: 23px; line-height: 1.25; }
+.flow-node-with-img .flow-desc { font-size: 18.5px; line-height: 1.48; }
 /* Visual: Compare */
 .vis-compare-wrap, .vis-metrics-wrap { display: flex; flex-direction: column; gap: 22px; width: 100%; }
 .vis-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }

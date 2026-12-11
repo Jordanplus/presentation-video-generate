@@ -28,8 +28,8 @@
       "chapter_num": 2,
       "title_zh": "產業實戰：AI-Driven ESL to Chip 與架構升維",
       "title_en": "Industry Practice: AI-Driven ESL-to-Chip & System Architecture",
-      "summary_zh": "從單一規格合約驅動虛擬平台，一路提升至應用導向 System Architect",
-      "summary_en": "From single-contract virtual platforms to application-driven System Architects"
+      "summary_zh": "從 AI 驅動虛擬平台、RTL、實作與驗證，一路躍升至 System Architect",
+      "summary_en": "From AI-driven virtual platforms, RTL, implementation & verification to System Architects"
     },
     {
       "chapter_num": 3,
@@ -102,94 +102,86 @@
       "chapter_num": 2,
       "kicker_zh": "CH 02 · INDUSTRY PRACTICE (1/3)",
       "kicker_en": "CH 02 · INDUSTRY PRACTICE (1/3)",
-      "title_zh": "我正在做的事：AI-Driven ESL to Chip",
-      "title_en": "What I Work On: AI-Driven ESL to Chip",
-      "subtitle_zh": "在實體晶片 Tape-Out 前 12 個月，透過虛擬平台（Virtual Platform）讓軟硬體同步起跑",
-      "subtitle_en": "Launching software bring-up 12 months before tape-out via ESL virtual platforms",
+      "title_zh": "AI-Driven ESL to Chip：AI-Driven Virtual Platform",
+      "title_en": "AI-Driven ESL to Chip: AI-Driven Virtual Platform",
+      "subtitle_zh": "在晶片誕生前，以 AI 加速建構虛擬平台，讓軟硬體從第一天同步起跑",
+      "subtitle_en": "Accelerating executable virtual platforms with AI so hardware and software start together before silicon exists",
       "bullets_zh": [
-        "傳統痛點：晶片從晶圓廠回來（Silicon Back）幾小時內就要啟動 Linux，軟體無法等硬體做完才寫",
-        "ESL 虛擬平台：在概念與系統架構階段即打造可執行的晶片數位分身",
-        "AI 帶來設計方法革命：重塑規格、建模與軟硬體平行驗證流程，將前段探索從「數季」壓縮至「數週」"
+        "打破循序等待：軟體不必等實體晶片回廠才開發，在 Tape-Out 前一年即可展開系統啟動與驗證",
+        "AI 驅動虛擬平台建構：大幅加速從系統構想到可執行數位分身的迭代，將前段探索從數季壓縮至數週",
+        "提早驗證大方向：在投入龐大硬體實作前，先以真實工作負載確認系統架構與軟硬體分工"
       ],
       "bullets_en": [
-        "First silicon must boot Linux within hours of returning from the fab—software cannot wait",
-        "ESL Virtual Platforms deliver executable pre-RTL virtual prototypes from day-one specs",
-        "AI-driven design methodology revolution: transforms spec-to-verification flows from quarters to weeks"
+        "Breaking serial waits: software no longer waits for first silicon—full-system bring-up starts a year before tape-out",
+        "AI-driven virtual platforms: accelerate executable digital-twin modeling, compressing front-end exploration from quarters to weeks",
+        "Early architectural clarity: validate system bottlenecks and HW/SW partitioning before committing to heavy hardware builds"
       ],
-      "badge_zh": "ESL (Electronic System Level) → 在 Tape-Out 前就完成整系統驗證",
-      "badge_en": "ESL (Electronic System Level) -> Full-System Verification Completed Before Tape-Out",
+      "badge_zh": "大方向（一）：AI-Driven Virtual Platform → 讓架構探索與軟體開發提前起跑",
+      "badge_en": "Pillar 1: AI-Driven Virtual Platform -> Early Architecture Exploration & SW Bring-Up",
       "image": "assets/illustrations/ch01_s01.png",
-      "image_caption_zh": "Pre-Silicon 虛擬平台模型與實體晶片首次通電（Day-1 Bring-Up）對照",
+      "image_caption_zh": "矽前虛擬平台（Virtual Platform）與實體晶片首次通電（Day-1 Bring-Up）對照",
       "image_caption_en": "Pre-silicon virtual platform paired with Day-1 silicon bring-up",
       "visual": null,
-      "notes_zh": "接下來我用三頁快速介紹我目前在 Arvinsa 推進的實戰領域：AI-Driven ESL to Chip。大家知道一顆全新的系統單晶片從晶圓廠回來（Silicon Back）、裝上評估板首次通電的幾小時內，就要啟動開機程式與 Linux 甚至 AI 應用。那套軟體不可能等晶片回來才寫，而是提前一年在 ESL——也就是電子系統層級的虛擬平台上先開發驗證。過去建置虛擬平台與反覆探索架構要花好幾季，而 AI 帶來的設計方法革命，讓我們從規格、建模到整系統驗證流程全部重構，在 Tape-Out 前就完成整系統驗證，並把前段探索從數季縮短到幾週。",
-      "notes_en": "Let me spend three slides sharing what we build at Arvinsa: AI-driven ESL to chip. When a brand-new SoC comes back from the fab, engineers expect it to run early boot firmware and boot Linux within hours. That entire software stack has to be developed and tested a year earlier on Electronic System Level—or ESL—virtual platforms before physical hardware exists. Rather than just a speed tweak, AI brings a design methodology revolution: restructuring specs, modeling, and verification so we complete full-system verification before Tape-Out and compress front-end exploration from quarters into weeks."
+      "notes_zh": "接下來我用三頁大方向分享我目前在 Arvinsa 推進的產業實務：AI-Driven ESL to Chip。第一段主軸是 AI-Driven Virtual Platform。傳統上，軟體團隊常要等到硬體快完成甚至晶片回廠才能開始測試，但現在一顆晶片從晶圓廠回來幾小時內就要啟動作業系統與應用，根本等不起。因此我們在實體晶片誕生前一年，先打造可執行的系統虛擬平台，並透過 AI 大幅加速建模與架構探索，把過去動輒數季的前段探索縮短到數週，讓軟硬體從第一天就同步起跑。",
+      "notes_en": "Let me spend three slides sharing the big picture of our industry practice at Arvinsa: AI-driven ESL to chip. The first pillar is the AI-driven virtual platform. Historically, software teams had to wait until hardware was nearly ready, yet modern SoCs must boot an OS and run real workloads within hours of returning from the fab. By using AI to accelerate building executable virtual platforms a year before tape-out, we compress front-end architecture exploration from quarters into weeks and let hardware and software teams start together on day one."
     },
     {
-      "id": "s04_deterministic_harness",
-      "layout": "hybrid",
+      "id": "s04_ai_rtl_impl_verif",
+      "layout": "diagram",
       "chapter_num": 2,
       "kicker_zh": "CH 02 · INDUSTRY PRACTICE (2/3)",
       "kicker_en": "CH 02 · INDUSTRY PRACTICE (2/3)",
-      "title_zh": "AI 寫硬體不是靠抽獎：單一契約與確定性驗收框架",
-      "title_en": "Beyond LLM Lottery: Single Contract & Deterministic Harness",
-      "subtitle_zh": "規格頻繁變動（Spec Churn）是最大殺手；必須由單一規格合約驅動模型並由獨立框架把關",
-      "subtitle_en": "Weekly spec churn breaks hand-coded models; a single spec contract and harness enforce determinism",
-      "bullets_zh": [
-        "最大痛點：架構探索期規格每週微調，手寫模型、韌體與驅動程式立刻脫節",
-        "解決方案：將規格轉成結構化合約（SSOT），同步更新虛擬平台、參考模型與測試",
-        "鐵律原則：生成模型不能自己批改作業，必須通過外部確定性驗收框架（Harness）"
-      ],
-      "bullets_en": [
-        "Spec churn breaks manually maintained virtual platforms, firmware & drivers",
-        "Single structured contract (SSOT) auto-syncs virtual platforms, firmware & test suites",
-        "Core rule: the generative model never grades itself—an independent harness owns sign-off"
-      ],
-      "image": "assets/illustrations/ch02_s03.png",
+      "title_zh": "從虛擬平台走向晶片：AI-Driven RTL、Implementation 與 Verification",
+      "title_en": "From Virtual Platform to Silicon: AI-Driven RTL, Implementation & Verification",
+      "subtitle_zh": "虛擬平台定調架構後，AI 正全面重構下游晶片設計主幹——從設計產出、實體實作到驗證加速收斂",
+      "subtitle_en": "Once the virtual platform locks architecture direction, AI reshapes the downstream silicon flow end-to-end",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "badge_zh": "全流程大方向：AI 串起 Virtual Platform → RTL Generation → Implementation & Verification",
+      "badge_en": "End-to-End Direction: AI Connects Virtual Platform -> RTL Generation -> Implementation & Verification",
+      "backdrop_image": "assets/illustrations/ch01_s02_shot2.png",
       "visual": {
-        "kind": "compare",
-        "columns": [
+        "kind": "flow",
+        "steps": [
           {
-            "tag_zh": "盲目提示詞路線",
-            "tag_en": "NAIVE PROMPTING",
-            "title_zh": "LLM 抽獎式寫 Verilog",
-            "title_en": "Probabilistic RTL Lottery",
-            "accent": "red",
-            "points_zh": [
-              "每次重新生成結果都不同，破壞回歸穩定性",
-              "規格一改，模型、韌體與硬體全線失準重工"
-            ],
-            "points_en": [
-              "Unpredictable regeneration breaks regression stability",
-              "Spec churn fractures manual models and firmware"
-            ]
+            "num": "01",
+            "label_zh": "AI-Driven RTL Generation",
+            "label_en": "AI-Driven RTL Generation",
+            "desc_zh": "承接虛擬平台與系統規格，由 AI 加速硬體設計產出，大幅降低重複性手寫編碼負擔",
+            "desc_en": "Bridges virtual platform specs to hardware design, accelerating RTL creation and reducing manual boilerplate",
+            "image": "assets/slides/nsysu/s04_rtl_gen.png",
+            "accent": "cyan"
           },
           {
-            "tag_zh": "確定性工程管線",
-            "tag_en": "DETERMINISTIC PIPELINE",
-            "title_zh": "結構化合約 ＋ 獨立驗收框架",
-            "title_en": "SSOT Contract + Acceptance Harness",
+            "num": "02",
+            "label_zh": "AI-Driven Implementation",
+            "label_en": "AI-Driven Implementation",
+            "desc_zh": "將 AI 導入實體實作與設計空間探索，更快收斂功耗、效能與面積（PPA）的最佳平衡",
+            "desc_en": "Applies AI across physical implementation and design-space exploration to converge faster on PPA targets",
+            "image": "assets/slides/nsysu/s04_impl_ppa.png",
+            "accent": "cobalt"
+          },
+          {
+            "num": "03",
+            "label_zh": "AI-Driven Verification",
+            "label_en": "AI-Driven Verification",
+            "desc_zh": "以 AI 擴大測試情境覆蓋並加速問題分析，搭配自動化驗收框架守住投片前品質防線",
+            "desc_en": "Uses AI to expand test coverage and speed up root-cause debug while automated harnesses safeguard tape-out quality",
+            "image": "assets/slides/nsysu/s04_verif_shield.png",
             "accent": "emerald",
-            "points_zh": [
-              "未改動區塊輸出一致，修改僅產生可控 Diff",
-              "SVA、Unified UVM、LEC 與 Lint 嚴格把關"
-            ],
-            "points_en": [
-              "Unchanged blocks stay identical with clean diffs",
-              "Enforced by formal SVA, Unified UVM, LEC & Lint"
-            ]
+            "highlight": true
           }
         ]
       },
-      "notes_zh": "但做這件事絕對不是叫 LLM 直接寫 Verilog 靠運氣抽獎。在早期架構探索階段，規格幾乎每週都在改——一下記憶體加倍、一下匯流排加寬。傳統手寫虛擬平台、Golden Model、韌體和驅動程式，規格一改就全線脫節。我們的核心做法是把規格轉成單一結構化合約，一改動就四端同步更新；而且生成結果必須受控於外部的確定性驗收框架——包含 SVA 形式斷言、UVM 與等價性檢查（LEC），絕不讓 AI 自己當自己的裁判。",
-      "notes_en": "Crucially, this is not about asking an LLM to gamble on Verilog generation. During early architecture exploration, specifications change every week—bus widths shift, DMA channels grow, register maps move. Manually maintained models, firmware, and drivers break immediately. Our architecture starts with a single structured contract so all artifacts stay synchronized, and wraps generation inside an independent deterministic acceptance harness—formal assertions, UVM, and equivalence checks—so AI never grades its own homework."
+      "notes_zh": "當虛擬平台把系統架構大方向定調之後，接下來往實體晶片推進的三個關鍵階段，同樣正在被 AI 全面重塑。首先是 AI-Driven RTL Generation，承接前段規格加速硬體模組產出，讓工程師不再困在大量重複性的手寫程式碼；接著是 AI-Driven Implementation，透過 AI 輔助探索實體實作參數，更快找到功耗、效能與面積的最佳平衡；最後則是 AI-Driven Verification，用 AI 擴大測試覆蓋率、加速除錯，並搭配自動化驗證框架把關品質。大方向來看，AI 已經把從虛擬平台、RTL 生成到實作與驗證的整個晶片設計主幹重新串了起來。",
+      "notes_en": "Once the virtual platform establishes the architectural direction, the next three stages toward physical silicon are equally being transformed by AI. First, AI-driven RTL generation bridges system specifications into hardware blocks, cutting down repetitive manual coding. Second, AI-driven implementation accelerates physical design exploration to converge faster on power, performance, and area targets. Third, AI-driven verification expands scenario coverage and speeds up debug under automated quality harnesses. Stepping back, AI is connecting the entire flow from virtual platform through RTL generation, implementation, and verification."
     },
     {
       "id": "s05_chip_to_system",
       "layout": "hybrid",
       "chapter_num": 2,
-      "kicker_zh": "CH 02 · THE ARCHITECTURAL LEAP (3/3)",
-      "kicker_en": "CH 02 · THE ARCHITECTURAL LEAP (3/3)",
+      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (3/3)",
+      "kicker_en": "CH 02 · INDUSTRY PRACTICE (3/3)",
       "title_zh": "關鍵躍升：架構探索不該侷限於 Chip Architect，而是 System Architect",
       "title_en": "The Key Leap: From Chip Architect to System Architect",
       "subtitle_zh": "當晶片實作瓶頸被 AI 大幅緩解，真正的戰場已從單顆晶片提升為全系統設計",
@@ -367,7 +359,7 @@
       "kicker_en": "CH 03 · DIMENSION 4: SYSTEM-OF-SYSTEMS",
       "title_zh": "跨多系統協同框架規範（System-of-Systems）",
       "title_en": "Cross-System Coordination Frameworks (System-of-Systems)",
-      "subtitle_zh": "從單一 SoC 延伸至多晶粒 Chiplet、軟體定義汽車（SDV）與多機器人車隊邊雲協同",
+      "subtitle_zh": "從單一 SoC 延伸至 Chiplet、軟體定義汽車（SDV）與多機器人協作車隊",
       "subtitle_en": "Scaling co-specs from one SoC to Chiplets, Software-Defined Vehicles & robot fleets",
       "bullets_zh": [
         "複雜度指數級擴張：沒有任何單一顆晶片或單一節點能獨立完成任務",
@@ -407,7 +399,7 @@
           {
             "title_zh": "多機器人協作網",
             "title_en": "Multi-Robot Fleet",
-            "desc_zh": "分散式共識、避碰與邊雲接管",
+            "desc_zh": "協作避碰與邊緣雲端調度",
             "desc_en": "Distributed sync & edge handoff",
             "accent": "indigo"
           }

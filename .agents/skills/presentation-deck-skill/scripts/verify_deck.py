@@ -137,6 +137,9 @@ def check_deck_json(deck: dict, root: Path, errors: list[str], warnings: list[st
                 caud = item.get("audio")
                 if caud and not (root / caud).is_file():
                     errors.append(f"Slide {sid}: missing visual audio '{caud}'")
+                cimg = item.get("image")
+                if cimg and not (root / cimg).is_file():
+                    errors.append(f"Slide {sid}: missing visual image '{cimg}'")
         for fb_key in ("fallback_image", "fallback_image_zh", "fallback_image_en"):
             fb = vis.get(fb_key)
             if fb and not (root / fb).is_file():
