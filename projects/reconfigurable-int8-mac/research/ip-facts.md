@@ -6,22 +6,21 @@
 
 ## 1. 微架構定位與數學驗證
 
-### 1.1 一顆共用 Cell 支撐四種精度模式
-整個設計以共用核心單元 `recmul8_core` 為基礎，在單一硬體與共用產生器框架下重構支援四種模式：
+### 1.1 一顆共用 Cell 與兩層配置邊界（Runtime 動態 vs. 實例化期固定）
+整個設計以共用核心單元 `recmul8_core` 為基礎，並以單一參數化產生器框架支援四種精度模式；但**必須嚴格區分「晶片執行期（Runtime）動態切換」與「RTL 產生／實例化期（Elaboration / Instantiation-Time）固定配置」**：
 
-| 模式 | 運算定義 | 物理組成方式 | 備註 |
+| 模式／模組 | 運算定義 | 物理組成方式 | 可重構層級（Runtime vs. 實例化期） |
 | :--- | :--- | :--- | :--- |
-| **INT8 MAC** | `acc += A₈ · B₈`（signed 8×8 → 16-bit 積） | 內部 2×2 個 INT4 子積融合（Sum-Together） | 對外頭牌 atomic 模式 |
-| **2×INT4 inner product** | `acc += a1₄·b1₄ + a2₄·b2₄`（2-lane dot product） | 僅保留對角 2 個 INT4 子積，cross-term 閘控歸零、收掉 shift | 同一顆 `recmul8_core` 切換 `frac_i=1` |
-| **INT16 MAC** | `acc += A₁₆ · B₁₆` | 4 顆 INT8 sub-product 加權 compose-up（`2¹⁶ / 2⁸ / 2⁰`） | 支援 `spatial` / `spatial_csa` / `spatial_pipe` / `temporal` / `tcs` |
-| **INT32 MAC** | `acc += A₃₂ · B₃₂` | 16 顆 INT8 sub-product（4×4 byte grid）compose-up | 相當於 64 個 INT4 原子積 |
+| **`reconfig_mul8`（INT8 / 2×INT4）** | `INT8`：`acc += A₈ · B₈`<br>`2×INT4`：`acc += a1₄·b1₄ + a2₄·b2₄` | 內部 2×2 個 INT4 子積融合（Sum-Together）；切入 `2×INT4` 時將 cross-term 閘控歸零並收掉移位 | **晶片上 Runtime 動態切換**：具輸入腳位 `mode_i`（接 `recmul8_core.frac_i`），每個 cycle 可即時切換 `INT8 ↔ 2×INT4` |
+| **`int16_mul*`（INT16 MAC）** | `acc += A₁₆ · B₁₆` | 4 顆 `recmul8_core`（`spatial*`）或 1 顆分時多工（`temporal*`）按 `2¹⁶ / 2⁸ / 2⁰` compose-up | **實例化期（Elaboration-Time）固定**：頂層無 `mode_i` 腳位，出片後固定為 INT16；其中 `temporal*` 內部 FSM 逐拍切換同一顆 cell 的 `sgn_a_i` / `sgn_b_i` |
+| **`int32_mul*`（INT32 MAC）** | `acc += A₃₂ · B₃₂` | 16 顆 `recmul8_core`（4×4 byte grid，`spatial*`）或 1 顆分時多工（`temporal*`）compose-up | **實例化期（Elaboration-Time）固定**：頂層無 `mode_i` 腳位，出片後固定為 INT32（寬陣列 runtime 拆多路 INT4 留待未來版本） |
 
 - **學界分類對應**：Camus & Verhelst（IEEE JETCAS 2019, `10.1109/JETCAS.2019.2950386`）分類法下的 **Sub-word Sum-Together** 族（同 Bit Fusion / BitBlade / DVAFS 路線），兼顧面積與能耗均衡。
-- **關鍵洞察（「頭牌 INT8、骨子 INT4」）**：要讓 INT8 乾淨拆成 `2×INT4`，乘法器內部真正的原子單元必然是 **INT4**（2×2 INT4 子積格）。階層關係：`INT4（原子）→ INT8 = 4×INT4 → INT16 = 4×INT8 = 16×INT4 → INT32 = 16×INT8 = 64×INT4`。
-- **混合帶號處理（Compose 真正難點）**：切 byte 後只有最高 sub-word 帶號、其餘無號，四個子積涵蓋 `signed×signed`、`signed×unsigned`、`unsigned×signed`、`unsigned×unsigned` 四種混合帶號。由 `bitmatrix.py` weighted dot-matrix 搭配 **mode-dependent `cst_sign_ext`（Baugh-Wooley / Booth sign-extension 常數）** 處理，壓縮樹預設 Dadda（含 CSA 變體）、末端加法器採 Kogge-Stone CPA。
+- **關鍵洞察（「頭牌 INT8、骨子 INT4」）**：要讓 `reconfig_mul8` 乾淨拆成 `2×INT4`，乘法器內部真正的原子單元必然是 **INT4**（2×2 INT4 子積格）。階層關係：`INT4（原子）→ INT8 = 4×INT4 → INT16 = 4×INT8 = 16×INT4 → INT32 = 16×INT8 = 64×INT4`。
+- **混合帶號處理與最終 RTL 實作口徑**：切 byte 後只有最高 sub-word 帶號、其餘無號，四個子積涵蓋 `signed×signed`、`signed×unsigned`、`unsigned×signed`、`unsigned×unsigned` 四種混合帶號。最終驗證定案的 [recmul8_core.sv](file:///Users/mcgrady/claude/Arvinsa-skill-development-template/reconfigurable-int8-mac/NPU_INT8_16_32/rtl/core/recmul8_core.sv) 採用**受 `frac_i` 與 `sgn_a_i`/`sgn_b_i` 動態控制的 5-bit 符號擴充（無須 Baugh-Wooley 補償常數）**，壓縮樹由 `bitmatrix.py` 部分積點陣（dot-matrix）搭配 Dadda / 結構化 CSA 生成、末端加法器採 Kogge-Stone CPA。
 
 ### 1.2 手算驗證基準案例（可直接作為影片圖解數字）
-- **INT16 Compose 驗證**：取 `A = -12345`（`0xCFC7`）、`B = 6789`（`0x1A85`），切 byte 得 `Ah = -49, Al = 199` 與 `Bh = 26, Bl = 133`：
+- **INT16 Compose 驗證**：取 `A = -12345`（`0xCFC7`）、`B = 6789`（`0x1A85`），切 byte 得 `AH = -49, AL = 199` 與 `BH = 26, BL = 133`：
   - `(-49)(26)·65536 + ((-49)(133) + (199)(26))·256 + (199)(133) = -83,492,864 - 343,808 + 26,467 = -83,810,205` ✓
 - **2×INT4 Fracture 驗證**：取 `a1 = 3, b1 = -2`（`-6`）與 `a2 = -4, b2 = 5`（`-20`），cross-term（`15`、`8`）閘控為 `0`，對角直接相加得 `-6 + (-20) = -26` ✓
 
@@ -31,20 +30,20 @@
 
 > **量測基準（Primary Headline）**：Corner = **ASAP7 RVT TT 0.7V 25C (7.5-track)**，工具 = **Yosys 0.69 面積 + OpenSTA Fmax / power**（STA 時脈 2000 ps，power 為 default toggle 估計無 VCD）。已納入 **2026-09-29 ASAP7 liberty flop-power 修正**（修正前合併 liberty 遺漏 flop 內部功耗表，修正後有 DFF 模組功耗為舊值 1.13–1.94×，無 DFF 之 `recmul8_core` 不變）。`throughput = Fmax / II`。
 
-| 模組 | 變體說明 | area (µm²) | Fmax (GHz) | throughput (Gop/s) | power (µW) | DFF | II | latency | equiv 驗證（零 mutant 逃逸） |
+| 模組 | 變體說明 | area (µm²) | Fmax (GHz) | throughput (Gop/s) | power (µW) | DFF | II | latency | Golden Co-Sim + 故障注入驗證（零漏網） |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `recmul8_core` | shared cell（`PIPELINE=0`） | 57.8 | comb | — | 119.1 | 0 | — | — | ✅ 524,288 / 9 mut |
-| `reconfig_mul8` | INT8 / 2×INT4（`PIPELINE=1`） | 72.7 | **1.81** | 1.810 | 136.6 | 70 | 1 | 3 | ✅ 131,072 / 6 mut |
-| `int16_mul` | `spatial`（baseline） | 188.7 | 1.26 | 1.260 | 454.0 | 131 | 1 | 3 | ✅ 60,169 / 5 mut |
-| `int16_mul_csa` | `spatial_csa` | 189.2 | 1.32 | 1.320 | 440.8 | 131 | 1 | 3 | ✅ 6,169 / 5 mut |
-| `int16_mul_pipe` | `spatial_pipe`（stages=2, Cut A+B） | 263.2 | **1.76** | 1.760 | 557.8 | 322 | 1 | 5 | ✅ 6,169 / 5 mut |
-| `int16_mul_t` | `temporal` | **114.0** | 0.71 | 0.118 | 741.7 | 102 | 6 | 6 | ✅ 20,169 / 5 mut |
-| `int16_mul_tcs` | `temporal_cs`（carry-save） | 135.9 | 0.91 | 0.152 | 691.5 | 133 | 6 | 6 | ✅ 20,169 / 5 mut |
-| `int32_mul` | `spatial`（baseline） | 730.8 | 0.77 | 0.770 | 4174.6 | 387 | 1 | 3 | ✅ 60,169 / 5 mut |
-| `int32_mul_csa` | `spatial_csa` | 704.9 | 1.05 | 1.050 | 2169.4 | 387 | 1 | 3 | ✅ 6,169 / 5 mut |
-| `int32_mul_pipe` | `spatial_pipe`（stages=1, Cut B） | 752.3 | **1.14** | 1.140 | 1844.9 | 508 | 1 | 4 | ✅ 6,169 / 5 mut |
-| `int32_mul_t` | `temporal` | **189.6** | 0.47 | 0.026 | 1224.1 | 200 | 18 | 18 | ✅ 20,169 / 5 mut |
-| `int32_mul_tcs` | `temporal_cs`（carry-save） | 230.4 | 0.66 | 0.037 | 1027.0 | 263 | 18 | 18 | ✅ 20,169 / 5 mut |
+| `recmul8_core` | shared cell（`PIPELINE=0`） | 57.8 | comb | — | 119.1 | 0 | — | — | ✅ 524,288 / 9 bugs |
+| `reconfig_mul8` | INT8 / 2×INT4（`PIPELINE=1`） | 72.7 | **1.81** | 1.810 | 136.6 | 70 | 1 | 3 | ✅ 131,072 / 6 bugs |
+| `int16_mul` | `spatial`（baseline） | 188.7 | 1.26 | 1.260 | 454.0 | 131 | 1 | 3 | ✅ 60,169 / 5 bugs |
+| `int16_mul_csa` | `spatial_csa` | 189.2 | 1.32 | 1.320 | 440.8 | 131 | 1 | 3 | ✅ 6,169 / 5 bugs |
+| `int16_mul_pipe` | `spatial_pipe`（stages=2, Cut A+B） | 263.2 | **1.76** | 1.760 | 557.8 | 322 | 1 | 5 | ✅ 6,169 / 5 bugs |
+| `int16_mul_t` | `temporal` | **114.0** | 0.71 | 0.118 | 741.7 | 102 | 6 | 6 | ✅ 20,169 / 5 bugs |
+| `int16_mul_tcs` | `temporal_cs`（carry-save） | 135.9 | 0.91 | 0.152 | 691.5 | 133 | 6 | 6 | ✅ 20,169 / 5 bugs |
+| `int32_mul` | `spatial`（baseline） | 730.8 | 0.77 | 0.770 | 4174.6 | 387 | 1 | 3 | ✅ 60,169 / 5 bugs |
+| `int32_mul_csa` | `spatial_csa` | 704.9 | 1.05 | 1.050 | 2169.4 | 387 | 1 | 3 | ✅ 6,169 / 5 bugs |
+| `int32_mul_pipe` | `spatial_pipe`（stages=1, Cut B） | 752.3 | **1.14** | 1.140 | 1844.9 | 508 | 1 | 4 | ✅ 6,169 / 5 bugs |
+| `int32_mul_t` | `temporal` | **189.6** | 0.47 | 0.026 | 1224.1 | 200 | 18 | 18 | ✅ 20,169 / 5 bugs |
+| `int32_mul_tcs` | `temporal_cs`（carry-save） | 230.4 | 0.66 | 0.037 | 1027.0 | 263 | 18 | 18 | ✅ 20,169 / 5 bugs |
 
 ---
 

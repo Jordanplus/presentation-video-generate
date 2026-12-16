@@ -52,12 +52,12 @@
       "note": "ch05_s02: strip underscore and spell CS"
     },
     {
-      "display": "Ah-times-Bh",
+      "display": "AH-times-BH",
       "tts": "A-H times B-H",
       "note": "ch04_s01: prevent 'ahh'/'buh'"
     },
     {
-      "display": "Al-times-Bl",
+      "display": "AL-times-BL",
       "tts": "A-Elle times B-Elle",
       "note": "ch04_s01: prevent 'Al'/'bull' and dark-L weakening"
     },
@@ -115,6 +115,11 @@
       "display": "OpenSTA",
       "tts": "Open-S-T-A",
       "note": "ch06_s02/ch07_s01/ch07_s02: prevent 'Open-stah'; hyphen keeps disjoint from ' STA '"
+    },
+    {
+      "display": "Cut A",
+      "tts": "Cut A,",
+      "note": "ch07_s03: trailing comma forces letter /eɪ/ instead of lowercase article 'cut uh'"
     },
     {
       "display": "PIPELINE",
@@ -305,6 +310,26 @@
       "display": "7nm",
       "tts": "7 nanometer",
       "note": "ch03_s03: expand glued unit"
+    },
+    {
+      "display": "GHz",
+      "tts": "gigahertz",
+      "note": "ch05_s02-ch08_s04: pronounce gigahertz instead of spelling G-H-Z"
+    },
+    {
+      "display": "II,",
+      "tts": "I-I,",
+      "note": "ch05_s01: prevent reading 'II,' as 'two'"
+    },
+    {
+      "display": " II ",
+      "tts": " I-I ",
+      "note": "ch05_s01: prevent reading standalone 'II' as 'two'"
+    },
+    {
+      "display": "mode_i",
+      "tts": "mode I",
+      "note": "ch01_s02: strip underscore consistently with frac_i/sgn_a_i"
     }
   ]
 }

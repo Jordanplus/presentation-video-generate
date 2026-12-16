@@ -6,8 +6,8 @@ import {
   Card,
   MetricBadge,
   StageCanvas,
-  TerminalBlock,
 } from "../components/DiagramPrimitives";
+import { AiIpTradeoffDiagram, PipelineCutArchitectureDiagram } from "../components/HardwareDiagrams";
 import { SceneHeader, secToFrame } from "../components/SubShotStage";
 import { THEME } from "../theme";
 import type { EditionLang, TimelineScene } from "../types";
@@ -76,31 +76,21 @@ export const Ch07S02Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "FLATTENED NETLIST FORENSICS · OpenSTA 連通性反推",
-          termTitle: "OPENSTA CONNECTIVITY FORENSICS LOG",
-          lines: [
-            { text: "# Step 1: Isolate 64 product regs directly driving p_o[63:0]", color: THEME.cyan },
-            { text: "=> Measured max CPA segment delay = 803.5 ps (NOT #1 bottleneck!)", color: THEME.amber },
-            { text: "# Step 2: Trace worst endpoint _20872_ (851.0 ps) via all_fanin", color: THEME.cyan },
-            { text: "=> Startpoint _20594_ fed from input operand ports (NOT CSA!)", color: THEME.emerald },
-          ],
+          eyebrow: "HOLISTIC CO-DESIGN · AI 帶來的五大綜合考量",
+          takeaway: "AI 讓設計團隊把精度邊界、II 面積比、Fmax／延遲／功耗、DRY 維護與自動驗證攤在同一個平面量化決策。",
         }
       : {
-          eyebrow: "FLATTENED NETLIST FORENSICS · all_fanin TRACE",
-          termTitle: "OPENSTA CONNECTIVITY TRACE (INT32 STAGES=1)",
-          lines: [
-            { text: "# Step 1: Measure 64 product regs directly driving p_o[63:0]", color: THEME.cyan },
-            { text: "=> CPA worst delay = 803.5 ps (Runner-up, NOT bottleneck #1)", color: THEME.amber },
-            { text: "# Step 2: Trace 851.0 ps endpoint _20872_ with all_fanin", color: THEME.cyan },
-            { text: "=> Startpoint _20594_ fed by operand inputs (inside cell!)", color: THEME.emerald },
-          ],
+          eyebrow: "HOLISTIC CO-DESIGN · FIVE-PILLAR AI-DRIVEN IP TRADEOFFS",
+          takeaway: "AI lets architects evaluate precision scope, II vs. area, Fmax/latency/power, DRY, and STA/verification on one quantitative plane.",
         };
 
   return (
-    <StageCanvas>
+    <StageCanvas style={{ gap: 14 }}>
       <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
-      <TerminalBlock title={c.termTitle} lines={c.lines} startSec={1.4} borderColor={THEME.cyan} />
-      <BulletStack bullets={scene.onScreenBullets} baseSec={3.2} stepSec={2.4} accent={THEME.cyan} />
+      <AiIpTradeoffDiagram lang={lang} />
+      <Card borderColor={THEME.emerald} bg="rgba(6, 78, 59, 0.30)" padding="14px 18px">
+        <div style={{ fontSize: 19, fontWeight: 800, color: THEME.textPrimary, lineHeight: 1.38 }}>{c.takeaway}</div>
+      </Card>
     </StageCanvas>
   );
 };
@@ -113,39 +103,39 @@ export const Ch07S03Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "THE TRUE CULPRIT · 851 ps 真兇現形",
+          eyebrow: "THE TRUE CULPRIT · 從 DATAPATH 看懂 851 ps 真兇",
           m1: "真・第一關鍵路徑",
           v1: "851 ps",
-          s1: "Operand Reg (_20594_) → recmul8_core → _20872_",
+          s1: "Operand Reg → recmul8_core → Sub-Product Reg",
           m2: "CELL 內部深度",
           v2: "22 級 OAI / AOI",
-          s2: "Compound Gate 進位鏈 · 佔滿 stage 0",
-          m3: "為什麼 Cut A 救不了 INT32",
-          v3: "壅塞反噬",
-          s3: "Cut A 在 16 顆陣列上爆開 DFF 與繞線負擔",
+          s2: "Compound Gate 進位鏈 · 佔滿 Stage 0",
+          m3: "為何前兩刀全打偏",
+          v3: "都在右半段",
+          s3: "CSA 與 CPA 沒碰左邊 Cell · 原 Cut A 偏 Nibble 端",
         }
       : {
-          eyebrow: "TRUE CULPRIT UNMASKED · 22-LEVEL CARRY CHAIN",
+          eyebrow: "TRUE CULPRIT UNMASKED · 22-LEVEL CARRY CHAIN ON DATAPATH",
           m1: "CRITICAL PATH #1",
           v1: "851 ps",
-          s1: "Operand Reg (_20594_) -> recmul8_core -> _20872_",
+          s1: "Operand Reg -> recmul8_core -> Sub-Product Reg",
           m2: "INTRA-CELL DEPTH",
           v2: "22 OAI / AOI Levels",
           s2: "Compound carry chain inside recmul8_core",
-          m3: "WHY CUT A HURTS INT32",
-          v3: "Routing / Flop Cost",
-          s3: "16x Cut A flops overwhelm 1.14 GHz tree gain",
+          m3: "WHY EARLIER CUTS MISSED",
+          v3: "Wrong Half",
+          s3: "CSA/CPA cuts hit right half; Cut A was too early",
         };
 
   return (
-    <StageCanvas>
+    <StageCanvas style={{ gap: 16 }}>
       <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
+      <PipelineCutArchitectureDiagram lang={lang} mode="forensics" />
       <div style={{ display: "flex", gap: 18 }}>
         <MetricBadge label={c.m1} value={c.v1} sub={c.s1} color={THEME.red} />
         <MetricBadge label={c.m2} value={c.v2} sub={c.s2} color={THEME.amber} />
         <MetricBadge label={c.m3} value={c.v3} sub={c.s3} color={THEME.cyan} />
       </div>
-      <BulletStack bullets={scene.onScreenBullets} baseSec={1.8} stepSec={2.4} accent={THEME.amber} />
     </StageCanvas>
   );
 };
@@ -158,45 +148,26 @@ export const Ch07S04Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "THE 1.14 GHz CEILING · 三段均衡地板與 STA-FIRST 鐵律",
-          segs: [
-            { name: "Stage 0: recmul8_core 內部進位鏈", delay: "851.0 ps", color: THEME.red },
-            { name: "Stage 1: 64-bit Kogge-Stone CPA", delay: "803.5 ps", color: THEME.amber },
-            { name: "CSA Reduction Tree（16 項縮減）", delay: "< 800 ps", color: THEME.cyan },
-          ],
-          ruleTitle: "寫入 arvinsa-rtl-designer/SKILL.md 的鐵律",
-          ruleBody: "STA-First 動刀原則：先用 OpenSTA 量出關鍵路徑歸屬再切刀；改完必再實測確認瓶頸是否真的移動。",
+          eyebrow: "THE 1.14 GHz CEILING · 三段均衡底線與 AI STA-FIRST 鐵律",
+          ruleTitle: "將工程踩雷固化進 AI Agent SKILL.md",
+          ruleBody: "STA-First 動刀原則：切管線前先跑 OpenSTA 確認路徑歸屬；改完必再實測確認瓶頸移動，不靠直覺猜測。",
         }
       : {
-          eyebrow: "851 ps BALANCED FLOOR (1.14 GHz CEILING) & STA-FIRST RULE",
-          segs: [
-            { name: "Stage 0: recmul8_core carry chain", delay: "851.0 ps", color: THEME.red },
-            { name: "Stage 1: 64-bit Kogge-Stone CPA", delay: "803.5 ps", color: THEME.amber },
-            { name: "CSA Reduction Tree", delay: "< 800 ps", color: THEME.cyan },
-          ],
-          ruleTitle: "Codified into arvinsa-rtl-designer/SKILL.md",
-          ruleBody: "STA-First Rule: Measure exact path attribution before cutting; re-measure after every cut to prove bottleneck shift.",
+          eyebrow: "851 ps BALANCED FLOOR (1.14 GHz CEILING) & AI STA-FIRST RULE",
+          ruleTitle: "Codified Into AI Agent SKILL.md Workflow",
+          ruleBody: "STA-First Rule: Measure exact path attribution in OpenSTA before cutting; re-measure after to prove bottleneck shift.",
         };
 
   return (
-    <StageCanvas>
+    <StageCanvas style={{ gap: 16 }}>
       <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
-        {c.segs.map((sg) => (
-          <Card key={sg.name} borderColor={sg.color}>
-            <div style={{ fontFamily: THEME.fontMono, fontSize: 32, fontWeight: 900, color: sg.color }}>{sg.delay}</div>
-            <div style={{ fontSize: 19, fontWeight: 700, color: THEME.textPrimary, marginTop: 8 }}>{sg.name}</div>
-          </Card>
-        ))}
-      </div>
+      <PipelineCutArchitectureDiagram lang={lang} mode="forensics" />
 
-      <Card borderColor={THEME.emerald} bg="rgba(6, 78, 59, 0.34)">
+      <Card borderColor={THEME.emerald} bg="rgba(6, 78, 59, 0.34)" padding="16px 20px">
         <div style={{ fontFamily: THEME.fontMono, fontSize: 15, fontWeight: 800, color: THEME.emerald }}>{c.ruleTitle}</div>
-        <div style={{ fontSize: 24, fontWeight: 800, color: THEME.textPrimary, marginTop: 8, lineHeight: 1.4 }}>{c.ruleBody}</div>
+        <div style={{ fontSize: 22, fontWeight: 800, color: THEME.textPrimary, marginTop: 6, lineHeight: 1.4 }}>{c.ruleBody}</div>
       </Card>
-
-      <BulletStack bullets={scene.onScreenBullets.slice(0, 2)} baseSec={3.0} stepSec={2.4} accent={THEME.emerald} />
     </StageCanvas>
   );
 };

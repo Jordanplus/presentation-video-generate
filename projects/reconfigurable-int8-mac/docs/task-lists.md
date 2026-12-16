@@ -53,7 +53,23 @@
 
 ### Phase 7｜YouTube 雙語封面與 Ep.1 封板（Gate 7）
 - [x] **7-1**（依賴 6-2）產製 Ep.1 專屬無字 3D 底圖 `thumb_bg_ep01.png` ＋ Remotion `<Still>`（`ThumbFinalZh` / `ThumbFinalEn`），目視通過 5 項紅線（零重疊、單行不換行、右下安全區淨空），並通過 `verify_thumbnail.py --langs zh en`（`1280×720`, `181.1 KB / 174.6 KB JPG`, **Gate 7 PASS**）。
-- [x] **7-2**（依賴 7-1）同步更新本清單與專案 `README.md` 里程碑狀態，Ep.1 雙版本封板交付。
+- [x] **7-2**（依賴 7-1）同步更新本清單與專案 `README.md` 里程碑狀態，Ep.1 V1 雙版本封板交付。
+
+---
+
+## Ep.1 V2 教學旗艦改版（Option C｜AI-Driven IP 設計與選用主軸＋六大架構圖升級）
+
+### V2 Phase 1｜SSOT 校正、腳本重構、用語 QA 與硬體架構圖靜態預覽（先審後算）
+- [x] **V2-1** 校正 [ip-facts.md](../research/ip-facts.md)、[comparison-report.md](../research/open-npu/comparison-report.md) 與 [project-plan.md](project-plan.md)：區分 `reconfig_mul8` Runtime 切換 vs. `INT16`/`INT32` 實例化期固定、補齊 NVDLA FP16 mantissa 共用與為何主流 NPU 少做 `INT32×INT32`、對齊 5-bit signed extension（移除過時 `cst_sign_ext`）、替換為 IC 驗證術語（Golden Reference Model + 故障注入）。
+- [x] **V2-2** 全面重寫 [script.json](../episodes/ep01-ip-and-timing-tuning/scripts/script.json) 貫徹「AI 如何改變 IP 設計與選用」教學敘事並白話解釋 `DRY`、`II`、`dot-matrix`、`NVDLA FP16`；通過 `validate_script.py`（Gate 1）與 `check_wording.py` ＋ 雙語唯讀審稿員審查（Gate 2），更新 `wording-qa-report.md`。
+- [x] **V2-3** 修訂 [zh_pronunciation.json](../episodes/ep01-ip-and-timing-tuning/scripts/zh_pronunciation.json)（新增 `收斂 -> 收練`、`GHz -> giga-hertz`）與 [en_pronunciation.json](../episodes/ep01-ip-and-timing-tuning/scripts/en_pronunciation.json)（新增 `GHz -> gigahertz`），並通過 `check_overrides.py --mode collisions`。
+- [x] **V2-4** 建置 `HardwareDiagrams.tsx` 升級 6 大 Remotion 硬體架構視覺元件（AI-Driven DSE 閉環圖、Runtime vs. 實例化雙層邊界圖、NVDLA Mantissa 共用＋NPU 精度光譜圖、`dot-matrix` 點陣壓縮動畫、`II=1/6/18` 時序波浪圖、Timing Cut A/B Datapath 切刀圖、Golden Reference＋故障注入簽核圖），同步更新場景與預覽時間軸文字並通過 `tsc --noEmit`。
+- [x] **V2-5** 匯出 9 張關鍵 V2 `remotion still` 靜態影格至 `output/qa_stills_v2/` 並逐張開圖目視 QA，**停於此處呈交使用者審閱腳本與架構圖影格**。
+
+### V2 Phase 2｜配音實聽 QA、全片重算封裝（已完成）
+- [x] **V2-6** 清除舊音訊快取並重新執行 `build_audio.py`（中／英雙獨立版：`ZH 1347.70s / 40,431 frames`、`EN 1159.90s / 34,797 frames` / `0 CJK`），啟動 5 路唯讀實聽稽核員確認 `收斂`、`GHz`、`DSE`、`RTL`、`NPU`、`mode_i`、`Sum`、`II` 與新腳本 28/28 幕中文＋8/8 幕英文抽聽全數 PASS，並通過 SRT 終端檢查（425/285 cues 0 外洩、0 ERROR/0 WARN，**Gate 3 PASS**）。
+- [x] **V2-7** 清除 V1 舊分片並執行 Remotion 中／英雙版分場景算圖（`diff=0.000s`）、無損封裝與 `ffprobe` 3 串流驗收（**Gate 5–6 PASS**），交付 Ep.1 V2 雙語成片。
+- [x] **V2.1**（使用者試聽回饋精修）修正 4 項語音發音（`調校 -> 條教`、`RTL -> R-T, L,`、`看清 -> 看懂`、`Sum -> sum! + 句構避開叫字` 與 `AL/BL -> A-L, 乘 B, L,`），並更新 `audio-readout-qa-skill` 規則；將 `Ah/Al/Bh/Bl` 全面大寫為 `AH/AL/BH/BL`；新增 `DryPrincipleDiagram`（4 份複製貼上 RTL vs. 1 顆 `recmul8_core`）與 `AiIpTradeoffDiagram`（AI 時代 IP 設計五大綜合考量）；移除 `ch06_s03` 工具版本（Yosys 0.66/0.69）與 `ch07_s02` OpenEDA flattened netlist 鑑識細節；完成增量算圖與雙語重新封裝（`ZH 1350.633s`、`EN 1163.400s`，`ffprobe` 三軌 0.000s 同步 PASS）。
 
 ---
 

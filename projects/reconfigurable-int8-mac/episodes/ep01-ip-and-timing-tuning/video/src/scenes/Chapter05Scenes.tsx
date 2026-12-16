@@ -6,6 +6,7 @@ import {
   Card,
   StageCanvas,
 } from "../components/DiagramPrimitives";
+import { InitiationIntervalWaveDiagram } from "../components/HardwareDiagrams";
 import { SceneHeader, secToFrame } from "../components/SubShotStage";
 import { THEME } from "../theme";
 import type { EditionLang, TimelineScene } from "../types";
@@ -20,46 +21,18 @@ export const Ch05S01Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const { fps } = useVideoConfig();
   const sHeader = spring({ frame: Math.max(0, frame - secToFrame(0.6, fps)), fps, config: { damping: 18, stiffness: 115 } });
 
-  const c =
+  const eyebrow =
     lang === "zh"
-      ? {
-          eyebrow: "BUDGET-DRIVEN DSE · 空間換時間 vs 時間換面積",
-          spTitle: "SPATIAL 變體（高吞吐 II = 1）",
-          spDesc: "放滿 4 顆 / 16 顆 cell · 每拍吐出一筆乘積",
-          spStat: "INT32 spatial_csa：704.9 µm² · 1.05 GHz · II=1",
-          tpTitle: "TEMPORAL 變體（極致省面積）",
-          tpDesc: "只放 1 顆 cell 分時多工（INT16 6 拍 / INT32 18 拍）",
-          tpStat: "INT16: 114.0 µm² · INT32: 189.6 µm²（比 spatial_csa 省 73%）",
-        }
-      : {
-          eyebrow: "BUDGET-DRIVEN DSE KNOBS · SPATIAL VS. TEMPORAL",
-          spTitle: "SPATIAL VARIANTS (II = 1 THROUGHPUT)",
-          spDesc: "Full 4x or 16x cell arrays · 1 product every clock cycle",
-          spStat: "INT32 spatial_csa: 704.9 um2 · 1.05 GHz · II=1",
-          tpTitle: "TEMPORAL VARIANTS (MINIMUM SILICON AREA)",
-          tpDesc: "1 shared cell time-multiplexed (INT16 II=6 / INT32 II=18)",
-          tpStat: "INT16: 114.0 um2 · INT32: 189.6 um2 (-73% vs spatial_csa)",
-        };
+      ? "BUDGET-DRIVEN AI DSE · II（啟動間隔）與面積吞吐權衡"
+      : "BUDGET-DRIVEN AI DSE · INITIATION INTERVAL (II) TRADEOFF";
 
   return (
-    <StageCanvas>
-      <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
+    <StageCanvas style={{ gap: 16 }}>
+      <SceneHeader eyebrow={eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
-        <Card borderColor={THEME.cyan} bg="rgba(8, 51, 68, 0.34)">
-          <div style={{ fontFamily: THEME.fontMono, fontSize: 15, fontWeight: 800, color: THEME.cyan }}>{c.spTitle}</div>
-          <div style={{ fontSize: 21, fontWeight: 700, color: THEME.textPrimary, margin: "10px 0" }}>{c.spDesc}</div>
-          <div style={{ fontFamily: THEME.fontMono, fontSize: 17, fontWeight: 800, color: THEME.emerald }}>{c.spStat}</div>
-        </Card>
+      <InitiationIntervalWaveDiagram lang={lang} />
 
-        <Card borderColor={THEME.amber} bg="rgba(120, 53, 15, 0.30)">
-          <div style={{ fontFamily: THEME.fontMono, fontSize: 15, fontWeight: 800, color: THEME.amber }}>{c.tpTitle}</div>
-          <div style={{ fontSize: 21, fontWeight: 700, color: THEME.textPrimary, margin: "10px 0" }}>{c.tpDesc}</div>
-          <div style={{ fontFamily: THEME.fontMono, fontSize: 17, fontWeight: 800, color: THEME.amber }}>{c.tpStat}</div>
-        </Card>
-      </div>
-
-      <BulletStack bullets={scene.onScreenBullets} baseSec={2.2} stepSec={2.6} accent={THEME.cyan} />
+      <BulletStack bullets={scene.onScreenBullets} baseSec={2.4} stepSec={2.4} accent={THEME.cyan} />
     </StageCanvas>
   );
 };

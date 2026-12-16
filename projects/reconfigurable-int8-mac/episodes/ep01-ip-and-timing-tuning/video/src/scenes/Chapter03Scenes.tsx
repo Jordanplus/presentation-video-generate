@@ -8,6 +8,7 @@ import {
   StageCanvas,
   TerminalBlock,
 } from "../components/DiagramPrimitives";
+import { DryPrincipleDiagram } from "../components/HardwareDiagrams";
 import { cueSec, SceneHeader, secToFrame } from "../components/SubShotStage";
 import { THEME } from "../theme";
 import type { EditionLang, TimelineScene } from "../types";
@@ -27,10 +28,10 @@ export const Ch03S01Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const sHier = spring({ frame: Math.max(0, frame - secToFrame(hSec, fps)), fps, config: { damping: 16, stiffness: 115 } });
 
   const cells = [
-    { id: "P00 = A0·B0", diag: true, sub: "Ah·Bh × 2⁸" },
+    { id: "P00 = A0·B0", diag: true, sub: "AH·BH × 2⁸" },
     { id: "P01 = A0·B1", diag: false, sub: "Cross-Term (Gate = 0)" },
     { id: "P10 = A1·B0", diag: false, sub: "Cross-Term (Gate = 0)" },
-    { id: "P11 = A1·B1", diag: true, sub: "Al·Bl × 2⁰" },
+    { id: "P11 = A1·B1", diag: true, sub: "AL·BL × 2⁰" },
   ];
 
   const c =
@@ -160,7 +161,7 @@ export const Ch03S03Scene: React.FC<SceneProps> = ({ scene, lang }) => {
           s1: "PIPELINE=0 共用組合原子核",
           m2: "功耗 (ASAP7 TT)",
           v2: "119.1 µW",
-          s2: "524,288 向量 · 0/9 mutant 逃逸",
+          s2: "524,288 向量 · Fault Injection 9/9 攔截",
           m3: "一核三用角色",
           v3: "INT8 / 2×INT4 / Sub-Cell",
           s3: "同一份 RTL 切換 PIPELINE=0/1",
@@ -172,7 +173,7 @@ export const Ch03S03Scene: React.FC<SceneProps> = ({ scene, lang }) => {
           s1: "PIPELINE=0 shared combinational core",
           m2: "POWER (ASAP7 TT)",
           v2: "119.1 uW",
-          s2: "524,288 vectors · 0/9 mutant escapes",
+          s2: "524,288 vectors · Fault Injection 9/9 caught",
           m3: "THREE HARDWARE ROLES",
           v3: "INT8 / 2xINT4 / Tile",
           s3: "Parameterized PIPELINE=0/1 from single RTL",
@@ -201,53 +202,42 @@ export const Ch03S04Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "RUNTIME SIGN CONTROL · sgn_a_i × sgn_b_i",
-          badTitle: "✕ 傳統複製貼上寫法",
-          badDesc: "寫 4 份獨立 8×8 乘法器（SS / SU / US / UU），維護成本 4 倍、違反 DRY",
-          goodTitle: "✓ 單一 RTL 動態有號腳位",
-          goodDesc: "僅用 sgn_a_i 與 sgn_b_i 兩根腳位動態切換，同一份算術核心包辦 4 種有號組合",
-          m1: "窮舉向量掃描",
+          eyebrow: "DRY PRINCIPLE · sgn_a_i × sgn_b_i 帶號腳位",
+          badTitle: "✕ 違反 DRY（複製貼上寫法）",
+          badDesc: "維護 4 份獨立 8×8 乘法器（SS / SU / US / UU），改一處得同步四份、Bug 風險四倍",
+          goodTitle: "✓ 守住 DRY（Don't Repeat Yourself）",
+          goodDesc: "只寫 1 份 RTL 核心，靠 sgn_a_i / sgn_b_i 腳位在實例化常數與 Temporal 分時切換間複用",
+          m1: "GOLDEN CO-SIM 向量",
           v1: "524,288",
           s1: "4 帶號 × byte × fracture 全覆蓋",
-          m2: "Mutant 獵殺率",
+          m2: "FAULT INJECTION 抓錯率",
           v2: "9 / 9 (100%)",
-          s2: "零逃逸後再交付 Compose-Up",
+          s2: "刻意埋錯測試 100% 攔截、零漏網",
         }
       : {
-          eyebrow: "RUNTIME MIXED-SIGN CONTROL · sgn_a_i x sgn_b_i",
-          badTitle: "- Naive Copy-Paste RTL",
-          badDesc: "4 separate 8x8 multipliers (SS/SU/US/UU) break DRY and inflate verification 4x",
-          goodTitle: "+ Single Dynamic-Sign Core",
-          goodDesc: "sgn_a_i & sgn_b_i pins switch all 4 signedness modes inside one shared core",
-          m1: "EXHAUSTIVE VECTORS",
+          eyebrow: "DRY PRINCIPLE · sgn_a_i x sgn_b_i CONTROL",
+          badTitle: "- Copy-Paste RTL (Breaks DRY)",
+          badDesc: "Maintaining 4 separate 8x8 multipliers (SS/SU/US/UU) multiplies bugs & effort 4x",
+          goodTitle: "+ Single Core (Enforces DRY)",
+          goodDesc: "Don't Repeat Yourself: 1 RTL engine covers static ties (Spatial) & per-cycle pins (Temporal)",
+          m1: "GOLDEN CO-SIM VECTORS",
           v1: "524,288",
           s1: "All sign x byte x fracture states",
-          m2: "MUTANT KILL RATE",
+          m2: "FAULT INJECTION CATCH RATE",
           v2: "9 / 9 (100%)",
-          s2: "Zero escapes before Compose-Up",
+          s2: "Zero seeded RTL bugs escaped",
         };
 
   return (
-    <StageCanvas>
+    <StageCanvas style={{ gap: 14 }}>
       <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
-        <Card borderColor={THEME.red} bg={THEME.redBg}>
-          <div style={{ fontSize: 23, fontWeight: 900, color: THEME.red }}>{c.badTitle}</div>
-          <div style={{ fontSize: 19, color: THEME.textPrimary, marginTop: 10, lineHeight: 1.45 }}>{c.badDesc}</div>
-        </Card>
-        <Card borderColor={THEME.emerald} bg={THEME.emeraldBg}>
-          <div style={{ fontSize: 23, fontWeight: 900, color: THEME.emerald }}>{c.goodTitle}</div>
-          <div style={{ fontSize: 19, color: THEME.textPrimary, marginTop: 10, lineHeight: 1.45 }}>{c.goodDesc}</div>
-        </Card>
-      </div>
+      <DryPrincipleDiagram lang={lang} />
 
       <div style={{ display: "flex", gap: 18 }}>
         <MetricBadge label={c.m1} value={c.v1} sub={c.s1} color={THEME.cyan} />
         <MetricBadge label={c.m2} value={c.v2} sub={c.s2} color={THEME.emerald} />
       </div>
-
-      <BulletStack bullets={scene.onScreenBullets.slice(0, 2)} baseSec={2.4} stepSec={2.4} accent={THEME.cyan} />
     </StageCanvas>
   );
 };

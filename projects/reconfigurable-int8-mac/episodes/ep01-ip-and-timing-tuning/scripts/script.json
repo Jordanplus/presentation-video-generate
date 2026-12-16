@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title_zh": "從無到有打造精度可重構 NPU INT-MAC：開源架構橫評、混合有號運算到 STA Timing Tuning 極限實戰",
-    "title_en": "Building a Precision-Reconfigurable NPU INT-MAC from Scratch: Open-NPU Comparison, Mixed-Sign Math, and STA-Guided Timing Tuning to the Limit",
-    "tagline": "One Shared Cell, Four Precisions, Tuned to the Pre-Layout Limit",
-    "target_duration_min": 15,
+    "title_zh": "AI 如何改變 IP 設計與選用：從可重構 NPU INT-MAC 到 AI-Driven DSE 與 STA 調校實戰",
+    "title_en": "How AI Reshapes IP Design & Selection: From Precision-Reconfigurable INT-MAC to AI-Driven DSE & STA Tuning",
+    "tagline": "AI-Driven Design Space Exploration, One Shared Cell, Tuned to the Pre-Layout Limit",
+    "target_duration_min": 16,
     "voices": {
       "zh": "en-US-BrianMultilingualNeural",
       "en": "en-US-BrianMultilingualNeural"
@@ -15,115 +15,115 @@
   "chapters": [
     {
       "chapter_num": 1,
-      "title_en": "Why an NPU Needs a Precision-Reconfigurable INT-MAC",
-      "title_zh": "為什麼 NPU 需要精度可重構 INT-MAC？",
+      "title_en": "How AI Reshapes IP Design & Selection",
+      "title_zh": "AI 如何改變我們設計 IP 與選用 IP？",
       "scenes": [
         {
           "id": "ch01_s01",
           "visual_type": "hybrid",
-          "on_screen_title": "One Compute Core, Four Conflicting AI Precisions",
-          "on_screen_title_zh": "一顆核心、四種精度：AI 推論的兩難",
+          "on_screen_title": "How AI Reshapes IP Design & Budget-Driven Selection",
+          "on_screen_title_zh": "AI 如何改變 IP 設計與選用：從手寫一顆到自動探索",
           "on_screen_bullets": [
-            "Edge Quantized Weights: INT4 & INT8 Throughput",
-            "High Dynamic Range Layers: INT16 & INT32",
-            "Can One Shared Cell Physically Scale Both Ways?"
+            "Old Way: Hand-Code One Fixed RTL Variant & Hope It Fits",
+            "AI-Driven DSE: Input Area, Clock & Precision Budgets -> Emit Optimal IP",
+            "Runtime Switch (INT8 <-> 2xINT4) + Instantiation Scaling (INT16/32)"
           ],
           "on_screen_bullets_zh": [
-            "邊緣量化權重：追求 INT4 與 INT8 極致吞吐",
-            "高動態範圍層：仍須保留 INT16 與 INT32",
-            "單一共用 cell 如何同時向下拆、向上組？"
+            "傳統作法：手寫單一固定 RTL，規格一改就得重來",
+            "AI-Driven DSE：輸入面積、時脈與精度預算，自動探索最佳變體",
+            "實戰載體：單核 Runtime 切 INT8/2×INT4＋實例化組 INT16/32"
           ],
-          "diagram_spec": "Hero core illustration (ch01_s01_npu_mac_hero.png) paired with 4 animated glowing precision badges (2xINT4, INT8, INT16, INT32) orbiting the 2x2 crystalline cell on the right while left callout cards summarize throughput vs. dynamic-range demands.",
+          "diagram_spec": "AI-Driven IP Design Space Exploration (DSE) closed-loop diagram over dark silicon core backdrop: Spec Budget -> AI Exploration Generator (`recmul8_core` + `compose_mul` + OpenSTA + Co-Sim) -> Ranked Synthesizable IP Deliverables.",
           "illustration_prompt": "Isometric 3D translucent silicon NPU compute core splitting into a 2x2 grid of glowing electric-cyan and amber-gold sub-blocks on deep navy background (#0B1020) with calm darker left 40% for typography overlays, 16:9 widescreen, strictly no text",
-          "narration_zh": "歡迎來到這堂深度晶片設計實戰課。現代邊緣 AI 加速器每天都要面對一個矛盾的需求：推論層為了拼極致吞吐，恨不得把權重壓到 INT4 與 INT8；但遇到對量化敏感的殘差層、累加與前處理，系統又必須保有 INT16 甚至 INT32 的動態範圍。如果每種精度都獨立放一套乘加器，晶片面積立刻爆炸。我們能不能只設計一顆共用核心單元，既能往下拆成兩組 INT4、又能實體往上組合成 INT16 與 INT32？今天這支影片，就帶你從零走完這顆精度可重構 INT-MAC IP 的完整設計與時序調校之旅。",
-          "narration_en": "Welcome to this deep-dive IC design walkthrough. Modern edge AI accelerators face a fundamental tension: quantized inference layers push down to INT4 and INT8 for maximum throughput, while sensitive residual layers, scaling, and accumulation still demand INT16 or full INT32 dynamic range. Instantiating separate multiplier arrays for every bit width blows up silicon area. What if one shared compute cell could fracture down into dual INT4 lanes and physically compose up into INT16 and INT32? Today, we walk through building that precision-reconfigurable INT-MAC IP from scratch—all the way through STA-guided timing tuning."
+          "narration_zh": "歡迎來到這堂深度晶片設計教學課。過去設計一顆算術 IP，工程師往往只能憑經驗手寫單一版本，一旦系統改了面積或時脈預算，整份 RTL 就得重改重驗。今天我們要帶你看 AI 如何徹底改變 IP 的設計與選用方式：透過 AI-Driven Design Space Exploration，也就是設計空間探索，把同一顆共用運算核心當作積木，依據你的系統預算自動產生並驗證最適合的變體。我們將以這顆支援四種精度的 NPU 整數乘加 IP 為實戰案例，帶你完整走過架構設計、面積時脈權衡與靜態時序調校。",
+          "narration_en": "Welcome to this deep-dive IC design tutorial. Traditionally, designing an arithmetic IP meant hand-coding one fixed RTL topology—and rewriting it whenever system area or clock budgets shifted. Today, we explore how AI changes the way we design and select IP through AI-Driven Design Space Exploration, or DSE. By pairing one verified compute cell with a parameterized generator and automated STA feedback, we can rapidly emit and verify the exact hardware variant your budget needs. Using a multi-precision NPU integer MAC IP as our hands-on example, let's walk through its architecture, tradeoffs, and timing tuning."
         },
         {
           "id": "ch01_s02",
           "visual_type": "diagram",
-          "on_screen_title": "Design Contract: 4 Modes, 1 Shared Cell, Zero-Escape Verification",
-          "on_screen_title_zh": "設計規格契約：4 模式、1 共用單元、零逃逸",
+          "on_screen_title": "Design Contract: Runtime Pin vs. Instantiation-Time Config",
+          "on_screen_title_zh": "精準規格邊界：晶片上 Runtime 切換 vs. 實例化期固定",
           "on_screen_bullets": [
-            "INT8 Atomic -> Fractures to 2xINT4 Inner Product",
-            "Composes Up: INT16 (4x INT8) & INT32 (16x INT8)",
-            "Sign-Off Gate: Pure-Python Oracle + Mutant Gate (0 Escapes)"
+            "On-Silicon Runtime (reconfig_mul8): mode_i Toggles INT8 <-> 2xINT4",
+            "Instantiation-Time Fixed: INT16 (4x), INT32 (16x), Spatial/Temporal",
+            "Sign-Off Gate: Golden Reference Model Co-Sim + Fault Injection (0 Escapes)"
           ],
           "on_screen_bullets_zh": [
-            "INT8 主打單元 → 向下重構為 2×INT4 內積",
-            "實體向上組合：INT16（4×INT8）與 INT32（16×INT8）",
-            "Sign-off 關卡：Pure-Python Oracle + Mutant（0 逃逸）"
+            "晶片上動態切換（reconfig_mul8）：mode_i 即時切換 INT8 ↔ 2×INT4",
+            "實例化期固定配置：INT16（4 核）、INT32（16 核）與 Spatial/Temporal",
+            "Sign-off 驗收：Golden Reference Model 協同模擬＋故障注入零漏網"
           ],
-          "diagram_spec": "Four-quadrant specification blueprint centered around `recmul8_core`: top shows 2xINT4 and INT8 modes; bottom shows 4x and 16x physical composition into INT16 and INT32; bottom banner highlights the pure-Python constructive oracle and mutant-gate verification floor.",
+          "diagram_spec": "Two-layer reconfigurability boundary blueprint: Layer 1 highlights on-silicon runtime `mode_i` inside `reconfig_mul8` (`INT8 <-> 2xINT4`); Layer 2 shows elaboration/instantiation-time composition (`int16_mul*`, `int32_mul*`, `spatial`/`temporal`, `PIPELINE`) locked at RTL generation, gated by Golden Co-Sim + Fault Injection.",
           "illustration_prompt": null,
-          "narration_zh": "在動手寫任何一行 RTL 之前，我們先把設計規格與驗收底線釘死。同一份硬體必須支援四種模式：對外以 INT8 作為主打的原子單元，往下能重構成兩組 INT4 的 vector inner product；往上則必須透過這顆共用單元實體組合成 INT16 與 INT32 乘法器，絕對不是寫個行為層級寫法交差。更重要的是驗證紀律：四種模式的每一顆變體，都必須通過獨立 pure-Python oracle 的位元級等價檢查，而且預埋的 mutant 測試必須全部抓到、零逃逸才能 Sign-off。",
-          "narration_en": "Before writing a single line of RTL, we lock down our design contract and sign-off bar. One shared hardware architecture must support four modes: exposing INT8 as the headline atomic unit, fracturing down into a two-lane INT4 vector inner product, and physically composing up into INT16 and INT32 multipliers using real cell instances—not behavioral a-times-b shortcuts. Just as critical is verification discipline: every variant across every mode must pass bit-exact equivalence against an independent pure-Python oracle and catch every injected mutant with zero escapes."
+          "narration_zh": "動手寫第一行 RTL 之前，我們先把「可重構」的真實邊界講清楚，避免誤解。這顆 IP 分成兩層：第一層在晶片執行期、也就是 runtime，單顆 8 位元模組 reconfig_mul8 確實有一根 mode_i 腳位，可以每個週期動態切換 INT8 與兩路 INT4 內積；第二層在系統實例化期，也就是產生 RTL 當下，我們透過同一顆共用核心往上組出 INT16 與 INT32，搭配空間或分時結構，這些配置一旦實例化進晶片就固定了。同時全部變體都必須通過 Golden Reference Model、也就是黃金參考模型的位元精確協同模擬，加上故障注入測試零漏網才能簽核。",
+          "narration_en": "Before writing line one of RTL, let's be crystal clear about where reconfigurability actually lives. Our IP separates two layers. First, at runtime on silicon, the standalone 8-bit module reconfig_mul8 exposes a mode_i pin to toggle every cycle between INT8 and a two-lane INT4 inner product. Second, at instantiation time—when our generator emits RTL for your SoC—the same shared cell scales up into INT16 or INT32 across spatial or temporal topologies, which stay fixed once instantiated. Every emitted variant must pass bit-exact Golden Reference Model co-simulation and zero-escape fault injection."
         },
         {
           "id": "ch01_s03",
           "visual_type": "diagram",
-          "on_screen_title": "Two-Episode Roadmap: IP Architecture & Timing Tuning First",
-          "on_screen_title_zh": "雙集藍圖：本集聚焦自研 IP 與 Timing Tuning",
+          "on_screen_title": "Two-Episode Roadmap: AI-Driven IP Design & Tuning First",
+          "on_screen_title_zh": "雙集學習地圖：本集拆解從零設計與 AI DSE 調校",
           "on_screen_bullets": [
-            "Ep.1 (~15%): 4 Famous Open-NPU MACs for Architectural Context",
-            "Ep.1 (~85%): Building NPU_INT8_16_32 & STA-Guided Timing Tuning",
+            "Ep.1 (~15%): 4 Well-Known Open-NPU MACs for Architectural Context",
+            "Ep.1 (~85%): Shared-Cell Design, AI-Driven DSE & STA Timing Tuning",
             "Ep.2 Preview: Same-Process ASAP7 Head-to-Head Benchmark"
           ],
           "on_screen_bullets_zh": [
-            "Ep.1（~15%）：4 大開源 NPU MAC 架構座標對照",
-            "Ep.1（~85%）：從零打造 NPU_INT8_16_32 與 STA 調校",
-            "Ep.2 預告：同製程 ASAP7 7nm 硬派 PPA 跑分對決"
+            "Ep.1（~15%）：4 大開源 NPU MAC 架構座標與精度取捨",
+            "Ep.1（~85%）：共用核心設計、AI DSE 選用與 STA 切刀調校",
+            "Ep.2 預告：同製程 ASAP7 7 奈米開源 MAC 實跑對決"
           ],
-          "diagram_spec": "Split two-episode roadmap timeline: Ep.1 highlights 15% Open-NPU architectural context + 85% from-scratch IP build, DSE knobs, STA cuts, and equilibrium-limit forensics; Ep.2 card teases extracting open-source NPU MACs onto the exact same ASAP7 Yosys+OpenSTA flow.",
+          "diagram_spec": "Split two-episode roadmap timeline: Ep.1 highlights 15% Open-NPU architectural context + 85% shared-cell build, DSE knobs, STA cuts, and equilibrium-limit forensics; Ep.2 card teases extracting open-source NPU MACs onto the exact same ASAP7 Yosys+OpenSTA flow.",
           "illustration_prompt": null,
-          "narration_zh": "在正式深入我們的架構與時序調校之前，我們先花兩分鐘看清楚業界座標。你可能會好奇：市面上最著名的四套開源 NPU——NVIDIA NVDLA、UC Berkeley Gemmini、Apache TVM VTA，以及 ETH Zurich 的 PULP XpulpNN——它們的 INT-MAC 是怎麼做的？今天這集大約有八成五的篇幅，會聚焦在我們如何從零打造這顆 IP，並把時序一路 tune 上架構極限；至於把這四家開源 MAC 抽出、丟進同一套 ASAP7 7 奈米流程實測 PPA 的硬派對決，我們會留到下集完整揭曉。",
-          "narration_en": "Before diving into our microarchitecture and timing tuning, let's spend two minutes mapping the landscape. How do four of the most famous open-source NPUs—NVIDIA NVDLA, UC Berkeley Gemmini, Apache TVM VTA, and ETH Zurich PULP XpulpNN—implement their INT-MAC cores? About eighty-five percent of this episode focuses on building our own IP from scratch and tuning its timing to the pre-layout ceiling. Then in Episode 2, we will extract those open-source MAC units and run a true same-process ASAP7 benchmark showdown."
+          "narration_zh": "為了幫助大家看懂這顆設計在業界的位置，我們先用兩分鐘對照市面上四套知名開源 NPU——NVIDIA NVDLA、UC Berkeley Gemmini、Apache TVM VTA，以及 ETH Zurich 的 PULP XpulpNN——看看它們怎麼取捨乘法器精度。接著今天大約八成五的篇幅，會聚焦在共用核心的算術原理、AI 如何幫我們探索空間與分時架構，以及如何用 STA 靜態時序分析精準切出管線。至於把這四家開源 MAC 抽出、丟進同一套 ASAP7 7 奈米流程實跑比較，我們留到下集完整揭曉。",
+          "narration_en": "To anchor this design in industry context, we start with a two-minute map of four well-known open-source NPUs—NVIDIA NVDLA, UC Berkeley Gemmini, Apache TVM VTA, and ETH Zurich's PULP XpulpNN—examining how each trades off precision. Roughly eighty-five percent of this episode then walks through our shared-cell math, how AI-driven DSE navigates area-versus-speed tradeoffs, and how OpenSTA guides exact pipeline cuts. In Episode 2, we will extract those open-source MAC units and benchmark them head-to-head on the exact same ASAP7 7nm flow."
         }
       ]
     },
     {
       "chapter_num": 2,
       "title_en": "The Open-NPU Landscape: Four Reference INT-MAC Architectures",
-      "title_zh": "業界座標地圖：四大開源 NPU INT-MAC 橫評",
+      "title_zh": "業界座標地圖：為何開源 NPU 各自鎖定不同精度？",
       "scenes": [
         {
           "id": "ch02_s01",
           "visual_type": "hybrid",
-          "on_screen_title": "Industry & Systolic Baselines: NVDLA, Gemmini & VTA",
-          "on_screen_title_zh": "業界與脈動陣列基準：NVDLA、Gemmini 與 VTA",
+          "on_screen_title": "NVDLA (INT8/16/FP16 Mantissa Sharing), Gemmini & VTA",
+          "on_screen_title_zh": "NVDLA（整數/FP16 尾數共用）、Gemmini 與 VTA 基準",
           "on_screen_bullets": [
-            "NVDLA (CMAC): INT8/INT16/FP16 via DW02_multp + Wallace Tree",
-            "Gemmini (Chisel PE): Compile-Time INT8->INT32, WS/OS Mesh",
-            "TVM VTA (TensorGemm): Fixed INT8xINT8->INT32 for Clean Scheduling"
+            "NVDLA CMAC: 16-bit Int Array Shared for FP16 Mantissa & 2xINT8 Split",
+            "Gemmini (Chisel PE): Elaboration-Time Width, WS/OS Systolic Array",
+            "TVM VTA: Fixed INT8xINT8->INT32 Acc for Clean Compiler Scheduling"
           ],
           "on_screen_bullets_zh": [
-            "NVDLA（CMAC）：DW02_multp + Wallace Tree（INT8/16/FP16）",
-            "Gemmini（Chisel PE）：編譯期固定 INT8→INT32（WS/OS）",
-            "TVM VTA（TensorGemm）：固定 INT8×INT8→INT32 簡化排程"
+            "NVDLA CMAC：16 位元整數乘法器共用算 FP16 尾數，或對半拆 2×INT8",
+            "Gemmini（Chisel PE）：產生期固定位寬，主攻 WS/OS 脈動陣列",
+            "TVM VTA：固定 INT8×INT8 累加進 INT32，換取最乾淨編譯器排程"
           ],
-          "diagram_spec": "Three architectural cards floating above a panoramic dark server/wafer illustration showing NVDLA (`NV_NVDLA_CMAC_CORE_mac.v`), Gemmini (`Mesh.scala` / `PE.scala`), and VTA (`TensorGemm.scala`), highlighting their fixed or multi-mode precision paths without sub-byte INT4 fracture.",
+          "diagram_spec": "NVDLA CMAC shared 16-bit integer multiplier schematic showing INT16 direct path, FP16 11-bit mantissa sharing + side exponent logic, and 2xINT8 lane split, paired with Gemmini and VTA summary cards.",
           "illustration_prompt": "Dark-tech panoramic studio illustration on deep navy (#0B1020) showing three glowing isometric architectural chip monoliths arranged across the lower half—a massive enterprise matrix core, a neat systolic mesh grid, and a compiler-linked tensor crossbar—with clean dark upper space for Remotion overlays, 16:9 widescreen, strictly no text",
-          "narration_zh": "先看工業與系統級的三套經典。第一套是 NVIDIA NVDLA，在 CMAC 核心裡直接呼叫 DesignWare 基礎元件，搭配 Wallace Tree 與深層 retiming 管線，支援 INT8、INT16 與 FP16，但並不往下拆成 INT4。第二套 UC Berkeley Gemmini 用 Chisel 寫成，強項在於自動生成整片 Weight-Stationary 或 Output-Stationary 脈動陣列，但單顆 PE 的位元寬度在編譯期就固定了。第三套 Apache TVM VTA 的 TensorGemm 更是刻意把計算核心固定在 INT8 乘 INT8 累加進 INT32，換取最乾淨的編譯器排程。",
-          "narration_en": "Let's look at three classic baselines first. NVIDIA NVDLA instantiates DesignWare multiplier primitives with Wallace trees and deep retiming stages inside its CMAC core, supporting INT8, INT16, and FP16—without sub-word INT4 fracturing. UC Berkeley Gemmini excels as a Chisel generator for weight-stationary and output-stationary systolic arrays, yet each PE width is fixed at elaboration time. Similarly, Apache TVM VTA keeps TensorGemm fixed at INT8-by-INT8 into INT32 accumulators so the compiler stack stays clean and predictable."
+          "narration_zh": "先看三套經典。第一套 NVIDIA NVDLA 同時支援 INT8、INT16 跟 FP16 半精度浮點數，它們怎麼共用硬體？關鍵在於 FP16 拆開後是一個 11 位元尾數與指數部分，NVDLA 的 CMAC 直接用底層 16 位元整數乘法陣列去算 FP16 尾數相乘，旁邊再補輕量的指數加法與對齊邏輯；切到 INT8 時則把 16 位元通道對半拆成兩條 8 位元運算，讓吞吐翻倍，但並不往下拆到 INT4。第二套 Gemmini 跟第三套 VTA 同樣在編譯或產生期就固定單顆 PE 位寬為 INT8 乘 INT8，換取最乾淨的陣列排程。",
+          "narration_en": "Let's inspect three classic baselines. NVIDIA NVDLA supports INT8, INT16, and FP16 half-precision floating point. How does it share one multiplier array across integer and floating point? FP16 breaks into an 11-bit mantissa plus exponent logic, so NVDLA reuses its 16-bit integer multiplier array for mantissa multiplication with lightweight exponent alignment on the side—and splits each 16-bit lane into dual INT8 paths for double throughput, without going down to INT4. Meanwhile, UC Berkeley Gemmini and Apache TVM VTA fix each PE at INT8-by-INT8 during generation to keep array and compiler scheduling predictable."
         },
         {
           "id": "ch02_s02",
           "visual_type": "diagram",
-          "on_screen_title": "Sub-Word Peer & Our Niche: PULP XpulpNN vs. NPU_INT8_16_32",
-          "on_screen_title_zh": "Sub-word 同業與切入點：PULP XpulpNN vs. 自研 IP",
+          "on_screen_title": "Why No NPU Builds INT32xINT32—And Our On-Demand Niche",
+          "on_screen_title_zh": "為何主流 NPU 少做 INT32×INT32？與 PULP XpulpNN 的對比",
           "on_screen_bullets": [
-            "PULP / XpulpNN (cv32e40p_mult.sv): 4xINT8 / 8xINT4 / 16xINT2 SIMD",
-            "Focuses on Sub-Byte Down-Scaling Inside a RISC-V MCU",
-            "Our IP: 1 Shared Cell Fractures Down (2xINT4) & Composes Up (INT16/32)"
+            "NPUs Use INT8xINT8 -> INT32 Accumulator (INT32x32 Costs >10x Area)",
+            "SoC Pre/Post-Proc Still Needs INT16/32 -> AI DSE Emits On Demand",
+            "PULP XpulpNN: Down-Scales 4b/2b SIMD vs. Our Bidirectional Generator"
           ],
           "on_screen_bullets_zh": [
-            "PULP / XpulpNN（cv32e40p_mult.sv）：4×INT8 / 8×INT4 / 16×INT2",
-            "聚焦 RISC-V MCU 內部 sub-byte 向下切分",
-            "自研 IP：單一 cell 兼顧向下拆 2×INT4 與向上組 INT16/32"
+            "NPU 只做 INT8×INT8→INT32 累加（做 32×32 乘法面積暴增十倍）",
+            "系統前／後處理仍偶需 INT16/32：由 AI DSE 依預算隨需產出",
+            "PULP XpulpNN 主攻 MCU 向下切分，本案兼顧單核雙態與產生期向上組合"
           ],
-          "diagram_spec": "5-way comparison matrix contrasting NVDLA, Gemmini, VTA, PULP XpulpNN (`cv32e40p_mult.sv`), and `NPU_INT8_16_32` across two axes: Fracture Down to INT4 vs. Compose Up to INT16/32, lighting up our IP in the top-right corner as the bidirectional shared-cell solution.",
+          "diagram_spec": "NPU Precision Spectrum diagram comparing `INT8xINT8 -> INT32 Accumulator` vs. `INT32xINT32 Multiplier` (highlighting 72.7 um2 vs 752.3 um2 >10x ASAP7 area jump), plus PULP XpulpNN (`cv32e40p_mult.sv`) vs. our on-demand DSE IP positioning.",
           "illustration_prompt": null,
-          "narration_zh": "跟我們血緣最近的開源設計，是蘇黎世聯邦理工學院與波隆那大學的 PULP 與 XpulpNN 擴充。在 cv32e40p 乘法器裡，它把 32 位元暫存器切成四組 INT8、八組 INT4 甚至十六組 INT2 做單週期內積，在超低功耗 MCU 裡非常強悍；但它的重心是往低位元切分，並沒有設計把同一顆 cell 實體往上拼成 INT16 或 INT32 乘法器。這正是我們這顆 IP 的切入點：用一顆共用的 INT8 核心，同時打通向下拆成兩組 INT4 與向上實體組合成 INT16、INT32 的雙向路徑。",
-          "narration_en": "The closest open-source peer to our design is ETH Zurich and Bologna's PULP platform with XpulpNN extensions. Inside the cv32e40p multiplier, packed SIMD instructions slice 32-bit registers into four INT8, eight INT4, or sixteen INT2 dot products for ultra-low-power RISC-V MCUs. However, XpulpNN targets sub-byte scaling inside an execution stage rather than physically composing shared cells into INT16 or INT32 array multipliers. That defines our IP's sweet spot: one shared cell bridging both 2xINT4 fracturing and physical INT16/INT32 composition."
+          "narration_zh": "你可能會問：為什麼這些開源 NPU 看起來都沒有 INT32 乘法器？因為 AI 權重推論只需要 INT8 乘 INT8、再累加進 32 位元暫存器防止溢位，並不需要 32 乘 32 乘法；我們實測 32 位元乘法器面積比 8 位元大了十倍以上！但真實 SoC 在反量化縮放或感測器前處理時仍會用到 INT16 或 INT32。像血緣最近的 ETH Zurich PULP XpulpNN，專注在 MCU 裡把 32 位元暫存器向下切成 INT4 與 INT2，卻沒有往上組合出寬乘法器的產生器。這正是 AI-Driven DSE 的價值：不把昂貴大乘法器硬塞進每顆核心，而是用同一顆小核心隨需產生剛好的配置。",
+          "narration_en": "You might notice none of these open-source NPUs instantiate an INT32-by-INT32 multiplier. Why? AI inference multiplies INT8 weights and accumulates into a wide 32-bit accumulator—never needing 32-by-32 multiplication, which costs over ten times the silicon area in our ASAP7 measurements! Yet real SoCs still need INT16 or INT32 for dequantization scaling and sensor DSP. ETH Zurich's PULP XpulpNN excels at slicing a 32-bit MCU multiplier datapath down into INT4 and INT2 SIMD lanes, but lacks a physical compose-up generator. That is where AI-Driven DSE shines: instead of bloating every PE, our generator scales one shared cell to emit the exact bit width your subsystem needs."
         },
         {
           "id": "ch02_s03",
@@ -142,8 +142,8 @@
           ],
           "diagram_spec": "3-column academic taxonomy diagram from Camus & Verhelst (IEEE JETCAS 2019): Data-Gated Conventional vs. Sub-Word Sum-Together (highlighted with Bit Fusion, BitBlade, DVAFS, and our IP) vs. Bit-Serial.",
           "illustration_prompt": null,
-          "narration_zh": "把視角拉回學術基準，Camus 與 Verhelst 在 2019 年 IEEE JETCAS 論文裡，把精度可調的 MAC 分成三大類：第一類 Data-Gated 只把高位元關掉省電，低精度吞吐量卻不會翻倍；第二類 Bit-Serial 每次算一個 bit-plane 面積最省，但跟現有平行引擎架構相差太遠；第三類 Sub-Word Sum-Together——也就是 Bit Fusion 與 DVAFS 路線——把子乘法格依模式融合或拆開求和，在面積與能效間最均衡，也正好能直接沿用我們既有的 dot-matrix 引擎。",
-          "narration_en": "In academic benchmarks, Camus and Verhelst's 2019 IEEE JETCAS survey groups precision-scalable MACs into three families. Data-gated designs save power at low precision without doubling throughput. Bit-serial designs like Stripes and UNPU minimize area by sweeping one bit-plane per cycle, yet diverge sharply from parallel datapath engines. That leaves the Sub-Word Sum-Together family—exemplified by Bit Fusion and DVAFS—which delivers the strongest area-energy balance while letting us reuse our proven weighted dot-matrix engine."
+          "narration_zh": "把視角拉回學術基準，Camus 與 Verhelst 在 2019 年 IEEE JETCAS 論文裡，把精度可調的 MAC 分成三大類：第一類 Data-Gated 只把高位元關掉省電，低精度吞吐量卻不會翻倍；第二類 Bit-Serial 每次算一個 bit-plane 面積最省，但跟現有平行引擎架構相差太遠；第三類 Sub-Word Sum-Together——也就是 Bit Fusion 與 DVAFS 路線——把子乘法格依模式融合或拆開求和，在面積與能效間最均衡，也正好能直接沿用我們既有的部分積點陣引擎。",
+          "narration_en": "In the academic literature, Camus and Verhelst's 2019 IEEE JETCAS survey groups precision-scalable MACs into three families. Data-gated designs save power at low precision without doubling throughput. Bit-serial designs like Stripes and UNPU minimize area by sweeping one bit-plane per cycle, yet diverge sharply from parallel datapath engines. That leaves the Sub-Word Sum-Together family—exemplified by Bit Fusion and DVAFS—which delivers the strongest area-energy balance while letting us reuse our proven partial-product dot-matrix engine."
         }
       ]
     },
@@ -169,8 +169,8 @@
           ],
           "diagram_spec": "Interactive 2x2 nibble grid over dark silicon tile: diagonal cells (`a_hi*b_hi`, `a_lo*b_lo`) glow electric cyan; off-diagonal cross-terms (`a_hi*b_lo`, `a_lo*b_hi`) glow amber-gold and fade to zero when `frac_i` switches from 0 (INT8) to 1 (2xINT4).",
           "illustration_prompt": "Macro dark-tech illustration of a glowing 2x2 crystalline silicon tile grid on deep navy (#0B1020), diagonal pair glowing bright electric cyan while off-diagonal pair glows warm amber with optical control gates, darker left margin for math overlay, 16:9 widescreen, strictly no text",
-          "narration_zh": "現在正式進到從零設計我們這顆 IP 的第一個核心洞見：對外主打的規格是 INT8，但乘法器骨子裡真正的原子單元，必須是 INT4。為什麼？把兩個 8 位元運算元切成高低各 4 個 bit，展開乘積會出現四個 4 乘 4 子積：對角線是高位乘高位、低位乘低位，交叉項則是高低交錯乘。在 INT8 模式下，我們把四個子積按二的八次方、四次方與零次方權重全部融合相加；一旦切進 2×INT4 模式，只要把交叉項閘控歸零並收掉移位，對角兩個子積直接同權重相加，自然就成了兩路 INT4 內積！",
-          "narration_en": "Now let's jump into the first core insight of building our IP from scratch: while we expose INT8 as the headline unit, the true atomic tile inside must be INT4. Split each 8-bit operand into high and low 4-bit nibbles, and multiplication yields four 4-by-4 sub-products: two diagonal terms and two cross-terms. In INT8 mode, we keep all four weighted by 256, 16, and 1. Switch into 2xINT4 mode, gate the two cross-terms to zero, drop the shifts, and add the two diagonal sub-products at equal weight—giving an exact two-lane INT4 inner product."
+          "narration_zh": "現在進到從零設計我們這顆共用核心的第一個核心洞見：對外主打的單位是 INT8，但乘法器骨子裡真正的原子單元，必須是 INT4。為什麼？把兩個 8 位元運算元切成高低各 4 個 bit，展開乘積會出現四個 4 乘 4 子積：對角線是高位乘高位、低位乘低位，交叉項則是高低交錯乘。在 INT8 模式下，四個子積按 256、16 與 1 的權重全部相加；一旦透過 mode_i 切進 2×INT4 模式，只要把交叉項閘控歸零並收掉移位，對角兩個子積直接相加，就成了兩路 INT4 內積！",
+          "narration_en": "Now let's examine the first core insight of building our shared cell from scratch: while we expose INT8 as the headline unit, the true atomic tile inside must be INT4. Split each 8-bit operand into high and low 4-bit nibbles, and multiplication yields four 4-by-4 sub-products: two diagonal terms and two cross-terms. In INT8 mode, we keep all four weighted by 256, 16, and 1. Toggle mode_i into 2xINT4 mode, gate the two cross-terms to zero, drop the shifts, and add the diagonal sub-products at equal weight—giving an exact two-lane INT4 inner product."
         },
         {
           "id": "ch03_s02",
@@ -199,45 +199,45 @@
           "on_screen_title_zh": "一顆共用單元、三種角色：recmul8_core（57.8 µm²）",
           "on_screen_bullets": [
             "recmul8_core: 57.8 um2 Combinational Core (ASAP7 RVT TT 0.7V)",
-            "Signals: frac_i (INT8/2xINT4) + Runtime sgn_a_i / sgn_b_i",
-            "Drives Standalone, Spatial Array & Temporal Reuse"
+            "Pins: frac_i (INT8/2xINT4) + sgn_a_i / sgn_b_i Sign Control",
+            "Powers Runtime reconfig_mul8, Spatial Arrays & Temporal Reuse"
           ],
           "on_screen_bullets_zh": [
-            "recmul8_core：57.8 µm² 純組合核心（ASAP7 RVT TT 0.7V）",
-            "控制腳位：frac_i（INT8/2×INT4）+ 動態 sgn_a_i / sgn_b_i",
-            "同時支撐獨立重構、Spatial 陣列與 Temporal 分時複用"
+            "recmul8_core：57.8 µm² 共用邏輯核心（ASAP7 RVT TT 0.7V）",
+            "控制腳位：frac_i（切換 2×INT4）與 sgn_a_i / sgn_b_i 帶號控制",
+            "同時支援 Runtime 單核、Spatial 展開陣列與 Temporal 分時複用"
           ],
-          "diagram_spec": "Centered architectural schematic of `recmul8_core` (`57.8 µm²`, 0 DFF, `PIPELINE` parameter) branching out into three usage paths: standalone `reconfig_mul8`, `spatial` 4x/16x arrays, and `temporal` single-cell time-multiplexing.",
+          "diagram_spec": "Centered architectural schematic of `recmul8_core` (`57.8 µm²`, 0 DFF, `PIPELINE` parameter) branching out into three usage paths: standalone runtime `reconfig_mul8`, instantiation-time `spatial` 4x/16x arrays, and `temporal` single-cell time-multiplexing.",
           "illustration_prompt": null,
-          "narration_zh": "收斂下來，整顆 IP 的關鍵核心就是這顆共用單元 recmul8_core。在 ASAP7 7 奈米製程下，純組合邏輯的核心面積只有 57.8 平方微米。它對外提供四個關鍵控制：切換 INT8 與 2×INT4 的 frac_i、獨立決定兩個運算元是否帶號的 runtime 訊號 sgn_a_i 與 sgn_b_i，以及待會要講的 PIPELINE 參數。為什麼需要 runtime 動態控制有號或無號呢？因為這同一顆 cell，接下來不僅要單獨跑 INT8 與 2×INT4，還要被拿去實體組合成 INT16 與 INT32 的四種混合有號子積！",
-          "narration_en": "Everything converges onto one shared compute cell: recmul8_core. In ASAP7 7nm technology, this combinational core measures just 57.8 square microns. It exposes four key controls: frac_i to toggle INT8 versus 2xINT4, runtime sign flags sgn_a_i and sgn_b_i for each operand, and a PIPELINE parameter we will examine shortly. Why do we need runtime sign control on the core? Because the exact same cell will serve both standalone reconfigurable mode and physical multi-cell composition into INT16 and INT32, where sub-products carry mixed signs."
+          "narration_zh": "收斂下來，整套產生器的關鍵心臟就是這顆共用單元 recmul8_core。在 ASAP7 7 奈米製程下，純組合邏輯的核心面積只有 57.8 平方微米。它對外有四個關鍵設定：切換 INT8 與 2×INT4 的 frac_i、決定兩個運算元是否帶號的 sgn_a_i 與 sgn_b_i 腳位，以及待會要講的 PIPELINE 參數。為什麼需要可動態控制的帶號腳位呢？因為在實例化成 INT16 與 INT32 時，同一顆單元有的位置接常數固定跑有號或無號，但在分時複用的 temporal 模式裡，同一顆單元每一拍還得切換不同的帶號規則！",
+          "narration_en": "Everything converges onto one shared compute cell: recmul8_core. In ASAP7 7nm technology, this combinational core measures just 57.8 square microns. It exposes four key controls: frac_i to toggle INT8 versus 2xINT4, sign control pins sgn_a_i and sgn_b_i for each operand, and a PIPELINE parameter we will examine shortly. Why expose sign controls as input pins instead of hardcoding them? Because while spatial INT16 and INT32 tie those pins to constants at instantiation time, a time-multiplexed temporal engine toggles the sign pins every cycle on the exact same cell!"
         },
         {
           "id": "ch03_s04",
           "visual_type": "diagram",
-          "on_screen_title": "Why Mixed-Sign Runtime Control Eliminates Code Duplication",
-          "on_screen_title_zh": "Runtime 動態有號控制：消除重複程式碼、守住 DRY",
+          "on_screen_title": "Enforcing DRY: 1 Shared Core vs. 4 Copy-Pasted Multipliers",
+          "on_screen_title_zh": "看懂 DRY 原則：1 顆共用核心取代 4 份複製乘法器",
           "on_screen_bullets": [
-            "4 Byte-Product Flavors: SxS, SxU, UxS, UxU",
-            "524,288 Exhaustive Vectors Verified on recmul8_core",
-            "Zero Mutant Escapes Across 9 Injected Cell Mutants"
+            "DRY (Don't Repeat Yourself): 1 recmul8_core Handles SxS, SxU, UxS, UxU",
+            "524,288 Exhaustive Vectors Verified Against Golden Reference Model",
+            "Fault Injection (Bug-Seeding): 9 / 9 Injected RTL Bugs Caught (0 Escapes)"
           ],
           "on_screen_bullets_zh": [
-            "涵蓋 4 種位元組乘積組合：S×S、S×U、U×S、U×U",
-            "recmul8_core 完成 524,288 筆向量窮舉驗證",
-            "9 個預埋 cell mutant 100% 抓出、零逃逸"
+            "DRY（Don't Repeat Yourself）：絕不複製四份乘法器，單一 RTL 維護",
+            "524,288 筆向量完成 Golden Reference Model 位元精確窮舉驗證",
+            "Fault Injection 故障注入：9 個刻意埋入 Bug 100% 攔截、零漏網"
           ],
-          "diagram_spec": "2x2 sign-combination grid (`S×S`, `S×U`, `U×S`, `U×U`) mapped onto a single `recmul8_core` module block, paired with a green verification badge showing `524,288 vectors / 9 mutants: 100% caught`.",
+          "diagram_spec": "Left-vs-right DRY schematic (`DryPrincipleDiagram`): red left compares 4 duplicated RTL files (`mul8_ss.sv`, `mul8_su.sv`, `mul8_us.sv`, `mul8_uu.sv`, 4x bug fix effort) against emerald right (`recmul8_core.sv` driven by `sgn_a_i` and `sgn_b_i` pins with 2x2 truth table), plus green verification badges (`524,288 vectors`, `9/9 Fault Injection Caught`).",
           "illustration_prompt": null,
-          "narration_zh": "如果沒有把 sgn_a_i 與 sgn_b_i 做成單一模組的輸入腳位，設計者往往得寫四份幾乎長一樣的 8 乘 8 乘法器，立刻破壞 DRY 單一維護原則。我們讓同一份算術引擎吃進兩個帶號位元，並在驗證階段把四種有號無號組合乘上 byte 與 fracture 模式，一共窮舉掃過 52 萬 4288 筆測試向量，同時抓出全部 9 個預埋的 mutant。把這顆 57.8 平方微米的 cell 打磨到百分之百可靠後，我們就能放心地把它當樂高積木往上組合。",
-          "narration_en": "Without runtime sgn_a_i and sgn_b_i ports on one shared module, you would have to maintain four nearly identical 8-by-8 multiplier variants—violating the DRY principle from day one. By feeding both sign flags into one unified engine, we exhaustively verified all four sign combinations across byte and fracture modes—524,288 vectors in total—while catching all nine injected cell mutants. Once this 57.8-square-micron building block is rock solid, we can stack it like verified silicon Lego bricks."
+          "narration_zh": "這裡體現了軟體跟硬體共通的 DRY 原則，也就是 Don't Repeat Yourself、絕不重複造輪子。看畫面左邊：要往上組合大乘法器，會同時用到有號乘有號、有號乘無號、無號乘有號與無號乘無號四種模式；如果用複製貼上寫四份 8 乘 8 RTL，改一個 Bug 就要同步改四份、驗四套。看畫面右邊：我們只維護唯一一份 recmul8_core，透過 sgn_a_i 與 sgn_b_i 兩根開關腳位包辦四種帶號，搭配 Golden Reference Model 窮舉 52 萬 4288 筆向量與 9 個故障注入測試全部攔截，改一次、驗一次，整個系列同步生效。",
+          "narration_en": "This clearly illustrates the DRY principle—Don't Repeat Yourself—in hardware design. Look at the left side of the diagram: composing wide multipliers requires all four signed and unsigned mode combinations. Copy-pasting four separate 8-by-8 RTL files means every single bug fix must be edited and verified four times. On the right side, we maintain one single source of truth—recmul8_core—controlled by sgn_a_i and sgn_b_i select pins. Paired with 524,288 Golden Reference Model vectors and 9 out of 9 fault-injection catches, fix once and every module updates together."
         }
       ]
     },
     {
       "chapter_num": 4,
       "title_en": "Composition Math & Solving Mixed-Sign Cross-Terms",
-      "title_zh": "Compose-up 數學與最棘手的混合有號運算",
+      "title_zh": "Compose-up 數學與部分積點陣圖（Dot-Matrix）壓縮",
       "scenes": [
         {
           "id": "ch04_s01",
@@ -254,77 +254,77 @@
             "INT32 = 16 顆 INT8 子積展開於 4×4 byte 網格",
             "手算驗證：-12,345 × 6,789 = -83,810,205 ✓"
           ],
-          "diagram_spec": "Animated 2x2 (INT16) expanding into 4x4 (INT32) byte-grid diagram over dark matrix backdrop, with the hand-checked arithmetic walkthrough `Ah=-49, Al=199, Bh=26, Bl=133 -> -83,810,205` lighting up step by step.",
+          "diagram_spec": "Animated 2x2 (INT16) expanding into 4x4 (INT32) byte-grid diagram over dark matrix backdrop, with the hand-checked arithmetic walkthrough `AH=-49, AL=199, BH=26, BL=133 -> -83,810,205` lighting up step by step.",
           "illustration_prompt": "Isometric dark-tech 4x4 crystalline compute array on deep navy (#0B1020) showing 16 glowing cyan and amber silicon cells connected by tiered optical adder pathways, calm darker left side for equations, 16:9 widescreen, strictly no text",
-          "narration_zh": "有了穩固的 INT8 cell，往上組合成 INT16 與 INT32 的數學就很直觀：把寬運算元切成一個個 byte。以 INT16 為例，A 乘 B 展開成 Ah 乘 Bh 左移 16 位元、加上交叉項左移 8 位元，再加上 Al 乘 Bl，剛好由四顆 recmul8_core 實體完成。我們拿負 12345 乘 6789 驗算：高 byte 當作有號數取負 49 與 26，低 byte 當作無號數取 199 與 133，四項加權求和精確算出負 8381 萬 0205。同理擴展到 4 乘 4 的 byte grid，就是 16 顆 INT8 cell 實體組成的 INT32！",
-          "narration_en": "With a verified INT8 core in hand, composing up to INT16 and INT32 is pure byte tiling. For INT16, A times B splits into Ah-times-Bh shifted by 16 bits, cross-terms shifted by 8 bits, and Al-times-Bl—mapped directly onto four physical recmul8_core instances. Checking minus 12,345 times 6,789: signed high bytes minus 49 and 26, combined with unsigned low bytes 199 and 133, sum exactly to minus 83,810,205. Extend that pattern across a 4-by-4 byte grid, and 16 physical INT8 cells assemble into INT32."
+          "narration_zh": "有了驗證完畢的共用核心，實例化期往上組合成 INT16 與 INT32 的數學就很直觀：把寬運算元切成一個個 byte。以 INT16 為例，A 乘 B 展開成 AH 乘 BH 左移 16 位元、加上交叉項左移 8 位元，再加上 AL 乘 BL，剛好由四顆 recmul8_core 實體完成。我們拿負 12345 乘 6789 驗算：高 byte 當作有號數取負 49 與 26，低 byte 當作無號數取 199 與 133，四項加權求和精確算出負 8381 萬 0205。同理擴展到 4 乘 4 網格，就是 16 顆實體組合而成的 INT32！",
+          "narration_en": "With a verified INT8 core in hand, instantiation-time composition into INT16 and INT32 is pure byte tiling. For INT16, A times B splits into AH-times-BH shifted by 16 bits, cross-terms shifted by 8 bits, and AL-times-BL—mapped onto four physical recmul8_core instances. Checking minus 12,345 times 6,789: signed high bytes minus 49 and 26, combined with unsigned low bytes 199 and 133, sum exactly to minus 83,810,205. Extend that pattern across a 4-by-4 byte grid, and 16 physical cells assemble into INT32."
         },
         {
           "id": "ch04_s02",
           "visual_type": "diagram",
-          "on_screen_title": "The Real Arithmetic Trap: Mixed-Sign Cross-Terms",
-          "on_screen_title_zh": "Compose-up 真正陷阱：混合有號交叉項",
+          "on_screen_title": "Solving Mixed-Sign Cross-Terms via 5-Bit Extension & Dot-Matrix",
+          "on_screen_title_zh": "混合帶號陷阱解法：5-Bit 符號擴充與部分積點陣（Dot-Matrix）",
           "on_screen_bullets": [
-            "Only the Most Significant Byte Is Signed; Lower Bytes Unsigned",
-            "Corner Cell = SxS, Borders = SxU / UxS, Interior = UxU",
-            "Solved via Weighted Dot-Matrix & Mode-Dependent cst_sign_ext"
+            "Only the Most Significant Byte Is Signed; Lower Bytes Are Unsigned",
+            "recmul8_core Uses 5-Bit Sign/Zero Nibble Extension (Clean RTL, Zero Extra Constants)",
+            "What Is a Dot Matrix? A Bit-Weight Pyramid Aligning Every Partial Product"
           ],
           "on_screen_bullets_zh": [
-            "僅最高位 byte 帶負號權重，其餘低位 byte 皆為無號數",
-            "角落為 S×S、邊界為 S×U / U×S、內部 9 顆為 U×U",
-            "透過加權 dot-matrix ＋ 隨模式切換之 cst_sign_ext 一次解決"
+            "僅最高位 byte 帶負號權重，其餘 9 顆內部子積全為 U×U",
+            "recmul8_core 採 5-bit 符號擴充控制帶號（實作精簡、無需額外補償常數）",
+            "什麼是 Dot-Matrix？把每個部分積按二的冪次權重對齊成點陣金字塔"
           ],
-          "diagram_spec": "4x4 byte-grid heatmap color-coding the 16 sub-products by sign flavor (1 red/amber S×S top-left corner, 6 purple S×U and U×S border cells, 9 cyan U×U cells), pointing into `bitmatrix.py` weighted column matrix with mode-dependent `cst_sign_ext`.",
+          "diagram_spec": "4x4 byte-grid heatmap color-coding the 16 sub-products by sign flavor (`S×S`, `S×U`, `U×S`, `U×U`), paired with `recmul8_core`'s 5-bit sign nibble extension schematic and `dot-matrix` explanation card.",
           "illustration_prompt": null,
-          "narration_zh": "不過這張 4 乘 4 格子底下，藏著整個算術設計最容易寫錯的陷阱：只有最高位的 byte 帶負號權重，其餘低位 byte 全部都是無號數。也就是說，左上角那顆是 signed 乘 signed，第一列與第一行邊界是 signed 乘 unsigned 的混合有號運算，其餘九顆則是 unsigned 乘 unsigned。這四種帶號方式混在一起，sign extension 一不小心就會算爆。我們的做法是把整個展開塞進 bitmatrix.py 的加權 dot-matrix 裡，搭配隨模式切換的全域 Baugh-Wooley 補償常數 cst_sign_ext，一次乾淨解決。",
-          "narration_en": "Hidden inside that 4-by-4 grid is the hardest arithmetic trap in composable multipliers: only the most significant byte carries a negative sign weight, while every lower byte is unsigned. That means the top-left corner cell is signed-by-signed, the border cells are mixed signed-by-unsigned and unsigned-by-signed, and the remaining nine are unsigned-by-unsigned. Rather than ad-hoc sign patching, we feed the full decomposition into bitmatrix.py's weighted dot-matrix with a mode-dependent Baugh-Wooley sign-extension constant, cst_sign_ext, resolving every sign rule in one clean matrix."
+          "narration_zh": "不過這張 4 乘 4 格子底下藏著一個最容易寫錯的陷阱：只有最高位的 byte 帶負號，其餘低位 byte 全部是無號數。所以左上角是雙有號、邊界是混合有號、內部九顆全是雙無號。在最終定案的 RTL 裡，我們讓 recmul8_core 把每個 4 位元輸入依控制腳位做 5 位元符號擴充，從源頭把四種帶號算乾淨，完全不必額外插補償常數；接著再用 dot-matrix，也就是把每一顆子積按二進位權重對齊排成點陣金字塔，一次收攏加總！",
+          "narration_en": "Hidden inside that 4-by-4 grid is a classic arithmetic trap: only the most significant byte carries a sign, while every lower byte is unsigned. That makes the corner cell signed-by-signed, the edges mixed-sign, and the nine interior cells unsigned-by-unsigned. In our final RTL, recmul8_core solves this cleanly at the source using 5-bit sign extension per nibble controlled by sgn_a_i and sgn_b_i—requiring zero extra sign constants. Then a dot matrix—a pyramid of partial-product bits aligned by powers of two—stacks all 16 weighted terms cleanly for summation."
         },
         {
           "id": "ch04_s03",
           "visual_type": "diagram",
-          "on_screen_title": "From Bit-Matrix to Silicon: Booth, Dadda & Kogge-Stone",
-          "on_screen_title_zh": "從 Bit-Matrix 到可合成矽智財：Booth、Dadda 與 Kogge-Stone",
+          "on_screen_title": "Dot-Matrix Compression in Action: Dadda / CSA to Kogge-Stone",
+          "on_screen_title_zh": "Dot-Matrix 壓縮動畫：多排點陣如何壓成高速加法器",
           "on_screen_bullets": [
-            "Bit-Matrix Generator Already Proven Up to Width=32",
-            "Cross-Term Reduction: Dadda / Wallace / CSA Reduction Trees",
-            "Final Carry-Propagate Adder: Kogge-Stone for High Fmax"
+            "Step 1: Byte Sub-Products Populate Weighted Dot-Matrix Columns",
+            "Step 2: CSA / Dadda Compressors Squeeze Rows Down to 2 (Sum + Carry)",
+            "Step 3: Kogge-Stone Fast Carry-Propagate Adder Merges Final Output"
           ],
           "on_screen_bullets_zh": [
-            "Bit-Matrix 產生器已於 width=32 驗證完備",
-            "交叉項縮減樹：支援 Dadda / Wallace / CSA 架構軸",
-            "末端進位傳播加法器：採用 Kogge-Stone 衝刺高頻"
+            "步驟 1：將 4 顆或 16 顆子積按 2ⁿ 權重擺入點陣欄位",
+            "步驟 2：透過 CSA / Dadda 壓縮器把多排點陣擠成兩排（Sum + Carry）",
+            "步驟 3：末端交給 Kogge-Stone 快速加法器完成最終輸出"
           ],
-          "diagram_spec": "Horizontal compiler-to-RTL pipeline flow: `Weighted Bit-Matrix + cst_sign_ext` -> `Dadda / CSA Reduction Tree` -> `Kogge-Stone Final CPA`, showing clean SystemVerilog emission.",
+          "diagram_spec": "Animated dot-matrix compression diagram (`DotMatrixCompressionDiagram`): colored bit-dot columns aligned by weight `2^0..2^63` -> 3:2 CSA / Dadda compression reducing many rows down to 2 redundant rows (`Sum` + `Carry`) -> Kogge-Stone CPA -> Final Product.",
           "illustration_prompt": null,
-          "narration_zh": "這麼做還能帶來極大的開發綜效：我們原本的 bitmatrix.py 引擎，已經在 width 等於 32 的有號乘法器上驗證過 Booth radix-4、Dadda 與 Wallace 縮減樹，以及末端的 Kogge-Stone 快速加法器。因此 compose-up 並不需要重寫一套算術底層，只是在既有 dot-matrix 上把不同權重的 byte 子積擺對欄位、再把 sign 常數換成依精度模式查表。站在已經驗證過的算術引擎上延伸，風險遠低於從頭手寫進位邏輯。",
-          "narration_en": "This design unlocks massive engineering leverage: our existing bitmatrix.py engine is already proven up to width 32 with Booth radix-4 encoding, Dadda and Wallace reduction trees, and a high-speed Kogge-Stone final adder. Instead of hand-coding fragile carry networks from scratch, composition simply places byte-weighted sub-products into the dot-matrix columns and parameterizes the sign-extension constant per mode. Extending a battle-tested arithmetic generator keeps functional risk dramatically lower."
+          "narration_zh": "用一張動畫看懂什麼是 dot-matrix 壓縮：就像小時候寫直式乘法，把 16 顆子積的每個位元按 2 的次方欄位排開，中間欄位會疊出好幾排點。如果直接逐排相加，進位鏈會慢到爆炸；因此 bitmatrix.py 會套用已經在 32 位元乘法器驗證過的 CSA 與 Dadda 壓縮器，把每一欄的三顆點壓成兩顆，反覆擠壓直到整個金字塔只剩下兩排：一排是 sum 與另一排 carry 向量，最後才交給高速的 Kogge-Stone 加法器一次合併輸出！",
+          "narration_en": "Let's visualize how dot-matrix compression actually works. Think of grade-school long multiplication: placing 16 byte sub-products by powers of two forms a tall pyramid of partial-product dots in the middle columns. Adding them row by row would create a massive carry chain. Instead, our bitmatrix.py generator applies proven Dadda and Carry-Save compressors—squeezing every three dots in a column down to two—until the entire pyramid collapses to just two rows: Sum and Carry. Only then does a fast Kogge-Stone adder merge them into the final product."
         }
       ]
     },
     {
       "chapter_num": 5,
-      "title_en": "Spatial vs. Temporal DSE Knobs & Carry-Save Speedups",
-      "title_zh": "Spatial ↔ Temporal DSE 旋鈕與 Carry-Save 初步提速",
+      "title_en": "AI-Driven DSE Knobs: Spatial vs. Temporal & Carry-Save Speedups",
+      "title_zh": "AI-Driven DSE 選用：看懂 II 啟動間隔、Spatial 與 Temporal 權衡",
       "scenes": [
         {
           "id": "ch05_s01",
           "visual_type": "diagram",
-          "on_screen_title": "Don't Hardcode the Tradeoff: Budget-Driven DSE Knobs",
-          "on_screen_title_zh": "不在設計期寫死折衷：Budget-Driven DSE 可調參數",
+          "on_screen_title": "Understanding II (Initiation Interval) & Spatial vs. Temporal DSE",
+          "on_screen_title_zh": "看懂 II（啟動間隔）與 AI DSE 面積吞吐探索",
           "on_screen_bullets": [
-            "Spatial: 4 or 16 Parallel Cells, II=1, Maximum Throughput",
-            "Temporal: 1 Shared Cell Time-Multiplexed (II=6 / II=18)",
-            "Temporal Saves 40% Area on INT16 & 73% on INT32"
+            "What Is II? Cycles Between Consecutive Inputs (II=1 = Every Cycle)",
+            "Spatial (II=1): 4 or 16 Parallel Cells for Peak Throughput",
+            "Temporal (II=6 / II=18): 1 Shared Cell Cuts INT32 Area by 73%"
           ],
           "on_screen_bullets_zh": [
-            "Spatial：平行擺放 4 或 16 顆 cell、II=1、極致吞吐",
-            "Temporal：單顆 cell 分時多工複用（II=6 / II=18）",
-            "Temporal 面積劇降：INT16 省 40%、INT32 省 73%"
+            "什麼是 II（啟動間隔）？每隔幾拍才能送入下一筆新資料（II=1 代表每拍不斷流）",
+            "Spatial（II=1）：放滿 4 或 16 顆核心，追求極致單拍吞吐量",
+            "Temporal（II=6 / 18）：單核分時跑多拍，INT32 面積暴省 73%"
           ],
-          "diagram_spec": "Animated trade-off chart comparing `spatial` vs. `temporal` in ASAP7: INT16 area `188.7 -> 114.0 µm²` (-40%, II=6), INT32 area `730.8 -> 189.6 µm²` (-74% vs plain spatial / -73% vs `704.9 µm²` csa, II=18), routed by `explore.py` spec budgets.",
+          "diagram_spec": "Cycle-by-cycle Initiation Interval waveform diagram (`InitiationIntervalWaveDiagram`): Cycle 0..11 showing `Spatial (II=1)` accepting T0..T11 every clock cycle vs. `Temporal INT16 (II=6)` accepting T0, T1 every 6 cycles (-40% area) vs. `Temporal INT32 (II=18)` (-73% area, 189.6 um2).",
           "illustration_prompt": null,
-          "narration_zh": "當你同時有 INT16 跟 INT32 需求時，一個經典的架構問題來了：到底要放滿 16 顆 cell 拼單週期吞吐量，還是只放一顆 cell 分 16 個週期慢慢算？我們的答案是不在設計期寫死，而是做成 budget-driven 的 DSE 可調參數！選 spatial 變體時，Initiation Interval 等於 1，每拍吐出一筆結果；選 temporal 變體時，只用單顆 cell 分時多工，INT16 面積直接砍到 114 平方微米，INT32 更是只要 189.6 平方微米，比 spatial_csa 足足省下 73% 面積，代價則是 II 拉長到 6 與 18。",
-          "narration_en": "Once you compose INT16 and INT32, a classic hardware dilemma appears: instantiate 16 parallel cells for single-cycle throughput, or time-multiplex one cell over many cycles? Rather than hardcoding one choice, we expose spatial versus temporal as a budget-driven DSE knob. Spatial achieves an Initiation Interval of 1 for peak throughput. Temporal reuses a single cell, shrinking INT16 down to 114 square microns and INT32 to just 189.6 square microns—73 percent smaller than spatial_csa—at the cost of II values of 6 and 18."
+          "narration_zh": "算術搞定後，AI-Driven Design Space Exploration 怎麼幫團隊選用最適合的 IP？關鍵在於一個指標叫 II，也就是 Initiation Interval、啟動間隔——白話講就是「每隔幾個時脈週期，硬體才能吃進下一筆新資料」。看右邊這張時序波形圖：選 Spatial 架構時，放滿 16 顆核心，II 等於 1，代表每個週期都能連續吞入新運算、吞吐量最高；如果晶片面積吃緊，AI 探索引擎可以切到 Temporal 架構，只留一顆核心分時慢慢算，雖然 II 拉長到 6 拍跟 18 拍，INT32 面積卻能從 704.9 平方微米直接砍到 189.6 平方微米，足足省下 73%！",
+          "narration_en": "With the arithmetic solved, how does AI-Driven Design Space Exploration choose the right IP for your chip? It starts with a key metric: II, or Initiation Interval—simply how many clock cycles must pass before the hardware accepts the next input. Look at the cycle timeline: a Spatial topology instantiates 16 parallel cells for an II of 1, accepting a brand-new multiply every single clock cycle. When die area is tight, our DSE generator pivots to a Temporal topology using just one time-multiplexed cell: II stretches to 6 cycles for INT16 or 18 cycles for INT32, slashing INT32 area by 73 percent down to 189.6 square microns!"
         },
         {
           "id": "ch05_s02",
@@ -370,48 +370,48 @@
     },
     {
       "chapter_num": 6,
-      "title_en": "Timing Tuning Part 1: Cell PIPELINE & Cut A vs. Cut B",
-      "title_zh": "Timing Tuning 實戰（上）：PIPELINE 參數與 Cut A/B 精準切刀",
+      "title_en": "Timing Tuning Part 1: Datapath Cut Map & Cut A vs. Cut B",
+      "title_zh": "Timing Tuning 實戰（上）：從 Datapath 架構圖看懂 Cut A 與 Cut B",
       "scenes": [
         {
           "id": "ch06_s01",
           "visual_type": "hybrid",
-          "on_screen_title": "Core Insight: Parameterized PIPELINE Reverses 49% Fmax Drop",
-          "on_screen_title_zh": "核心洞見：參數化 PIPELINE 救回 49% 掉速危機",
+          "on_screen_title": "Cut A (PIPELINE=1) Reverses 49% Fmax Collapse While Keeping DRY",
+          "on_screen_title_zh": "第一刀 Cut A（PIPELINE=1）：在單核內救回 49% 掉速",
           "on_screen_bullets": [
-            "Combinational Cell Crammed ~25 Levels into reconfig_mul8",
-            "Fmax Collapsed: 1.93 GHz -> 0.99 GHz (-49%)",
-            "PIPELINE=1 Registers Sub-Products -> 1.81 GHz (DRY Preserved)"
+            "Combinational Cell Crammed ~25 Levels into reconfig_mul8 (0.99 GHz)",
+            "Cut A Inside recmul8_core: Registers Between 4 Nibbles & Shift-Add",
+            "PIPELINE=1 Recovers 1.81 GHz; Composed Variants Keep PIPELINE=0 (DRY)"
           ],
           "on_screen_bullets_zh": [
-            "純組合邏輯 cell 使 reconfig_mul8 單級擠進 ~25 級邏輯",
-            "Fmax 慘跌：1.93 GHz → 0.99 GHz（-49%）",
-            "PIPELINE=1 暫存 nibble 子積 → 救回 1.81 GHz（守住 DRY）"
+            "純組合邏輯使 reconfig_mul8 單級擠進 ~25 級邏輯（掉至 0.99 GHz）",
+            "Cut A 座標：切在 recmul8_core 內部「4 顆子積」與「對齊加總」之間",
+            "PIPELINE=1 救回 1.81 GHz；向上組合維持 0，守住 DRY 單一核心"
           ],
-          "diagram_spec": "Visual timeline over dark chip pipeline backdrop showing `reconfig_mul8` collapsing `1.93 -> 0.99 GHz (-49%)` when `recmul8_core` is combinational, then recovering to `1.81 GHz` via `PIPELINE=1` parameter without duplicating RTL.",
+          "diagram_spec": "Hardware datapath schematic (`PipelineCutArchitectureDiagram mode='cut_a'`) over pipeline backdrop highlighting Cut A inside `recmul8_core` between 4x nibble multiply and shift-add summation, recovering `0.99 -> 1.81 GHz`.",
           "illustration_prompt": "Dark-tech isometric pipeline illustration on deep navy (#0B1020) showing glowing cyan silicon register latches cleanly slicing a long amber combinational logic wave into two balanced half-waves, dark upper area for metrics, 16:9 widescreen, strictly no text",
-          "narration_zh": "進到整支影片最硬派的 Timing Tuning 實戰！第一個危機出現在共用 cell 上。為了讓 compose 路徑可以彈性切管線，我們起初把 recmul8_core 做成純組合邏輯；結果單獨包成 reconfig_mul8 時，大約 25 級邏輯全擠在同一個時脈週期，Fmax 從 1.93 GHz 慘跌 49% 到 0.99 GHz！如果為此複製一份不同管線的 cell，又違反 DRY 原則。我們的解法是在共用 cell 加上 PIPELINE 參數：compose 設 0，reconfig 設 1，直接在 nibble 子積跟後段加法之間切一刀，一口氣把 reconfig_mul8 救回 1.81 GHz！",
-          "narration_en": "Now we hit the hardcore timing-tuning centerpiece! Our first crisis struck the shared cell itself. Keeping recmul8_core purely combinational helped composed wrappers, yet inside standalone reconfig_mul8 it crammed roughly 25 logic levels into one cycle—crashing Fmax by 49 percent from 1.93 down to 0.99 GHz. Forking a second cell would violate the DRY principle. Instead, we added a PIPELINE parameter to recmul8_core: composed wrappers set zero, while reconfig_mul8 sets one—inserting registers between nibble sub-products and summation to recover Fmax back to 1.81 GHz."
+          "narration_zh": "進到整支影片最硬派的 Timing Tuning 實戰！我們直接把硬體資料路徑攤開來看「到底切在哪裡」。第一個危機出現在共用 cell 上：為了讓外層能自由插管線，我們起初把 recmul8_core 做成純組合邏輯，結果單獨包成 reconfig_mul8 時，約 25 級邏輯擠在同一拍，Fmax 從 1.93 GHz 慘跌 49% 到 0.99 GHz！如果為此複製另一套單元又違反 DRY 原則，因此我們在架構圖標出的 Cut A 位置——也就是 4 顆 nibble 子積與後段加總之間——加上 PIPELINE 參數：獨立版設 1、組合版設 0，一口氣救回 1.81 GHz！",
+          "narration_en": "Now we enter the hardcore timing-tuning centerpiece, looking directly at our hardware datapath schematic to see where every register cut lands. Crisis one hit the shared cell: keeping recmul8_core combinational crammed roughly 25 logic levels into standalone reconfig_mul8, collapsing Fmax by 49 percent from 1.93 down to 0.99 GHz. To preserve DRY without forking the RTL, we added a PIPELINE parameter right at Cut A—between the four nibble multipliers and weighted summation inside the cell. Setting PIPELINE to 1 on standalone reconfig_mul8 instantly recovers 1.81 GHz."
         },
         {
           "id": "ch06_s02",
           "visual_type": "diagram",
-          "on_screen_title": "STA Baseline: Deep Combinational Cones & High-Fanout Launch",
-          "on_screen_title_zh": "OpenSTA 基線剖析：深組合路徑與高 Fanout 起點",
+          "on_screen_title": "Full Datapath Cut Map: Baseline STA Diagnostics & Cut A / Cut B",
+          "on_screen_title_zh": "完整 Datapath 切刀地圖：OpenSTA 基線診斷與 Cut A / Cut B 座標",
           "on_screen_bullets": [
-            "OpenSTA report_checks on ASAP7 Gate Netlist (TT 0.7V 25C)",
-            "INT16 Spatial: 766.7 ps (21 Levels, Launch Fanout=29 -> 105.4 ps)",
-            "INT32 Spatial: 1,276.5 ps (39 Levels) -> Ideal for Feed-Forward Cuts"
+            "INT16 Baseline: 766.7 ps (21 Levels, Launch Fanout=29 -> 105.4 ps)",
+            "INT32 Baseline: 1,276.5 ps (39 Levels) Across Cell + CSA + 64b CPA",
+            "Cut A = Inside Cell | Cut B = Between CSA Tree & 64-bit CPA"
           ],
           "on_screen_bullets_zh": [
-            "ASAP7 Gate Netlist 實測 report_checks（TT 0.7V 25C）",
-            "INT16 Spatial：766.7 ps（21 級、起點 Fanout=29 → 105.4 ps）",
-            "INT32 Spatial：1,276.5 ps（39 級）→ 適合前饋管線切刀"
+            "INT16 基線：766.7 ps（21 級邏輯、起點 Fanout=29 拖累 105.4 ps）",
+            "INT32 基線：1,276.5 ps（39 級邏輯橫跨 Cell、CSA 樹與 64 位元 CPA）",
+            "Cut A（Cell 內）vs. Cut B（CSA 縮減樹與 64 位元加法器之間）"
           ],
-          "diagram_spec": "Two critical-path profile bars from OpenSTA `report_checks`: INT16 spatial (`766.7 ps`, 21 levels, highlighted red launch FF fanout=29 / `105.4 ps` clk-to-Q) vs. INT32 spatial (`1276.5 ps`, 39 levels, evenly distributed cone), mapping Cut A and Cut B locations.",
+          "diagram_spec": "Full horizontal hardware datapath schematic (`PipelineCutArchitectureDiagram mode='cut_map'`) showing Input FF -> `recmul8_core [Cut A]` -> `CSA Tree` -> `[Cut B]` -> `Kogge-Stone CPA` -> Output FF, annotated with INT16 766.7 ps and INT32 1276.5 ps.",
           "illustration_prompt": null,
-          "narration_zh": "接著我們對 spatial 變體跑 OpenSTA 靜態時序分析。在 Yosys 產出的 gate netlist 上量到：INT16 關鍵路徑長達 766.7 ps、21 級邏輯，其中起點暫存器的 fanout 甚至衝到 29，光 clock-to-Q 延遲就被拖到 105.4 ps；INT32 更是誇張，39 級組合邏輯擠出 1276.5 ps 的高山。因為整個路徑延遲是均勻累積在前饋資料流上，沒有單一壞掉的 gate，這代表中段切 register 維持 II 等於 1 的 CP 值最高！我們鎖定了兩個參數化切點：cell 內部的 Cut A，以及 CSA 跟末端加法器之間的 Cut B。",
-          "narration_en": "Next, we ran OpenSTA `report_checks` on the synthesized spatial gate netlists. INT16 spatial measured 766.7 picoseconds across 21 logic levels, with a launch flip-flop fanout of 29 dragging clock-to-Q delay to 105.4 picoseconds. INT32 spatial stacked 39 logic levels into a 1,276.5-picosecond mountain. Because delay accumulates evenly along a feed-forward DAG with no single outlier gate hotspot, mid-cone pipelining preserves II=1 throughput cleanly. That gave us two parameterized cut points: Cut A inside the cell, and Cut B right before the final adder."
+          "narration_zh": "接著看這張完整的 Datapath 切刀架構圖。對照 Yosys 合成後的 gate netlist 跑 OpenSTA 分析：INT16 關鍵路徑 766.7 ps、共 21 級邏輯，而且起點暫存器 fanout 高達 29；INT32 更是把 39 級邏輯一路串成 1276.5 ps 的高山。因為延遲平均分布在這條前饋資料路徑上，最適合在不影響 II 等於 1 的前提下插入管線暫存器。於是我們在圖上定義了兩把參數化切刀：左邊第一把 Cut A 切在 recmul8_core 裡面，右邊第二把 Cut B 切在 CSA 縮減樹跟 64 位元 Kogge-Stone 加法器之間！",
+          "narration_en": "Look at the full hardware datapath schematic from input flip-flops to output flip-flops. Running OpenSTA on synthesized netlists showed INT16 spanning 766.7 picoseconds across 21 logic levels with a high launch fanout of 29, while INT32 stacked 39 levels into a 1,276.5-picosecond critical path. Because delay builds steadily across this feed-forward pipeline, inserting registers keeps II equal to 1 cleanly. So our generator exposes two exact cut points on this schematic: Cut A inside recmul8_core on the left, and Cut B between the CSA reduction tree and the 64-bit Kogge-Stone adder on the right."
         },
         {
           "id": "ch06_s03",
@@ -420,18 +420,18 @@
           "on_screen_title_zh": "INT16 屬於 Cell-Bound：單切 Cut B 反降，Cut A+B 衝 1.76 GHz",
           "on_screen_bullets": [
             "Cut B Only (stages=1): 1.23 GHz (-2% vs Plain Spatial!)",
-            "Cut A+B (stages=2): 1.32 -> 1.76 GHz (Yosys 0.69; +33% vs CSA)",
-            "Note: Yosys 0.66 Mapped Same RTL to 1.95 GHz; Area 263.2 um2, +27% Power"
+            "Cut A+B (stages=2): 1.32 -> 1.76 GHz (+33% vs CSA)",
+            "PPA Tradeoff: 263.2 um2 Area (+39%), 557.8 uW Power, Latency 3->5 Cycles"
           ],
           "on_screen_bullets_zh": [
             "僅啟用 Cut B（stages=1）：1.23 GHz（比 plain spatial 還低 2%）",
-            "Cut A+B（stages=2）：1.32 → 1.76 GHz（Yosys 0.69；+33% vs CSA）",
-            "註：同 RTL 於 Yosys 0.66 曾達 1.95 GHz；面積 263.2 µm²、功耗 +27%"
+            "Cut A+B（stages=2）：1.32 → 1.76 GHz（+33% vs CSA）",
+            "PPA 綜合代價：面積 263.2 µm²（+39%）、功耗 557.8 µW、延遲 3→5 拍"
           ],
-          "diagram_spec": "INT16 progression chart: `spatial` (`1.26 GHz`) -> `spatial_csa` (`1.32 GHz`) -> `Cut B only s1` (`1.23 GHz`, red X) -> `Cut A+B s2` (`1.76 GHz` under Yosys 0.69, annotated footnote: `1.95 GHz` under Yosys 0.66 ABC mapping; `557.8 µW` after 2026-09-29 flop-power fix).",
+          "diagram_spec": "Datapath schematic (`mode='int16_win'`) highlighting Cut A + Cut B active on INT16, paired with INT16 Fmax & PPA comparison bars (`1.23` red X vs `1.26` vs `1.32` vs `1.76 GHz` green win at `263.2 um2`, latency `3->5`).",
           "illustration_prompt": null,
-          "narration_zh": "實測這兩刀之後，第一個重要現象出現了：INT16 跟 INT32 切錯刀不但沒變快，反而還會變慢！INT16 的縮減樹只有四項很淺，真正的瓶頸在共用 cell 裡面——屬於 cell-bound。如果我們只切 tree 後段的 Cut B，Fmax 反而從 1.26 掉到 1.23 GHz；必須開啟 Cut A 搭配 Cut B 兩級切刀，Fmax 才從 1.32 一口氣跳上 Yosys 0.69 實測的 1.76 GHz！這裡也誠實交代工具差異：同一份 RTL 在舊版 Yosys 0.66 的 abc gate mapping 下曾跑出 1.95 GHz，差別純粹來自標準元件的選用差異，並不是 RTL 改動。",
-          "narration_en": "Testing those two cuts revealed a crucial insight: cutting the wrong stage actually slows the circuit down. INT16 has a shallow four-term reduction tree, so its bottleneck sits inside the shared cell—it is cell-bound. Enabling only Cut B dropped Fmax slightly to 1.23 GHz. Only enabling Cut A plus Cut B pushed Fmax from 1.32 up to 1.76 GHz on Yosys 0.69. Note one transparent toolchain detail: the exact same RTL hit 1.95 GHz on earlier Yosys 0.66 purely due to different ABC standard-cell mapping, not any RTL change."
+          "narration_zh": "實測這兩把切刀後，第一個震撼教育出現了：切錯刀不但沒變快，反而還會變慢！看 INT16 的資料路徑，它只有 4 顆子積，CSA 縮減樹非常淺，真正的瓶頸卡在左邊的共用 cell 裡面——屬於 cell-bound。如果只切右邊的 Cut B，多出的暫存器反而讓 Fmax 掉到 1.23 GHz；必須同時打開 Cut A 跟 Cut B 兩刀，Fmax 才從 1.32 一舉衝上 1.76 GHz 大漲 33%，代價則是面積來到 263.2 平方微米、延遲從 3 拍變成 5 拍——每一度提速都必須搭配精確的 PPA 權衡。",
+          "narration_en": "Testing both cuts exposed a classic lesson: cutting the wrong stage actually makes timing worse. Look at INT16 on the datapath: with only four sub-products, its CSA tree is shallow, so the real bottleneck lives inside the shared cell—it is cell-bound. Slicing only Cut B on the right added flop overhead and dropped Fmax to 1.23 GHz! Enabling both Cut A and Cut B lifted Fmax by 33 percent from 1.32 to 1.76 GHz, trading 263.2 square microns of area, 557.8 microwatts of power, and 3-to-5-cycle latency for high clock speed."
         },
         {
           "id": "ch06_s04",
@@ -444,67 +444,67 @@
             "Area Only +7% vs CSA (752.3 um2) & Power -15% (1,844.9 uW)"
           ],
           "on_screen_bullets_zh": [
-            "強開 Cut A+B（stages=2）：面積膨脹至 953.6 µm² 且退回 1.07 GHz",
-            "僅啟用 Cut B（stages=1）：0.77 → 1.14 GHz（較 plain spatial +48%）",
+            "強開 Cut A+B（stages=2）：16 顆全加 Flop 膨脹至 953.6 µm² 且退回 1.07 GHz",
+            "僅切 Cut B（stages=1）：0.77 → 1.14 GHz（較 plain spatial +48%）",
             "面積較 CSA 僅 +7%（752.3 µm²），功耗反而省 15%（1,844.9 µW）"
           ],
-          "diagram_spec": "INT32 progression chart: `spatial` (`0.77 GHz`) -> `spatial_csa` (`1.05 GHz`) -> `Cut B only s1` (`1.14 GHz`, green check, `752.3 µm²`, `1844.9 µW`) vs `Cut A+B s2` (`1.07 GHz`, `953.6 µm²`, red X).",
+          "diagram_spec": "Datapath schematic (`mode='int32_win'`) highlighting Cut B active (green) and Cut A rejected (red X due to 16x cell flop bloat to 953.6 um2), paired with INT32 Fmax/Area comparison bars (`1.14 GHz`).",
           "illustration_prompt": null,
-          "narration_zh": "反過來看 INT32，結果完全相反！INT32 有 16 項子積的 CSA 樹跟 64 位元末端加法器，起初屬於 tree-bound。如果強迫打開 cell 裡面的 Cut A，面積會暴增到 953.6 平方微米，Fmax 反而倒退到 1.07 GHz；反之，只在 reduction 跟 CPA 之間單切 Cut B，Fmax 就從原本的 0.77 一路爬上 1.14 GHz 提升 48%，面積比 csa 只多 7%，功耗反而省下 15% 降到 1844.9 微瓦！INT16 切 cell、INT32 切 tree，因為它們的關鍵路徑根本在不同地方。",
-          "narration_en": "Flip over to INT32, and the exact opposite happens! With 16 sub-products feeding a deep CSA tree and a 64-bit final adder, baseline INT32 is tree-bound. Forcing Cut A inside the cell bloats area to 953.6 square microns and regresses Fmax to 1.07 GHz. Enabling only Cut B between CSA reduction and the Kogge-Stone adder pushes Fmax up 48 percent from 0.77 to 1.14 GHz, adding just 7 percent area over spatial_csa while reducing power by 15 percent to 1,844.9 microwatts."
+          "narration_zh": "但看 INT32 的架構圖，最佳解卻完全相反！INT32 有 16 顆子積匯進龐大的 CSA 樹跟 64 位元末端加法器，瓶頸在右半段、屬於 tree-bound。如果強開左邊 Cut A，等於 16 顆單元全部加插暫存器，面積暴衝到 953.6 平方微米，Fmax 反退回 1.07 GHz；反之，只在右邊 CSA 跟加法器之間單切 Cut B，Fmax 就從 0.77 一舉衝上 1.14 GHz 提升 48%，面積只比 csa 多 7%，功耗還省 15% 降到 1844.9 微瓦！這就是 AI DSE 必須依據各精度瓶頸自動挑切刀的原因。",
+          "narration_en": "Now flip to INT32 on the exact same schematic—and the winning cut flips completely! With 16 sub-products feeding a deep CSA tree and 64-bit adder, baseline INT32 is tree-bound on the right. Forcing Cut A across all 16 cells bloats area to 953.6 square microns and regresses Fmax to 1.07 GHz. Cutting only Cut B between the CSA tree and the Kogge-Stone adder pushes Fmax up 48 percent from 0.77 to 1.14 GHz, adding only 7 percent area while cutting power by 15 percent. Different bit widths hit different bottlenecks—which is why AI-driven DSE tunes cuts per variant."
         }
       ]
     },
     {
       "chapter_num": 7,
-      "title_en": "Timing Tuning Part 2: Two Wrong Guesses, Netlist Forensics & the 1.14 GHz Ceiling",
-      "title_zh": "Timing Tuning 實戰（下）：兩次誤判踩雷、Netlist 鑑識與 1.14 GHz 均衡極限",
+      "title_en": "Holistic AI-Driven IP Design Tradeoffs & The 1.14 GHz Equilibrium",
+      "title_zh": "AI 帶來的 IP 設計綜合考量與 STA 時序均衡極限",
       "scenes": [
         {
           "id": "ch07_s01",
           "visual_type": "hybrid",
-          "on_screen_title": "Plot Twist: Two Intuition-Based Cuts Both Missed the Bottleneck",
-          "on_screen_title_zh": "劇情反轉：兩次憑直覺切刀都沒打中真正瓶頸",
+          "on_screen_title": "Plot Twist: Why Intuition-Only Cuts Miss System Tradeoffs",
+          "on_screen_title_zh": "劇情反轉：為什麼只靠直覺追單一指標會踩雷？",
           "on_screen_bullets": [
             "Guess 1: 'CSA Tree Is Still Bottleneck' -> Built stages=3 -> 917 ps (1.09 GHz)",
             "Guess 2: '64-Bit CPA Is Next Bottleneck' -> Planned CPA-Split",
-            "Wake-Up Question: 'Did OpenSTA Actually Confirm That?'"
+            "Lesson: IP Design Needs Holistic Data Over Single-Metric Guesswork"
           ],
           "on_screen_bullets_zh": [
             "誤判 1：「瓶頸仍在 CSA 樹」→ 實作 stages=3 → 917 ps（1.09 GHz）",
             "誤判 2：「64-bit CPA 是下一瓶頸」→ 規劃拆解 CPA",
-            "點醒關鍵一問：「OpenSTA 數據真的這樣說嗎？」"
+            "教訓：不能只盯單一頻率猜測，必須仰賴 STA 數據與全盤權衡"
           ],
           "diagram_spec": "Dramatic investigation card over dark circuit background showing two crossed-out intuition hypotheses (`stages=3` regressing to `917 ps / 1.09 GHz` vs `stages=1` `851 ps / 1.14 GHz`, and planned `CPA-split`) halted by the red STA wake-up check.",
           "illustration_prompt": "Moody dark-tech hardware forensics illustration on deep navy (#0B1020) showing a glowing amber probe beam scanning deep into dense flattened silicon logic pathways with diagnostic pulse waves, calm darker left space for callouts, 16:9 widescreen, strictly no text",
-          "narration_zh": "到這裡故事已經很精彩了嗎？還沒——真正的反轉現在才要上場！把 INT32 推到 1.14 GHz、critical path 851 ps 之後，我們當然想繼續往上衝 1.5 甚至 2 GHz。結果我們連續犯了兩次「先推論後動刀」的錯誤：第一次猜瓶頸還在 CSA 縮減樹，真的寫出 stages 等於 3 切深管線，一量竟然惡化成 917 ps、掉回 1.09 GHz；第二次又猜是 64 位元 Kogge-Stone 加法器太慢，正準備去拆 CPA 時，團隊被一句話點醒：「等一下，STA 真的這樣說嗎？」",
-          "narration_en": "Think the story peaks at 1.14 GHz? Not even close—the biggest plot twist happens right here. Trying to push INT32 below 851 picoseconds toward 1.5 or 2 GHz, we made two intuition-driven mistakes back to back. First, guessing CSA reduction was still the bottleneck, we implemented a deeper three-stage cut—and measured 917 picoseconds, regressing to 1.09 GHz! Second, assuming the 64-bit Kogge-Stone CPA was next, we planned a CPA split until one question stopped us cold: 'Wait—did OpenSTA actually confirm that?'"
+          "narration_zh": "把 INT32 推到 1.14 GHz 之後，我們當然想繼續往上衝 1.5 甚至 2 GHz。結果團隊連續犯了兩次「只看直覺追單一指標」的錯誤：第一次猜瓶頸還在 CSA 縮減樹，真的寫出 stages 等於 3 切深管線，一量竟然惡化成 917 ps、掉回 1.09 GHz；第二次又猜是 64 位元 Kogge-Stone 加法器太慢，正準備去拆 CPA 時被一句話點破：「STA 數據真的這樣說嗎？」這正好逼我們退後一步思考 AI 時代真正的 IP 設計全局。",
+          "narration_en": "After pushing INT32 to 1.14 GHz, we naturally tried pushing even higher toward 1.5 or 2 GHz—and ran straight into two intuition-driven mistakes back to back. First, guessing CSA reduction was still slowest, we built a deeper three-stage pipeline—and measured 917 picoseconds, regressing to 1.09 GHz! Second, assuming the 64-bit Kogge-Stone adder was next, we planned a CPA split until one question stopped us cold: 'Does OpenSTA data actually confirm that?' That pause points directly to how AI changes holistic IP design."
         },
         {
           "id": "ch07_s02",
           "visual_type": "diagram",
-          "on_screen_title": "Flattened Netlist Forensics: Tracing `_NNN_` with `all_fanin`",
-          "on_screen_title_zh": "Flatten Netlist 鑑識：用 `all_fanin` 追查匿名 `_NNN_`",
+          "on_screen_title": "Five-Pillar Holistic IP Design in the AI Era",
+          "on_screen_title_zh": "AI 帶來的 IP 設計五大綜合考量（Multi-Objective Trade-offs）",
           "on_screen_bullets": [
-            "Yosys Flattens Stage Registers to Anonymous `_NNN_` Names",
-            "Step 1: Measure Paths Driving `p_o` -> CPA Segment = 803.5 ps (2nd!)",
-            "Step 2: Trace 851 ps Endpoint `_20872_` via `all_fanin` -> Not `p_o`!"
+            "Precision Scope (Runtime vs. Instantiation) + Throughput II vs. Area",
+            "Co-Optimizing Fmax, Pipeline Latency & Power (Avoiding Flop Bloat)",
+            "DRY Single-Core Maintainability + Automated Verification & STA Loop"
           ],
           "on_screen_bullets_zh": [
-            "Yosys flatten 後將 stage register 轉為匿名 `_NNN_` 名稱",
-            "Step 1：量測驅動 `p_o` 路徑 → CPA 段僅 803.5 ps（第二名！）",
-            "Step 2：對 851 ps 終點 `_20872_` 跑 `all_fanin` → 未連往 `p_o`"
+            "精度邊界（Runtime vs. 實例化）＋ 吞吐 II 與面積的系統權衡",
+            "頻率 Fmax、管線拍數 Latency 與功耗的連動取捨（防多刀反噬）",
+            "DRY 單一核心維護性 ＋ 自動化驗證與 STA 數據驅動閉環"
           ],
-          "diagram_spec": "Step-by-step OpenSTA netlist connectivity trace diagram: `p_o` backwards to 64 product regs measures `803.5 ps`; meanwhile the true `851 ps` path ends at anonymous FF `_20872_` and traces via `all_fanin` back to `_20594_` (input port operand reg).",
+          "diagram_spec": "Five-pillar radial diagram (`AiIpTradeoffDiagram`) showing an AI-Driven IP Engine coordinating: (1) Precision Scope (Runtime vs Instantiation), (2) Throughput II vs Area, (3) Fmax vs Latency & Power, (4) Maintainability (DRY), and (5) Automated Sign-Off & STA Feedback Loop.",
           "illustration_prompt": null,
-          "narration_zh": "這時候有一個真實工程難題：Yosys 合成 flatten 後，所有 stage register 都變成 _20872_ 這種匿名編號，根本看不出哪一段屬於誰。於是我們不靠猜測，直接用 OpenSTA 做 Netlist 連通性鑑識：第一步，找出直接驅動輸出腳位 p_o 的 64 顆 product register，實測整個 CPA 段只有 803.5 ps，根本不是最慢那段！第二步，針對 851 ps 最關鍵路徑的終點 _20872_ 往下游追蹤並跑 all_fanin 反推起點，這才驚覺它根本沒連到輸出腳位！",
-          "narration_en": "Here we hit a practical EDA obstacle: Yosys flattens stage registers into anonymous `_NNN_` names like `_20872_`, hiding which pipeline stage owns which path. So we stopped guessing and ran netlist connectivity forensics in OpenSTA. First, isolating paths ending at the 64 registers driving output `p_o` proved the entire CPA segment takes only 803.5 picoseconds—second place, not the bottleneck! Second, tracing downstream from the critical 851-picosecond endpoint `_20872_` and running `all_fanin` back to `_20594_` revealed it never touches the output ports at all."
+          "narration_zh": "這正是 AI 帶給 IP 設計最深層的改變：它讓我們跳脫「頭痛醫頭、只看單一指標」的舊習慣，同時展開五大維度的綜合考量！看這張架構圖：第一是精度邊界，分清晶片執行期切換與實例化固定，絕不浪費無用邏輯；第二是吞吐與面積，用 II 參數在 Spatial 與 Temporal 間精準對齊預算；第三是頻率、延遲與功耗的連動取捨；第四是守住 DRY 單一核心維護性；第五則是把黃金參考模型驗證與 STA 數據分析做成自動閉環。AI 幫我們把這五個維度攤在同一個平面上量化比較，每一個設計決策都有真實數據撐腰！",
+          "narration_en": "This captures the deepest shift AI brings to IP engineering: moving beyond isolated single-metric tweaking into unified five-pillar co-design. First is precision boundary—splitting runtime mode switching from fixed instantiation sizing to eliminate dead silicon. Second is throughput II versus die area, dialing cleanly between spatial parallelism and temporal reuse. Third is co-optimizing Fmax, latency cycles, and flop power overhead. Fourth is DRY single-core maintainability. Fifth is closing the loop with automated Golden Reference Model verification and OpenSTA measurements—letting AI evaluate all five dimensions together with hard data."
         },
         {
           "id": "ch07_s03",
           "visual_type": "diagram",
           "on_screen_title": "True Culprit: Shared Cell's 22-Level Carry Chain (851 ps)",
-          "on_screen_title_zh": "真兇現形：共用 Cell 內部 22 級進位鏈（851 ps）",
+          "on_screen_title_zh": "回到 STA 數據證據：共用 Cell 內部 22 級進位鏈（851 ps）",
           "on_screen_bullets": [
             "851 ps Path = Operand Reg -> recmul8_core -> Sub-Product Reg",
             "22 Logic Levels of Compound OAI/AOI Gates in Cell Adder",
@@ -515,97 +515,97 @@
             "Cell 後段加法器內含 22 級複合 OAI/AOI 邏輯閘鏈",
             "為何 CPA 拆刀與 stages=3 全無效：兩者皆未觸及 Cell 段"
           ],
-          "diagram_spec": "3-stage delay breakdown of `int32_mul_pipe` (`stages=1`): Stage 1 Cell (`851 ps`, red critical badge, 22-level OAI/AOI carry chain) | Stage 2 CSA Reduction (`< 800 ps`) | Stage 3 Kogge-Stone CPA (`803.5 ps`).",
+          "diagram_spec": "Datapath schematic (`mode='forensics'`) highlighting Stage 0 Cell at 851.0 ps (red, 22-level OAI/AOI carry chain) vs Stage 1 CSA <800 ps and CPA 803.5 ps, explaining why CPA-split and stages=3 missed.",
           "illustration_prompt": null,
-          "narration_zh": "真相徹底大白！這條 851 ps 的起點是吃進 input port 的 operand register，終點則是 sub-product register——換句話說，這條最慢路徑就是共用的 recmul8_core 本身，裡面整整串了 22 級複合 OAI 與 AOI 進位鏈！這也瞬間解釋了為什麼我們前面兩刀全白忙一場：換 adder 或切深 CSA reduction，打的根本不是 cell 那一段；而開啟原本的 Cut A 沒有效，則是因為它切在較輕的 nibble 端，真正重的是後段部分積加法。",
-          "narration_en": "The truth snapped into focus: that 851-picosecond path starts at an operand register fed by input ports and ends at a sub-product register. In other words, the critical path is the shared recmul8_core itself—22 levels of compound OAI and AOI carry gates inside the cell adder! That immediately explains why both earlier attempts failed: swapping the adder or splitting CSA reduction never touched the cell stage, while existing Cut A sliced the lighter nibble side instead of the heavier partial-product adder."
+          "narration_zh": "回到剛剛的 INT32 實戰案例，只要把 STA 數據直接對照到資料路徑圖，答案立刻一目了然：851 ps 這條最慢路徑，起點是輸入的 operand register，終點則是 sub-product register——真兇正躲在左邊共用 cell 內部，整整串了 22 級複合 OAI 與 AOI 進位鏈！這也瞬間解釋了為什麼前面兩次切刀全白忙一場：拆加法器或切深 CSA 樹，打的都是右半段，根本沒碰左邊 cell；而原本的 Cut A 又偏重在 nibble 端、沒切在後段進位鏈上。",
+          "narration_en": "Returning to our INT32 case, mapping OpenSTA timing directly onto the datapath makes the answer crystal clear: that slowest 851-picosecond path starts at an operand register and ends at a sub-product register—meaning the bottleneck hides inside the shared recmul8_core on the left, driven by 22 levels of compound OAI and AOI carry gates! That immediately explains why both guesses failed: splitting the CSA tree or CPA attacked the right half of the schematic and never touched the cell stage, while Cut A sat too early on the lighter nibble side."
         },
         {
           "id": "ch07_s04",
           "visual_type": "diagram",
-          "on_screen_title": "851 ps Delay Floor (1.14 GHz Ceiling) & The STA-First Rule",
-          "on_screen_title_zh": "851 ps 延遲地板（1.14 GHz 極限）與 STA-First 鐵律",
+          "on_screen_title": "851 ps Balanced Floor (1.14 GHz Ceiling) & The STA-First Rule",
+          "on_screen_title_zh": "851 ps 三段均衡底線（1.14 GHz 極限）與 STA-First 鐵律",
           "on_screen_bullets": [
             "Balanced ~800-850 ps Floor: Cell 851 | CPA 803.5 | Reduction <800 ps",
-            "Cutting One Stage Hits the Next Wall; Multi-Cuts Add Flop Overhead",
-            "New Law in SKILL.md: Measure STA First, Cut Second, Re-Measure"
+            "Cutting One Stage Hits the Next Wall; Deeper Cuts Add Flop Overhead",
+            "AI-Driven STA-First Rule: Measure Path Attribution First, Cut & Re-Verify"
           ],
           "on_screen_bullets_zh": [
-            "三段均衡卡在 ~800–850 ps：Cell 851｜CPA 803.5｜Reduction <800 ps",
+            "Datapath 三段均衡卡在 ~800–850 ps：Cell 851｜CSA <800｜CPA 803.5",
             "單切一段立刻撞上下一道牆；多刀反被 Flop overhead 吃掉",
-            "寫入 SKILL.md 鐵律：動刀前先用 STA 確認歸屬，改完再量一次"
+            "寫入 AI Agent SKILL.md 鐵律：動刀前先用 STA 測歸屬，改完必重測"
           ],
-          "diagram_spec": "Equilibrium ceiling diagram showing three balanced delay bars around ~800–850 ps (`Cell 851 ps`, `Reduction <800 ps`, `CPA 803.5 ps`) capping Fmax at `1.14 GHz`, plus callouts listing architectural next steps (redesign cell partial-product adder, P&R in OpenROAD) and the codified `STA-first` engineering rule.",
+          "diagram_spec": "Full datapath schematic (`mode='forensics'`) showing all three stage delays balanced around ~800–850 ps (`Cell 851.0 ps`, `CSA <800 ps`, `CPA 803.5 ps`) capping Fmax at `1.14 GHz`, paired with the codified `STA-first` AI workflow law.",
           "illustration_prompt": null,
-          "narration_zh": "更關鍵的結論是：三段延遲其實已經均衡卡在 800 到 850 ps 之間——cell 851 ps、CPA 803.5 ps、reduction 不到 800 ps。這意味著 1.14 GHz 就是這套 RTL 架構在 pre-layout 下的均衡極限：單切任何一段，另一段立刻封頂；同時多切幾刀又會被 register 的 overhead 與繞線複雜度吃掉。因此我們把 INT32 定案在 stages 等於 1，並把這兩次踩雷濃縮成一條寫進 SKILL.md 的鐵律：動刀前先用 STA 量歸屬，切完再量確認瓶頸真的移動，絕不靠直覺猜！",
-          "narration_en": "Even more revealing, all three pipeline stages sit in tight equilibrium between 800 and 850 picoseconds: cell at 851, CPA at 803.5, and reduction below 800. That makes 1.14 GHz the true pre-layout equilibrium ceiling of this RTL topology—cutting any single stage immediately hits the next 800-picosecond wall, while deeper cuts add register overhead. So we ship INT32 at stages=1 and codify one golden rule into SKILL.md: always verify critical-path ownership in STA before cutting, and re-measure after."
+          "narration_zh": "把三段延遲一起標上架構圖，你就會看到一個驚人的均衡：左邊 cell 是 851 ps，中間 CSA 縮減樹不到 800 ps，右邊 CPA 則是 803.5 ps！這代表 1.14 GHz 就是這套拓撲在繞線前的均衡極限：單切任何一段，隔壁段立刻封頂；多切又會被暫存器 overhead 反噬。這也正是 AI 如何改變設計流程的關鍵：我們把五大綜合考量與動刀鐵律寫進 AI Agent 的 SKILL.md——動刀前先跑 OpenSTA 確認路徑歸屬，切完再量一次驗證瓶頸移動，讓工程師專注在系統架構判斷上！",
+          "narration_en": "Mapping all three delays onto the datapath reveals an extraordinary balance: 851 picoseconds in the cell, under 800 in CSA reduction, and 803.5 in the final CPA! That makes 1.14 GHz the true pre-layout equilibrium ceiling of this topology—cutting any single stage hits the next 800-picosecond wall, while deeper cuts add flop overhead. Best of all, this shows how AI elevates IP workflows: we codified both multi-objective tradeoffs and the STA-first rule directly into our AI agent's SKILL.md, freeing engineers to focus on high-level architectural judgment."
         }
       ]
     },
     {
       "chapter_num": 8,
-      "title_en": "Zero-Escape Verification, Variant Guide & Episode 2 Preview",
-      "title_zh": "零逃逸驗證把關、IP 交付與下集預告",
+      "title_en": "Zero-Escape Sign-Off, AI DSE Selection & Episode 2 Preview",
+      "title_zh": "IC 驗證簽核、AI DSE 速選指南與下集預告",
       "scenes": [
         {
           "id": "ch08_s01",
           "visual_type": "diagram",
-          "on_screen_title": "100% Equivalence: Pure-Python Oracle + Latency + Mutant Gate",
-          "on_screen_title_zh": "100% 等價驗證：Pure-Python Oracle ＋ Latency ＋ Mutant Gate",
+          "on_screen_title": "IC Sign-Off: Golden Reference Co-Sim + Latency + Fault Injection",
+          "on_screen_title_zh": "雙層 IC 簽核：Golden Reference 協同模擬 ＋ 故障注入零漏網",
           "on_screen_bullets": [
-            "All 12 Modules Pass Bit-Exact Check vs. Pure-Python Oracle",
-            "Pipelined Variants Assert Exact Latency == 3 + Stages",
-            "Zero Mutant Escapes (5-9 Mutants/Module) + SymbiYosys Width=8"
+            "All 12 RTL Modules Pass Bit-Exact Golden Reference Model Co-Sim",
+            "Pipelined Variants Assert Exact Cycle Latency == 3 + Stages",
+            "Fault Injection (Bug-Seeding): 0 Escapes (5-9 Bugs/Module) + SymbiYosys 8b"
           ],
           "on_screen_bullets_zh": [
-            "全數 12 顆模組通過 Pure-Python Oracle 位元級比對",
-            "Pipelined 變體額外檢查精確週期延遲：latency == 3 + stages",
-            "零 Mutant 逃逸（每模組 5–9 個）＋ SymbiYosys width=8 佐證"
+            "全數 12 顆 RTL 模組通過 Golden Reference Model 位元精確協同模擬",
+            "管線切刀變體額外鎖定精確週期延遲：latency == 3 + stages",
+            "故障注入埋錯測試（每模組 5–9 個 Bug）零漏網＋8-bit 等價性檢查"
           ],
-          "diagram_spec": "Verification sign-off scorecard listing `recmul8_core (524,288 / 9 mut)`, `reconfig_mul8 (131,072 / 6 mut)`, and all 10 composed INT16/INT32 variants (`6,169–60,169 vectors / 5 mut`, latency assertion `3 + stages`, 0 mutant escapes), plus SymbiYosys width=8 formal check.",
+          "diagram_spec": "IC Verification Sign-Off diagram (`VerificationSignOffDiagram`): Stimulus driving `DUT (SystemVerilog)` and `Golden Reference Model` -> `Bit-Exact Comparator + Latency Checker (3 + stages)`, plus red `Fault Injection (Bug-Seeding)` verifying `100% Bug Detection (0 Escapes)` and `SymbiYosys width=8`.",
           "illustration_prompt": null,
-          "narration_zh": "切完這麼多刀、支援這麼多模式，怎麼確保沒有一刀不小心把算術或管線期數改壞？這要看我們的雙層 Sign-off 驗收關卡。因為寬乘法器是開源 formal SAT solver 的天敵，我們把 pure-Python constructive oracle 與 mutant gate 當作主要 Sign-off 依據：每一個模組都必須與獨立的 Python 乘法及內積模型 bit-identical 一致，pipelined 變體還要額外檢查 latency 嚴格等於 3 加 stages，同時在 width 等於 8 接上 SymbiYosys 窮舉等價性檢查。全部 12 顆模組全數通過，零 mutant 逃逸！",
-          "narration_en": "With so many modes and pipeline cuts, how do we guarantee no edit broke arithmetic or pipeline latency? Because wide multipliers choke open-source SAT solvers, our primary sign-off relies on a pure-Python constructive oracle paired with a mutant gate—backed by SymbiYosys formal equivalence at width 8. Every variant must match an independent Python oracle bit for bit, pipelined variants must assert exact latency equal to 3 plus stages, and all injected mutants must be caught. All 12 modules passed with zero mutant escapes."
+          "narration_zh": "切完這麼多刀、產出這麼多變體，怎麼確保 AI 產生器沒有一刀不小心把算術或管線拍數切壞？這就要靠標準 IC 驗證的雙層 Sign-off 關卡：因為寬乘法器會讓開源形式驗證的 SAT solver 算到超時，我們以獨立的黃金參考模型、也就是 Golden Reference Model 進行位元精確的協同模擬作為主簽核，管線變體還會檢查延遲是否嚴格等於 3 加 stages；同時執行故障注入測試——故意在 RTL 埋進 5 到 9 個 Bug 反向考驗 Testbench，加上 8 位元 SymbiYosys 等價性檢查佐證，全數 12 顆模組零漏網通過！",
+          "narration_en": "With so many generated variants and pipeline cuts, how do we guarantee zero arithmetic or latency bugs? Because wide multipliers choke open-source SAT solvers, our sign-off relies on standard IC verification discipline: bit-exact co-simulation against an independent Golden Reference Model, plus strict cycle-accurate checks ensuring pipeline latency equals 3 plus stages. We also run fault injection—deliberately seeding 5 to 9 bugs per module to stress-test our testbench—alongside formal equivalence checking in SymbiYosys at 8 bits. All 12 modules passed with zero bug escapes."
         },
         {
           "id": "ch08_s02",
           "visual_type": "diagram",
-          "on_screen_title": "Complete ASAP7 PPA Guide: Pick the Variant for Your Budget",
-          "on_screen_title_zh": "ASAP7 PPA 完整選用指南：依預算精準挑選變體",
+          "on_screen_title": "AI-Driven IP Selection: Pick the Optimal ASAP7 Variant for Your Budget",
+          "on_screen_title_zh": "AI-Driven IP 選用指南：依系統預算秒挑最佳 ASAP7 變體",
           "on_screen_bullets": [
-            "Standalone INT8 / 2xINT4: reconfig_mul8 (72.7 um2, 1.81 GHz)",
-            "Peak Throughput (II=1): int16_mul_pipe (1.76 GHz) / int32_mul_pipe (1.14 GHz)",
+            "Runtime INT8 / 2xINT4: reconfig_mul8 (72.7 um2, 1.81 GHz)",
+            "Peak II=1 Throughput: int16_mul_pipe (1.76 GHz) / int32_mul_pipe (1.14 GHz)",
             "Minimum Area: temporal (INT16 114.0 um2 / INT32 189.6 um2)"
           ],
           "on_screen_bullets_zh": [
-            "獨立 INT8 / 2×INT4：選 reconfig_mul8（72.7 µm²、1.81 GHz）",
-            "最高 II=1 吞吐：int16_mul_pipe（1.76 GHz）/ int32_mul_pipe（1.14 GHz）",
-            "極致省面積：選 temporal（INT16 114.0 µm² / INT32 189.6 µm²）"
+            "Runtime 雙態 INT8/2×INT4：選 reconfig_mul8（72.7 µm²、1.81 GHz）",
+            "極致 II=1 吞吐：int16_mul_pipe（1.76 GHz）/ int32_mul_pipe（1.14 GHz）",
+            "極致省面積預算：選 temporal（INT16 114.0 µm² / INT32 189.6 µm²）"
           ],
-          "diagram_spec": "Complete ASAP7 RVT TT 0.7V 25C decision table summarizing best variants per objective (`reconfig_mul8`, `int16_mul_pipe`, `int32_mul_pipe`, `spatial_csa`, `temporal`, `temporal_cs`) with exact area, Fmax, power, II, and latency figures.",
+          "diagram_spec": "AI-Driven DSE summary selector pairing the closed-loop budget-to-RTL selector (`AiDseLoopDiagram`) with exact ASAP7 RVT TT 0.7V 25C Fmax and area metrics across `reconfig_mul8`, `int16_mul_pipe`, `int32_mul_pipe`, and `temporal`.",
           "illustration_prompt": null,
-          "narration_zh": "最後來看整套 IP 在 ASAP7 7 奈米下的選用速查表。如果只需要單顆 INT8 與 2×INT4，就選 reconfig_mul8，72.7 平方微米就能跑出 1.81 GHz。要最高 II 等於 1 的頻率，INT16 選 stages 等於 2 的 spatial_pipe 跑 1.76 GHz，INT32 選 stages 等於 1 的 spatial_pipe 跑 1.14 GHz。如果面積預算最緊繃，改選 temporal 變體，INT16 與 INT32 分別只要 114 與 189.6 平方微米。同一套產生器，吃進不同的設計預算，就能自動挑出最對味的可合成變體。",
-          "narration_en": "Here is your complete ASAP7 decision guide across all variants. For standalone INT8 and 2xINT4, pick reconfig_mul8 at 72.7 square microns and 1.81 GHz. For peak II=1 clock speed, choose int16_mul_pipe at 1.76 GHz and int32_mul_pipe at 1.14 GHz. If die area is tightest, switch to temporal at just 114.0 square microns for INT16 and 189.6 square microns for INT32. One parameterized generator automatically ranks and emits the exact synthesizable variant your spec budget demands."
+          "narration_zh": "回頭看這集的核心命題：AI 如何改變我們選用 IP？過去工程師只能就現成 IP 妥協；現在透過 AI-Driven DSE，只要把精度、面積跟時脈預算丟進產生器，它就能從同一套經過驗證的設計空間精準排出最佳解：要晶片上動態切換 INT8 跟 2×INT4，就選 72.7 平方微米、跑 1.81 GHz 的 reconfig_mul8；要 II 等於 1 極速吞吐，INT16 選 1.76 GHz、INT32 選 1.14 GHz；如果面積極度吃緊，改用 temporal 只要 114 跟 189.6 平方微米。同一套架構，隨預算快速挑選交付。",
+          "narration_en": "Returning to our core theme—how AI changes IP selection: instead of settling for one rigid off-the-shelf block, AI-Driven DSE takes your precision, area, and clock budget and immediately ranks verified variants from one unified design space. Need on-silicon runtime INT8 and 2xINT4 switching? Pick reconfig_mul8 at 72.7 square microns and 1.81 GHz. Need peak II=1 throughput? Pick int16_mul_pipe at 1.76 GHz or int32_mul_pipe at 1.14 GHz. Tight on die area? Switch to temporal at 114 or 189.6 square microns—all emitted ready for synthesis."
         },
         {
           "id": "ch08_s03",
           "visual_type": "diagram",
           "on_screen_title": "Standalone Deliverable & Open Roadmap",
-          "on_screen_title_zh": "可獨立重生 IP 交付套件與下一步工程路線",
+          "on_screen_title_zh": "可獨立重建 IP 交付套件與下一步工程路線",
           "on_screen_bullets": [
             "Self-Contained IP Package: tools/ + regen.sh (Zero External Dependencies)",
             "Drop-In Integration: Use int32_mul.sv Directly or Tile recmul8_core",
-            "Next Engineering Frontier: Finer Cell Re-Cut & OpenROAD P&R"
+            "Next Frontier: Cell Adder Rebalance, OpenROAD P&R & Wide-Array INT4"
           ],
           "on_screen_bullets_zh": [
-            "自含完整套件：tools/ + regen.sh（完全無外部依賴）",
+            "獨立完整套件：tools/ + regen.sh（零外部相依）",
             "雙重整合方式：直接掛載 int32_mul.sv 或呼叫 recmul8_core 組陣列",
-            "下一代突破方向：重平衡 Cell 加法器 ＋ OpenROAD 實體 P&R"
+            "下一代演進：重平衡 Cell 加法器、OpenROAD 實體 P&R 與寬陣列動態 INT4"
           ],
-          "diagram_spec": "Deliverable package tree diagram (`rtl/`, `sdc/`, `ppa/`, `verify/`, `tools/`, `regen.sh`) showing two drop-in integration paths (direct precision module vs. custom `recmul8_core` array) and next-step P&R frontier.",
+          "diagram_spec": "Deliverable package tree diagram (`rtl/`, `sdc/`, `ppa/`, `verify/`, `tools/`, `regen.sh`) showing two drop-in integration paths (direct precision module vs. custom `recmul8_core` array) and next-step P&R + wide-array INT4 frontier.",
           "illustration_prompt": null,
-          "narration_zh": "整份成果也已經打包成可完全脫離開發環境、獨立重生的 IP 套件：裡面不只包含所有可合成 SystemVerilog、對應的時脈限制條件 SDC、PPA 與驗證證據，還附上完整的 Python 產生器 tools 與一鍵腳本 regen.sh。你可以直接把 int32_mul.sv 丟進系統，也可以直接呼叫底層 recmul8_core 自組陣列。至於未來想再突破 1.14 GHz 極限，下一步就會是重切 cell 內部加法結構、加上 OpenROAD 實體繞線，以及支援更寬陣列的 SIMD 獨立讀取模式。",
-          "narration_en": "The final deliverable is packaged as a completely self-contained IP drop: synthesizable SystemVerilog, single-clock SDC constraints, PPA and equivalence reports, plus standalone Python generators and a one-command regen.sh script. You can instantiate modules like int32_mul.sv directly or tile recmul8_core into custom arrays. Pushing past the 1.14 GHz ceiling next requires rebalancing the partial-product adder inside the cell, running OpenROAD place-and-route, and adding wide-array SIMD split readout."
+          "narration_zh": "整份成果也已經打包成可完全脫離開發環境、獨立重建的 IP 套件：裡面不只包含所有可合成 SystemVerilog、對應的時脈限制條件 SDC、PPA 與驗證證據，還附上完整的 Python 產生器 tools 與一鍵腳本 regen.sh。你可以直接把 int32_mul.sv 丟進系統，也可以直接呼叫底層 recmul8_core 自組陣列。至於未來想再突破 1.14 GHz 極限，下一步就會是重切 cell 內部加法結構、加上 OpenROAD 實體繞線，以及擴充寬陣列執行期多路 INT4 動態拆解。",
+          "narration_en": "The final deliverable is packaged as a completely self-contained IP drop: synthesizable SystemVerilog, single-clock SDC constraints, PPA and verification reports, plus standalone Python generators and a one-command regen.sh script. You can instantiate modules like int32_mul.sv directly or tile recmul8_core into custom arrays. Pushing past the 1.14 GHz ceiling next requires rebalancing the partial-product adder inside the cell, running OpenROAD place-and-route, and extending wide arrays with runtime multi-lane INT4 split readout."
         },
         {
           "id": "ch08_s04",
@@ -614,18 +614,18 @@
           "on_screen_title_zh": "下集 Ep.2 預告：同製程 ASAP7 開源 NPU 硬派對決",
           "on_screen_bullets": [
             "Extracting NVDLA, Gemmini, VTA & PULP MAC Units to Pure Verilog",
-            "Matched I/O Wrappers + Identical Yosys 0.69 & OpenSTA ASAP7 Flow",
+            "Matched I/O Wrappers + Identical Yosys & OpenSTA ASAP7 Flow",
             "Who Wins on Area, Fmax, Power & Ops/um2? Subscribe for Ep.2!"
           ],
           "on_screen_bullets_zh": [
             "抽離 NVDLA、Gemmini、VTA 與 PULP MAC 單元轉成純 Verilog",
-            "對齊相同 I/O Wrapper ＋ 同一套 Yosys 0.69 & OpenSTA ASAP7 流程",
+            "對齊相同 I/O Wrapper ＋ 同一套 Yosys & OpenSTA ASAP7 流程",
             "面積、頻率、功耗與 Ops/µm² 誰勝出？歡迎追蹤下集實測揭曉！"
           ],
           "diagram_spec": "Dramatic Episode 2 teaser over dark-tech arena illustration: 4 open-NPU contenders (NVDLA, Gemmini, VTA, PULP) lining up alongside `NPU_INT8_16_32` entering a unified Yosys + OpenSTA ASAP7 benchmark pipeline.",
           "illustration_prompt": "Cinematic dark-tech arena illustration on deep navy (#0B1020) showing five distinct glowing isometric silicon compute cores lined up in perspective entering a unified cyan laser measurement gate, dark left side for callout typography, 16:9 widescreen, strictly no text",
-          "narration_zh": "從一開始橫評開源架構、設計出骨子裡是 INT4 的共用 cell、解決混合有號運算，到透過 OpenSTA Netlist 鑑識抓出 1.14 GHz 均衡極限，我們已經把這顆 IP 從零打磨到徹底成熟。不過還留著一個最刺激的問題還沒回答：如果把開頭那四家著名開源 NPU——NVDLA、Gemmini、VTA 與 PULP——的 MAC 單獨抽出來，包上相同的輸入輸出暫存器，丟進同一套 ASAP7 流程實跑，誰的面積、頻率與綜合能效會勝出？訂閱追蹤，我們下集同製程 PPA 實測對決見！",
-          "narration_en": "From mapping open-source NPUs and uncovering the INT4 atomic tile, to solving mixed-sign math and tracing flattened netlists to the 1.14 GHz equilibrium ceiling, we have built and tuned this IP from scratch. Yet one thrilling question remains: what happens when we extract the actual MAC units from NVDLA, Gemmini, VTA, and PULP, wrap them with identical register boundaries, and benchmark them head-to-head on this exact ASAP7 flow? Subscribe and stay tuned for our same-process showdown in Episode 2!"
+          "narration_zh": "從 AI-Driven DSE 的設計思維出發、拆解 Runtime 與實例化邊界、看懂 dot-matrix 壓縮與 II 權衡，到用五大綜合考量與 STA 時序收斂抓出 1.14 GHz 均衡極限，我們已經完整走過現代化 IP 的設計與選用方法論。不過還留著一個最刺激的問題：如果把開頭那四家開源 NPU——NVDLA、Gemmini、VTA 與 PULP——的 MAC 單獨抽出來，包上相同的暫存器邊界，丟進同一套 ASAP7 流程實跑，誰的面積、頻率與能效會勝出？訂閱追蹤，我們下集同製程對決見！",
+          "narration_en": "From AI-Driven DSE and strict runtime versus instantiation boundaries, to dot-matrix compression, II tradeoffs, and holistic multi-objective tradeoffs converging on the 1.14 GHz ceiling, we have walked through a modern workflow for designing and selecting IP. Yet one thrilling question remains: what happens when we extract the actual MAC units from NVDLA, Gemmini, VTA, and PULP, wrap them with identical register boundaries, and benchmark them head-to-head on this exact ASAP7 flow? Subscribe and stay tuned for Episode 2!"
         }
       ]
     }

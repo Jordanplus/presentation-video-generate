@@ -8,6 +8,7 @@ import {
   MetricBadge,
   StageCanvas,
 } from "../components/DiagramPrimitives";
+import { VerificationSignOffDiagram } from "../components/HardwareDiagrams";
 import { cueSec, SceneHeader, secToFrame } from "../components/SubShotStage";
 import { THEME } from "../theme";
 import type { EditionLang, TimelineScene } from "../types";
@@ -25,41 +26,41 @@ export const Ch08S01Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "SIGN-OFF GATE · 100% 算術與管線等價",
+          eyebrow: "IC VERIFICATION SIGN-OFF · GOLDEN CO-SIM ＋ 故障注入",
           m1: "VERIFIED MODULES",
           v1: "12 / 12 PASS",
-          s1: "全數與 pure-Python Oracle bit-exact",
+          s1: "Golden Reference Model 位元精確協同模擬",
           m2: "LATENCY CHECK",
           v2: "L = 3 + stages",
           s2: "切刀同時嚴格鎖定管線拍數",
-          m3: "MUTANT ESCAPE",
-          v3: "0 (ZERO)",
-          s3: "width=8 另附 SymbiYosys 窮舉證明",
+          m3: "FAULT INJECTION",
+          v3: "0 漏網 (Escapes)",
+          s3: "埋錯測試 100% 攔截 ＋ 8-bit 等價性檢查",
         }
       : {
-          eyebrow: "DUAL-LAYER SIGN-OFF · ZERO-ESCAPE VERIFICATION",
+          eyebrow: "IC VERIFICATION SIGN-OFF · GOLDEN CO-SIM + FAULT INJECTION",
           m1: "VERIFIED MODULES",
           v1: "12 / 12 PASS",
-          s1: "Bit-exact vs pure-Python constructive oracle",
+          s1: "Bit-exact Golden Reference Model co-simulation",
           m2: "LATENCY INVARIANT",
           v2: "L = 3 + stages",
           s2: "Exact cycle count verified per cut variant",
-          m3: "MUTANT ESCAPES",
-          v3: "0 (ZERO)",
-          s3: "Plus SymbiYosys exhaustive proof at width=8",
+          m3: "FAULT INJECTION",
+          v3: "0 Bug Escapes",
+          s3: "100% seeded bugs caught + SymbiYosys 8b",
         };
 
   return (
-    <StageCanvas>
+    <StageCanvas style={{ gap: 16 }}>
       <SceneHeader eyebrow={c.eyebrow} title={scene.onScreenTitle} opacity={sHeader} />
+
+      <VerificationSignOffDiagram lang={lang} />
 
       <div style={{ display: "flex", gap: 18 }}>
         <MetricBadge label={c.m1} value={c.v1} sub={c.s1} color={THEME.emerald} />
         <MetricBadge label={c.m2} value={c.v2} sub={c.s2} color={THEME.cyan} />
         <MetricBadge label={c.m3} value={c.v3} sub={c.s3} color={THEME.amber} />
       </div>
-
-      <BulletStack bullets={scene.onScreenBullets} baseSec={1.8} stepSec={2.4} accent={THEME.emerald} />
     </StageCanvas>
   );
 };
@@ -72,12 +73,12 @@ export const Ch08S02Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "VARIANT SELECTION GUIDE · ASAP7 完整 PPA 實測指南",
+          eyebrow: "AI-DRIVEN IP SELECTION · 依系統預算秒挑最佳變體",
           titleFmax: "推薦變體最高頻率 (Fmax / II=1)",
-          titleArea: "空間極致吞吐 vs. 時間極致面積",
+          titleArea: "高吞吐空間陣列 vs. 極致省面積分時架構",
         }
       : {
-          eyebrow: "COMPLETE ASAP7 PPA GUIDE · VARIANT SELECTION",
+          eyebrow: "AI-DRIVEN IP SELECTION · PICK THE VARIANT FOR YOUR BUDGET",
           titleFmax: "Peak Frequency Across Recommended Variants (GHz)",
           titleArea: "Area Footprint Tradeoff (um2, ASAP7 7nm)",
         };
@@ -89,7 +90,7 @@ export const Ch08S02Scene: React.FC<SceneProps> = ({ scene, lang }) => {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
         <Card borderColor={THEME.cyan}>
           <div style={{ fontFamily: THEME.fontMono, fontSize: 15, fontWeight: 800, color: THEME.cyan, marginBottom: 12 }}>{c.titleFmax}</div>
-          <AnimatedBar label="reconfig_mul8 (INT8 / 2xINT4)" valueLabel="1.81 GHz" pct={96} color={THEME.cyan} triggerSec={1.2} highlight subLabel="II=1, lat=3" />
+          <AnimatedBar label="reconfig_mul8 (Runtime INT8/2x4)" valueLabel="1.81 GHz" pct={96} color={THEME.cyan} triggerSec={1.2} highlight subLabel="II=1, lat=3" />
           <AnimatedBar label="int16_mul_pipe (Cut A+B)" valueLabel="1.76 GHz" pct={92} color={THEME.emerald} triggerSec={1.8} highlight subLabel="II=1, lat=5" />
           <AnimatedBar label="int32_mul_pipe (Cut B)" valueLabel="1.14 GHz" pct={63} color={THEME.amber} triggerSec={2.4} highlight subLabel="II=1, lat=4" />
         </Card>
@@ -116,24 +117,24 @@ export const Ch08S03Scene: React.FC<SceneProps> = ({ scene, lang }) => {
   const c =
     lang === "zh"
       ? {
-          eyebrow: "STANDALONE IP DELIVERABLE · 可獨立重生交付套件",
+          eyebrow: "STANDALONE IP DELIVERABLE · 可獨立重建交付套件",
           pkgItems: [
             { name: "SystemVerilog RTL", desc: "int32_mul.sv / recmul8_core 等全系列可合成模組", color: THEME.cyan },
-            { name: "SDC + PPA + Equiv", desc: "時脈限制、ASAP7 7nm 報告與零逃逸驗證證據", color: THEME.emerald },
-            { name: "Python + regen.sh", desc: "獨立生成工具鏈與一鍵完全重生驗證腳本", color: THEME.amber },
+            { name: "SDC + PPA + Verify", desc: "時脈限制、ASAP7 7nm 報告與零漏網驗證證據", color: THEME.emerald },
+            { name: "Python + regen.sh", desc: "獨立產生工具鏈與一鍵完全重建驗證腳本", color: THEME.amber },
           ],
           roadmapTitle: "OPEN ROADMAP (BREAKING PAST 1.14 GHz)",
-          roadmapBody: "下一步：重切 recmul8_core 內部進位樹、OpenROAD 實體 APR 繞線、與寬陣列 SIMD 獨立讀取模式。",
+          roadmapBody: "下一步：重切 recmul8_core 內部進位樹、OpenROAD 實體 APR 繞線、與寬陣列動態 INT4 拆解。",
         }
       : {
           eyebrow: "STANDALONE IP DELIVERABLE & OPEN ROADMAP",
           pkgItems: [
             { name: "SystemVerilog RTL", desc: "Synthesizable int32_mul.sv, recmul8_core & all 12 variants", color: THEME.cyan },
-            { name: "SDC + PPA + Equiv", desc: "Clock constraints, ASAP7 reports & 0-escape sign-off artifacts", color: THEME.emerald },
+            { name: "SDC + PPA + Verify", desc: "Clock constraints, ASAP7 reports & 0-escape sign-off artifacts", color: THEME.emerald },
             { name: "Python + regen.sh", desc: "Standalone generator tools & one-command full regeneration", color: THEME.amber },
           ],
           roadmapTitle: "NEXT ENGINEERING MILESTONES",
-          roadmapBody: "Next: Re-cut recmul8_core internal carry chain, OpenROAD physical routing, and wide-array independent SIMD reads.",
+          roadmapBody: "Next: Re-cut recmul8_core internal carry chain, OpenROAD physical routing, and wide-array runtime INT4 split.",
         };
 
   return (

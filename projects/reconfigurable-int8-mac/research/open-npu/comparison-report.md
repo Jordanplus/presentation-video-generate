@@ -12,11 +12,19 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **定位與生態** | 工業界商用開源 NPU | 學界最主流 RISC-V Systolic Array 產生器 | Compiler + Hardware 全端開源典範 | 超低功耗 RISC-V MCU + QNN ISA 擴充 | **共用 cell 精度可重構 IP 產生器**（含自動化 DSE 與驗證閉包） |
 | **RTL 語言 / 核心模組** | Verilog（`NV_NVDLA_CMAC_CORE_mac.v` + DesignWare `DW02_multp`/`DW02_sum`） | Chisel / Scala（`Mesh.scala`、`PE.scala`、`MacUnit`） | Chisel / Scala（`TensorGemm.scala`、`TensorAlu`） | SystemVerilog（`cv32e40p_mult.sv` / `riscv_mult.sv`） | **SystemVerilog + Python 產生器**（`recmul8_core` + `compose_mul` / `reconfig_mac`） |
-| **支援精度** | `INT8` / `INT16` / `FP16` | 生成期固定（預設 `SInt(8.W)` → `SInt(32.W)` 累加） | 固定 `SInt(8.W)` → `SInt(32.W)` 累加 | Packed SIMD：`4×INT8`、`8×INT4`、`16×INT2` → 32-bit | **單一架構四模式：`2×INT4`、`INT8`、`INT16`、`INT32`** |
-| **向下拆 `INT4`（Fracture）** | ✗ 不支援 | ✗ 預設單顆固定位寬 | ✗ 不支援 | ✓ 主力強項（可拆至 4b/2b SIMD `sdotp`） | **✓ 單顆 `recmul8_core` 內部 2×2 INT4-tiled，切 `frac_i` 拆成 `2×INT4`** |
-| **向上組 `INT16/32`（Compose）** | △ 多模式切換（16-bit 時平行度減半） | ✗ 單顆 PE 固定不重組 | ✗ 不支援 | ✗ 聚焦 MCU 內 sub-byte 運算 | **✓ 4 顆 / 16 顆實體 `recmul8_core` 物理組合（`spatial` / `temporal` 旋鈕）** |
+| **支援精度** | `INT8` / `INT16` / `FP16`（共用整數乘法陣列） | 生成期固定（預設 `SInt(8.W)` → `SInt(32.W)` 累加） | 固定 `SInt(8.W)` → `SInt(32.W)` 累加 | Packed SIMD：`4×INT8`、`8×INT4`、`16×INT2` → 32-bit | **單一產生器四模式**：`reconfig_mul8` Runtime 切 `INT8 ↔ 2×INT4`；實例化期產出 `INT16` / `INT32` |
+| **向下拆 `INT4`（Fracture）** | ✗ 不支援 | ✗ 預設單顆固定位寬 | ✗ 不支援 | ✓ 主力強項（可拆至 4b/2b SIMD `sdotp`） | **✓ 單顆 `recmul8_core` 內部 2×2 INT4-tiled，切 `frac_i` Runtime 拆 `2×INT4`** |
+| **向上組 `INT16/32`（Compose）** | △ 多模式切換（16-bit 時平行度減半） | ✗ 單顆 PE 固定不重組 | ✗ 不支援 | ✗ 聚焦 MCU 內 sub-byte 運算 | **✓ 4 顆 / 16 顆實體 `recmul8_core` 於實例化期組合（`spatial` / `temporal` 旋鈕）** |
 | **精度縮放家族（Camus 分類）** | 傳統多精度資料路徑 | 固定位寬 Systolic PE | 固定位寬 GEMM Crossbar | Sub-word SIMD dot-product | **Sub-word Sum-Together**（Bit Fusion / DVAFS 路線） |
-| **算術與時序設計重點** | Wallace-tree + 深管線（`rt_in` / `rt_out` retiming） | Tile 內部組合、Tile 間插 pipeline register（WS/OS 可選） | Micro-op（`uop`）驅動、簡潔固定寬度讓編譯器極簡化 | 動態 per-subword sign/zero extension + Load-MAC 融合 | **`bitmatrix.py` + mode-dependent `cst_sign_ext` + Dadda/CSA + Kogge-Stone + STA-guided `PIPELINE`/Cut A/B 切刀** |
+| **算術與時序設計重點** | Wallace-tree + 深管線（`rt_in` / `rt_out` retiming） | Tile 內部組合、Tile 間插 pipeline register（WS/OS 可選） | Micro-op（`uop`）驅動、簡潔固定寬度讓編譯器極簡化 | 動態 per-subword sign/zero extension + Load-MAC 融合 | **5-bit signed extension + `bitmatrix.py` 點陣（Dadda/CSA）+ Kogge-Stone + AI DSE & STA Cut A/B 切刀** |
+
+### 1.1 關鍵架構疑問解答（NVDLA FP16 共用原理與為何主流 NPU 少做 INT32×INT32）
+1. **NVDLA 的 `INT8 / INT16` 為何能與 `FP16` 共用硬體？**
+   - IEEE-754 `FP16` 由 `1-bit sign + 5-bit exponent + 10-bit mantissa（含隱含前導 1，實質為 11-bit 無號整數相乘）` 組成。
+   - NVDLA CMAC 底層以 **16-bit 整數乘法陣列**為骨幹：跑 `INT16` 時直接執行 16×16 整數乘法；跑 `FP16` 時**複用同一套整數乘法器**來計算 11-bit mantissa 相乘，外圍僅額外配置輕量的指數相加與對齊移位邏輯；跑 `INT8` 時則將 16-bit 通道對半拆成 2 條 8-bit 通道，使有效平行度翻倍。
+2. **為何主流 NPU 看起來都沒有 `INT32 × INT32` 乘法器？**
+   - AI 模型推論權重幾乎不需 32-bit 整數相乘，主流 NPU 皆採 **`INT8 × INT8 → INT32 累加器（Accumulator）`**（防多筆乘積相加溢位）。若將硬體放大為 `INT32 × INT32` 乘法器，面積會暴增 **10 倍以上**（本案 ASAP7 實測：`reconfig_mul8` `72.7 µm²` vs. `int32_mul_pipe` `752.3 µm²`）。
+   - 然而實務 SoC 仍常在**前／後處理、反量化縮放（dequantization scaling）或感測器 DSP** 需要少量 `INT16` / `INT32` 運算。透過 **AI-Driven Design Space Exploration（DSE）產生器**，團隊不需把昂貴的 32-bit 乘法器硬塞進每顆 NPU PE，而是依應用預算隨需產出剛好的 IP（若面積吃緊甚至可選 `temporal` 僅 `189.6 µm²`）。
 
 ---
 
@@ -39,7 +47,7 @@
 - **真實踩坑的 Timing Tuning 故事線（Ch06–Ch07 亮點）**：
   - 證明不是盲切 pipeline 就變快：INT16 只切 Cut B 反而掉到 `1.23 GHz`，INT32 加切 Cut A 反而膨脹至 `953.6 µm²` / `1.07 GHz`，`stages=3` 反而降到 `917 ps`（`1.09 GHz`）。
   - 透過 OpenSTA 對 flatten 網表跑 `driving p_o` + `all_fanin` 鑑識，實測釘死 **Cell `851 ps` / CPA `803.5 ps` / Reduction `<800 ps` 三段均衡地板**，確立 **STA-first 動刀原則**。
-- **零逃逸算術簽核**：全數 12 個模組皆通過 pure-Python golden oracle 與 mutant gate 驗證（**0 mutant 逃逸**，其中 `recmul8_core` 掃過 524,288 向量＋9 mutant），並附獨立 `tools/` + `regen.sh` 脫離 skill 一鍵重生。
+- **零逃逸算術簽核**：全數 12 個模組皆通過 Golden Reference Model（位元級協同模擬）與故障注入／埋錯測試（Fault Injection / Bug-Seeding，**0 漏網**，其中 `recmul8_core` 掃過 524,288 向量＋9 處刻意埋錯），並附獨立 `tools/` + `regen.sh` 脫離 skill 一鍵重生。
 
 ---
 

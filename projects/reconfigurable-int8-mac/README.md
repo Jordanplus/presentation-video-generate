@@ -3,7 +3,7 @@
 本專案承接自研精度可重構乘加 IP [`NPU_INT8_16_32`](/Users/mcgrady/claude/Arvinsa-skill-development-template/reconfigurable-int8-mac/NPU_INT8_16_32/README.md)，並沿用 `presentation-video-generate` 經過實戰驗證之 7 階段雙語自動製片與 QA 閉環管線，以 **「上集架構對標＋從零到 Timing Tuning 實戰（方案 A）＋ 下集同製程 ASAP7 實跑對決（方案 C）」** 雙集系列呈現硬核 IC 設計工程旅程。
 
 - **公開技術邊界**：全系列嚴守 `0 機密字詞、無 HLS`，畫面僅於角落保留低調的 Arvinsa 品牌標誌。
-- **目前里程碑**：**Ep.1 全流程（Phase S + Phase 0–7，Gate 0–7 全數 PASS）封板完成！** 已於 Apple M5 `--concurrency 8 --gl angle`（130+ fps）交付獨立繁體中文版（[reconfigurable-int8-mac-ep01_zh.mp4](episodes/ep01-ip-and-timing-tuning/output/youtube/reconfigurable-int8-mac-ep01_zh.mp4)，`1311.93s` / 39,358 frames）與獨立純英文版（[reconfigurable-int8-mac-ep01_en.mp4](episodes/ep01-ip-and-timing-tuning/output/youtube/reconfigurable-int8-mac-ep01_en.mp4)，`1113.73s` / 33,412 frames），含各自 `.mkv`、`.srt` 及雙語 `1280×720` YouTube 封面，可隨時啟動下集 **Ep.2（方案 C：同製程 ASAP7 開源 NPU Benchmark）**。
+- **目前里程碑**：**Ep.1 V2.1 教學旗艦版（AI-Driven IP 設計綜合考量＋DRY/五維權衡架構圖＋多輪 MP3 實聽校正，Gate 0–7 全數 PASS）封板完成！** 已於 Apple M5 `--concurrency 8 --gl angle`（130+ fps）交付獨立繁體中文版（[reconfigurable-int8-mac-ep01_zh.mp4](episodes/ep01-ip-and-timing-tuning/output/youtube/reconfigurable-int8-mac-ep01_zh.mp4)，`1350.63s` / 40,519 frames）與獨立純英文版（[reconfigurable-int8-mac-ep01_en.mp4](episodes/ep01-ip-and-timing-tuning/output/youtube/reconfigurable-int8-mac-ep01_en.mp4)，`1163.40s` / 34,902 frames），含各自 `.mkv`、`.srt` 及雙語 `1280×720` YouTube 封面，可隨時啟動下集 **Ep.2（方案 C：同製程 ASAP7 開源 NPU Benchmark）**。
 
 ---
 
@@ -11,7 +11,7 @@
 
 | 集數 | 目錄 | 定位與策略 | 核心看點 | 狀態 |
 | :--- | :--- | :--- | :--- | :--- |
-| **上集（Ep.1）** | `episodes/ep01-ip-and-timing-tuning/` | **方案 A（本期主力）** | **~85% 聚焦自研 IP 從零實作與 Timing Tuning 實戰** ＋ ~15% 4 大開源 NPU（NVDLA / Gemmini / VTA / PULP-XpulpNN）實碼座標定位 ＋ Oracle/Mutant 零逃逸簽核 | **COMPLETED（中／英雙獨立版成片 ＋ 雙語封面已交付，Gate 0–7 PASS）** |
+| **上集（Ep.1）** | `episodes/ep01-ip-and-timing-tuning/` | **方案 A（V2.1 教學旗艦版）** | **~85% 聚焦 AI-Driven DSE、IP 五大綜合考量、DRY 圖解、從零實作與 Timing Tuning 實戰** ＋ ~15% 4 大開源 NPU（NVDLA FP16 Mantissa / Gemmini / VTA / PULP）＋ Golden Co-Sim／故障注入零漏網簽核 | **COMPLETED（V2.1 中／英雙獨立版成片 ＋ 雙語封面已交付，Gate 0–7 PASS）** |
 | **下集（Ep.2）** | [episodes/ep02-open-npu-asap7-benchmark/](episodes/ep02-open-npu-asap7-benchmark/README.md) | **方案 C（下期擴充）** | 抽離 4 大開源 NPU MAC RTL，對齊 I/O 邊界後於同一套 **Yosys + OpenSTA + ASAP7** 跑分對決 | **預排規劃中** |
 
 ### Timing Tuning 實戰演進速覽（ASAP7 RVT TT 0.7V 25C, Yosys 0.69）

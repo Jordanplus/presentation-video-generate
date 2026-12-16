@@ -22,24 +22,84 @@
       "note": "ch07_s03: prevent Brian from switching to Japanese readout"
     },
     {
-      "display": "開源 NPU",
-      "tts": "開源 N P U",
-      "note": "ch01_s03/ch08_s04: prevent yuán nasalizing N without staccato commas; disjoint from NPU"
+      "display": "同份",
+      "tts": "相同一份",
+      "note": "ch06_s03: prevent 'tòng fèn' on 同份; disjoint from script"
     },
     {
       "display": "還在 CSA ",
-      "tts": "還在，C, S, A ",
-      "note": "ch07_s01: prevent '在+CSA' reading as '謝C'; commas/spaces keep disjoint from CSA and C S A"
+      "tts": "還在 C-S-A ",
+      "note": "ch07_s01: smooth C-S-A without choppy commas; disjoint from CSA"
     },
     {
-      "display": "同一份 RTL",
-      "tts": "同一份, are, T, L,",
-      "note": "ch06_s03: stressed standalone L prevents dark-L 'O' and keeps crisp R-T-L; disjoint from RTL"
+      "display": "就得重改重驗",
+      "tts": "就須崇改崇驗",
+      "note": "ch01_s01: force děi and chóng"
     },
     {
-      "display": "並不是 RTL",
-      "tts": "並不是, are, T, L,",
-      "note": "ch06_s03: stressed standalone L prevents dark-L 'O' and keeps crisp R-T-L; disjoint from RTL"
+      "display": "為實戰案例",
+      "tts": "維實戰案例",
+      "note": "ch01_s01: force 2nd-tone wéi"
+    },
+    {
+      "display": "runtime",
+      "tts": "run time,",
+      "note": "ch01_s02: crisp real English 'run time,' instead of 'ruhn-time' / 'roon-time'"
+    },
+    {
+      "display": "mode_i",
+      "tts": "mode, eye",
+      "note": "ch01_s02/ch03_s01: micro-break prevents 'mode I' fusing into 摸袋"
+    },
+    {
+      "display": "血緣",
+      "tts": "穴緣",
+      "note": "ch02_s02: force Taiwan xuè instead of xiě"
+    },
+    {
+      "display": "Bit-Serial",
+      "tts": "Bit, Serial",
+      "note": "ch02_s03: preserve final /t/"
+    },
+    {
+      "display": "Sub-Word Sum-Together",
+      "tts": "Sub-Word, sum-together",
+      "note": "ch02_s03: empirical probe verified crisp 'Subword, sum together'; disjoint from ' sum '"
+    },
+    {
+      "display": "Bit Fusion",
+      "tts": "Bit, Fusion",
+      "note": "ch02_s03: preserve final /t/"
+    },
+    {
+      "display": "Dadda",
+      "tts": "Dah-dah",
+      "note": "ch04_s03: prevent slurring into '的'"
+    },
+    {
+      "display": "Sum、",
+      "tts": "Sum!、",
+      "note": "ch04_s03: trailing exclamation switches Brian out of Mandarin 省 into genuine English 'sum'; disjoint from ' sum '"
+    },
+    {
+      "display": " Spatial ",
+      "tts": " Spacial, ",
+      "note": "ch05_s01/ch07_s02: trailing comma + Spacial prevents 'special' and 'space-u'; disjoint from Spatial/spatial"
+    },
+    {
+      "display": "fanout",
+      "tts": "fan-out,",
+      "note": "ch06_s02/ch07_s02: crisp final /t/"
+    },
+    {
+      "display": "再量一次",
+      "tts": "再良一次",
+      "note": "ch07_s04: force liáng"
+    },
+    {
+      "display": "SAT solver",
+      "tts": "S-A-T solver",
+      "note": "ch08_s01: spell SAT instead of 'shat'"
     },
     {
       "display": "把子乘法格",
@@ -88,8 +148,8 @@
     },
     {
       "display": "Sign-off",
-      "tts": "簽核",
-      "note": "ch01_s02/ch08_s01: Taiwan zh-TW TTS fallback prevents 'shan-off'/'shine-off'; disjoint in script"
+      "tts": "簽和",
+      "note": "ch01_s02/ch08_s01: phonetic homophone disjoint from natural 簽核 in script"
     },
     {
       "display": "unsigned",
@@ -118,8 +178,8 @@
     },
     {
       "display": " spatial ",
-      "tts": " spay-shal ",
-      "note": "ch05_s01/ch05_s03/ch06_s02: prevent 'spay-數' and 'special' slurring"
+      "tts": " spacial ",
+      "note": "ch05_s01/ch05_s03/ch06_s02: real English spelling spacial prevents 'special'/'spay-數'; disjoint from Spatial/spatial_csa"
     },
     {
       "display": "temporal_cs",
@@ -143,8 +203,8 @@
     },
     {
       "display": "Kogge-Stone",
-      "tts": "Cogg-uh Stone",
-      "note": "ch04_s03/ch07_s01: hard-g 'Cogg-uh' prevents soft-g '卡吉斯通'"
+      "tts": "Koggy Stone",
+      "note": "ch04_s03/ch07_s01: verified crisp Koggy Stone instead of slurred Cogg-uh"
     },
     {
       "display": "Data-Gated",
@@ -153,8 +213,18 @@
     },
     {
       "display": "SymbiYosys",
-      "tts": "Symbi Yosys",
-      "note": "ch08_s01: split compound name to avoid 'symbiosis'"
+      "tts": "Simbi, Yosys",
+      "note": "ch08_s01: verified crisp Simbi Yosys instead of 'symbiosis'"
+    },
+    {
+      "display": "nibble",
+      "tts": "nib-bull,",
+      "note": "ch06_s01/ch07_s03: prevent Mandarin '泥補'"
+    },
+    {
+      "display": "operand",
+      "tts": "op-per-and",
+      "note": "ch07_s03: prevent slurred 'up-prand'"
     },
     {
       "display": "TensorGemm",
@@ -163,8 +233,8 @@
     },
     {
       "display": "dot-matrix",
-      "tts": "dott matrix",
-      "note": "ch02_s03/ch04_s02/ch04_s03: double-t prevents Edge TTS normalizing 'dot' into period pause"
+      "tts": ", dot, matrix",
+      "note": "ch02_s03/ch04_s02/ch04_s03: verified crisp dot matrix without swallowed dot"
     },
     {
       "display": "carry-save",
@@ -219,12 +289,12 @@
     {
       "display": "XpulpNN",
       "tts": "X P U L P N-N",
-      "note": "ch01_s03/ch02_s02: verified crisp spelling; spaces keep disjoint from P-U-L-P"
+      "note": "ch01_s03/ch02_s02: verified spelling prevents 'Pope'; spaces keep disjoint from P-U-L-P"
     },
     {
       "display": "PULP",
       "tts": "P-U-L-P",
-      "note": "ch02_s02/ch08_s04: spell cleanly instead of 'Pope'"
+      "note": "ch02_s02/ch08_s04: verified spelling prevents 'Pope'"
     },
     {
       "display": "OpenSTA",
@@ -302,14 +372,14 @@
       "note": "ch07_s02: preserve underscore cue in flattened netlist ID"
     },
     {
-      "display": "Ah 乘 Bh",
+      "display": "AH 乘 BH",
       "tts": "A-H 乘 B-H",
       "note": "ch04_s01: prevent 'ahh'/'buh'"
     },
     {
-      "display": "Al 乘 Bl",
-      "tts": "A-L 乘 B-ell",
-      "note": "ch04_s01: force crisp A-L and B-L instead of B-O"
+      "display": "AL 乘 BL",
+      "tts": "A-L, 乘 B, L,",
+      "note": "ch04_s01: single comma before each L forces crisp AL and BL without B-O"
     },
     {
       "display": "Netlist",
@@ -423,18 +493,18 @@
     },
     {
       "display": " sum ",
-      "tts": " some ",
-      "note": "ch05_s02: prevent reading 'sum' as Mandarin '生'"
+      "tts": " sum! ",
+      "note": "ch05_s02: crisp exclamation cue forces genuine English 'sum' instead of Mandarin '生'"
     },
     {
       "display": "NPU",
-      "tts": "N-P-U",
-      "note": "ch01_s03+: spell cleanly"
+      "tts": "en, P-U",
+      "note": "ch01_s01+: phonetic 'en' prevents nasal assimilation to M-P-U"
     },
     {
       "display": "RTL",
-      "tts": "R-T-ell",
-      "note": "ch01_s02/ch06_s03/ch07_s04: force crisp L instead of R-T-O or comma pause"
+      "tts": "R-T, L,",
+      "note": "ch01_s01+: tight R-T with single comma before L + trailing comma verified crisp RTL without RTO and without 3-way choppy pauses"
     },
     {
       "display": "PPA",
@@ -458,8 +528,8 @@
     },
     {
       "display": "DSE",
-      "tts": "D-S-E",
-      "note": "ch05_s01: prevent 'DSC'"
+      "tts": "D, S, E,",
+      "note": "ch05_s01/ch08_s02/ch08_s04: uppercase comma-separated letters prevent 'DSC' and '1-1'"
     },
     {
       "display": "CSA",
@@ -518,13 +588,18 @@
     },
     {
       "display": "GHz",
-      "tts": "giga hertz",
-      "note": "ch05_s02-ch08_s04: pronounce crisp English giga hertz instead of Mandarin 吉赫"
+      "tts": "giga-hertz",
+      "note": "ch05_s02-ch08_s04: pronounce crisp hyphenated giga-hertz instead of Mandarin 吉赫"
     },
     {
-      "display": "獨立重生",
-      "tts": "獨立崇生",
-      "note": "ch08_s03: force chóng shēng"
+      "display": "收斂",
+      "tts": "收練",
+      "note": "ch03_s03: fix polyphone 斂 (liǎn -> liàn)"
+    },
+    {
+      "display": "獨立重建",
+      "tts": "獨立崇建",
+      "note": "ch08_s03: force chóng jiàn"
     },
     {
       "display": "一量竟然",
@@ -553,8 +628,8 @@
     },
     {
       "display": "調校",
-      "tts": "條效",
-      "note": "ch01_s01/ch01_s03: force 2nd-tone tiáo + 4th-tone xiào instead of diào xiào"
+      "tts": "條教",
+      "note": "ch01_s01/ch01_s03: Taiwan pronunciation tiáo jiào (NOT 條效 xiào!)"
     },
     {
       "display": "重構",
