@@ -1,39 +1,66 @@
-# 專案計畫（Project Plan — V2 基礎科普＋AI Scope 升級版）
+# 平台架構計畫書（Platform Project Plan — 方案 A 多專案工作區）
 
-## 1. 專案目標與定位
+## 1. 專案定位與架構目標
 
-- **核心目標**：打造一支約 **15–16 分鐘**、兼顧「零基礎科普鋪陳」與「硬核技術深度」的中英雙語教學影片（`AI-Driven Pre-Silicon & SoC Front-End Design`）。先帶觀眾從零認識鮮為人知的 **Pre-Silicon Engineer（矽前工程師）** 與傳統四大晶片替身、剖析初期架構探索「規格持續變更（Spec Churn）」的最大痛點，再完整拆解 **AI 如何從 Pre-RTL 徹底改寫整套晶片前端開發流程**。
-- **對外定位（公開技術教學，選項 2）**：全篇為原創中立教學內容，引用公開業界商用平台（`Synopsys ZeBu` / `ZeBu EP` / `HAPS`、`Cadence Palladium` / `Protium`、`Siemens Veloce` / `Veloce proFPGA`、`QEMU`、`Arm Fast Models`）協助觀眾建立真實產業座標；僅於畫面右上角保留低調的 Arvinsa 品牌標誌（`assets/brand/arvinsa-logo-reverse.png`），嚴禁任何募資、財務、未公開客戶或合約機密，亦不採用 HLS 路線。
-- **核心技術主張**：
-  1. **從基礎認識 Pre-Silicon Engineer**：晶片還沒流片出來，軟體團隊就已提前一年開發 OS 與驅動程式；幕後功臣正是打造「晶片替身」並攔截系統 Bug 的 Pre-Silicon 工程師。
-  2. **傳統四大替身與規格變更（Spec Churn）痛點**：剖析 Virtual Platform、RTL Simulation、Hardware Emulator 與 FPGA Prototyping 之間的速度／精準度／成本權衡，以及架構探索期「規格一再變動導致手工模型與軟韌體全面脫節重工」的核心瓶頸。
-  3. **AI 驅動的軟體導向虛擬平台（Ch 3）**：由結構化規格（SystemRDL / IP-XACT）驅動 LLM 同步生成 SystemC VP + Golden Reference Model + FW + Driver，數週開機跑真實 OS 並以真實流量做 Architecture DSE。
-  4. **超早期排雷與 Pre-Silicon TrustZone / Secure Boot（Ch 4）**：在第一行 RTL 之前抓出 SRAM 不足，並在演化中的 64-bit RISC-V CPU 上完成 OTP `0→1`、Boot ROM Ed25519、PMP L-bit 隔離與 5 大攻防鎖步驗證。
-  5. **確定式 LLM RTL 生成與驗收框架（Ch 5，無 HLS）**：透過結構化契約實現「規格未變、產出一致」的確定式生成，搭配去相關 `Run → QA → Enhance` 驗收閉環與兩段式開源／商用 EDA 簽核。
-  6. **AI 自動化 DV、X-Tracing 與企業級未來（Ch 6–Ch 7）**：Unified UVM 跨替身重用、AI 從時序圖萃取檢查點自動追波形與 VP 軟硬協同除錯；地端零外洩、工具／模型中立、延伸至 FuSa／Chiplet（UCIe）／數位孿生，讓工程師專注更大系統。
+本儲存庫（`presentation-video-generate`）為一套**共用技術教學影片與雙語簡報產製平台（Monorepo）**，核心目標是將經過實戰驗證的「七階段雙語製片與品質保證（QA）閉環管線」及五大專屬技能（`.agents/skills/`）與多部獨立作品分離管理，徹底消除「主專案放根目錄、新專案放 `projects/`」的新舊混放問題。
 
-## 2. 影片七章節架構（28 幕）
+### 選定架構：方案 A（統一 `projects/` 多專案工作區）
+- **平台共用層（根目錄）**：
+  - `.agents/skills/`：全平台共用之 5 套專業技能（用語 QA、TTS 實聽 QA、AI 生圖與封面 QA、Remotion 分鏡與算圖 QA、雙語互動簡報與 PPTX 產製）。
+  - `shared/brand/`：跨專案共用品牌識別資產（`arvinsa-logo-reverse.png`）。
+  - `docs/`：平台級架構規劃、任務追蹤與共用工具鏈文件（本文件、`task-lists.md`、`toolchain.md`）。
+  - `README.md`：全平台總控入口、7 階段流程圖、QA Gates 總表與全部作品索引。
+- **作品工作區（`projects/<slug>/`）**：
+  - 所有影片、簡報或系列企劃一律收斂至 `projects/<slug>/`，各自擁有獨立且自給自足的 `assets/`、`scripts/`、`docs/`、`video/`（若為影片專案）與 `output/`（Git 忽略）。
 
-| 章節 | 英文標題 | 中文標題 | 幕數 | 核心教學內容 |
-| :--- | :--- | :--- | :---: | :--- |
-| Ch 1 | Before Silicon Exists: Meet the Pre-Silicon Engineer | 晶片還沒做出來，軟體怎麼寫？認識 Pre-Silicon Engineer | 3 | Day-1 通電開機奇蹟、6 大晶片角色詳細地圖、Tape-Out 前後經濟帳 |
-| Ch 2 | The Four Chip Doubles & The Spec-Churn Trap | 傳統四大「晶片替身」與規格變更噩夢 | 4 | VP / RTL Sim / Emulator（ZeBu, Palladium, Veloce）/ FPGA（ZeBu EP, HAPS, Protium, Veloce proFPGA）、速度×精準×成本矩陣、初期規格持續變更（Spec Churn）最大痛點、AI 轉折點 |
-| Ch 3 | AI Breakthrough: LLM-Driven Software-First Virtual Platform | AI 破局起點：LLM 驅動的軟體導向虛擬平台 | 5 | 結構化規格（SystemRDL/IP-XACT）同步產出 VP+Ref+FW+Driver、數週 boot Linux/RTOS、真實流量 DSE、單一標尺貫穿全生命週期 |
-| Ch 4 | Early Proof: Pre-RTL Rescue & Evolving-CPU Secure Boot | 超早期實戰：Pre-RTL 排雷與演化中 CPU 的安全啟動 | 4 | Pre-RTL 提前攔截 SRAM 不足、演化中 CVA6 RISC-V 建構 OTP → Ed25519 Boot ROM → PMP Lock、5 大攻防鎖步驗證與負向測試 |
-| Ch 5 | Deterministic LLM RTL & The Acceptance Harness | AI 寫硬體不是抽獎：確定式 LLM RTL 與驗收框架 | 4 | 告別抽獎式 Verilog、確定式位元一致 RTL、去相關驗收閉環（Run → QA → Enhance）、兩段式開源＋商用 EDA 簽核 |
-| Ch 6 | AI-Automated DV, X-Tracing & HW/SW Co-Debug | AI 終結除錯惡夢：Unified UVM 與自動追波形 | 4 | Unified UVM 跨模型/RTL/FPGA 重用、2000 次一遇的波形惡夢、規格萃取＋反向 X-Tracing、VP 軟硬協同除錯 |
-| Ch 7 | Enterprise Guardrails, Scaling Up & Human Architects | 企業防線、擴展版圖與人機協作未來 | 4 | 地端零 IP 外洩與中立性、FuSa / Chiplet (UCIe) / 數位孿生、AI 副駕駛定位與「從季到週」總結 |
+---
 
-## 3. 技術管線與 V2 高詳細度多鏡位視覺標準
+## 2. 範圍邊界與公開技術規範
 
-1. **單一腳本中心（`scripts/script.json`）**＋ **四大專案技能規範**：
-   - `.agents/skills/srt-wording-qa-skill/`：台灣半導體／IC 設計慣用語與美國矽谷英文專業用語雙語稽核（`check_wording.py`＋唯讀審稿員閉環）。
-   - `.agents/skills/audio-readout-qa-skill/`：70+ 條破音字／跨語系校正覆寫、雙層獨立審核閉環與 `check_overrides.py` 碰撞／SRT 驗收。
-   - `.agents/skills/image-gen-skill/`：雙後端 AI 生圖（`google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 備援）、分鏡插畫、透明元件與 YouTube 定案封面（`verify_thumbnail.py`）。
-   - `.agents/skills/video-storyboard-render-qa-skill/`：TTS `zhCues` 時間軸鎖定多鏡位、插圖同步與高潮影格視覺 QA、Windows 分場景 GPU ANGLE 斷點續算與雙軌封裝驗收。
-2. **V2 基礎科普插畫＋TTS Cue-Locked 63 子鏡位程式化動畫**：結合 16 張深海藍科技風格 PNG 插畫與 Remotion 精準架構圖／時序引線標註，全部文字由 React/SVG 算圖確保零亂碼。
-3. **雙語同步與安全區**：每幕以真實語音取 `max(T_zh, T_en) + 緩衝`（30fps），頂部保留 `105px`（章節膠囊＋右上角 Arvinsa Logo），底部保留 `150px` 乾淨字幕安全區。
-4. **交付里程碑（已全數交付並驗收完成）**：
-   - **V2 Prototype Gate**：完成 Ch 1 + Ch 2 原型 `output/prototype_v2_ch01_02.mkv`/`.mp4`（7 幕、`343.400s`）與審稿腳本 `docs/bilingual-script.md`。
-   - **Full Video Final Release**：完成全 7 章、28 幕、63 子鏡位（`33,559 frames @ 30fps`、`1118.633s`）完整成片 `output/ai-driven-chip-design.mkv`（`1118.655s`）與 `output/ai-driven-chip-design.mp4`（`1118.633s`），包含雙 AAC 音軌（`zho` 預設＋`eng`）與雙語 UTF-8 軟字幕（`323 cues`）。
-   - **V2.2 獨立純英文版（Standalone Pure-English Edition）**：因應雙語影片改採獨立頻道分流（純中文版與純英文版各自獨立成片），保留原本 `MainVideo` 中文主版不動，另外建立緊貼英文旁白節奏 `enCues` 的獨立時間軸 `timeline_en.json`、純英文音軌／字幕與零中文字串的 `MainVideoEn` 場景群（`V2EnChapter01..07Scenes.tsx`），經高潮影格視覺 QA 與 GPU ANGLE 分場景算圖後封裝為獨立 YouTube 成片 `output/youtube/ai-driven-chip-design_en_standalone.mp4`（及 `.mkv`），並於 YouTube 與純中文版互掛跨語系連結。
+1. **公開內容紅線（0 機密字詞、無 HLS）**：所有納入本平台之專案均須遵守公開技術揭露邊界，嚴禁出現未公開客戶名稱、募資估值數據或 `HLS` / `High-Level Synthesis` / `高層合成` 字樣，並由 `validate_script.py` 與 `verify_deck.py` 強制把關。
+2. **單一事實來源（SSOT）**：
+   - 影片專案以 `projects/<slug>/scripts/script.json`（或各集數 `episodes/<ep>/scripts/script.json`）為唯一來源。
+   - 簡報專案以 `projects/<slug>/scripts/slides.json` 為唯一來源。
+3. **不重複跨專案耦合**：簡報或影片專案所需插畫與 Logo 一律自備於專案自身 `assets/` 下（必要時自 `shared/brand/` 複製），確保單一專案可獨立編譯、封存或複製而不斷圖。
+
+---
+
+## 3. 新專案建置規範（Convention over Configuration）
+
+依交付型態區分三種標準目錄版型：
+
+| 專案類型 | 標準目錄配置 | 代表範例 |
+| :--- | :--- | :--- |
+| **單片影片（＋選配同名簡報）** | `projects/<slug>/{README.md, docs/, scripts/, assets/, video/, output/}` | [ai-driven-chip-design](../projects/ai-driven-chip-design/README.md) |
+| **獨立雙語演講簡報** | `projects/<slug>/{README.md, scripts/slides.json, assets/, output/slides/}` | [nsysu-csie-ai-system-design](../projects/nsysu-csie-ai-system-design/README.md) |
+| **多集系列影片專案** | `projects/<slug>/{README.md, docs/, research/, benchmark/, episodes/<ep>/...}` | [reconfigurable-int8-mac](../projects/reconfigurable-int8-mac/README.md) |
+
+---
+
+## 4. 品質驗收閘門（QA Gates 1–7）
+
+所有作品依循根目錄 [README.md](../README.md) 所定義之標準閉環：
+- **Gate 1**：`validate_script.py`（0 禁詞、中英時長比 `<= 1.35x`）。
+- **Gate 2**：`srt-wording-qa-skill`（`check_wording.py` 支援 `--script` / `--slides` / `--zh-srt`＋雙語唯讀審稿員、`ZH099` 零簡體字）。
+- **Gate 3**：`audio-readout-qa-skill`（覆寫 `0` 碰撞、分章 MP3 獨立實聽、SRT 零外洩）。
+- **Gate 4**：`image-gen-skill`（雙後端 AI 生圖、`0` 殘字、`assets/` 與 `video/public/assets/` 同步）。
+- **Gate 5**：`video-storyboard-render-qa-skill`（`tsc --noEmit`、`verify_video_assets.py --root projects/<slug>`、高潮影格開圖 QA）或 `presentation-deck-skill`（`verify_deck.py --root projects/<slug>`）。
+- **Gate 6**：分場景 GPU ANGLE 算圖與 `ffprobe` 5 串流／時長驗證。
+- **Gate 7**：YouTube `1280×720` `<= 2MB` 雙語封面紅線驗收（`verify_thumbnail.py`）。
+
+---
+
+## 5. 重整里程碑與風險對策
+
+### 里程碑
+- **M1（目錄遷移）**：以 `git mv` 保留完整 Git 歷史，將作品 1 移入 `projects/ai-driven-chip-design/`、作品 2 獨立移入 `projects/nsysu-csie-ai-system-design/`，根目錄僅留平台共用層。
+- **M2（技能相容修正）**：確保 `presentation-deck-skill` 在 `--root projects/<slug>` 模式下能正確載入根目錄 `srt-wording-qa-skill` 規則，且選配 `intro_video` 缺檔時自動降級靜態封面。
+- **M3（文件與全量驗證）**：補齊平台與各專案 README，並針對 3 個專案逐一跑通自動化 QA 指令。
+
+### 已知風險與對策
+1. **跨機器未進版控產物（`output/`、`node_modules/`）路徑變更**：
+   - *狀況*：原根目錄之 `output/` 與 `video/node_modules/` 受 `.gitignore` 排除，別台電腦執行 `git pull` 後舊產出仍會留在根目錄。
+   - *對策*：於交付說明明確提示使用者手動將原根目錄 `output/` 搬入 `projects/ai-driven-chip-design/output/`（或直接重跑算圖／簡報建置腳本），並在 `video/` 視需要重新 `npm ci`。
+2. **簡報選配開場影片（`intro_video`）未進 Git**：
+   - *狀況*：`nsysu-csie-ai-system-design` 引用 `output/slides/nsysu-sizihwan-intro.mp4`（屬被忽略之 `output/`）。
+   - *對策*：修訂 `build_web_deck.py` 與 `verify_deck.py`，當偵測到 `intro_video` 檔案不存在且具備有效封面圖 `image` 時，改發 `WARN` 並優雅降級為靜態封面渲染，不中斷跨機建置。

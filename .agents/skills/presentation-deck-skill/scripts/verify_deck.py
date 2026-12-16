@@ -72,8 +72,12 @@ def load_forbidden_patterns(root: Path) -> list[str]:
 
 
 def load_wording_helpers(root: Path):
-    cw = root / ".agents" / "skills" / "srt-wording-qa-skill" / "scripts" / "check_wording.py"
-    if cw.is_file():
+    candidates = [
+        root / ".agents" / "skills" / "srt-wording-qa-skill" / "scripts" / "check_wording.py",
+        Path(__file__).resolve().parents[2] / "srt-wording-qa-skill" / "scripts" / "check_wording.py",
+    ]
+    cw = next((p for p in candidates if p.is_file()), None)
+    if cw is not None:
         spec = importlib.util.spec_from_file_location("_check_wording", cw)
         if spec and spec.loader:
             mod = importlib.util.module_from_spec(spec)
@@ -127,7 +131,12 @@ def check_deck_json(deck: dict, root: Path, errors: list[str], warnings: list[st
             errors.append(f"Slide {sid}: missing backdrop_image '{bimg}'")
         ivid = sl.get("intro_video")
         if ivid and not (root / ivid).is_file():
-            errors.append(f"Slide {sid}: missing intro_video '{ivid}'")
+            if img and (root / img).is_file():
+                warnings.append(
+                    f"Slide {sid}: optional intro_video '{ivid}' not found; falling back to cover image '{img}'"
+                )
+            else:
+                errors.append(f"Slide {sid}: missing intro_video '{ivid}'")
         iaud = sl.get("audio")
         if iaud and not (root / iaud).is_file():
             errors.append(f"Slide {sid}: missing audio '{iaud}'")

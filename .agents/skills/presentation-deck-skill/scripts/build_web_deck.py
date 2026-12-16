@@ -110,7 +110,18 @@ def collect_media_blobs(
 
 def collect_videos(deck: dict, root: Path, out_html: Path, embed: bool) -> tuple[dict[str, str], dict[str, str]]:
     """Collect optional intro_video MP4 paths and return (embedded_data_uris, relative_paths)."""
-    paths = [sl["intro_video"] for sl in deck.get("slides", []) if sl.get("intro_video")]
+    paths: list[str] = []
+    for sl in deck.get("slides", []):
+        rel = sl.get("intro_video")
+        if not rel:
+            continue
+        if (root / rel).is_file():
+            paths.append(rel)
+        else:
+            print(
+                f"[WARN] Optional intro_video not found, falling back to static cover image: {rel}",
+                file=sys.stderr,
+            )
     return collect_media_blobs(paths, root, out_html, embed, "video/mp4", "intro_video")
 
 
@@ -729,8 +740,9 @@ def render_slide_body(
     if layout == "cover":
         bg_el = ""
         vid_rel = sl.get("intro_video")
+        has_vid = bool(vid_rel and (vid_rel in video_embedded or vid_rel in video_rel_map))
         vid_tag = ""
-        if vid_rel:
+        if has_vid:
             if vid_rel in video_embedded:
                 vid_tag = f'<video class="cover-video" autoplay muted playsinline preload="auto" data-video-asset="{esc(vid_rel)}"></video>'
             else:
@@ -743,7 +755,7 @@ def render_slide_body(
         date_str = esc(meta.get("date", ""))
         badge_el = f'<div class="cover-pill">{badge}</div>' if badge else ""
         replay_lbl = "重播西子灣空拍 (R)" if lang == "zh" else "Replay Aerial Intro (R)"
-        replay_btn = f'<button type="button" class="btn-replay-intro" id="btn-replay-intro">{esc(replay_lbl)}</button>' if vid_rel else ""
+        replay_btn = f'<button type="button" class="btn-replay-intro" id="btn-replay-intro">{esc(replay_lbl)}</button>' if has_vid else ""
         inner = (
             f"{bg_el}"
             '<div class="cover-content">'
