@@ -61,7 +61,7 @@ flowchart TD
 
 ### 4.2 公開技術邊界（Public Boundary）
 - 嚴守 `0 機密字詞、無 HLS` 原則（沿用 `validate_script.py` 禁詞過濾閘門）。
-- 僅於畫面安全區保留低調之 Arvinsa 品牌標誌（複用根目錄 `assets/brand/arvinsa-logo-reverse.png`）。
+- 僅於畫面安全區保留低調之 Arvinsa 品牌標誌（複用根目錄 `shared/brand/arvinsa-logo-reverse.png`）。
 
 ### 4.3 Git 版控排除建議（不應進版控之大型暫存產物）
 以下路徑於開始執行 Phase 0–6 前應納入 `.gitignore` 管理：

@@ -71,11 +71,15 @@ def format_mmss(seconds: float) -> str:
 
 
 def resolve_logo(logo_rel: str) -> Path | None:
-    """Locate logo asset either in episode root or workspace root."""
+    """Locate logo asset in episode root, workspace root, or shared/brand."""
     if not logo_rel:
         return None
-    for base in (EP_ROOT, REPO_ROOT):
-        candidate = base / logo_rel
+    candidates = [
+        EP_ROOT / logo_rel,
+        REPO_ROOT / logo_rel,
+        REPO_ROOT / "shared" / "brand" / Path(logo_rel).name,
+    ]
+    for candidate in candidates:
         if candidate.exists():
             return candidate
     return None
