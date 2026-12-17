@@ -3,8 +3,8 @@
     "slug": "nsysu-csie-ai-system-design",
     "title_zh": "AI 時代，資訊工程已經不需要了嗎？",
     "title_en": "Is Computer Science Obsolete in the AI Era?",
-    "subtitle_zh": "從 AI-Driven ESL to Chip 走向應用軟體導向的跨系統架構師之路",
-    "subtitle_en": "From AI-Driven ESL-to-Chip to Application-Driven System-of-Systems Architecture",
+    "subtitle_zh": "從 AI 驅動晶片設計，走向應用驅動的系統架構",
+    "subtitle_en": "From AI-Driven Chip Design to Application-Driven System Architecture",
     "tagline_zh": "國立中山大學資訊工程學系暨研究所專題演講",
     "tagline_en": "Invited Talk · Dept. of Computer Science & Engineering, NSYSU",
     "author_zh": "McGrady Chen · CEO, Arvinsa｜國立中山大學 資訊工程學系暨研究所",
@@ -26,24 +26,24 @@
     },
     {
       "chapter_num": 2,
-      "title_zh": "產業實戰：AI-Driven ESL to Chip 與架構升維",
-      "title_en": "Industry Practice: AI-Driven ESL-to-Chip & System Architecture",
+      "title_zh": "產業實戰：從 AI 驅動晶片設計，走向應用驅動的系統架構",
+      "title_en": "Industry Practice: From AI-Driven Chip Design to Application-Driven System Architecture",
       "summary_zh": "從 AI 驅動虛擬平台、RTL、實作與驗證，一路躍升至 System Architect",
       "summary_en": "From AI-driven virtual platforms, RTL, implementation & verification to System Architects"
     },
     {
       "chapter_num": 3,
-      "title_zh": "核心深探：四大系統規範與 AI Safety 硬體護欄",
-      "title_en": "Deep Dive: System Co-Spec, AI Hardware Safety & System-of-Systems",
-      "summary_zh": "軟硬體協同規範、資安／車用與機器人 FuSa、AI 決策硬體護欄及跨系統整合",
-      "summary_en": "HW/SW co-spec, Security, Automotive/Robotics FuSa, AI Safety Envelopes, and SoS"
+      "title_zh": "深入解析：應用驅動架構與四大系統維度",
+      "title_en": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+      "summary_zh": "超級電腦的應用導向架構、資安攻防驗證、車用與機器人 FuSa、AI 決策硬體護欄及跨系統整合",
+      "summary_en": "Application-driven supercomputer design, security verification, Automotive/Robotics FuSa, AI Safety Envelopes, and SoS"
     },
     {
       "chapter_num": 4,
-      "title_zh": "資工優勢：學習重心轉型與中山學子行動地圖",
-      "title_en": "The CS Advantage: Learning Rebalance & Action Plan",
+      "title_zh": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+      "title_en": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
       "summary_zh": "為什麼資工背景最適合從軟硬體框架一路躍升為跨系統架構師",
-      "summary_en": "Why CS majors are uniquely positioned to lead cross-system integration"
+      "summary_en": "Why CS grads are uniquely positioned to grow from HW/SW frameworks into cross-system architects"
     }
   ],
   "slides": [
@@ -55,8 +55,8 @@
       "kicker_en": "NSYSU CSE KEYNOTE TALK",
       "title_zh": "AI 時代，資訊工程已經不需要了嗎？",
       "title_en": "Is Computer Science Obsolete in the AI Era?",
-      "subtitle_zh": "從 AI-Driven ESL to Chip 走向應用軟體導向的跨系統架構師之路",
-      "subtitle_en": "From AI-Driven ESL-to-Chip to Application-Driven System-of-Systems Architecture",
+      "subtitle_zh": "從 AI 驅動晶片設計，走向應用驅動的系統架構",
+      "subtitle_en": "From AI-Driven Chip Design to Application-Driven System Architecture",
       "bullets_zh": [],
       "bullets_en": [],
       "badge_zh": "軟硬體協同規範 × AI 安全護欄 × 跨系統整合架構",
@@ -64,8 +64,83 @@
       "image": "assets/slides/nsysu/intro_nsysu_real_cover.png",
       "intro_video": "output/slides/nsysu-sizihwan-intro.mp4",
       "visual": null,
-      "notes_zh": "各位中山大學資工系的老師與同學大家好，我是 Arvinsa 的 McGrady Chen。今天這 20 分鐘，我想直接回應這兩年大家心裡共同的疑問：「AI 寫程式越來越強，資訊工程已經不需要了嗎？」我的答案很明確：資工沒有沒落，只是學習方向與價值重心正在劇烈往上升維。接下來我會先用兩三頁簡單分享我正在做的 AI-Driven ESL to Chip，接著把視角從晶片拉高到整個系統與跨系統整合，帶大家看為什麼資工背景反而是這波浪潮中最關鍵的角色。",
-      "notes_en": "Good morning to the faculty and students of NSYSU Computer Science and Engineering. I am McGrady Chen, CEO of Arvinsa. Over the next twenty minutes, I want to tackle a question many students are asking today: with AI writing code faster every month, is computer science becoming obsolete? My answer is clear: CS is not declining—its center of gravity is moving up the stack. I will start with a brief three-slide overview of my work in AI-driven ESL-to-chip, then elevate the lens to application-driven system design, AI hardware safety, and system-of-systems integration."
+      "notes_zh": "各位老師、學長姐、學弟妹大家好，我是 Arvinsa 的 McGrady Chen。今天這 20 分鐘，我想直接回應這兩年大家心裡共同的疑問：「AI 寫程式越來越強，資訊工程已經不需要了嗎？」我的答案很明確：資工沒有沒落，只是學習方向與價值重心正在劇烈往上升維。接下來我會先用兩頁簡單分享我們怎麼用 AI 驅動晶片設計，接著把視角從晶片拉高到整個系統與跨系統整合，帶大家看為什麼資工背景反而是這波浪潮中最關鍵的角色。",
+      "notes_en": "Good evening, faculty, fellow alumni and students of NSYSU Computer Science and Engineering. I'm McGrady Chen, CEO of Arvinsa. Over the next twenty minutes, I want to tackle a question many of us have been asking: with AI writing code faster every month, is computer science becoming obsolete? My answer is clear: CS is not declining—its center of gravity is moving up the stack. I'll start with two slides on how we use AI to drive chip design, then widen the lens to whole systems and cross-system integration, and show why a CS background is one of the most important assets in this wave."
+    },
+    {
+      "id": "s01b_speaker",
+      "layout": "diagram",
+      "chapter_num": null,
+      "kicker_zh": "SPEAKER · 講者簡介",
+      "kicker_en": "ABOUT THE SPEAKER",
+      "title_zh": "講者簡介：陳建宏 McGrady Chen",
+      "title_en": "About the Speaker: McGrady Chen",
+      "subtitle_zh": "Arvinsa 創辦人暨執行長 · 首席架構師｜從手機 SoC、超級電腦到車用晶片的一線架構實戰",
+      "subtitle_en": "Founder & CEO, Arvinsa · Chief Architect | Hands-on architecture from mobile SoCs and supercomputers to automotive MCUs",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "visual": {
+        "kind": "grid",
+        "cards": [
+          {
+            "tag_zh": "MOBILE SOC · MEDIATEK",
+            "tag_en": "MOBILE SOC · MEDIATEK",
+            "title_zh": "MediaTek 智慧型手機 SoC",
+            "title_en": "MediaTek Smartphone SoC",
+            "desc_zh": "建置 Hybrid-Emulation 效能分析平台",
+            "desc_en": "Built a Hybrid-Emulation performance analysis platform",
+            "accent": "cyan"
+          },
+          {
+            "tag_zh": "SUPERCOMPUTER · FUGAKU",
+            "tag_en": "SUPERCOMPUTER · FUGAKU",
+            "title_zh": "日本富岳（Fugaku）超級電腦",
+            "title_en": "Japan's Fugaku Supercomputer",
+            "desc_zh": "主導 Hybrid-Emulation 架構探索",
+            "desc_en": "Led Hybrid-Emulation architecture exploration",
+            "accent": "cobalt"
+          },
+          {
+            "tag_zh": "EDA · DEPLOYMENT",
+            "tag_en": "EDA · DEPLOYMENT",
+            "title_zh": "EDA 方案定義與 IC 設計廠導入",
+            "title_en": "EDA Solution Definition & Deployment",
+            "desc_zh": "SimXL／Hybrid-Emulation／4G ESL 實際導入與交付",
+            "desc_en": "Delivered SimXL, Hybrid-Emulation & 4G ESL flows to IC design houses",
+            "accent": "indigo"
+          },
+          {
+            "tag_zh": "AUTOMOTIVE · FUSA",
+            "tag_en": "AUTOMOTIVE · FUSA",
+            "title_zh": "車規 ASIL-B & AEC-Q100 Grade 1 MCU",
+            "title_en": "Automotive ASIL-B & AEC-Q100 Grade 1 MCU",
+            "desc_zh": "效能與功能安全（FuSa）架構設計暨實作",
+            "desc_en": "Performance & functional safety (FuSa) architecture and implementation",
+            "accent": "emerald"
+          },
+          {
+            "tag_zh": "CPU & SOC",
+            "tag_en": "CPU & SOC",
+            "title_zh": "智慧型手機 CPU & SoC",
+            "title_en": "Smartphone CPU & SoC",
+            "desc_zh": "晶片設計暨實作",
+            "desc_en": "Chip design and implementation",
+            "accent": "slate"
+          },
+          {
+            "tag_zh": "NOW · ARVINSA",
+            "tag_en": "NOW · ARVINSA",
+            "title_zh": "創立 Arvinsa",
+            "title_en": "Founded Arvinsa",
+            "desc_zh": "AI 與應用軟體驅動的系統架構規劃與設計",
+            "desc_en": "System architecture planning & design, driven by AI and application software",
+            "accent": "amber",
+            "highlight": true
+          }
+        ]
+      },
+      "notes_zh": "先簡單介紹一下我自己。我是陳建宏 McGrady，目前是 Arvinsa 的創辦人暨執行長，也是首席架構師。這些年我在 MediaTek 建置手機 SoC 的 Hybrid-Emulation 效能分析平台，主導過日本富岳超級電腦的 Hybrid-Emulation 架構探索，做過 EDA 方案定義與 IC 設計廠導入，也做過車規 ASIL-B MCU 的效能與功能安全架構，以及手機 CPU 與 SoC 的晶片設計。一路從手機、超級電腦做到車用晶片，我最大的體會是：真正決定產品成敗的，往往不是單一顆晶片或單一段程式，而是整個系統怎麼取捨。這也是今天想跟大家分享的主軸。",
+      "notes_en": "Let me briefly introduce myself. I'm McGrady Chen, founder, CEO and chief architect of Arvinsa. Over the years I built a Hybrid-Emulation performance analysis platform for MediaTek smartphone SoCs, led Hybrid-Emulation architecture exploration for Japan's Fugaku supercomputer, defined and deployed EDA solutions at IC design houses, led the performance and functional-safety architecture of an ASIL-B automotive MCU, and designed smartphone CPUs and SoCs. Going from phones to supercomputers to cars taught me one thing: what decides a product's success is rarely a single chip or a single piece of code—it's how well you make trade-offs across the whole system. That is the thread of today's talk."
     },
     {
       "id": "s02_frontline",
@@ -97,91 +172,87 @@
       "notes_en": "Let's dispel a common myth first: computer science is not the only major disrupted by AI. Electrical engineering, mechanical design, life sciences, and management are all undergoing the same structural shift as routine execution gets automated. CS simply sits closest to code and digital interfaces, so we stand in the front row. Being on the front line is actually an advantage: we see the new engineering rules first. Value is moving away from memorizing syntax toward defining system contracts, safety boundaries, and verification architectures."
     },
     {
-      "id": "s03_esl_to_chip",
-      "layout": "hybrid",
-      "chapter_num": 2,
-      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (1/3)",
-      "kicker_en": "CH 02 · INDUSTRY PRACTICE (1/3)",
-      "title_zh": "AI-Driven ESL to Chip：AI-Driven Virtual Platform",
-      "title_en": "AI-Driven ESL to Chip: AI-Driven Virtual Platform",
-      "subtitle_zh": "在晶片誕生前，以 AI 加速建構虛擬平台，讓軟硬體從第一天同步起跑",
-      "subtitle_en": "Accelerating executable virtual platforms with AI so hardware and software start together before silicon exists",
-      "bullets_zh": [
-        "打破循序等待：軟體不必等實體晶片回廠才開發，在 Tape-Out 前一年即可展開系統啟動與驗證",
-        "AI 驅動虛擬平台建構：大幅加速從系統構想到可執行數位分身的迭代，將前段探索從數季壓縮至數週",
-        "提早驗證大方向：在投入龐大硬體實作前，先以真實工作負載確認系統架構與軟硬體分工"
-      ],
-      "bullets_en": [
-        "Breaking serial waits: software no longer waits for first silicon—full-system bring-up starts a year before tape-out",
-        "AI-driven virtual platforms: accelerate executable digital-twin modeling, compressing front-end exploration from quarters to weeks",
-        "Early architectural clarity: validate system bottlenecks and HW/SW partitioning before committing to heavy hardware builds"
-      ],
-      "badge_zh": "大方向（一）：AI-Driven Virtual Platform → 讓架構探索與軟體開發提前起跑",
-      "badge_en": "Pillar 1: AI-Driven Virtual Platform -> Early Architecture Exploration & SW Bring-Up",
-      "image": "assets/illustrations/ch01_s01.png",
-      "image_caption_zh": "矽前虛擬平台（Virtual Platform）與實體晶片首次通電（Day-1 Bring-Up）對照",
-      "image_caption_en": "Pre-silicon virtual platform paired with Day-1 silicon bring-up",
-      "visual": null,
-      "notes_zh": "接下來我用三頁大方向分享我目前在 Arvinsa 推進的產業實務：AI-Driven ESL to Chip。第一段主軸是 AI-Driven Virtual Platform。傳統上，軟體團隊常要等到硬體快完成甚至晶片回廠才能開始測試，但現在一顆晶片從晶圓廠回來幾小時內就要啟動作業系統與應用，根本等不起。因此我們在實體晶片誕生前一年，先打造可執行的系統虛擬平台，並透過 AI 大幅加速建模與架構探索，把過去動輒數季的前段探索縮短到數週，讓軟硬體從第一天就同步起跑。",
-      "notes_en": "Let me spend three slides sharing the big picture of our industry practice at Arvinsa: AI-driven ESL to chip. The first pillar is the AI-driven virtual platform. Historically, software teams had to wait until hardware was nearly ready, yet modern SoCs must boot an OS and run real workloads within hours of returning from the fab. By using AI to accelerate building executable virtual platforms a year before tape-out, we compress front-end architecture exploration from quarters into weeks and let hardware and software teams start together on day one."
-    },
-    {
-      "id": "s04_ai_rtl_impl_verif",
+      "id": "s02b_sw_to_system",
       "layout": "diagram",
-      "chapter_num": 2,
-      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (2/3)",
-      "kicker_en": "CH 02 · INDUSTRY PRACTICE (2/3)",
-      "title_zh": "從虛擬平台走向晶片：AI-Driven RTL、Implementation 與 Verification",
-      "title_en": "From Virtual Platform to Silicon: AI-Driven RTL, Implementation & Verification",
-      "subtitle_zh": "虛擬平台定調架構後，AI 正全面重構下游晶片設計主幹——從設計產出、實體實作到驗證加速收斂",
-      "subtitle_en": "Once the virtual platform locks architecture direction, AI reshapes the downstream silicon flow end-to-end",
+      "chapter_num": 1,
+      "kicker_zh": "CH 01 · 思維升維：從軟體到系統",
+      "kicker_en": "CH 01 · FROM SOFTWARE TO SYSTEMS",
+      "title_zh": "從單純軟體到整個系統：資工人上承軟體、下接硬體",
+      "title_en": "From Software to the Whole System: CS Bridges Software and Hardware",
+      "subtitle_zh": "AI 讓「寫對一段程式」越來越便宜；真正稀缺的，是能為整個系統做取捨的人",
+      "subtitle_en": "AI makes writing one correct snippet cheap; what's scarce is people who can make whole-system trade-offs",
       "bullets_zh": [],
       "bullets_en": [],
-      "badge_zh": "全流程大方向：AI 串起 Virtual Platform → RTL Generation → Implementation & Verification",
-      "badge_en": "End-to-End Direction: AI Connects Virtual Platform -> RTL Generation -> Implementation & Verification",
+      "visual": {
+        "kind": "sw_system_leap",
+        "fallback_image_zh": "assets/slides/nsysu/s02b_sw_to_system_zh.png",
+        "fallback_image_en": "assets/slides/nsysu/s02b_sw_to_system_en.png"
+      },
+      "notes_zh": "延續剛剛的關鍵洞察：學習方向沒有縮小，而是從單點實作升維到系統架構。這一頁我想把這個跳躍講具體一點。過去我們很多時間花在左邊這件事：把需求翻成語法，對自己那一段程式負責。（下一步）但現在這一段，AI 已經寫得又快又好，所以價值開始往兩端移動。往上，資工人要承接軟體：使用情境、AI 模型、應用負載到底長什麼樣子；而我們的主場，本來就在作業系統、驅動程式、虛擬平台這一層，也就是軟硬體交界。（下一步）往下，要接得住硬體：計算機架構、晶片，甚至感測器、功耗散熱這些物理限制。（下一步）當你能同時看見這七層，你考慮的就不再是一段程式寫得對不對，而是效能、頻寬、功耗、資安、功能安全、成本與時程要怎麼一起取捨——這就是 System Architect。接下來，我用我們正在做的 AI 驅動晶片設計，讓大家看看這個跳躍在產業裡是怎麼發生的。",
+      "notes_en": "Building on that key insight—CS isn't shrinking; it's moving up from implementation to architecture—let me make the leap concrete. For years much of our time went into what you see on the left: translating requirements into syntax and owning one snippet of code. (Next) AI now writes that snippet fast and well, so value moves outward in both directions. Upward, CS engineers must own the software context: the use cases, the AI models, the real workloads. Our home turf has always been the OS, driver and virtual-platform layer—the hardware/software boundary. (Next) Downward, we must also understand the hardware: computer architecture, silicon, and even sensors, power and thermal limits. (Next) Once you can see all seven layers at once, the question is no longer whether one snippet is correct, but how to trade off performance, bandwidth, power, security, functional safety, cost and schedule together. That is what a system architect does. Next, I'll use our AI-driven chip design work to show how this leap happens in industry."
+    },
+    {
+      "id": "s03_ai_chip_flow",
+      "layout": "diagram",
+      "chapter_num": 2,
+      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (1/2)",
+      "kicker_en": "CH 02 · INDUSTRY PRACTICE (1/2)",
+      "title_zh": "AI 驅動晶片設計：從 ESL 虛擬平台一路串到 RTL、實體設計與驗證",
+      "title_en": "AI-Driven Chip Design: From ESL Virtual Platforms to RTL, Implementation & Verification",
+      "subtitle_zh": "ESL（Electronic System Level，電子系統層級）：在寫 RTL 之前，先用高抽象層級、可執行的模型描述整個系統；如今 AI 正把整條晶片設計流程串起來",
+      "subtitle_en": "ESL (Electronic System Level) design captures the whole system in executable, higher-abstraction models before any RTL is written; AI now connects the entire chip design flow",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "badge_zh": "全流程：AI 串起 ESL 虛擬平台 → RTL 生成 → 實體設計 → 驗證",
+      "badge_en": "End to end: AI connects the ESL virtual platform → RTL generation → implementation → verification",
       "backdrop_image": "assets/illustrations/ch01_s02_shot2.png",
       "visual": {
         "kind": "flow",
         "steps": [
           {
             "num": "01",
-            "label_zh": "AI-Driven RTL Generation",
-            "label_en": "AI-Driven RTL Generation",
-            "desc_zh": "承接虛擬平台與系統規格，由 AI 加速硬體設計產出，大幅降低重複性手寫編碼負擔",
-            "desc_en": "Bridges virtual platform specs to hardware design, accelerating RTL creation and reducing manual boilerplate",
-            "image": "assets/slides/nsysu/s04_rtl_gen.png",
-            "accent": "cyan"
+            "label_zh": "ESL 虛擬平台",
+            "label_en": "ESL Virtual Platform",
+            "desc_zh": "Tape-Out 前一年先建好可執行的虛擬平台，軟體開發與架構探索提前起跑；AI 把架構探索從數季縮短到數週",
+            "desc_en": "An executable virtual platform a year before tape-out lets software and architecture work start early; AI cuts early-stage exploration from quarters to weeks",
+            "accent": "amber"
           },
           {
             "num": "02",
-            "label_zh": "AI-Driven Implementation",
-            "label_en": "AI-Driven Implementation",
-            "desc_zh": "將 AI 導入實體實作與設計空間探索，更快收斂功耗、效能與面積（PPA）的最佳平衡",
-            "desc_en": "Applies AI across physical implementation and design-space exploration to converge faster on PPA targets",
-            "image": "assets/slides/nsysu/s04_impl_ppa.png",
-            "accent": "cobalt"
+            "label_zh": "AI-Driven RTL Generation",
+            "label_en": "AI-Driven RTL Generation",
+            "desc_zh": "承接虛擬平台與系統規格，由 AI 加速 RTL 產出，大幅減少重複性的手寫程式碼",
+            "desc_en": "Builds on the virtual platform and system specs to accelerate RTL creation and cut manual boilerplate",
+            "accent": "cyan"
           },
           {
             "num": "03",
+            "label_zh": "AI-Driven Implementation",
+            "label_en": "AI-Driven Implementation",
+            "desc_zh": "將 AI 導入實體設計與設計空間探索，更快收斂到功耗、效能與面積（PPA）的最佳平衡點",
+            "desc_en": "Applies AI across physical implementation and design-space exploration to converge faster on PPA targets",
+            "accent": "cobalt"
+          },
+          {
+            "num": "04",
             "label_zh": "AI-Driven Verification",
             "label_en": "AI-Driven Verification",
-            "desc_zh": "以 AI 擴大測試情境覆蓋並加速問題分析，搭配自動化驗收框架守住投片前品質防線",
+            "desc_zh": "以 AI 擴充測試情境、提升覆蓋率（Coverage）並加速除錯，搭配自動化驗證框架守住 Tape-Out 前的品質",
             "desc_en": "Uses AI to expand test coverage and speed up root-cause debug while automated harnesses safeguard tape-out quality",
-            "image": "assets/slides/nsysu/s04_verif_shield.png",
             "accent": "emerald",
             "highlight": true
           }
         ]
       },
-      "notes_zh": "當虛擬平台把系統架構大方向定調之後，接下來往實體晶片推進的三個關鍵階段，同樣正在被 AI 全面重塑。首先是 AI-Driven RTL Generation，承接前段規格加速硬體模組產出，讓工程師不再困在大量重複性的手寫程式碼；接著是 AI-Driven Implementation，透過 AI 輔助探索實體實作參數，更快找到功耗、效能與面積的最佳平衡；最後則是 AI-Driven Verification，用 AI 擴大測試覆蓋率、加速除錯，並搭配自動化驗證框架把關品質。大方向來看，AI 已經把從虛擬平台、RTL 生成到實作與驗證的整個晶片設計主幹重新串了起來。",
-      "notes_en": "Once the virtual platform establishes the architectural direction, the next three stages toward physical silicon are equally being transformed by AI. First, AI-driven RTL generation bridges system specifications into hardware blocks, cutting down repetitive manual coding. Second, AI-driven implementation accelerates physical design exploration to converge faster on power, performance, and area targets. Third, AI-driven verification expands scenario coverage and speeds up debug under automated quality harnesses. Stepping back, AI is connecting the entire flow from virtual platform through RTL generation, implementation, and verification."
+      "notes_zh": "接下來我用兩頁分享我們在 Arvinsa 的產業實務。先解釋一個詞：ESL，Electronic System Level，意思是在寫 RTL、也就是真正的硬體電路描述之前，先用比較高的抽象層級，把 CPU、記憶體、匯流排這些元件寫成可以執行的軟體模型；把它們組起來、能直接跑韌體和作業系統的，就叫虛擬平台，大家可以把它想成這顆晶片的模擬器。傳統上，軟體團隊要等到晶片快完成，甚至等晶片從晶圓廠回來，才能開始測試；但現在晶片一回來，幾小時內就要開機跑應用，根本等不起。所以我們在 Tape-Out 前一年就先建好虛擬平台，讓軟體開發和架構探索提前起跑，並用 AI 加速建模，把架構探索的時間從好幾季縮短到幾週。虛擬平台把架構定調之後，往實體晶片推進的三段也正在被 AI 重塑：第一是 RTL 生成，用 AI 加速硬體模組產出，減少重複性的手寫程式；第二是實體設計，用 AI 探索參數，更快收斂到功耗、效能與面積的最佳平衡，也就是 PPA；第三是驗證，用 AI 擴充測試情境、加速除錯，再用自動化驗證框架守住 Tape-Out 前的品質。整體來看，AI 正在把從虛擬平台、RTL，一路到實體設計與驗證的整條晶片設計流程串起來。",
+      "notes_en": "Over the next two slides, I'll show what this looks like in practice at Arvinsa. First, a quick definition. ESL stands for Electronic System Level: before anyone writes RTL, you capture the whole system as executable, higher-level models—most commonly a virtual platform. Historically, software teams waited until the chip was nearly done—or even until silicon came back from the fab—before they could start testing. But today a chip has to boot an OS and run applications within hours of coming back, so nobody can afford to wait. We build the virtual platform a year before tape-out so software development and architecture exploration start early, and we use AI to speed up the modeling, compressing that exploration from quarters into weeks. Once the virtual platform locks down the architecture, the next three stages toward silicon are being reshaped by AI as well: AI-driven RTL generation speeds up hardware block creation and cuts repetitive hand-coding; AI-driven implementation explores physical-design parameters to converge faster on power, performance and area; and AI-driven verification expands test scenarios and speeds up debug, with automated harnesses guarding pre-tape-out quality. Stepping back, AI now connects the entire chip design flow, from the virtual platform through RTL, implementation and verification."
     },
     {
       "id": "s05_chip_to_system",
       "layout": "hybrid",
       "chapter_num": 2,
-      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (3/3)",
-      "kicker_en": "CH 02 · INDUSTRY PRACTICE (3/3)",
+      "kicker_zh": "CH 02 · INDUSTRY PRACTICE (2/2)",
+      "kicker_en": "CH 02 · INDUSTRY PRACTICE (2/2)",
       "title_zh": "關鍵躍升：架構探索不該侷限於 Chip Architect，而是 System Architect",
       "title_en": "The Key Leap: From Chip Architect to System Architect",
       "subtitle_zh": "當晶片實作瓶頸被 AI 大幅緩解，真正的戰場已從單顆晶片提升為全系統設計",
@@ -202,37 +273,39 @@
       "image_caption_zh": "架構視角由單顆晶片往外擴展至感測網路、自駕車與機器人全系統",
       "image_caption_en": "Expanding architectural scope from a single SoC to autonomous vehicle and robotic systems",
       "visual": null,
-      "notes_zh": "走過 ESL to Chip 的實戰後，我們看到一個更深層的轉折：當 AI 把低階實作與建模時間縮短一個數量級，工程瓶頸就不再只是單顆晶片裡面的 PPA。真正的架構探索不能侷限在 Chip Architect，而必須提升為 System Architect。因為使用者買單的不是一顆孤立的晶片，而是上面跑著作業系統、感測器融合與即時決策的整台車或整台機器人。這也正是接下來我們要深入探討的核心主題。",
-      "notes_en": "Seeing ESL-to-chip in practice reveals a deeper turning point: once AI compresses low-level coding and modeling by an order of magnitude, the bottleneck is no longer just single-chip PPA. Architecture exploration cannot stop at the chip architect level—it must elevate to the system architect. Customers don't deploy an isolated silicon die; they deploy a vehicle or robot running an OS, sensor fusion, and real-time control. That brings us directly to the heart of today's talk."
+      "notes_zh": "走過 AI 驅動晶片設計的實戰後，我們看到一個更深層的轉折：當 AI 把低階實作與建模時間縮短一個數量級，工程瓶頸就不再只是單顆晶片裡面的 PPA。真正的架構探索不能侷限在 Chip Architect，而必須提升為 System Architect。因為使用者買單的不是一顆孤立的晶片，而是上面跑著作業系統、感測器融合與即時決策的整台車或整台機器人。所以第三章，我先用一台超級電腦當例子，說明「工作負載決定架構」這個方法；接著再從資安、車用功能安全、機器人的 AI 決策護欄，一路談到跨系統整合。",
+      "notes_en": "Having seen AI-driven chip design in practice, we hit a deeper turning point: once AI compresses low-level coding and modeling by an order of magnitude, the bottleneck is no longer just single-chip PPA. Architecture exploration cannot stop at the chip architect level—it must rise to the system-architect level. Customers don't deploy an isolated silicon die; they deploy a vehicle or robot running an OS, sensor fusion, and real-time control. So in Chapter 3, I'll start with a supercomputer to show the method—the application and its workload decide the architecture—and then apply it to security, functional safety in cars and robots, guardrails for AI decisions, and cross-system integration, one at a time."
     },
     {
-      "id": "s06_sw_driven_cospec",
+      "id": "s06_hpc_weather",
       "layout": "hybrid",
       "chapter_num": 3,
-      "kicker_zh": "CH 03 · 軟硬體協同規範",
-      "kicker_en": "CH 03 · HW/SW CO-SPECIFICATION",
-      "title_zh": "應用軟體導向的 System Design：本質是軟硬體協同規範",
-      "title_en": "Application-Driven System Design Demands HW/SW Co-Spec",
-      "subtitle_zh": "真實應用負載是衡量資源的唯一尺規，在 0 行 RTL 前就必須鎖定軟硬邊界契約",
-      "subtitle_en": "Real application workloads are the sole yardstick—locking HW/SW bounds before any RTL exists",
+      "kicker_zh": "CH 03 · 方法：工作負載決定架構",
+      "kicker_en": "CH 03 · METHOD: THE WORKLOAD DECIDES THE ARCHITECTURE",
+      "title_zh": "應用驅動的系統設計：超級電腦如何為氣象資料決定架構",
+      "title_en": "Application-Driven Design: How Weather Data Shapes a Supercomputer",
+      "subtitle_zh": "以富岳（Fugaku）A64FX 為例：一個 cluster 幾顆核心、L1／L2 多大、要 L3 還是 HBM，全由工作負載決定",
+      "subtitle_en": "Fugaku's A64FX: cores per cluster, L1/L2 sizes, and L3 vs. HBM were all dictated by the workload",
       "bullets_zh": [
-        "由上而下：將真實 RTOS／Linux 與 AI 應用流量直接灌入虛擬平台進行探索",
-        "軟硬體協同規範（Co-Spec）：同時定義 Memory Map、中斷、DMA 與最壞延遲上限",
-        "早期實證：曾在 0 行 RTL 前透過應用負載即時抓出 On-Chip SRAM 佔用達 104% 的溢位危機"
+        "先看工作負載：氣象模式是 3D 網格的 stencil 運算，每個格點只讀鄰居、算得少、搬得多，瓶頸在記憶體頻寬而非算力",
+        "Cluster 怎麼切：每個 CMG 12 個運算核心共用 8 MiB L2，各配一顆 HBM2；每核 L1 指令／資料各 64 KiB，搭配 512-bit SVE",
+        "L3 vs. HBM：不放 L3，把晶片面積與功耗換成 4 顆 HBM2（約 1 TB/s），Byte/FLOP 約為同期大 L3 伺服器的 3 倍以上"
       ],
       "bullets_en": [
-        "Top-down DSE: run real RTOS/Linux and AI workloads on pre-RTL virtual platforms",
-        "HW/SW Co-Spec jointly locks memory maps, interrupts, DMA & worst-case latency budgets",
-        "Early proof: real workloads caught an on-chip SRAM shortfall before any RTL was written"
+        "Workload first: weather models run 3D-grid stencils—each cell reads its neighbors, computes little and moves a lot, so memory bandwidth, not FLOPS, is the bottleneck",
+        "Cluster sizing: each CMG pairs 12 compute cores and a shared 8 MiB L2 with its own HBM2 stack; every core has 64 KiB L1-I and 64 KiB L1-D feeding 512-bit SVE",
+        "L3 vs. HBM: no L3—the area and power budget goes to four HBM2 stacks (~1 TB/s), giving 3×+ the bytes/FLOP of a same-era big-L3 server CPU"
       ],
-      "badge_zh": "軟體定義需求 × 硬體承諾邊界 ＝ 雙方共同簽署的系統規格合約",
-      "badge_en": "Software-Driven Demand × Hardware-Guaranteed Bounds = Shared System Co-Spec",
-      "image": "assets/illustrations/ch03_s03.png",
-      "image_caption_zh": "0 行 RTL 程式碼之前，真實作業系統與應用工作負載已開始量測系統極限",
-      "image_caption_en": "Real OS and application workloads profiling system limits before RTL exists",
-      "visual": null,
-      "notes_zh": "什麼叫做「應用軟體導向的 AI-Driven System Design」？許多人誤以為只要軟體工程師提需求、硬體照做就好；但實務上，它本質上是一套精密的「軟硬體協同規範」。唯有把真實的 OS 與應用負載跑起來，才能精準量出哪裡會塞車、記憶體需要多少、中斷延遲容忍度在哪。我們甚至在寫出任何一行 RTL 之前，就透過虛擬平台與應用流量抓出過晶片內建（On-Chip）SRAM 溢位危機——只花幾天修正規範，就避開了後續數千萬美元的重開光罩災難。",
-      "notes_en": "What do we mean by application-driven AI system design? It is not software simply tossing wishes over a wall to hardware; fundamentally, it is rigorous hardware-software co-specification. Only by executing real OS and AI workloads on a virtual platform can you measure actual memory bursts, interconnect contention, and tail-latency budgets. In practice, running RTOS workloads pre-RTL caught an on-chip SRAM shortfall that took days to fix—saving a multi-million-dollar silicon respin."
+      "badge_zh": "工作負載決定架構：先量清楚資料怎麼流，再決定核心、快取與記憶體怎麼配",
+      "badge_en": "The workload decides the architecture: measure how data flows, then size cores, caches & memory",
+      "image": null,
+      "visual": {
+        "kind": "hpc_weather_anim",
+        "fallback_image_zh": "assets/slides/nsysu/s06_hpc_weather_zh.png",
+        "fallback_image_en": "assets/slides/nsysu/s06_hpc_weather_en.png"
+      },
+      "notes_zh": "什麼叫做「應用驅動的系統設計」？我用一個自己參與過的例子來說明：日本的富岳超級電腦。富岳很重要的任務之一是氣象與氣候模擬。氣象模式把大氣切成三維網格，每個格點每一步都要讀上下左右前後的鄰居，做少量運算再寫回去——這種 stencil 運算算得少、搬得多，真正的瓶頸是記憶體頻寬，而不是算力。所以 A64FX 這顆處理器，幾乎每個架構決定都是被這種工作負載推出來的。第一，cluster 怎麼切：它把 12 個運算核心綁成一個 CMG，也就是一組共用快取與記憶體的核心群組，共用 8 MB 的 L2，每個 CMG 直接配一顆 HBM2，讓每組核心都有自己的近端頻寬，軟體上剛好對應一個 MPI rank 搭配 12 個執行緒。第二，每個核心的 L1 指令與資料快取各 64 KB，搭配 512-bit 的 SVE 向量單元，用 tile blocking 把資料留在 L1 裡餵飽向量運算。第三，也是最有意思的取捨：它沒有 L3。氣象場的資料量遠遠大於任何 L3，同一筆資料隔很久才會再用到，放進 L3 還沒用第二次就被擠出去，大 L3 幫不上忙；所以把晶片面積與功耗換成四顆 HBM2，頻寬約每秒 1 TB。同期一顆 64 核、256 MB L3 的通用伺服器 CPU，每個 FLOP 大約只分到 0.09 Byte 的頻寬，A64FX 大約是 0.3，差了三倍以上。代價是每個節點只有 32 GB 記憶體，所以要靠將近十六萬個節點橫向擴展。這就是工作負載決定架構：先量清楚資料怎麼流，再決定核心、快取和記憶體怎麼配。接下來的四個維度——資安、功能安全、AI 決策護欄、跨系統整合——都是同一個方法的延伸：先看應用要什麼，再決定架構。",
+      "notes_en": "What does application-driven system design really mean? Let me use an example I worked on: Japan's Fugaku supercomputer. One of Fugaku's key missions is weather and climate simulation. A weather model slices the atmosphere into a 3D grid; at every step, each cell reads its six neighbors, does a little math and writes back. These stencils compute little and move a lot, so the real bottleneck is memory bandwidth, not FLOPS. Almost every architectural decision in the A64FX follows from that. First, cluster sizing: twelve compute cores form one CMG that shares an 8 MiB L2, and each CMG gets its own HBM2 stack, so every group of cores has local, high-bandwidth memory—mapping neatly to one MPI rank with twelve threads. Second, each core has 64 KiB of L1 instruction cache and 64 KiB of L1 data cache feeding 512-bit SVE units, and tile blocking keeps the working set in L1 to keep the vectors fed. Third, the most interesting trade-off: there is no L3. Weather fields dwarf any L3 and their reuse distance is too long, so a big L3 doesn't help; instead the area and power budget goes to four HBM2 stacks delivering about 1 TB/s. A same-era 64-core server CPU with 256 MB of L3 gets roughly 0.09 bytes per FLOP; the A64FX gets about 0.3—more than three times as much. The catch is capacity: only 32 GiB per node, so Fugaku scales out to nearly 160,000 nodes. The workload decides the architecture: measure how data flows first, then size cores, caches and memory. The next four dimensions—security, functional safety, guardrails for AI decisions and cross-system integration—all apply this same method: start from what the application needs, then decide the architecture."
     },
     {
       "id": "s07_system_security",
@@ -254,14 +327,16 @@
         "Cryptographic Boot Chain: immutable Boot ROM enforces Ed25519 signature verification",
         "HW/SW Isolation: TrustZone / PMP lock bits seal secrets even against privileged modes"
       ],
-      "badge_zh": "超早期協同實證：於持續演化中的 RISC-V 核心即完成 5 種攻防與鎖步驗證",
-      "badge_en": "Early Co-Verification: 5 attack scenarios & lockstep checks on an evolving RISC-V CPU",
-      "image": "assets/illustrations/ch07_s01.png",
-      "image_caption_zh": "以硬體信任根與封閉隔離邊界守護系統核心資產",
-      "image_caption_en": "Hardware root of trust and strict isolation boundaries safeguarding system assets",
-      "visual": null,
-      "notes_zh": "當我們升格成為 System Architect，第一個必須納入軟硬體協同規範的，就是「系統資訊安全」。資安永遠不能等系統做完才事後上 Patch。從架構探索的第一天起，我們就要把威脅模型寫進規範：底層 OTP 熔絲如何防止推測執行偷讀、Boot ROM 如何以密碼學驗證開機映像檔、以及 TrustZone 或 PMP 硬體鎖定位元如何在特權層級之間劃出物理防線。在我們的實證案例中，連處理器核心本身都還在演化階段，就能在虛擬平台與 RTL 雙軌鎖步下完成五種竄改攻擊測試。",
-      "notes_en": "As we step up to system architecture, the first pillar of HW/SW co-specification is system security. Security cannot be patched in right before product launch. From day one of exploration, threat models must live inside the contract: mapping OTP fuses against speculative reads, verifying boot payloads cryptographically inside immutable Boot ROM, and locking privilege boundaries via TrustZone or PMP. We have even validated full five-scenario attack resistance in dual-track lockstep while the underlying CPU core was still evolving."
+      "badge_zh": "實證：5 種開機情境（含 3 種攻擊）× Golden VP／RTL 雙平台 42/42 PASS；植入 10 種錯誤，checker 10/10 全數抓到",
+      "badge_en": "Evidence: 5 secure-boot scenarios (3 attacks) × Golden VP & RTL, 42/42 PASS; the checker caught all 10 injected bugs",
+      "image": null,
+      "visual": {
+        "kind": "secboot_vp_anim",
+        "fallback_image_zh": "assets/slides/nsysu/s07_secboot_vp_zh.png",
+        "fallback_image_en": "assets/slides/nsysu/s07_secboot_vp_en.png"
+      },
+      "notes_zh": "剛剛看的是效能與頻寬怎麼決定架構；接下來看第一個維度，也是一定要從第一天就寫進規範的：系統資訊安全。資安永遠不能等系統做完才事後上 Patch：OTP（只能燒錄一次的記憶體）裡的金鑰怎麼防止被推測執行（speculative execution）偷讀、Boot ROM 怎麼用密碼學驗證開機映像、PMP，也就是 RISC-V 的實體記憶體保護，它的鎖定位元怎麼在特權層級之間劃出防線，都要從架構探索的第一天就寫進規範。右邊這張圖，就是我們案子實際的驗證架構。左上是每個情境的兩個輸入：OTP 的內容，和要開機的映像。同一份輸入同時送進兩個平台：一個是 Golden Virtual Platform，也就是指令集參考模型 Spike 加上我們寫的 OTP 裝置模型；另一個是 demo SoC 的 RTL，CVA6 RISC-V core complex 加上 secure boot ROM 與 OTP 控制器。兩邊從重置開始，每執行一條指令就比對一次結果，也就是 lockstep co-simulation。中間這一排是 boot ROM 的開機檢查：讀 OTP 啟用位元、檢查 header、比對公鑰雜湊、驗 Ed25519 簽章，全部通過才鎖定 OTP、用 PMP 的 L 位元把 ROM 和 OTP 鎖死，連 M 模式都改不了，最後才跳到 payload。動畫依序跑五個情境：空白晶片燒錄、合法簽章、簽章後偷改一個 byte、用另一把金鑰簽章、沒有 header。攻擊情境會在對應的關卡被擋下，錯誤碼分別是 0x12、0x11、0x10，而且 payload 一條指令都不會執行。最關鍵的是下面的 checker：預期結果是從輸入推導出來的，簽章用一份獨立的 RFC 8032 參考實作來判斷，不採信程式自己印的訊息。五個情境乘兩個平台，42 項檢查全部 PASS。我們還做了 negative test：故意拿掉驗章、讓 PMP 不設 L 位元、把 OTP 燒錄改成覆寫等等，一共 10 種植入的錯誤，checker 全部抓得到——代表這套驗證不是只會說 PASS。而這一切，是在 CPU 核心本身都還在開發、規格還會變動的階段就完成的。",
+      "notes_en": "We just saw how bandwidth shapes an architecture; the first of those dimensions, one that must be in the spec from day one, is system security. Security can't be bolted on right before tape-out: how OTP fuses resist speculative reads, how the Boot ROM cryptographically verifies the boot image, and how PMP lock bits draw a hard line between privilege levels must all be in the spec from day one of architecture exploration. The diagram on the right is the actual verification setup from our project. Top left are the two inputs of every scenario: the OTP contents and the boot image. The same inputs go to two platforms: a golden virtual platform—the Spike instruction-set reference model plus our OTP device model—and the demo SoC RTL, a CVA6 RISC-V core complex with a secure boot ROM and an OTP controller. From reset, the RTL runs in lockstep with Spike, and every retired instruction is compared. The middle row is the boot ROM's check chain: read the OTP enable bit, check the header, compare the public-key hash, verify the Ed25519 signature; only then does it lock the OTP and set the PMP L-bits on the ROM and OTP—binding even M-mode—before jumping to the payload. The animation walks through five scenarios: blank-chip provisioning, a correctly signed image, one byte tampered after signing, an image signed with another key, and an image with no header. Each attack is rejected at its check with error code 0x12, 0x11 or 0x10, respectively, and not a single payload instruction retires. The key piece is the checker below: expected outcomes are derived from the inputs, with signatures judged by an independent RFC 8032 reference model, never from what the program prints. Five scenarios on two platforms: all 42 checks PASS. We also run negative tests—removing the signature check, leaving the PMP L-bit unset, making the OTP controller overwrite words instead of only setting bits, and more—ten injected bugs, every one caught by the checker, proving the checker really does FAIL a broken design. And all of this was done while the CPU core itself was still under development and its spec was still changing."
     },
     {
       "id": "s08_auto_robotics_fusa",
@@ -469,62 +544,8 @@
           }
         ]
       },
-      "notes_zh": "為什麼前面我一直強調多物理場數位分身，而不是只做純軟體或純晶片模擬？來看一個航空史上最震撼的真實系統案例：2008 年 2 月，美軍一架造價 14 億美元的 B-2 匿蹤轟炸機在關島安德森空軍基地起飛時墜毀。事後調查發現，飛控電腦硬體沒有燒毀、飛控軟體邏輯本身也沒寫錯——真正的元兇是關島潮濕空氣在氣壓感測器 PTU 內凝結水氣，而且校正前未徹底除濕。結果感測器送出看起來合法卻嚴重失真的壓力數據，讓飛控系統誤以為機頭過低、起飛速度不足，在離地瞬間自動執行 30 度劇烈抬頭修正而當場失速。這個 14 億美元的教訓告訴我們：單一模組各自通過單元測試還不夠，真實系統的風險往往藏在環境物理、感測器、硬體與控制軟體的跨領域耦合裡——這正是多物理場數位分身不可或缺的原因。",
-      "notes_en": "Why do I emphasize multi-physics digital twins instead of isolated chip or software simulation? Look at a famous real-world lesson: in February 2008, a $1.4 billion U.S. Air Force B-2 stealth bomber crashed shortly after takeoff at Andersen Air Force Base in Guam. Post-crash investigation revealed that neither the flight computer hardware nor the control code had a traditional bug. Instead, Guam's humid air left condensation inside flush-mounted Port Transducer Units without proper pitot-heat clearing before calibration. The distorted—yet valid-looking—pressure data misled the flight control computers into commanding an uncommanded 30-degree nose-high pitch-up right after liftoff, causing an immediate stall. The lesson for system architects is unmistakable: passing isolated unit tests is never enough. Catastrophic failures emerge at the boundary where environment physics, sensors, hardware, and control software interact—which is why multi-physics digital twins are indispensable."
-    },
-    {
-      "id": "s12_cs_elevation_path",
-      "layout": "diagram",
-      "chapter_num": 4,
-      "kicker_zh": "CH 04 · 資工人的升維路徑",
-      "kicker_en": "CH 04 · THE ELEVATION PATH",
-      "title_zh": "資工背景的真正優勢：從軟硬體框架一路躍升至跨系統整合",
-      "title_en": "The CS Trajectory: From HW/SW Frameworks to System-of-Systems",
-      "subtitle_zh": "資訊工程天然擅長抽象化與建構框架，是唯一能順暢貫通四個層級的學科背景",
-      "subtitle_en": "Computer science excels at abstraction and frameworks—bridging all four tiers seamlessly",
-      "bullets_zh": [],
-      "bullets_en": [],
-      "backdrop_image": "assets/slides/nsysu/s12_cs_elevation_path.png",
-      "visual": {
-        "kind": "flow",
-        "steps": [
-          {
-            "num": "TIER 1",
-            "label_zh": "程式實作與演算法",
-            "label_en": "Coding & Algorithms",
-            "desc_zh": "AI 大幅加速此層產出；必須從「親手砌磚」轉為「審核邏輯正確性」",
-            "desc_en": "Heavily accelerated by AI; shift from manual coding to logic review",
-            "accent": "slate"
-          },
-          {
-            "num": "TIER 2",
-            "label_zh": "軟硬體協同框架",
-            "label_en": "HW/SW Co-Design Framework",
-            "desc_zh": "虛擬平台、編譯器、驅動程式與自動化驗證 Harness 建構核心",
-            "desc_en": "Virtual platforms, compilers, drivers & deterministic acceptance harnesses",
-            "accent": "cobalt"
-          },
-          {
-            "num": "TIER 3",
-            "label_zh": "安全與 AI Safety 規範",
-            "label_en": "Security & AI Safety",
-            "desc_zh": "系統資安隔離、車用／機器人 FuSa 及 AI 決策硬體安全包絡線",
-            "desc_en": "System security isolation, FuSa & hardware safety envelopes for AI",
-            "accent": "emerald"
-          },
-          {
-            "num": "TIER 4",
-            "label_zh": "跨系統整合架構師",
-            "label_en": "System-of-Systems Architect",
-            "desc_zh": "定義多節點通訊契約、即時保證與跨領域數位分身整合框架",
-            "desc_en": "Owns multi-node contracts, timing guarantees & digital twin integration",
-            "accent": "cyan",
-            "highlight": true
-          }
-        ]
-      },
-      "notes_zh": "講到這裡，我們可以把這張全景階梯圖展開來看。為什麼我說資工背景反而是最適合從軟硬體框架一路往上打到跨系統整合的科系？因為第一層寫程式的工作正在被 AI 加速平價化與工具化，但往上走的第二層「軟硬體協同框架」、第三層「資安與 AI 決策安全機制」、直到第四層「跨多系統整合架構」，每一層本質上都在做「抽象化分層、定義介面契約、處理非同步與平行排程、建立自動驗證框架」——這些全都是資訊工程最核心的本命訓練。",
-      "notes_en": "Stepping back, look at this four-tier elevation ladder. Why is a computer science background uniquely suited to climb from HW/SW frameworks all the way to cross-system integration? While Tier 1 routine coding is being commoditized by AI, Tier 2 co-design frameworks, Tier 3 security and AI hardware safety envelopes, and Tier 4 System-of-Systems architecture all rely on clean abstraction, formal interface contracts, concurrency, and automated verification harnesses—the exact core foundations of computer science."
+      "notes_zh": "為什麼前面我一直強調多物理場數位分身，而不是只做純軟體或純晶片模擬？來看一個航空史上最震撼的真實系統案例：2008 年 2 月，美軍一架造價 14 億美元的 B-2 匿蹤轟炸機在關島安德森空軍基地起飛時墜毀。事後調查發現，飛控電腦硬體沒有燒毀、飛控軟體邏輯本身也沒寫錯——真正的元兇是關島潮濕空氣在氣壓感測器 PTU 內凝結水氣，而且校正前未徹底除濕。結果感測器送出看起來合法卻嚴重失真的壓力數據，讓飛控系統誤以為機頭過低、起飛速度不足，在離地瞬間自動執行 30 度劇烈抬頭修正而當場失速。這個 14 億美元的教訓告訴我們：單一模組各自通過單元測試還不夠，真實系統的風險往往藏在環境物理、感測器、硬體與控制軟體的跨領域耦合裡——這正是多物理場數位分身不可或缺的原因。而要把環境、感測器、硬體和控制軟體接進同一套模擬框架，靠的就是抽象化、介面定義和自動化驗證，這些剛好都是資工的本行。",
+      "notes_en": "Why do I emphasize multi-physics digital twins instead of isolated chip or software simulation? Look at a famous real-world lesson: in February 2008, a $1.4 billion U.S. Air Force B-2 stealth bomber crashed shortly after takeoff at Andersen Air Force Base in Guam. Post-crash investigation revealed that neither the flight computer hardware nor the control code had a traditional bug. Instead, Guam's humid air left condensation inside flush-mounted Port Transducer Units without proper pitot-heat clearing before calibration. The distorted—yet valid-looking—pressure data misled the flight control computers, which drove an uncommanded 30-degree nose-high pitch-up right after liftoff, causing an immediate stall. The lesson for system architects is unmistakable: passing isolated unit tests is never enough. Catastrophic failures emerge at the boundary where environment physics, sensors, hardware, and control software interact—which is why multi-physics digital twins are indispensable. And wiring environment, sensors, hardware and control software into one simulation framework takes exactly the skills CS trains us in: abstraction, interface definition and automated verification."
     },
     {
       "id": "s13_why_cs_wins",
@@ -534,8 +555,8 @@
       "kicker_en": "CH 04 · WHY CS WINS AT SYSTEM INTEGRATION",
       "title_zh": "拆解四大資工原生武器：為何你比別人更懂跨系統整合？",
       "title_en": "Four Native CS Superpowers for Cross-System Integration",
-      "subtitle_zh": "課堂上看似抽象的計算機基礎課，正是未來駕馭軟硬體與多系統協作的關鍵語言",
-      "subtitle_en": "Core CS fundamentals are the exact language needed to orchestrate silicon, safety & fleets",
+      "subtitle_zh": "當年在系上修的計組、OS、分散式系統，正是現在最值錢的東西",
+      "subtitle_en": "The computer architecture, OS and distributed-systems courses we took in school are now our most valuable assets",
       "bullets_zh": [],
       "bullets_en": [],
       "backdrop_image": "assets/illustrations/ch02_s01.png",
@@ -580,8 +601,28 @@
           }
         ]
       },
-      "notes_zh": "同學可能會好奇：為什麼電資甚至機械背景都在碰系統，資工還有什麼獨特優勢？我幫大家整理了四個你在資工系每天都會碰到的核心能力：第一，抽象化與編譯器思維，讓你能把雜亂的硬體規格轉成機器可讀契約；第二，OS 與計算機組織，讓你知道記憶體、中斷與多核平行死結怎麼發生；第三，分散式系統與密碼學資安，這正是跨系統協作與信任根的基礎；第四，軟體工程與自動化測試，這讓你天然會蓋出嚴謹的驗收框架來駕馭 AI。",
-      "notes_en": "Students often ask: if EE or mechanical engineers also build systems, what is the unique edge of a CS graduate? Four native capabilities you hone every semester stand out: first, abstraction and compiler thinking to turn messy specs into clean IRs and contracts; second, OS and computer architecture to master memory, interrupts, and concurrency; third, distributed protocols and security to coordinate fleets and hardware roots of trust; and fourth, software engineering and test automation—empowering you to build the deterministic harnesses that keep AI reliable."
+      "notes_zh": "大家可能會好奇：為什麼電機甚至機械背景都在碰系統，資工還有什麼獨特優勢？我幫大家整理了四個你在資工系每天都會碰到的核心能力：第一，抽象化與編譯器思維，讓你能把雜亂的硬體規格轉成機器可讀契約；第二，OS 與計算機組織，讓你知道記憶體、中斷與多核平行死結怎麼發生；第三，分散式系統與密碼學資安，這正是跨系統協作與信任根的基礎；第四，軟體工程與自動化測試，讓你很自然就能搭出嚴謹的測試與驗收框架，來駕馭 AI。這四項能力在 AI 時代為什麼反而更值錢？",
+      "notes_en": "You might ask: if EE or mechanical engineers also build systems, what is the unique edge of a CS graduate? Four native capabilities you hone every semester stand out: first, abstraction and compiler thinking to turn messy specs into clean IRs and contracts; second, OS and computer architecture to master memory, interrupts, and concurrency; third, distributed protocols and security to coordinate fleets and hardware roots of trust; and fourth, software engineering and test automation—empowering you to build the deterministic harnesses that keep AI reliable. So why are these four skills worth even more in the AI era?"
+    },
+    {
+      "id": "s15b_ai_shoulders",
+      "layout": "diagram",
+      "chapter_num": 4,
+      "kicker_zh": "CH 04 · 給每一位工程師",
+      "kicker_en": "CH 04 · FOR EVERY ENGINEER",
+      "title_zh": "C++、Python、Verilog：寫 Code 這件事，AI 都扛了",
+      "title_en": "C++, Python, Verilog: AI Now Writes the Code",
+      "subtitle_zh": "不管剛畢業還是老資歷，都要想辦法站在 AI 的肩膀上",
+      "subtitle_en": "New grad or industry veteran—we all need to find a way to stand on AI's shoulders",
+      "bullets_zh": [],
+      "bullets_en": [],
+      "visual": {
+        "kind": "ai_shoulders",
+        "fallback_image_zh": "assets/slides/nsysu/s15b_ai_shoulders_zh.png",
+        "fallback_image_en": "assets/slides/nsysu/s15b_ai_shoulders_en.png"
+      },
+      "notes_zh": "講到這裡，我想直接說一句可能有點刺耳的話：今後寫程式這件事，不管是 C++、Python 還是 Verilog，AI 都扛得起來了。（下一步）這件事，連業界的重量級人物都吵得很兇。最近我看到 Semi AI Radar 的一支影片〈寫程式交給 AI 之後，工程師還剩什麼？〉，整理了 2026 年五位業界大咖的訪談和演講：Simon Willison、Claude Code 負責人 Boris Cherny、Andrej Karpathy、微軟的 Satya Nadella，還有提出極限程式設計（XP）跟 TDD 的 Kent Beck。Boris 說，寫程式基本上已經解決了；Kent Beck 卻說，「AI 寫程式比人強」是胡扯。（下一步）但他們吵歸吵，有四件事都同意。第一，被解決的只是寫程式那一段；放到我們這一行，需求、架構、取捨和簽核，還是得由人來決定。第二，瓶頸移到了定義和驗證：剛畢業的朋友，要練習先把 Spec 跟測試寫好，再叫 AI 去實作；老資歷的朋友，要把踩過的坑寫成 Spec 跟 checker。第三，理解不能外包：剛畢業的朋友要把計組、OS、演算法真正弄懂，才看得出 AI 哪裡寫錯；老資歷的朋友要從「親手寫才安心」改成「親手驗過才安心」。第四，工程師從執行者變成指揮者：你負責定義問題、設定標準、做最後判斷，AI 負責執行。（下一步）所以，寫程式交給 AI 之後，我們還剩什麼？定義、驗證、理解與判斷。不管剛畢業還是老資歷，都要想辦法站在 AI 的肩膀上。",
+      "notes_en": "Let me be blunt: from now on, writing the code itself—whether C++, Python or Verilog—is something AI can handle. (Next) Even the biggest names in the industry are sharply divided on this. I recently watched a Chinese-language video by Semi AI Radar asking what's left for engineers once AI takes over the coding. It pulls together 2026 interviews and talks from five people: Simon Willison; Boris Cherny, head of Claude Code; Andrej Karpathy; Microsoft's Satya Nadella; and Kent Beck, who created XP and pioneered TDD. Boris Cherny says coding is basically solved; Kent Beck says the claim that AI codes better than humans is nonsense. (Next) Yet for all the disagreement, they agree on four things. One: only the coding step has been solved—in our field, requirements, architecture, trade-offs and sign-off still rest with engineers. Two: the bottleneck has moved to defining and verifying. New grads, practice writing the spec and the tests before you have AI implement it; veterans, turn the lessons you learned the hard way into specs and checkers. Three: understanding can't be outsourced. New grads, really master computer architecture, operating systems and algorithms so you can spot where AI goes wrong; veterans, shift from \"I trust what I typed\" to \"I trust what I verified.\" Four: engineers move from executor to conductor—you define the problem, set the bar and make the final call; AI executes. (Next) So once AI takes over the coding, what's left for us? Defining, verifying, understanding and deciding. New grad or industry veteran, find a way to stand on AI's shoulders."
     },
     {
       "id": "s14_learning_rebalance",
@@ -640,7 +681,7 @@
         "footer_zh": "總結：AI 越會寫 Code，越需要懂規格、會評估、能跨系統分析並敢跨界破局的人才"
       },
       "notes_zh": "所以回到一開始的提問：「資工沒有沒落，只是在 AI 時代真正稀缺的能力重新洗牌了。」這張對照表不只是給某一個科系，而是給所有想在 AI 時代站穩腳跟的工程師：過去花八成時間背語法、寫樣板程式，那些正在快速貶值。真正稀缺的第一是把需求寫成精準 Spec 與自動化驗收框架；第二是「評估（Evaluation）」的直覺——從低階到高階語言適用情境的效能評估，延伸到幫 AI 輸出訂定客觀評斷標準；第三是跨系統整合與分析；第四、也是最關鍵的一點，是主動跨出自己舒適圈與領域邊界的好奇心。接下來我用一個最近在 AI 推論與系統架構圈非常熱門的實戰案例，示範這個好奇心怎麼創造突破。",
-      "notes_en": "Returning to our opening thesis: computer science is not fading—the scarcest, highest-leverage engineering capabilities have simply shifted. Memorizing syntax and writing boilerplate CRUD code are rapidly commoditizing regardless of major. What compounds in value is writing crisp specs and automated harnesses, an innate evaluation discipline extending from low- to high-level language performance trade-offs to objective AI grading rubrics, cross-system integration and root-cause analysis, and—above all—the curiosity to step outside your own discipline boundary. Next, let us look at a striking recent breakthrough in AI inference and storage architecture that proves what happens when engineers cross silos."
+      "notes_en": "Returning to our opening thesis: computer science is not fading—the scarcest, highest-leverage engineering capabilities have simply shifted. Memorizing syntax and writing boilerplate CRUD code are rapidly commoditizing regardless of major. What compounds in value is writing crisp specs and automated harnesses, an innate evaluation discipline extending from low- to high-level language performance trade-offs to objective AI grading rubrics, cross-system integration and root-cause analysis, and—above all—the curiosity to step outside your own discipline boundary. Next, let's look at a striking recent breakthrough in AI inference and storage architecture that proves what happens when engineers cross silos."
     },
     {
       "id": "s15_msa2_mflashkv",
@@ -671,67 +712,30 @@
         "fallback_image_zh": "assets/slides/nsysu/s15_msa2_prefetch_zh.png",
         "fallback_image_en": "assets/slides/nsysu/s15_msa2_prefetch_en.png"
       },
-      "notes_zh": "來看一個近期在 AI 推論與系統架構圈非常熱門的實戰案例：MiniMax M4 技術報告公開的 MSA2（MiniMax Sparse Attention 2）搭配開源儲存引擎 MFlashKV。過去 SSD Offloading 多半只能在 Prefill 階段做整塊搬移；因為一旦進入 Decode 逐字生成階段，傳統作法等到進第 n 層才用該層輸入算索引、再向 NVMe SSD 要資料，微秒級延遲就會讓 GPU 嚴重停頓。如果你做過系統或微架構的 Cache Prefetch，一定知道傳統硬體或軟體 Prefetch 是靠規則或統計去「猜」下一筆資料，猜錯不只沒幫上忙，還會造成 Cache Pollution 跟 PCIe 頻寬浪費。但這組團隊沒有把自己關在模型端或儲存端各自妥協，而是做了「模型與儲存協同設計」：在 MSA2 裡，第 n 層的 Index Branch 不看自己這層輸入，而是跨層借用第 n-2 層做完 Attention、還沒進 MoE 之前的 Residual Stream，而且是直接在模型訓練階段學會把「提前兩層下單的索引」練出來，讓抓回來的就是第 n 層真正要用的 Block，精準度與命中率遠高於啟發式猜測；同時趁 GPU 在算第 n-2 層 MoE 跟第 n-1 層的時間窗口，開源的 MFlashKV 同步排除 PCIe 與檔案系統瓶頸進行非同步批次讀取，讓 KV 在進第 n 層時準時抵達 HBM，達成計算與 I/O 完全重疊。這就是主動跨出領域邊界探索的威力！",
-      "notes_en": "Here is a compelling recent example from the AI inference and systems community: MiniMax M4's MSA2 (MiniMax Sparse Attention 2) co-designed with the open-source MFlashKV storage engine. Previously, SSD KV offloading was largely restricted to coarse Prefill chunk transfers because waiting until Layer n to compute indices and read NVMe SSDs causes severe Decode GPU stalls. Anyone who has worked on hardware or software cache prefetch knows traditional heuristics guess based on rules or statistics—and mispredictions cause cache pollution and wasted PCIe bandwidth. Instead of staying siloed in either model training or storage engineering, this team practiced true Model–Storage Co-Design. In MSA2, Layer n's Index Branch reads the residual stream from Layer n-2 (post-Attention, pre-MoE) and is trained end-to-end as a native cross-layer indexer rather than a heuristic guess, achieving far higher hit rates with minimal cache pollution. Meanwhile, while the GPU computes Layer n-2's MoE and all of Layer n-1, MFlashKV eliminates PCIe and filesystem bottlenecks to asynchronously stream the exact KV blocks into HBM just in time for Layer n. That is what happens when you have the curiosity to cross domain boundaries."
+      "notes_zh": "來看一個近期在 AI 推論與系統架構圈非常熱門的實戰案例：MiniMax M4 技術報告公開的 MSA2（MiniMax Sparse Attention 2）搭配開源儲存引擎 MFlashKV。過去 SSD Offloading 多半只能在 Prefill 階段做整塊搬移；因為一旦進入 Decode 逐字生成階段，傳統作法等到進第 n 層才用該層輸入算索引、再向 NVMe SSD 要資料，微秒級延遲就會讓 GPU 嚴重停頓。如果你做過系統或微架構的 Cache Prefetch，一定知道傳統硬體或軟體 Prefetch 是靠規則或統計去「猜」下一筆資料，猜錯不只沒幫上忙，還會造成 Cache Pollution 跟 PCIe 頻寬浪費。但這組團隊沒有把自己關在模型端或儲存端各自妥協，而是做了「模型與儲存協同設計」：在 MSA2 裡，第 n 層的 Index Branch 不看自己這層輸入，而是跨層借用第 n-2 層做完 Attention、還沒進 MoE 之前的 Residual Stream，而且是直接在模型訓練階段學會把「提前兩層發出讀取請求的索引」練出來，讓抓回來的就是第 n 層真正要用的 Block，精準度與命中率遠高於啟發式猜測；同時趁 GPU 在算第 n-2 層 MoE 跟第 n-1 層的時間窗口，開源的 MFlashKV 同步排除 PCIe 與檔案系統瓶頸進行非同步批次讀取，讓 KV 在進第 n 層時準時抵達 HBM，達成計算與 I/O 完全重疊。這就是主動跨出領域邊界探索的威力！等動畫跑完，兩條完整路線會用粗體標出來：藍色是 GPU 的計算路線，從 n-2 層一路算到第 n 層；橘色是預抓路線，從 n-2 層借特徵、MSA2 提前發出讀取請求、NVMe SSD 經 MFlashKV 送進 HBM，再準時交給第 n 層。兩條路線在第 n 層會合，精準命中、零停頓。像這樣的突破，靠的是敢跨出去、一路追問到底的好奇心，這也呼應了我最後想跟大家分享的一句話。",
+      "notes_en": "Here is a compelling recent example from the AI inference and systems community: MiniMax M4's MSA2 (MiniMax Sparse Attention 2) co-designed with the open-source MFlashKV storage engine. Previously, SSD KV offloading was largely restricted to coarse Prefill chunk transfers because waiting until Layer n to compute indices and read NVMe SSDs causes severe Decode GPU stalls. Anyone who has worked on hardware or software cache prefetch knows traditional heuristics guess based on rules or statistics—and mispredictions cause cache pollution and wasted PCIe bandwidth. Instead of staying siloed in either model training or storage engineering, this team practiced true Model–Storage Co-Design. In MSA2, Layer n's Index Branch reads the residual stream from Layer n-2 (post-Attention, pre-MoE) and is trained end-to-end as a native cross-layer indexer rather than a heuristic guess, achieving far higher hit rates with minimal cache pollution. Meanwhile, while the GPU computes Layer n-2's MoE and all of Layer n-1, MFlashKV eliminates PCIe and filesystem bottlenecks to asynchronously stream the exact KV blocks into HBM just in time for Layer n. That is what happens when you have the curiosity to cross domain boundaries. When the animation finishes, both complete routes are drawn in bold: in blue, the GPU compute route from Layer n-2 through Layer n; in orange, the prefetch route—residual tap at n-2, the MSA2 request, NVMe SSD through MFlashKV into HBM, delivered just in time to Layer n. The two routes converge at Layer n for an exact, zero-stall hit. Breakthroughs like this come from curiosity—the willingness to step outside your field and keep asking why—and that is exactly what my next slide is about."
     },
     {
-      "id": "s16_nsysu_actions",
+      "id": "s16_favorite_quote",
       "layout": "diagram",
       "chapter_num": 4,
-      "kicker_zh": "CH 04 · 心得分享與共勉",
-      "kicker_en": "CH 04 · HUMBLE REFLECTIONS",
-      "title_zh": "給各位前輩與學弟妹們的幾點意見",
-      "title_en": "A Few Humble Thoughts for Faculty and Fellow Students",
-      "subtitle_zh": "不敢說是指導，僅將近年從業界帶回來的幾點觀察與反思，分享給各位老師前輩與學弟妹參考",
-      "subtitle_en": "Sharing a few practical reflections from industry for faculty mentors and fellow students",
+      "kicker_zh": "CH 04 · 最後的分享",
+      "kicker_en": "CH 04 · ONE LAST THOUGHT",
+      "title_zh": "最後，跟大家分享一句我一直很喜歡的話",
+      "title_en": "Before I Close: A Line I've Always Loved",
+      "subtitle_zh": "",
+      "subtitle_en": "",
       "bullets_zh": [],
       "bullets_en": [],
       "backdrop_image": "assets/slides/nsysu/s10_system_of_systems.png",
       "visual": {
-        "kind": "grid",
-        "cards": [
-          {
-            "tag_zh": "ACTION 01 · 紮穩系統底盤",
-            "tag_en": "ACTION 01 · MASTER THE STACK",
-            "title_zh": "別跳過硬體與系統底層課",
-            "title_en": "Don't Skip Systems & Hardware Foundations",
-            "desc_zh": "計算機組織、OS、網路協定、嵌入式系統與資安，是看懂軟硬體協同與安全護欄的入場券",
-            "desc_en": "Computer architecture, OS, networking, embedded systems & security unlock HW/SW co-design",
-            "accent": "cyan"
-          },
-          {
-            "tag_zh": "ACTION 02 · 先寫規範與裁判",
-            "tag_en": "ACTION 02 · SPEC & HARNESS FIRST",
-            "title_zh": "做專案先定 Spec 與 Harness 再用 AI",
-            "title_en": "Write Specs & Harnesses Before Prompting AI",
-            "desc_zh": "練習先定義介面契約、邊界條件與負向測試，再驅動 AI 產出與自動除錯閉環",
-            "desc_en": "Define interface contracts, boundary rules & negative tests first—then let AI iterate",
-            "accent": "emerald"
-          },
-          {
-            "tag_zh": "ACTION 03 · 挑戰真實物理或跨系統情境",
-            "tag_en": "ACTION 03 · CROSS-SYSTEM PROJECTS",
-            "title_zh": "累積「軟硬／AI 安全／多節點」實戰",
-            "title_en": "Build Cross-Layer & Physical-AI Projects",
-            "desc_zh": "試著用 QEMU／模擬器做應用驅動探索，或替機器人／邊緣 AI 加上硬體安全邊界檢查",
-            "desc_en": "Prototype workload-driven DSE in QEMU or add deterministic safety monitors to edge AI/robots",
-            "accent": "cobalt"
-          },
-          {
-            "tag_zh": "ACTION 04 · 最重要的一點",
-            "tag_en": "ACTION 04 · MOST IMPORTANT",
-            "title_zh": "永遠保持好奇與抽絲剝繭的態度",
-            "title_en": "Always Stay Curious & Dig to Root Causes",
-            "desc_zh": "不把系統或 AI 當黑盒子，對每個異常追問到底——「Stay Hungry. Stay Foolish.」",
-            "desc_en": "Never treat silicon or AI as a black box; chase every anomaly down to first principles — \"Stay Hungry. Stay Foolish.\"",
-            "accent": "amber",
-            "highlight": true,
-            "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3"
-          }
-        ]
+        "kind": "quote_card",
+        "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3",
+        "fallback_image_zh": "assets/slides/nsysu/s16_favorite_quote_zh.png",
+        "fallback_image_en": "assets/slides/nsysu/s16_favorite_quote_en.png"
       },
-      "notes_zh": "最後我想抱著向各位老師前輩請益的心情，分享我在業界看到的幾點觀察，給中山資工的學弟妹們參考。第一，選課時不妨多留一點心在計算機組織、作業系統、嵌入式與資安等基礎課，這會成為日後跨界對話的底氣。第二，做專案與研究實驗時，試著練習先定義介面規範、評估基準與自動化驗收測試，再請 AI 協助生成實作，並用負向測試檢驗自己的驗證器。第三，有機會可以挑戰跨軟硬或跨系統的題目，例如在虛擬平台跑真實應用評估瓶頸，或替機器人 AI 加上確定性安全監控層。最後、也是最重要的一點：永遠保持好奇與抽絲剝繭的態度，千萬不要把工具或 AI 當黑盒子，遇到任何怪現象都要一路追問到底——就像賈伯斯說的：Stay Hungry. Stay Foolish.",
-      "notes_en": "Before we wrap up, I would like to share a few humble reflections from industry with faculty mentors and fellow students at NSYSU. First, consider investing deeply in foundational courses—computer architecture, operating systems, embedded systems, and security—as they give you lasting leverage across domains. Second, in engineering projects and research, try defining interface specs, evaluation rubrics, and automated acceptance tests before asking AI to generate implementation, including negative fault tests. Third, explore cross-layer problems—such as workload evaluation in virtual platforms or deterministic safety monitors for robotics AI. Finally, and most importantly: always stay curious and dig down to root causes—never treat tools or AI as a black box, and in Steve Jobs' words: Stay Hungry. Stay Foolish."
+      "notes_zh": "最後，我想跟大家分享一句我一直很喜歡的話。不管做系統還是用 AI，我總是提醒自己：永遠保持好奇與抽絲剝繭的態度，千萬不要把系統或 AI 當黑盒子，遇到任何怪現象，都要一路追問到底。（下一步）而把這個態度講得最好的，是賈伯斯 2005 年在史丹佛大學畢業典禮演講的結尾。他引用了 Whole Earth Catalog 這本雜誌最後一期封底的告別語：Stay Hungry. Stay Foolish.——求知若飢，虛心若愚。把這句話送給在座的每一位，不管是剛畢業的學弟妹，還是資深的學長姐。",
+      "notes_en": "Before I close, I want to share a line I've always loved. Whether I'm building systems or working with AI, I keep reminding myself: always stay curious and get to the root cause. Never treat a system—or AI—as a black box; whenever something looks off, keep digging until you know why. (Next) The line comes from the close of Steve Jobs's 2005 Stanford commencement address, where he quoted the farewell message on the back cover of the final issue of the Whole Earth Catalog: \"Stay Hungry. Stay Foolish.\" I'd like to pass it on to every one of you—new grad or industry veteran."
     },
     {
       "id": "s17_closing",
@@ -739,10 +743,10 @@
       "chapter_num": null,
       "kicker_zh": "THANK YOU & Q&A · 感謝聆聽",
       "kicker_en": "THANK YOU & Q&A",
-      "title_zh": "站在 AI 的肩膀上，成為定義下一代系統的架構師",
-      "title_en": "Stand on the Shoulders of AI to Architect Next-Generation Systems",
-      "subtitle_zh": "資訊工程從未消失，只是邀請我們把視野從單行程式碼提升至安全、可靠且跨系統整合的未來",
-      "subtitle_en": "Computer science is not fading—it invites us to elevate from lines of code to safe, integrated systems",
+      "title_zh": "今後的職場，不再單純用年資來區分",
+      "title_en": "Tomorrow's Workplace Won't Sort Engineers by Seniority Alone",
+      "subtitle_zh": "而是分成：會用 AI 的新人，以及能夠審核 AI 的老手",
+      "subtitle_en": "Instead, it will reward newcomers who can put AI to work and veterans who can vet what AI produces",
       "bullets_zh": [],
       "bullets_en": [],
       "badge_zh": "McGrady Chen · CEO, Arvinsa ｜ 國立中山大學資工系所 · 2026-12-19",
@@ -750,8 +754,8 @@
       "image": null,
       "backdrop_image": "assets/illustrations/ch07_s03.png",
       "visual": null,
-      "notes_zh": "總結來說，AI 絕對不是資訊工程的終點，而是把大家從繁瑣實作中解放出來的強大引擎。資工訓練給了我們最寶貴的抽象化與框架思維，讓大家有能力從軟硬體協同出發，守住安全與 AI 決策護欄，一路進階成為駕馭更大、更複雜場域的跨系統整合架構師。謝謝各位老師與同學的聆聽，歡迎現場提問或會後透過信箱與我交流！",
-      "notes_en": "To close: AI is never the end of computer science—it is a force multiplier freeing engineers from repetitive implementation. Your CS training gives you the exact abstraction, concurrency, and verification mindset required to bridge hardware-software co-design, guard AI decisions with deterministic safety, and architect complex system-of-systems platforms. Thank you all for listening, and I look forward to your questions."
+      "notes_zh": "最後的最後，我想再留給大家一個觀察：今後的職場，不會再單純用年資來區分，而是會分成兩種人：會用 AI 的新人，以及能夠審核 AI 的老手。會用 AI 的新人，敢用、會用 AI，把它變成自己的生產力；能夠審核 AI 的老手，看得出 AI 哪裡出錯，能替它的產出把關、做最後判斷。而且這兩種角色不看年資：資深的人也可以是會用 AI 的新人，剛畢業的人也能練成審核 AI 的老手。不管你是哪一種，資工系教給我們的抽象化、系統思維和驗證能力，都是我們站在 AI 肩膀上的底氣。謝謝各位老師、學長姐和學弟妹的聆聽！等一下歡迎來找我聊，會後也可以寫信給我。",
+      "notes_en": "To close, I want to leave you with one observation: tomorrow's workplace won't sort engineers by seniority alone. Instead, it will reward two kinds of people: newcomers who can put AI to work, and veterans who can review and verify what AI produces. Newcomers who can put AI to work are willing and able to use it, and make it a force multiplier for their own work. Veterans who can vet AI spot where it goes wrong, own the quality of its output and make the final call. And neither role is about seniority: a senior engineer can be the newcomer who puts AI to work, and a new grad can grow into the veteran who vets it. Either way, the abstraction, systems thinking and verification skills that computer science gave us are what let us stand on AI's shoulders. Thank you all—faculty, fellow alumni and students—for listening! I'm happy to take questions now—or feel free to email me after tonight."
     }
   ]
 }
