@@ -784,7 +784,12 @@ def render_pptx_slide(
             by += bh_item + 16
         draw_visual(canvas, visual, lang, 652, vy, 1196, vh)
     elif visual:
-        draw_visual(canvas, visual, lang, 72, vy, 1776, vh)
+        fb = visual.get(f"fallback_image_{lang}") or visual.get("fallback_image")
+        if fb and fb in media_registry:
+            m_name, iw, ih = media_registry[fb]
+            canvas.add_picture(m_name, iw, ih, 72, vy, 1776, vh)
+        else:
+            draw_visual(canvas, visual, lang, 72, vy, 1776, vh)
     else:
         by = vy
         for b in bullets[:4]:

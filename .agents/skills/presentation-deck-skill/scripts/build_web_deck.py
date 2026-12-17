@@ -11,6 +11,9 @@ import mimetypes
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import custom_visuals  # noqa: E402
+
 ACCENT_COLORS = {
     "cyan": ("#22D3EE", "rgba(8, 51, 68, 0.55)", "rgba(34, 211, 238, 0.55)"),
     "cobalt": ("#3B82F6", "rgba(30, 58, 138, 0.45)", "rgba(59, 130, 246, 0.55)"),
@@ -132,6 +135,8 @@ def collect_audios(deck: dict, root: Path, out_html: Path, embed: bool) -> tuple
         if sl.get("audio"):
             paths.append(sl["audio"])
         vis = sl.get("visual") or {}
+        if vis.get("audio"):
+            paths.append(vis["audio"])
         for list_key in ("cards", "steps", "nodes"):
             for item in vis.get(list_key, []) or []:
                 if item.get("audio"):
@@ -153,10 +158,13 @@ def render_msa2_prefetch_svg(lang: str, animated: bool = True) -> str:
         "title": "提早兩層預抓時序 · 計算與 NVMe I/O 完全重疊" if is_zh else "2-Layer Lookahead Prefetch · Compute–I/O Overlap",
         "eyebrow": "MODEL–STORAGE CO-DESIGN",
         "step1": "STEP 1 · Layer n-2 Attn 輸出 Residual 特徵，即時旁路至 MSA2 索引分支" if is_zh else "STEP 1 · Layer n-2 Attn outputs Residual Stream to MSA2 Indexer",
-        "step2": "STEP 2 · 計算 n-2 MoE ∥ MSA2 提前兩層向 NVMe SSD 下單目標 Block" if is_zh else "STEP 2 · Compute n-2 MoE || MSA2 issues 2-Layer Early NVMe Read",
+        "step2": "STEP 2 · 計算 n-2 MoE ∥ MSA2 提前兩層向 NVMe SSD 發出目標 Block 讀取請求" if is_zh else "STEP 2 · Compute n-2 MoE || MSA2 issues 2-Layer Early NVMe Read",
         "step3": "STEP 3 · 計算 Layer n-1 ∥ MFlashKV 繞過瓶頸，非同步串流 KV 至 GPU HBM" if is_zh else "STEP 3 · Compute Layer n-1 || MFlashKV streams KV Blocks into GPU HBM",
-        "step4": "STEP 4 · 進入 Layer n Attn → KV 準時就緒 HBM · 零停頓精準命中 ✓" if is_zh else "STEP 4 · Enter Layer n Attn -> KV Ready in HBM · Zero-Stall Hit ✓",
-        "step_static": "全程時序：n-2 Attn 借特徵 → n-2 MoE 與 n-1 期間背景串流 NVMe → 第 n 層零停頓命中" if is_zh else "Timeline: n-2 Residual Tap -> Async NVMe Stream during n-2 MoE & n-1 -> Zero-Stall Layer n Hit",
+        "step4": "STEP 4 · 進入 Layer n Attn → KV 已準時送達 HBM · 零停頓精準命中 ✓" if is_zh else "STEP 4 · Enter Layer n Attn -> KV Ready in HBM · Zero-Stall Hit ✓",
+        "step_static": "兩條路線在 Layer n 會合：① 計算路線（藍）＋ ② 預抓路線（橘）→ 零停頓精準命中 ✓" if is_zh else "Both routes converge at Layer n: ① Compute (blue) + ② Prefetch (orange) → zero-stall exact hit ✓",
+        "route_a": "① 計算路線" if is_zh else "① Compute route",
+        "route_b": "② 預抓路線" if is_zh else "② Prefetch route",
+        "hit": "★ 精準命中" if is_zh else "★ Exact Hit",
         "gpu_lane": "GPU COMPUTE PIPELINE (DECODE LAYER PROGRESSION)",
         "s1_t": "Layer n-2 Attn",
         "s1_s": "Attention 輸出" if is_zh else "Attention Output",
@@ -170,13 +178,13 @@ def render_msa2_prefetch_svg(lang: str, animated: bool = True) -> str:
         "tap_2": "Attn 後 · MoE 前" if is_zh else "Post-Attn / Pre-MoE",
         "idx_t": "MSA2 Trained Index Branch",
         "idx_s": "訓練期原生索引分支 · 非啟發式猜測" if is_zh else "Trained Native Indexer · Non-Heuristic",
-        "ov_lbl": "計算 × I/O 重疊窗口（隱藏微秒級 SSD 延遲）" if is_zh else "COMPUTE × I/O OVERLAP (HIDING µs SSD LATENCY)",
-        "req_lbl": "提前兩層下單 NVMe" if is_zh else "2-Layer Early Read Req",
+        "ov_lbl": "計算 × I/O 重疊時段（隱藏微秒級 SSD 延遲）" if is_zh else "COMPUTE × I/O OVERLAP (HIDING µs SSD LATENCY)",
+        "req_lbl": "提前兩層向 NVMe 發出讀取請求" if is_zh else "2-Layer Early Read Req",
         "io_lane": "ASYNC STORAGE & HBM STREAMING (MFLASHKV ENGINE)",
         "ssd_t": "NVMe SSD · KV Block Pool",
         "ssd_s": "只讀取精準目標 Block（零多餘搬運）" if is_zh else "Reads Exact Target Blocks Only",
         "mf_t": "MFlashKV（開源儲存引擎）" if is_zh else "MFlashKV (Open-Source Engine)",
-        "mf_s1": "消除 PCIe 與檔案系統瓶頸" if is_zh else "Bypasses PCIe & Filesystem Bottlenecks",
+        "mf_s1": "消除 PCIe 與檔案系統瓶頸" if is_zh else "Removes PCIe & Filesystem Bottlenecks",
         "mf_s2": "Decode 階段直接非同步串流" if is_zh else "Direct Async Streaming at Decode",
         "hbm_t": "GPU HBM · KV Ready",
         "hbm_s": "第 n 層 KV 準時就緒" if is_zh else "Layer n KV Ready in HBM",
@@ -187,7 +195,7 @@ def render_msa2_prefetch_svg(lang: str, animated: bool = True) -> str:
         "cmp_l_2": "• 猜錯導致 Cache Pollution 與 PCIe 頻寬浪費" if is_zh else "• Mispredictions cause cache pollution & BW waste",
         "cmp_l_3": "• Cache Miss 需臨時重抓，GPU 在 Decode 停頓掉速" if is_zh else "• Cache misses force stalls & slow down Decode",
         "cmp_r_tag": "MSA2 訓練式索引（2-LAYER LOOKAHEAD）" if is_zh else "MSA2 TRAINED INDEX (2-LAYER LOOKAHEAD)",
-        "cmp_r_t": "模型原生學會提前下單 → 高命中零污染" if is_zh else "Trained Native Index → High Hit, Zero Pollution",
+        "cmp_r_t": "模型原生學會提前發出讀取請求 → 高命中零污染" if is_zh else "Trained Native Index → High Hit, Zero Pollution",
         "cmp_r_1": "• 訓練階段學會以 n-2 Residual 直挑第 n 層 Block" if is_zh else "• Trained on n-2 residual to pick exact Layer n blocks",
         "cmp_r_2": "• 非猜測式精準預抓，幾乎無 Cache Pollution" if is_zh else "• Non-heuristic exact targeting avoids wasted reads",
         "cmp_r_3": "• 計算與 NVMe I/O 完全重疊，Decode 不掉速" if is_zh else "• Full Compute–I/O overlap keeps Decode fast",
@@ -289,31 +297,45 @@ def render_msa2_prefetch_svg(lang: str, animated: bool = True) -> str:
     .msa2-s2, .msa2-s3 { stroke: #60A5FA; stroke-width: 3; }
     .msa2-s4 { stroke: #34D399; stroke-width: 3.4; }
     .msa2-idx { stroke: #FBBF24; stroke-width: 3.2; }
-    .msa2-g-s1, .msa2-g-tap { animation: msa2FocusP1 16s infinite ease-in-out; }
-    .msa2-g-s2 { animation: msa2FocusP2Blue 16s infinite ease-in-out; }
-    .msa2-g-idx { animation: msa2FocusP2 16s infinite ease-in-out; }
-    .msa2-g-s3 { animation: msa2FocusP3Blue 16s infinite ease-in-out; }
-    .msa2-g-ssd { animation: msa2FocusSSD 16s infinite ease-in-out; }
-    .msa2-g-mf { animation: msa2FocusP3Green 16s infinite ease-in-out; }
-    .msa2-g-hbm { animation: msa2FocusHBM 16s infinite ease-in-out; }
-    .msa2-g-s4, .msa2-g-jit { animation: msa2FocusP4 16s infinite ease-in-out; }
+    /* The 16 s timeline plays once per slide visit; afterwards both complete routes are
+       drawn in bold (route 1 compute = blue, route 2 prefetch = orange) converging on the hit. */
+    .msa2-g-s1, .msa2-g-tap { animation: msa2FocusP1 16s 1 ease-in-out; }
+    .msa2-g-s2 { animation: msa2FocusP2Blue 16s 1 ease-in-out; }
+    .msa2-g-idx { animation: msa2FocusP2 16s 1 ease-in-out; }
+    .msa2-g-s3 { animation: msa2FocusP3Blue 16s 1 ease-in-out; }
+    .msa2-g-ssd { animation: msa2FocusSSD 16s 1 ease-in-out; }
+    .msa2-g-mf { animation: msa2FocusP3Green 16s 1 ease-in-out; }
+    .msa2-g-hbm { animation: msa2FocusHBM 16s 1 ease-in-out; }
+    .msa2-g-s4, .msa2-g-jit { animation: msa2FocusP4 16s 1 ease-in-out; }
     .msa2-dash { animation: msa2DashFlow 2.8s infinite linear; }
-    .msa2-req-dot { animation: msa2ReqDrop 16s infinite linear; }
-    .msa2-kv-1 { animation: msa2KvStream1 16s infinite linear; }
-    .msa2-kv-2 { animation: msa2KvStream2 16s infinite linear; }
-    .msa2-jit-dot { animation: msa2JitRise 16s infinite linear; }
-    .msa2-p1 { animation: msa2Pill1 16s infinite linear; }
-    .msa2-p2 { animation: msa2Pill2 16s infinite linear; }
-    .msa2-p3 { animation: msa2Pill3 16s infinite linear; }
-    .msa2-p4 { animation: msa2Pill4 16s infinite linear; }
-    .msa2-static-pill { display: none; }
+    .msa2-phase-pill, .msa2-req-dot, .msa2-kv-1, .msa2-kv-2, .msa2-jit-dot { opacity: 0; }
+    .msa2-req-dot { animation: msa2ReqDrop 16s 1 linear; }
+    .msa2-kv-1 { animation: msa2KvStream1 16s 1 linear; }
+    .msa2-kv-2 { animation: msa2KvStream2 16s 1 linear; }
+    .msa2-jit-dot { animation: msa2JitRise 16s 1 linear; }
+    .msa2-p1 { animation: msa2Pill1 16s 1 linear; }
+    .msa2-p2 { animation: msa2Pill2 16s 1 linear; }
+    .msa2-p3 { animation: msa2Pill3 16s 1 linear; }
+    .msa2-p4 { animation: msa2Pill4 16s 1 linear; }
+    @keyframes msa2FadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes msa2Draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes msa2HitPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(74,222,128,0.6)); }
+      50% { filter: drop-shadow(0 0 22px rgba(74,222,128,1)); }
+    }
+    .msa2-static-pill { animation: msa2FadeIn 0.8s ease-out 16s both; }
+    .msa2-route-a { animation: msa2Draw 1.6s ease-in-out 16.1s both; }
+    .msa2-route-b { animation: msa2Draw 2.2s ease-in-out 17.0s both; }
+    .msa2-route-tag-a { animation: msa2FadeIn 0.5s ease-out 16.1s both; }
+    .msa2-route-tag-b { animation: msa2FadeIn 0.5s ease-out 17.0s both; }
+    .msa2-hit { animation: msa2FadeIn 0.6s ease-out 19.2s both, msa2HitPulse 1.8s ease-in-out 19.8s infinite; }
     """
     static_css = """
     .msa2-s1 { stroke: #22D3EE; stroke-width: 2.2; }
     .msa2-s2, .msa2-s3 { stroke: #60A5FA; stroke-width: 2.0; }
     .msa2-s4 { stroke: #34D399; stroke-width: 2.6; }
     .msa2-idx { stroke: #FBBF24; stroke-width: 2.2; }
-    .msa2-req-dot, .msa2-kv-1, .msa2-kv-2, .msa2-jit-dot { opacity: 0.95; }
+    .msa2-req-dot, .msa2-kv-1, .msa2-kv-2, .msa2-jit-dot { display: none; }
     .msa2-phase-pill { display: none; }
     .msa2-static-pill { display: block; }
     """
@@ -528,6 +550,40 @@ def render_msa2_prefetch_svg(lang: str, animated: bool = True) -> str:
   <text x="490" y="576" class="msa2-t" font-size="13.5" fill="#E2E8F0">{esc(t['cmp_r_1'])}</text>
   <text x="490" y="604" class="msa2-t" font-size="13.5" fill="#E2E8F0">{esc(t['cmp_r_2'])}</text>
   <text x="490" y="632" class="msa2-t" font-size="13.5" font-weight="700" fill="#6EE7B7">{esc(t['cmp_r_3'])}</text>
+
+  <!-- Final state: the two complete routes in bold, distinct colours, converging on the exact hit -->
+  <g class="msa2-final" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="msa2-route-a" pathLength="1" stroke-dasharray="1" stroke="#38BDF8" stroke-width="6.5"
+      d="M39,100 L197,100 Q208,100 208,111 L208,151 Q208,162 197,162 L39,162 Q28,162 28,151 L28,111 Q28,100 39,100 Z
+         M208,131 L252,131
+         M263,100 L421,100 Q432,100 432,111 L432,151 Q432,162 421,162 L263,162 Q252,162 252,151 L252,111 Q252,100 263,100 Z
+         M432,131 L476,131
+         M487,100 L645,100 Q656,100 656,111 L656,151 Q656,162 645,162 L487,162 Q476,162 476,151 L476,111 Q476,100 487,100 Z
+         M656,131 L700,131"/>
+    <path class="msa2-route-b" pathLength="1" stroke-dasharray="1" stroke="#FB923C" stroke-width="6.5"
+      d="M228,131 L228,234 L254,234
+         M266,202 L628,202 Q640,202 640,214 L640,254 Q640,266 628,266 L266,266 Q254,266 254,254 L254,214 Q254,202 266,202 Z
+         M296,266 L296,300 L150,300 L150,346
+         M40,346 L256,346 Q268,346 268,358 L268,450 Q268,462 256,462 L40,462 Q28,462 28,450 L28,358 Q28,346 40,346 Z
+         M268,404 L320,404
+         M332,346 L586,346 Q598,346 598,358 L598,450 Q598,462 586,462 L332,462 Q320,462 320,450 L320,358 Q320,346 332,346 Z
+         M598,404 L650,404
+         M662,346 L880,346 Q892,346 892,358 L892,450 Q892,462 880,462 L662,462 Q650,462 650,450 L650,358 Q650,346 662,346 Z
+         M796,346 L796,262 M796,234 L796,162"/>
+    <g class="msa2-route-tag-a">
+      <rect x="28" y="168" width="116" height="24" rx="12" fill="#0C4A6E" stroke="#38BDF8" stroke-width="2"/>
+      <text x="86" y="185" text-anchor="middle" class="msa2-t" font-size="13" font-weight="900" fill="#E0F2FE">{esc(t['route_a'])}</text>
+    </g>
+    <g class="msa2-route-tag-b">
+      <rect x="640" y="284" width="116" height="24" rx="12" fill="#7C2D12" stroke="#FB923C" stroke-width="2"/>
+      <text x="698" y="301" text-anchor="middle" class="msa2-t" font-size="13" font-weight="900" fill="#FFEDD5">{esc(t['route_b'])}</text>
+    </g>
+    <g class="msa2-hit">
+      <rect x="696" y="96" width="200" height="70" rx="13" stroke="#4ADE80" stroke-width="7"/>
+      <rect x="722" y="76" width="148" height="24" rx="12" fill="#14532D" stroke="#4ADE80" stroke-width="2"/>
+      <text x="796" y="93" text-anchor="middle" class="msa2-t" font-size="13.5" font-weight="900" fill="#DCFCE7">{esc(t['hit'])}</text>
+    </g>
+  </g>
 </svg>"""
     return svg
 
@@ -680,6 +736,31 @@ def render_visual(
 
     if kind == "msa2_prefetch_anim":
         return f'<div class="msa2-anim-frame">{render_msa2_prefetch_svg(lang, animated=True)}</div>'
+
+    if kind == "quote_card":
+        aud = visual.get("audio")
+        aud_attrs = ""
+        aud_btn = ""
+        if aud:
+            if embed and aud in audio_embedded:
+                aud_attrs = f' data-audio-asset="{esc(aud)}"'
+            elif aud in audio_rel_map:
+                aud_attrs = f' data-audio-src="{esc(audio_rel_map[aud])}"'
+            play_lbl = "原音播放" if lang == "zh" else "Play Audio"
+            stop_lbl = "停止播放" if lang == "zh" else "Stop Audio"
+            aud_btn = (
+                f'<button type="button" class="frag-audio-btn" '
+                f'data-label-play="&#9654; {esc(play_lbl)}" '
+                f'data-label-stop="&#9632; {esc(stop_lbl)}">'
+                f"&#9654; {esc(play_lbl)}</button>"
+            )
+        svg = custom_visuals.render_quote_card_svg(lang, animated=True, audio_attrs=aud_attrs, audio_button=aud_btn)
+        return f'<div class="cv-wide-frame">{svg}</div>'
+
+    if kind in custom_visuals.RENDERERS:
+        svg = custom_visuals.RENDERERS[kind](lang, animated=True)
+        frame = "cv-wide-frame" if kind in custom_visuals.WIDE_KINDS else "cv-frame"
+        return f'<div class="{frame}">{svg}</div>'
 
     return ""
 
@@ -1021,6 +1102,7 @@ body.notes-open #viewport { bottom: 210px; }
   position: relative;
   width: 1920px;
   height: 1080px;
+  flex-shrink: 0;
   transform-origin: center center;
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
   border-radius: 6px;
@@ -1412,6 +1494,22 @@ body.anim-off .msa2-svg * { animation: none !important; }
 body.anim-off .msa2-svg .msa2-g { opacity: 1 !important; filter: none !important; }
 body.anim-off .msa2-svg .msa2-phase-pill { display: none !important; }
 body.anim-off .msa2-svg .msa2-static-pill { display: block !important; }
+body.anim-off .msa2-svg .msa2-static-pill, body.anim-off .msa2-svg .msa2-final * { opacity: 1 !important; stroke-dashoffset: 0 !important; }
+.cv-frame {
+  width: 100%;
+  border-radius: 18px;
+  background: #070b17;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.cv-svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.cv-wide-frame { width: 100%; }
+.cv-wide { display: block; width: 100%; height: auto; overflow: visible; }
+.cv-wide .frag-audio-btn { font-size: 22px; padding: 8px 22px; }
+body.anim-off .cv-svg *, body.anim-off .cv-wide * { animation: none !important; }
+body.anim-off .cv-anim { display: none !important; }
+body.anim-off .cv-static { display: inline !important; }
 /* Diagram layouts */
 .diagram-full, .diagram-with-side {
   height: 100%;
@@ -1680,6 +1778,10 @@ body.notes-open #hud { bottom: 222px; opacity: 0.92; }
   .msa2-svg .msa2-g { opacity: 1 !important; filter: none !important; }
   .msa2-svg .msa2-phase-pill, .msa2-svg .msa2-req-dot, .msa2-svg .msa2-kv-1, .msa2-svg .msa2-kv-2, .msa2-svg .msa2-jit-dot { display: none !important; }
   .msa2-svg .msa2-static-pill { display: block !important; }
+  .msa2-svg .msa2-static-pill, .msa2-svg .msa2-final * { opacity: 1 !important; stroke-dashoffset: 0 !important; }
+  .cv-svg *, .cv-wide * { animation: none !important; }
+  .cv-anim { display: none !important; }
+  .cv-static { display: inline !important; }
   #hud, #notes-drawer, #top-progress-hit, .modal-overlay, .cover-video, .btn-replay-intro, .frag-audio-btn { display: none !important; }
 }
 """
