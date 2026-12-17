@@ -1,0 +1,855 @@
+{
+ "tag": "nsysu-csie-ai-system-design_en",
+ "lang": "en",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 36139,
+ "totalDurationSec": 1204.6333,
+ "voice": "en-US-BrianMultilingualNeural",
+ "revealStagger": 0.35,
+ "scenes": [
+  {
+   "id": "s01_cover",
+   "slideIndex": 0,
+   "chapterNum": 0,
+   "chapterTitle": "Opening",
+   "startFrame": 0,
+   "durationInFrames": 1250,
+   "startSec": 0.0,
+   "durationSec": 41.6667,
+   "leadInSec": 3.0,
+   "speechSec": 37.656,
+   "init": [],
+   "reveals": [],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s01b_speaker",
+   "slideIndex": 1,
+   "chapterNum": 0,
+   "chapterTitle": "Opening",
+   "startFrame": 1250,
+   "durationInFrames": 1433,
+   "startSec": 41.6667,
+   "durationSec": 47.7667,
+   "leadInSec": 0.6,
+   "speechSec": 46.152,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 9.012,
+     "frags": [
+      0
+     ],
+     "at": "built a Hybrid-Emulation"
+    },
+    {
+     "sec": 14.563,
+     "frags": [
+      1
+     ],
+     "at": "led Hybrid-Emulation architecture"
+    },
+    {
+     "sec": 19.225,
+     "frags": [
+      2
+     ],
+     "at": "defined and deployed EDA"
+    },
+    {
+     "sec": 23.4,
+     "frags": [
+      3
+     ],
+     "at": "led the performance and functional-safety"
+    },
+    {
+     "sec": 28.575,
+     "frags": [
+      4
+     ],
+     "at": "designed smartphone CPUs"
+    },
+    {
+     "sec": 31.625,
+     "frags": [
+      5
+     ],
+     "at": "Going from phones"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s02_frontline",
+   "slideIndex": 2,
+   "chapterNum": 1,
+   "chapterTitle": "Reframing the Shift: CS Is on the Front Line",
+   "startFrame": 2683,
+   "durationInFrames": 1072,
+   "startSec": 89.4333,
+   "durationSec": 35.7333,
+   "leadInSec": 0.6,
+   "speechSec": 34.128,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 7.063,
+     "frags": [
+      0
+     ],
+     "at": "Electrical engineering, mechanical"
+    },
+    {
+     "sec": 15.6,
+     "frags": [
+      1
+     ],
+     "at": "CS simply sits"
+    },
+    {
+     "sec": 20.987,
+     "frags": [
+      2
+     ],
+     "at": "Being on the front line"
+    },
+    {
+     "sec": 26.7,
+     "frags": [
+      3
+     ],
+     "at": "Value is moving away"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s02b_sw_to_system",
+   "slideIndex": 3,
+   "chapterNum": 1,
+   "chapterTitle": "Reframing the Shift: CS Is on the Front Line",
+   "startFrame": 3755,
+   "durationInFrames": 1942,
+   "startSec": 125.1667,
+   "durationSec": 64.7333,
+   "leadInSec": 0.6,
+   "speechSec": 63.12,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 17.6,
+     "frags": [
+      1
+     ],
+     "at": "AI now writes that snippet"
+    },
+    {
+     "sec": 36.212,
+     "frags": [
+      2
+     ],
+     "at": "Downward, we must"
+    },
+    {
+     "sec": 44.0,
+     "frags": [
+      3
+     ],
+     "at": "Once you can see all seven"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s03_ai_chip_flow",
+   "slideIndex": 4,
+   "chapterNum": 2,
+   "chapterTitle": "Industry Practice: From AI-Driven Chip Design to Application-Driven System Architecture",
+   "startFrame": 5697,
+   "durationInFrames": 2404,
+   "startSec": 189.9,
+   "durationSec": 80.1333,
+   "leadInSec": 0.6,
+   "speechSec": 78.504,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 5.637,
+     "frags": [
+      0
+     ],
+     "at": "First, a quick definition"
+    },
+    {
+     "sec": 52.025,
+     "frags": [
+      1,
+      2
+     ],
+     "at": "AI-driven RTL generation speeds"
+    },
+    {
+     "sec": 57.45,
+     "frags": [
+      3,
+      4
+     ],
+     "at": "AI-driven implementation explores"
+    },
+    {
+     "sec": 63.525,
+     "frags": [
+      5,
+      6
+     ],
+     "at": "AI-driven verification expands"
+    },
+    {
+     "sec": 70.925,
+     "frags": [
+      7
+     ],
+     "at": "Stepping back"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s05_chip_to_system",
+   "slideIndex": 5,
+   "chapterNum": 2,
+   "chapterTitle": "Industry Practice: From AI-Driven Chip Design to Application-Driven System Architecture",
+   "startFrame": 8101,
+   "durationInFrames": 1232,
+   "startSec": 270.0333,
+   "durationSec": 41.0667,
+   "leadInSec": 0.6,
+   "speechSec": 39.456,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 9.0,
+     "frags": [
+      0
+     ],
+     "at": "the bottleneck is no longer"
+    },
+    {
+     "sec": 12.225,
+     "frags": [
+      2
+     ],
+     "at": "Architecture exploration cannot"
+    },
+    {
+     "sec": 17.812,
+     "frags": [
+      1
+     ],
+     "at": "Customers don't deploy"
+    },
+    {
+     "sec": 26.6,
+     "frags": [
+      3
+     ],
+     "at": "So in Chapter 3"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s06_hpc_weather",
+   "slideIndex": 6,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 9333,
+   "durationInFrames": 3567,
+   "startSec": 311.1,
+   "durationSec": 118.9,
+   "leadInSec": 0.6,
+   "speechSec": 117.288,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 13.1,
+     "frags": [
+      0
+     ],
+     "at": "A weather model slices"
+    },
+    {
+     "sec": 33.837,
+     "frags": [
+      1
+     ],
+     "at": "First, cluster sizing"
+    },
+    {
+     "sec": 61.0,
+     "frags": [
+      2
+     ],
+     "at": "Third, the most interesting"
+    },
+    {
+     "sec": 99.587,
+     "frags": [
+      3
+     ],
+     "at": "The workload decides the architecture:"
+    }
+   ],
+   "anim": {
+    "start": 0.3,
+    "keys": [
+     [
+      33.837,
+      5.2
+     ],
+     [
+      48.65,
+      10.2
+     ],
+     [
+      61.0,
+      15.2
+     ],
+     [
+      92.313,
+      19.4
+     ]
+    ],
+    "after": "hold"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s07_system_security",
+   "slideIndex": 7,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 12900,
+   "durationInFrames": 4231,
+   "startSec": 430.0,
+   "durationSec": 141.0333,
+   "leadInSec": 0.6,
+   "speechSec": 139.416,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 11.887,
+     "frags": [
+      0
+     ],
+     "at": "how OTP fuses resist"
+    },
+    {
+     "sec": 14.7,
+     "frags": [
+      1
+     ],
+     "at": "how the Boot ROM cryptographically"
+    },
+    {
+     "sec": 17.95,
+     "frags": [
+      2
+     ],
+     "at": "how PMP lock bits"
+    },
+    {
+     "sec": 114.688,
+     "frags": [
+      3
+     ],
+     "at": "Five scenarios on two platforms"
+    }
+   ],
+   "anim": {
+    "start": 0.0,
+    "keys": [
+     [
+      79.387,
+      0.0
+     ]
+    ],
+    "after": "run"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s08_auto_robotics_fusa",
+   "slideIndex": 8,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 17131,
+   "durationInFrames": 987,
+   "startSec": 571.0333,
+   "durationSec": 32.9,
+   "leadInSec": 0.6,
+   "speechSec": 31.296,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 14.412,
+     "frags": [
+      1
+     ],
+     "at": "Co-specifications must define"
+    },
+    {
+     "sec": 22.112,
+     "frags": [
+      2
+     ],
+     "at": "By running large-scale"
+    },
+    {
+     "sec": 26.8,
+     "frags": [
+      3
+     ],
+     "at": "teams verify recovery"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s09_ai_decision_hw_safety",
+   "slideIndex": 9,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 18118,
+   "durationInFrames": 1236,
+   "startSec": 603.9333,
+   "durationSec": 41.2,
+   "leadInSec": 0.6,
+   "speechSec": 39.6,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 8.662,
+     "frags": [
+      0
+     ],
+     "at": "Classical control code"
+    },
+    {
+     "sec": 13.162,
+     "frags": [
+      3
+     ],
+     "at": "Future autonomous vehicles"
+    },
+    {
+     "sec": 28.538,
+     "frags": [
+      1
+     ],
+     "at": "We must architect"
+    },
+    {
+     "sec": 34.475,
+     "frags": [
+      2,
+      4
+     ],
+     "at": "that continuously checks"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s10_system_of_systems",
+   "slideIndex": 10,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 19354,
+   "durationInFrames": 1051,
+   "startSec": 645.1333,
+   "durationSec": 35.0333,
+   "leadInSec": 0.6,
+   "speechSec": 33.408,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 3.312,
+     "frags": [
+      0
+     ],
+     "at": "future engineering rarely"
+    },
+    {
+     "sec": 10.15,
+     "frags": [
+      3,
+      4,
+      5
+     ],
+     "at": "Inside the package"
+    },
+    {
+     "sec": 14.65,
+     "frags": [
+      6
+     ],
+     "at": "inside a Software-Defined Vehicle"
+    },
+    {
+     "sec": 19.487,
+     "frags": [
+      7
+     ],
+     "at": "on a factory floor"
+    },
+    {
+     "sec": 24.437,
+     "frags": [
+      1
+     ],
+     "at": "System architects must define"
+    },
+    {
+     "sec": 31.125,
+     "frags": [
+      2
+     ],
+     "at": "and end-to-end digital twin"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s11_b2_multiphysics_twin",
+   "slideIndex": 11,
+   "chapterNum": 3,
+   "chapterTitle": "Deep Dive: Workload-Driven Architecture & Four System Dimensions",
+   "startFrame": 20405,
+   "durationInFrames": 2306,
+   "startSec": 680.1667,
+   "durationSec": 76.8667,
+   "leadInSec": 0.6,
+   "speechSec": 75.24,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 9.262,
+     "frags": [
+      0
+     ],
+     "at": "in February 2008"
+    },
+    {
+     "sec": 26.437,
+     "frags": [
+      3
+     ],
+     "at": "Instead, Guam's humid air"
+    },
+    {
+     "sec": 35.212,
+     "frags": [
+      1,
+      4,
+      5
+     ],
+     "at": "The distorted"
+    },
+    {
+     "sec": 40.038,
+     "frags": [
+      6,
+      7
+     ],
+     "at": "which drove an uncommanded"
+    },
+    {
+     "sec": 46.412,
+     "frags": [
+      2
+     ],
+     "at": "The lesson for system architects"
+    },
+    {
+     "sec": 60.05,
+     "frags": [
+      8,
+      9
+     ],
+     "at": "which is why multi-physics"
+    },
+    {
+     "sec": 63.462,
+     "frags": [
+      10
+     ],
+     "at": "And wiring environment"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s13_why_cs_wins",
+   "slideIndex": 12,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 22711,
+   "durationInFrames": 1159,
+   "startSec": 757.0333,
+   "durationSec": 38.6333,
+   "leadInSec": 0.6,
+   "speechSec": 37.032,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 11.313,
+     "frags": [
+      0
+     ],
+     "at": "first, abstraction"
+    },
+    {
+     "sec": 16.65,
+     "frags": [
+      1
+     ],
+     "at": "second, OS"
+    },
+    {
+     "sec": 21.463,
+     "frags": [
+      2
+     ],
+     "at": "third, distributed"
+    },
+    {
+     "sec": 26.3,
+     "frags": [
+      3
+     ],
+     "at": "fourth, software engineering"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s15b_ai_shoulders",
+   "slideIndex": 13,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 23870,
+   "durationInFrames": 3084,
+   "startSec": 795.6667,
+   "durationSec": 102.8,
+   "leadInSec": 0.6,
+   "speechSec": 101.184,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 8.137,
+     "frags": [
+      1
+     ],
+     "at": "Even the biggest names"
+    },
+    {
+     "sec": 41.0,
+     "frags": [
+      2
+     ],
+     "at": "Yet for all the disagreement"
+    },
+    {
+     "sec": 89.587,
+     "frags": [
+      3
+     ],
+     "at": "So once AI takes over"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s14_learning_rebalance",
+   "slideIndex": 14,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 26954,
+   "durationInFrames": 1250,
+   "startSec": 898.4667,
+   "durationSec": 41.6667,
+   "leadInSec": 0.6,
+   "speechSec": 40.056,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 9.563,
+     "frags": [
+      0
+     ],
+     "at": "Memorizing syntax"
+    },
+    {
+     "sec": 15.925,
+     "frags": [
+      1
+     ],
+     "at": "What compounds in value"
+    },
+    {
+     "sec": 29.312,
+     "frags": [
+      2
+     ],
+     "at": "the curiosity to step outside"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s15_msa2_mflashkv",
+   "slideIndex": 15,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 28204,
+   "durationInFrames": 4696,
+   "startSec": 940.1333,
+   "durationSec": 156.5333,
+   "leadInSec": 0.6,
+   "speechSec": 154.92,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 16.662,
+     "frags": [
+      0
+     ],
+     "at": "Long context used to hit"
+    },
+    {
+     "sec": 28.85,
+     "frags": [
+      1
+     ],
+     "at": "This architecture flips that"
+    },
+    {
+     "sec": 84.512,
+     "frags": [
+      2
+     ],
+     "at": "Meanwhile, while the GPU"
+    },
+    {
+     "sec": 98.988,
+     "frags": [
+      3
+     ],
+     "at": "That is what happens"
+    }
+   ],
+   "anim": {
+    "start": 0.2,
+    "keys": [
+     [
+      61.013,
+      3.2
+     ],
+     [
+      68.175,
+      3.6
+     ],
+     [
+      84.512,
+      7.6
+     ],
+     [
+      97.2,
+      12.0
+     ],
+     [
+      98.988,
+      15.6
+     ],
+     [
+      103.512,
+      16.0
+     ]
+    ],
+    "after": "run"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s16_favorite_quote",
+   "slideIndex": 16,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 32900,
+   "durationInFrames": 1451,
+   "startSec": 1096.6667,
+   "durationSec": 48.3667,
+   "leadInSec": 0.6,
+   "speechSec": 46.736,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 19.0,
+     "frags": [
+      1
+     ],
+     "at": "The line comes from"
+    }
+   ],
+   "anim": null,
+   "inserts": [
+    {
+     "sec": 33.044,
+     "dur": 9.2,
+     "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s17_closing",
+   "slideIndex": 17,
+   "chapterNum": 4,
+   "chapterTitle": "The CS Advantage: Rebalancing Skills & Standing on AI's Shoulders",
+   "startFrame": 34351,
+   "durationInFrames": 1788,
+   "startSec": 1145.0333,
+   "durationSec": 59.6,
+   "leadInSec": 0.6,
+   "speechSec": 55.968,
+   "init": [],
+   "reveals": [],
+   "anim": null,
+   "inserts": []
+  }
+ ]
+}

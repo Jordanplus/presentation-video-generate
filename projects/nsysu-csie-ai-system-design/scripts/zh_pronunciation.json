@@ -1,0 +1,325 @@
+{
+  "description": "zh TTS pronunciation overrides (display -> tts) for Edge TTS. Applied before synthesis only; subtitles are cut from display text.",
+  "overrides": [
+    {
+      "display": "執行長",
+      "tts": "執行掌",
+      "note": "s01b 長=zhǎng"
+    },
+    {
+      "display": "這一行",
+      "tts": "這一航",
+      "note": "s15b 行=háng"
+    },
+    {
+      "display": "本行",
+      "tts": "本航",
+      "note": "s13 行=háng"
+    },
+    {
+      "display": "長什麼樣子",
+      "tts": "掌什麼樣子",
+      "note": "s02b 長=zhǎng"
+    },
+    {
+      "display": "得由人",
+      "tts": "須由人",
+      "note": "s15b 得=děi"
+    },
+    {
+      "display": "先量清楚",
+      "tts": "先良清楚",
+      "note": "s06 量=liáng"
+    },
+    {
+      "display": "跑著作業系統",
+      "tts": "跑著，作業系統",
+      "note": "s05 avoid 著作 misparse"
+    },
+    {
+      "display": "一模一樣",
+      "tts": "完全一樣",
+      "note": "s02 模=mú"
+    },
+    {
+      "display": "2008 年 2 月",
+      "tts": "二零零八年二月",
+      "note": "s11 year reading"
+    },
+    {
+      "display": "2005 年",
+      "tts": "二零零五年",
+      "note": "s16"
+    },
+    {
+      "display": "2026 年",
+      "tts": "二零二六年",
+      "note": "s15b"
+    },
+    {
+      "display": "30 度",
+      "tts": "三十度",
+      "note": "s11"
+    },
+    {
+      "display": "14 億",
+      "tts": "十四億",
+      "note": "s11"
+    },
+    {
+      "display": "0.09 Byte",
+      "tts": "零點零九位元組",
+      "note": "s06 | whisper QA: Byte was slurred (heard x / B) | round 3: Bytes heard as x; 位元組 verified"
+    },
+    {
+      "display": "大約是 0.3",
+      "tts": "大約是零點三",
+      "note": "s06"
+    },
+    {
+      "display": "8 MB",
+      "tts": "8 M-B",
+      "note": "s06"
+    },
+    {
+      "display": "64 KB",
+      "tts": "64 K-B",
+      "note": "s06"
+    },
+    {
+      "display": "256 MB",
+      "tts": "256 M-B",
+      "note": "s06"
+    },
+    {
+      "display": "1 TB",
+      "tts": "1 T-B",
+      "note": "s06"
+    },
+    {
+      "display": "32 GB",
+      "tts": "32 G-B",
+      "note": "s06"
+    },
+    {
+      "display": "512-bit",
+      "tts": "512 位元",
+      "note": "s06"
+    },
+    {
+      "display": "0x12",
+      "tts": "零 X 一二",
+      "note": "s07"
+    },
+    {
+      "display": "0x11",
+      "tts": "零 X 一一",
+      "note": "s07"
+    },
+    {
+      "display": "0x10",
+      "tts": "零 X 一零",
+      "note": "s07"
+    },
+    {
+      "display": "RFC 8032",
+      "tts": "R-F-C 8-0-3-2",
+      "note": "s07"
+    },
+    {
+      "display": "n-2",
+      "tts": "n 減 2",
+      "note": "s15"
+    },
+    {
+      "display": "n-1",
+      "tts": "n 減 1",
+      "note": "s15"
+    },
+    {
+      "display": "Ed25519",
+      "tts": "E-D 2 5 5 1 9",
+      "note": "s07 reused ep01"
+    },
+    {
+      "display": "CVA6",
+      "tts": "C-V-A 6",
+      "note": "s07 reused"
+    },
+    {
+      "display": "RISC-V",
+      "tts": "RISC-five",
+      "note": "s07 reused"
+    },
+    {
+      "display": "OTP",
+      "tts": "O-T-P",
+      "note": "s07 reused"
+    },
+    {
+      "display": "PMP",
+      "tts": "P-M-P",
+      "note": "s07 reused"
+    },
+    {
+      "display": "MCU",
+      "tts": "M-C-U",
+      "note": "s01b reused"
+    },
+    {
+      "display": "EDA",
+      "tts": "E-D-A",
+      "note": "s01b reused"
+    },
+    {
+      "display": "RTL",
+      "tts": "R-T, L,",
+      "note": "s03/s07 reused ep01"
+    },
+    {
+      "display": "PPA",
+      "tts": "P-P-A",
+      "note": "reused"
+    },
+    {
+      "display": "UCIe",
+      "tts": "U-C-I-E",
+      "note": "s10 reused"
+    },
+    {
+      "display": "SoC",
+      "tts": "S-O-C",
+      "note": "s01b/s07 avoid 'sock'"
+    },
+    {
+      "display": "ESL",
+      "tts": "E, S, L",
+      "note": "s03 avoid 'easel' | whisper QA: E-S-L tail L was heard as O (ESO) | round 3: E S L still heard as ESO in context"
+    },
+    {
+      "display": "FTTI",
+      "tts": "F-T-T-I",
+      "note": "s08"
+    },
+    {
+      "display": "ASIL-B",
+      "tts": "ASIL B",
+      "note": "s01b hyphen pause"
+    },
+    {
+      "display": "HBM",
+      "tts": "H-B-M",
+      "note": "s06/s15 covers HBM2"
+    },
+    {
+      "display": "A64FX",
+      "tts": "A 64 F-X",
+      "note": "s06"
+    },
+    {
+      "display": "NVMe",
+      "tts": "N-V-M-E",
+      "note": "s15"
+    },
+    {
+      "display": "PCIe",
+      "tts": "P-C-I-E",
+      "note": "s15"
+    },
+    {
+      "display": "MoE",
+      "tts": "M-O-E",
+      "note": "s15"
+    },
+    {
+      "display": "MSA2",
+      "tts": "M-S-A 2",
+      "note": "s15"
+    },
+    {
+      "display": "MFlashKV",
+      "tts": "M Flash Kay Vee",
+      "note": "s15"
+    },
+    {
+      "display": "KV 在進",
+      "tts": "K-V 在進",
+      "note": "s15"
+    },
+    {
+      "display": "TDD",
+      "tts": "T-D-D",
+      "note": "s15b"
+    },
+    {
+      "display": "XP",
+      "tts": "X-P",
+      "note": "s15b"
+    },
+    {
+      "display": "C++",
+      "tts": "C plus plus",
+      "note": "s15b"
+    },
+    {
+      "display": "ROM",
+      "tts": "Rome，",
+      "note": "s07 reused ai-driven-chip-design Boot ROM rule"
+    },
+    {
+      "display": "co-simulation",
+      "tts": "Koe simulation",
+      "note": "s07 Co-Debug rule"
+    },
+    {
+      "display": "L1",
+      "tts": "Level 1",
+      "note": "whisper QA: s06: L1 heard as O1/OE | round 3: L letter read as O in zh context; Level 1 verified"
+    },
+    {
+      "display": "L2",
+      "tts": "Level 2",
+      "note": "whisper QA: s06: L2 heard as O2 | round 3: same"
+    },
+    {
+      "display": "L3",
+      "tts": "Level 3",
+      "note": "whisper QA: s06: L3 heard as O3 | round 3: same"
+    },
+    {
+      "display": "L 位元",
+      "tts": "L-位元",
+      "note": "whisper QA: s07: L heard as 歐"
+    },
+    {
+      "display": "SVE",
+      "tts": "S, V, E",
+      "note": "whisper QA: s06: SVE heard as safe | round 3: S-V-E heard as SV1 in context"
+    },
+    {
+      "display": "I/O",
+      "tts": "I-O",
+      "note": "whisper QA: s15: I/O read as I slash O"
+    },
+    {
+      "display": "Chiplet",
+      "tts": "Chip let",
+      "note": "whisper QA: s10: heard as triplet in context"
+    },
+    {
+      "display": "checker",
+      "tts": "check-ker",
+      "note": "whisper QA: s07/s15b: heard as tracker; check-ker verified"
+    },
+    {
+      "display": "OOM",
+      "tts": "O-O-M",
+      "note": "p16 rewrite: s15: OOM heard as WUM; O-O-M verified"
+    },
+    {
+      "display": "1M context",
+      "tts": "一百萬 token 的 context",
+      "note": "p16 rewrite: s15: 1M heard as EM in all spellings; verified"
+    }
+  ]
+}

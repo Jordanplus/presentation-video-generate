@@ -1,0 +1,1180 @@
+{
+  "_doc": "Video-only choreography for slides.json. Narration text = slides.json notes_zh / notes_en with step markers removed. reveals: at the first word of phrase `at`, the listed frag indices (deck order, see export_deck_for_video.py) fade in; `init` frags are visible from the scene start. anim: long timeline CSS animations (>= 10 s duration or delay) are time-mapped through [phrase, animSec] keys (scene start -> `start`); after the last key they `run` at 1x or `hold`. insert: splice an audio clip right after phrase `after` (narration pauses while it plays).",
+  "defaults": {
+    "lead_in": 0.6,
+    "tail_pad": 1.0,
+    "reveal_stagger": 0.35
+  },
+  "slides": {
+    "s01_cover": {
+      "lead_in": 3.0,
+      "zh": {
+        "init": [],
+        "reveals": []
+      },
+      "en": {
+        "init": [],
+        "reveals": []
+      }
+    },
+    "s01b_speaker": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "這些年我在 MediaTek",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "主導過日本富岳",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "做過 EDA 方案定義",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "也做過車規",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "以及手機 CPU",
+            "f": [
+              4
+            ]
+          },
+          {
+            "at": "一路從手機",
+            "f": [
+              5
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "built a Hybrid-Emulation",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "led Hybrid-Emulation architecture",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "defined and deployed EDA",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "led the performance and functional-safety",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "designed smartphone CPUs",
+            "f": [
+              4
+            ]
+          },
+          {
+            "at": "Going from phones",
+            "f": [
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "s02_frontline": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "其實 AI 對電機",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "只是資訊工程天生",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "因為我們最先看見",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "而是你能不能定義",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "Electrical engineering, mechanical",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "CS simply sits",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "Being on the front line",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "Value is moving away",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s02b_sw_to_system": {
+      "zh": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "但現在這一段",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "往下，要接得住硬體",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "當你能同時看見這七層",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "AI now writes that snippet",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "Downward, we must",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "Once you can see all seven",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s03_ai_chip_flow": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "先解釋一個詞",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "第一是 RTL 生成",
+            "f": [
+              1,
+              2
+            ]
+          },
+          {
+            "at": "第二是實體設計",
+            "f": [
+              3,
+              4
+            ]
+          },
+          {
+            "at": "第三是驗證",
+            "f": [
+              5,
+              6
+            ]
+          },
+          {
+            "at": "整體來看",
+            "f": [
+              7
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "First, a quick definition",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "AI-driven RTL generation speeds",
+            "f": [
+              1,
+              2
+            ]
+          },
+          {
+            "at": "AI-driven implementation explores",
+            "f": [
+              3,
+              4
+            ]
+          },
+          {
+            "at": "AI-driven verification expands",
+            "f": [
+              5,
+              6
+            ]
+          },
+          {
+            "at": "Stepping back",
+            "f": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    "s05_chip_to_system": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "工程瓶頸就不再只是",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "真正的架構探索不能侷限",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "因為使用者買單",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "所以第三章",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "the bottleneck is no longer",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "Architecture exploration cannot",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "Customers don't deploy",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "So in Chapter 3",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s06_hpc_weather": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "氣象模式把大氣",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "第一，cluster 怎麼切",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "第三，也是最有意思",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "這就是工作負載決定架構",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.3,
+          "keys": [
+            [
+              "第一，cluster 怎麼切",
+              5.2
+            ],
+            [
+              "第二，每個核心",
+              10.2
+            ],
+            [
+              "第三，也是最有意思",
+              15.2
+            ],
+            [
+              "代價是每個節點",
+              19.4
+            ]
+          ],
+          "after": "hold"
+        }
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "A weather model slices",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "First, cluster sizing",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "Third, the most interesting",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "The workload decides the architecture:",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.3,
+          "keys": [
+            [
+              "First, cluster sizing",
+              5.2
+            ],
+            [
+              "Second, each core",
+              10.2
+            ],
+            [
+              "Third, the most interesting",
+              15.2
+            ],
+            [
+              "The catch is capacity",
+              19.4
+            ]
+          ],
+          "after": "hold"
+        }
+      }
+    },
+    "s07_system_security": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "OTP（只能燒錄一次的記憶體）",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "Boot ROM 怎麼用密碼學",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "PMP，也就是",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "五個情境乘兩個平台",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.0,
+          "keys": [
+            [
+              "動畫依序跑五個情境",
+              0.0
+            ]
+          ],
+          "after": "run"
+        }
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "how OTP fuses resist",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "how the Boot ROM cryptographically",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "how PMP lock bits",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "Five scenarios on two platforms",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.0,
+          "keys": [
+            [
+              "The animation walks through",
+              0.0
+            ]
+          ],
+          "after": "run"
+        }
+      }
+    },
+    "s08_auto_robotics_fusa": {
+      "zh": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "所以系統規範裡",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "利用虛擬平台",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "就注入成千上萬",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "Co-specifications must define",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "By running large-scale",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "teams verify recovery",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s09_ai_decision_hw_safety": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "過去我們做安全系統",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "但未來的車子與機器人",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "答案就是",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "用獨立感測通道",
+            "f": [
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "Classical control code",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "Future autonomous vehicles",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "We must architect",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "that continuously checks",
+            "f": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "s10_system_of_systems": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "未來的系統絕不會",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "例如一顆處理器內部",
+            "f": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "at": "一台軟體定義汽車",
+            "f": [
+              6
+            ]
+          },
+          {
+            "at": "一座智慧工廠",
+            "f": [
+              7
+            ]
+          },
+          {
+            "at": "這時架構師必須建立",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "以及如何用多物理場",
+            "f": [
+              2
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "future engineering rarely",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "Inside the package",
+            "f": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "at": "inside a Software-Defined Vehicle",
+            "f": [
+              6
+            ]
+          },
+          {
+            "at": "on a factory floor",
+            "f": [
+              7
+            ]
+          },
+          {
+            "at": "System architects must define",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "and end-to-end digital twin",
+            "f": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "s11_b2_multiphysics_twin": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "2008 年 2 月",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "真正的元兇",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "結果感測器送出",
+            "f": [
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "at": "在離地瞬間",
+            "f": [
+              6,
+              7
+            ]
+          },
+          {
+            "at": "這個 14 億美元的教訓",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "這正是多物理場數位分身",
+            "f": [
+              8,
+              9
+            ]
+          },
+          {
+            "at": "而要把環境",
+            "f": [
+              10
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "in February 2008",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "Instead, Guam's humid air",
+            "f": [
+              3
+            ]
+          },
+          {
+            "at": "The distorted",
+            "f": [
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "at": "which drove an uncommanded",
+            "f": [
+              6,
+              7
+            ]
+          },
+          {
+            "at": "The lesson for system architects",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "which is why multi-physics",
+            "f": [
+              8,
+              9
+            ]
+          },
+          {
+            "at": "And wiring environment",
+            "f": [
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "s13_why_cs_wins": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "第一，抽象化",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "第二，OS",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "第三，分散式",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "第四，軟體工程",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "first, abstraction",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "second, OS",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "third, distributed",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "fourth, software engineering",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s15b_ai_shoulders": {
+      "zh": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "這件事，連業界",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "但他們吵歸吵",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "所以，寫程式交給 AI 之後",
+            "f": [
+              3
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "Even the biggest names",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "Yet for all the disagreement",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "So once AI takes over",
+            "f": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "s14_learning_rebalance": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "過去花八成時間",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "真正稀缺的第一",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "第四、也是最關鍵",
+            "f": [
+              2
+            ]
+          }
+        ]
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "Memorizing syntax",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "What compounds in value",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "the curiosity to step outside",
+            "f": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "s15_msa2_mflashkv": {
+      "zh": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "以前做長上下文",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "這套架構把它變成",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "同時趁 GPU",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "這就是主動跨出",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.2,
+          "keys": [
+            [
+              "但這組團隊",
+              3.2
+            ],
+            [
+              "在 MSA2 裡",
+              3.6
+            ],
+            [
+              "同時趁 GPU",
+              7.6
+            ],
+            [
+              "讓 KV 在進第 n 層時",
+              12.0
+            ],
+            [
+              "這就是主動跨出",
+              15.6
+            ],
+            [
+              "等動畫跑完",
+              16.0
+            ]
+          ],
+          "after": "run"
+        }
+      },
+      "en": {
+        "init": [],
+        "reveals": [
+          {
+            "at": "Long context used to hit",
+            "f": [
+              0
+            ]
+          },
+          {
+            "at": "This architecture flips that",
+            "f": [
+              1
+            ]
+          },
+          {
+            "at": "Meanwhile, while the GPU",
+            "f": [
+              2
+            ]
+          },
+          {
+            "at": "That is what happens",
+            "f": [
+              3
+            ]
+          }
+        ],
+        "anim": {
+          "start": 0.2,
+          "keys": [
+            [
+              "Instead of staying siloed",
+              3.2
+            ],
+            [
+              "In MSA2, Layer n",
+              3.6
+            ],
+            [
+              "Meanwhile, while the GPU",
+              7.6
+            ],
+            [
+              "just in time for Layer n",
+              12.0
+            ],
+            [
+              "That is what happens",
+              15.6
+            ],
+            [
+              "When the animation finishes",
+              16.0
+            ]
+          ],
+          "after": "run"
+        }
+      }
+    },
+    "s16_favorite_quote": {
+      "zh": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "而把這個態度講得最好的",
+            "f": [
+              1
+            ]
+          }
+        ],
+        "insert": [
+          {
+            "after": "求知若飢，虛心若愚。",
+            "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3",
+            "gap_before": 0.5,
+            "gap_after": 0.7
+          }
+        ]
+      },
+      "en": {
+        "init": [
+          0
+        ],
+        "reveals": [
+          {
+            "at": "The line comes from",
+            "f": [
+              1
+            ]
+          }
+        ],
+        "insert": [
+          {
+            "after": "\"Stay Hungry. Stay Foolish.\"",
+            "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3",
+            "gap_before": 0.5,
+            "gap_after": 0.7
+          }
+        ]
+      }
+    },
+    "s17_closing": {
+      "tail_pad": 3.0,
+      "zh": {
+        "init": [],
+        "reveals": []
+      },
+      "en": {
+        "init": [],
+        "reveals": []
+      }
+    }
+  }
+}

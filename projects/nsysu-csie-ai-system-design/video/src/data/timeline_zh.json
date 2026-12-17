@@ -1,0 +1,855 @@
+{
+ "tag": "nsysu-csie-ai-system-design_zh",
+ "lang": "zh",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 42653,
+ "totalDurationSec": 1421.7667,
+ "voice": "en-US-BrianMultilingualNeural",
+ "revealStagger": 0.35,
+ "scenes": [
+  {
+   "id": "s01_cover",
+   "slideIndex": 0,
+   "chapterNum": 0,
+   "chapterTitle": "開場",
+   "startFrame": 0,
+   "durationInFrames": 1308,
+   "startSec": 0.0,
+   "durationSec": 43.6,
+   "leadInSec": 3.0,
+   "speechSec": 39.6,
+   "init": [],
+   "reveals": [],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s01b_speaker",
+   "slideIndex": 1,
+   "chapterNum": 0,
+   "chapterTitle": "開場",
+   "startFrame": 1308,
+   "durationInFrames": 1541,
+   "startSec": 43.6,
+   "durationSec": 51.3667,
+   "leadInSec": 0.6,
+   "speechSec": 49.752,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 11.05,
+     "frags": [
+      0
+     ],
+     "at": "這些年我在 MediaTek"
+    },
+    {
+     "sec": 16.625,
+     "frags": [
+      1
+     ],
+     "at": "主導過日本富岳"
+    },
+    {
+     "sec": 20.875,
+     "frags": [
+      2
+     ],
+     "at": "做過 EDA 方案定義"
+    },
+    {
+     "sec": 24.562,
+     "frags": [
+      3
+     ],
+     "at": "也做過車規"
+    },
+    {
+     "sec": 29.4,
+     "frags": [
+      4
+     ],
+     "at": "以及手機 CPU"
+    },
+    {
+     "sec": 32.9,
+     "frags": [
+      5
+     ],
+     "at": "一路從手機"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s02_frontline",
+   "slideIndex": 2,
+   "chapterNum": 1,
+   "chapterTitle": "破題：各領域皆變，資工只是第一排",
+   "startFrame": 2849,
+   "durationInFrames": 1275,
+   "startSec": 94.9667,
+   "durationSec": 42.5,
+   "leadInSec": 0.6,
+   "speechSec": 40.896,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 6.6,
+     "frags": [
+      0
+     ],
+     "at": "其實 AI 對電機"
+    },
+    {
+     "sec": 18.112,
+     "frags": [
+      1
+     ],
+     "at": "只是資訊工程天生"
+    },
+    {
+     "sec": 29.013,
+     "frags": [
+      2
+     ],
+     "at": "因為我們最先看見"
+    },
+    {
+     "sec": 35.687,
+     "frags": [
+      3
+     ],
+     "at": "而是你能不能定義"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s02b_sw_to_system",
+   "slideIndex": 3,
+   "chapterNum": 1,
+   "chapterTitle": "破題：各領域皆變，資工只是第一排",
+   "startFrame": 4124,
+   "durationInFrames": 2321,
+   "startSec": 137.4667,
+   "durationSec": 77.3667,
+   "leadInSec": 0.6,
+   "speechSec": 75.744,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 20.237,
+     "frags": [
+      1
+     ],
+     "at": "但現在這一段"
+    },
+    {
+     "sec": 43.212,
+     "frags": [
+      2
+     ],
+     "at": "往下，要接得住硬體"
+    },
+    {
+     "sec": 52.125,
+     "frags": [
+      3
+     ],
+     "at": "當你能同時看見這七層"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s03_ai_chip_flow",
+   "slideIndex": 4,
+   "chapterNum": 2,
+   "chapterTitle": "產業實戰：從 AI 驅動晶片設計，走向應用驅動的系統架構",
+   "startFrame": 6445,
+   "durationInFrames": 3162,
+   "startSec": 214.8333,
+   "durationSec": 105.4,
+   "leadInSec": 0.6,
+   "speechSec": 103.8,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 5.575,
+     "frags": [
+      0
+     ],
+     "at": "先解釋一個詞"
+    },
+    {
+     "sec": 67.8,
+     "frags": [
+      1,
+      2
+     ],
+     "at": "第一是 RTL 生成"
+    },
+    {
+     "sec": 75.7,
+     "frags": [
+      3,
+      4
+     ],
+     "at": "第二是實體設計"
+    },
+    {
+     "sec": 84.775,
+     "frags": [
+      5,
+      6
+     ],
+     "at": "第三是驗證"
+    },
+    {
+     "sec": 94.0,
+     "frags": [
+      7
+     ],
+     "at": "整體來看"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s05_chip_to_system",
+   "slideIndex": 5,
+   "chapterNum": 2,
+   "chapterTitle": "產業實戰：從 AI 驅動晶片設計，走向應用驅動的系統架構",
+   "startFrame": 9607,
+   "durationInFrames": 1475,
+   "startSec": 320.2333,
+   "durationSec": 49.1667,
+   "leadInSec": 0.6,
+   "speechSec": 47.544,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 10.775,
+     "frags": [
+      0
+     ],
+     "at": "工程瓶頸就不再只是"
+    },
+    {
+     "sec": 14.862,
+     "frags": [
+      2
+     ],
+     "at": "真正的架構探索不能侷限"
+    },
+    {
+     "sec": 21.675,
+     "frags": [
+      1
+     ],
+     "at": "因為使用者買單"
+    },
+    {
+     "sec": 32.9,
+     "frags": [
+      3
+     ],
+     "at": "所以第三章"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s06_hpc_weather",
+   "slideIndex": 6,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 11082,
+   "durationInFrames": 4217,
+   "startSec": 369.4,
+   "durationSec": 140.5667,
+   "leadInSec": 0.6,
+   "speechSec": 138.936,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 14.538,
+     "frags": [
+      0
+     ],
+     "at": "氣象模式把大氣"
+    },
+    {
+     "sec": 38.925,
+     "frags": [
+      1
+     ],
+     "at": "第一，cluster 怎麼切"
+    },
+    {
+     "sec": 74.162,
+     "frags": [
+      2
+     ],
+     "at": "第三，也是最有意思"
+    },
+    {
+     "sec": 118.225,
+     "frags": [
+      3
+     ],
+     "at": "這就是工作負載決定架構"
+    }
+   ],
+   "anim": {
+    "start": 0.3,
+    "keys": [
+     [
+      38.925,
+      5.2
+     ],
+     [
+      60.475,
+      10.2
+     ],
+     [
+      74.162,
+      15.2
+     ],
+     [
+      110.637,
+      19.4
+     ]
+    ],
+    "after": "hold"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s07_system_security",
+   "slideIndex": 7,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 15299,
+   "durationInFrames": 4812,
+   "startSec": 509.9667,
+   "durationSec": 160.4,
+   "leadInSec": 0.6,
+   "speechSec": 158.784,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 15.0,
+     "frags": [
+      0
+     ],
+     "at": "OTP（只能燒錄一次的記憶體）"
+    },
+    {
+     "sec": 23.125,
+     "frags": [
+      1
+     ],
+     "at": "Boot ROM 怎麼用密碼學"
+    },
+    {
+     "sec": 26.538,
+     "frags": [
+      2
+     ],
+     "at": "PMP，也就是"
+    },
+    {
+     "sec": 130.838,
+     "frags": [
+      3
+     ],
+     "at": "五個情境乘兩個平台"
+    }
+   ],
+   "anim": {
+    "start": 0.0,
+    "keys": [
+     [
+      96.038,
+      0.0
+     ]
+    ],
+    "after": "run"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s08_auto_robotics_fusa",
+   "slideIndex": 8,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 20111,
+   "durationInFrames": 1365,
+   "startSec": 670.3667,
+   "durationSec": 45.5,
+   "leadInSec": 0.6,
+   "speechSec": 43.872,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 20.5,
+     "frags": [
+      1
+     ],
+     "at": "所以系統規範裡"
+    },
+    {
+     "sec": 33.625,
+     "frags": [
+      2
+     ],
+     "at": "利用虛擬平台"
+    },
+    {
+     "sec": 39.375,
+     "frags": [
+      3
+     ],
+     "at": "就注入成千上萬"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s09_ai_decision_hw_safety",
+   "slideIndex": 9,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 21476,
+   "durationInFrames": 1551,
+   "startSec": 715.8667,
+   "durationSec": 51.7,
+   "leadInSec": 0.6,
+   "speechSec": 50.088,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 9.65,
+     "frags": [
+      0
+     ],
+     "at": "過去我們做安全系統"
+    },
+    {
+     "sec": 16.325,
+     "frags": [
+      3
+     ],
+     "at": "但未來的車子與機器人"
+    },
+    {
+     "sec": 36.763,
+     "frags": [
+      1
+     ],
+     "at": "答案就是"
+    },
+    {
+     "sec": 44.775,
+     "frags": [
+      2,
+      4
+     ],
+     "at": "用獨立感測通道"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s10_system_of_systems",
+   "slideIndex": 10,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 23027,
+   "durationInFrames": 1400,
+   "startSec": 767.5667,
+   "durationSec": 46.6667,
+   "leadInSec": 0.6,
+   "speechSec": 45.048,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 4.038,
+     "frags": [
+      0
+     ],
+     "at": "未來的系統絕不會"
+    },
+    {
+     "sec": 14.25,
+     "frags": [
+      3,
+      4,
+      5
+     ],
+     "at": "例如一顆處理器內部"
+    },
+    {
+     "sec": 18.888,
+     "frags": [
+      6
+     ],
+     "at": "一台軟體定義汽車"
+    },
+    {
+     "sec": 24.025,
+     "frags": [
+      7
+     ],
+     "at": "一座智慧工廠"
+    },
+    {
+     "sec": 30.575,
+     "frags": [
+      1
+     ],
+     "at": "這時架構師必須建立"
+    },
+    {
+     "sec": 40.988,
+     "frags": [
+      2
+     ],
+     "at": "以及如何用多物理場"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s11_b2_multiphysics_twin",
+   "slideIndex": 11,
+   "chapterNum": 3,
+   "chapterTitle": "深入解析：應用驅動架構與四大系統維度",
+   "startFrame": 24427,
+   "durationInFrames": 2480,
+   "startSec": 814.2333,
+   "durationSec": 82.6667,
+   "leadInSec": 0.6,
+   "speechSec": 81.048,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 12.112,
+     "frags": [
+      0
+     ],
+     "at": "2008 年 2 月"
+    },
+    {
+     "sec": 28.338,
+     "frags": [
+      3
+     ],
+     "at": "真正的元兇"
+    },
+    {
+     "sec": 36.575,
+     "frags": [
+      1,
+      4,
+      5
+     ],
+     "at": "結果感測器送出"
+    },
+    {
+     "sec": 45.812,
+     "frags": [
+      6,
+      7
+     ],
+     "at": "在離地瞬間"
+    },
+    {
+     "sec": 51.1,
+     "frags": [
+      2
+     ],
+     "at": "這個 14 億美元的教訓"
+    },
+    {
+     "sec": 64.712,
+     "frags": [
+      8,
+      9
+     ],
+     "at": "這正是多物理場數位分身"
+    },
+    {
+     "sec": 68.563,
+     "frags": [
+      10
+     ],
+     "at": "而要把環境"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s13_why_cs_wins",
+   "slideIndex": 12,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 26907,
+   "durationInFrames": 1491,
+   "startSec": 896.9,
+   "durationSec": 49.7,
+   "leadInSec": 0.6,
+   "speechSec": 48.072,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 13.887,
+     "frags": [
+      0
+     ],
+     "at": "第一，抽象化"
+    },
+    {
+     "sec": 20.838,
+     "frags": [
+      1
+     ],
+     "at": "第二，OS"
+    },
+    {
+     "sec": 28.138,
+     "frags": [
+      2
+     ],
+     "at": "第三，分散式"
+    },
+    {
+     "sec": 34.812,
+     "frags": [
+      3
+     ],
+     "at": "第四，軟體工程"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s15b_ai_shoulders",
+   "slideIndex": 13,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 28398,
+   "durationInFrames": 3546,
+   "startSec": 946.6,
+   "durationSec": 118.2,
+   "leadInSec": 0.6,
+   "speechSec": 116.592,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 12.45,
+     "frags": [
+      1
+     ],
+     "at": "這件事，連業界"
+    },
+    {
+     "sec": 49.325,
+     "frags": [
+      2
+     ],
+     "at": "但他們吵歸吵"
+    },
+    {
+     "sec": 102.938,
+     "frags": [
+      3
+     ],
+     "at": "所以，寫程式交給 AI 之後"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s14_learning_rebalance",
+   "slideIndex": 14,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 31944,
+   "durationInFrames": 1703,
+   "startSec": 1064.8,
+   "durationSec": 56.7667,
+   "leadInSec": 0.6,
+   "speechSec": 55.152,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 14.875,
+     "frags": [
+      0
+     ],
+     "at": "過去花八成時間"
+    },
+    {
+     "sec": 20.788,
+     "frags": [
+      1
+     ],
+     "at": "真正稀缺的第一"
+    },
+    {
+     "sec": 39.575,
+     "frags": [
+      2
+     ],
+     "at": "第四、也是最關鍵"
+    }
+   ],
+   "anim": null,
+   "inserts": []
+  },
+  {
+   "id": "s15_msa2_mflashkv",
+   "slideIndex": 15,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 33647,
+   "durationInFrames": 5492,
+   "startSec": 1121.5667,
+   "durationSec": 183.0667,
+   "leadInSec": 0.6,
+   "speechSec": 181.464,
+   "init": [],
+   "reveals": [
+    {
+     "sec": 16.912,
+     "frags": [
+      0
+     ],
+     "at": "以前做長上下文"
+    },
+    {
+     "sec": 31.125,
+     "frags": [
+      1
+     ],
+     "at": "這套架構把它變成"
+    },
+    {
+     "sec": 103.188,
+     "frags": [
+      2
+     ],
+     "at": "同時趁 GPU"
+    },
+    {
+     "sec": 121.15,
+     "frags": [
+      3
+     ],
+     "at": "這就是主動跨出"
+    }
+   ],
+   "anim": {
+    "start": 0.2,
+    "keys": [
+     [
+      71.15,
+      3.2
+     ],
+     [
+      79.425,
+      3.6
+     ],
+     [
+      103.188,
+      7.6
+     ],
+     [
+      115.0,
+      12.0
+     ],
+     [
+      121.15,
+      15.6
+     ],
+     [
+      125.1,
+      16.0
+     ]
+    ],
+    "after": "run"
+   },
+   "inserts": []
+  },
+  {
+   "id": "s16_favorite_quote",
+   "slideIndex": 16,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 39139,
+   "durationInFrames": 1707,
+   "startSec": 1304.6333,
+   "durationSec": 56.9,
+   "leadInSec": 0.6,
+   "speechSec": 55.28,
+   "init": [
+    0
+   ],
+   "reveals": [
+    {
+     "sec": 19.7,
+     "frags": [
+      1
+     ],
+     "at": "而把這個態度講得最好的"
+    }
+   ],
+   "anim": null,
+   "inserts": [
+    {
+     "sec": 38.66,
+     "dur": 9.2,
+     "audio": "assets/slides/nsysu/stay_hungry_stay_foolish.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s17_closing",
+   "slideIndex": 17,
+   "chapterNum": 4,
+   "chapterTitle": "資工優勢：學習重心轉移，站上 AI 的肩膀",
+   "startFrame": 40846,
+   "durationInFrames": 1807,
+   "startSec": 1361.5333,
+   "durationSec": 60.2333,
+   "leadInSec": 0.6,
+   "speechSec": 56.616,
+   "init": [],
+   "reveals": [],
+   "anim": null,
+   "inserts": []
+  }
+ ]
+}

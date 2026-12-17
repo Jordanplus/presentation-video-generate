@@ -1,0 +1,210 @@
+{
+  "description": "en TTS pronunciation overrides (display -> tts) for Edge TTS. Applied before synthesis only; subtitles are cut from display text.",
+  "overrides": [
+    {
+      "display": "NSYSU",
+      "tts": "N-S-Y-S-U",
+      "note": "s01"
+    },
+    {
+      "display": "ASIL-B",
+      "tts": "ASIL B",
+      "note": "s01b"
+    },
+    {
+      "display": "SoC",
+      "tts": "S-O-C",
+      "note": "s01b/s07"
+    },
+    {
+      "display": "EDA",
+      "tts": "E-D-A",
+      "note": "reused"
+    },
+    {
+      "display": "MCU",
+      "tts": "M-C-U",
+      "note": "reused"
+    },
+    {
+      "display": "EE or",
+      "tts": "E-E or",
+      "note": "s13"
+    },
+    {
+      "display": "ESL",
+      "tts": "E-S-L",
+      "note": "s03"
+    },
+    {
+      "display": "RTL",
+      "tts": "R-T-Elle",
+      "note": "reused ep01"
+    },
+    {
+      "display": "PPA",
+      "tts": "P-P-A",
+      "note": "reused"
+    },
+    {
+      "display": "C++",
+      "tts": "C plus plus",
+      "note": "s15b"
+    },
+    {
+      "display": "A64FX",
+      "tts": "A 64 F-X",
+      "note": "s06"
+    },
+    {
+      "display": "8 MiB",
+      "tts": "8 mebibytes",
+      "note": "s06"
+    },
+    {
+      "display": "64 KiB",
+      "tts": "64 kibibytes",
+      "note": "s06"
+    },
+    {
+      "display": "32 GiB",
+      "tts": "32 gigabytes",
+      "note": "s06 | whisper QA: gibibytes heard as jibabytes"
+    },
+    {
+      "display": "256 MB",
+      "tts": "256 megabytes",
+      "note": "s06"
+    },
+    {
+      "display": "1 TB/s",
+      "tts": "1 terabyte per second",
+      "note": "s06"
+    },
+    {
+      "display": "HBM",
+      "tts": "H-B-M",
+      "note": "s06/s15"
+    },
+    {
+      "display": "0x12",
+      "tts": "zero x one two",
+      "note": "s07"
+    },
+    {
+      "display": "0x11",
+      "tts": "zero x one one",
+      "note": "s07"
+    },
+    {
+      "display": "0x10",
+      "tts": "zero x one zero",
+      "note": "s07"
+    },
+    {
+      "display": "RFC 8032",
+      "tts": "R-F-C 8-0-3-2",
+      "note": "s07"
+    },
+    {
+      "display": "Ed25519",
+      "tts": "E-D 2 5 5 1 9",
+      "note": "reused"
+    },
+    {
+      "display": "CVA6",
+      "tts": "C-V-A 6",
+      "note": "reused"
+    },
+    {
+      "display": "RISC-V",
+      "tts": "RISC-five",
+      "note": "reused"
+    },
+    {
+      "display": "OTP",
+      "tts": "O-T-P",
+      "note": "s07"
+    },
+    {
+      "display": "PMP",
+      "tts": "P-M-P",
+      "note": "s07"
+    },
+    {
+      "display": "M-mode",
+      "tts": "M, mode",
+      "note": "s07"
+    },
+    {
+      "display": "IRs",
+      "tts": "I-R's",
+      "note": "s13"
+    },
+    {
+      "display": "UCIe",
+      "tts": "U-C-I-E",
+      "note": "reused"
+    },
+    {
+      "display": "NVMe",
+      "tts": "N-V-M-E",
+      "note": "s15"
+    },
+    {
+      "display": "PCIe",
+      "tts": "P-C-I-E",
+      "note": "s15"
+    },
+    {
+      "display": "MoE",
+      "tts": "M-O-E",
+      "note": "s15"
+    },
+    {
+      "display": "MSA2",
+      "tts": "M-S-A 2",
+      "note": "s15"
+    },
+    {
+      "display": "MFlashKV",
+      "tts": "M Flash Kay Vee",
+      "note": "s15"
+    },
+    {
+      "display": " KV ",
+      "tts": " K-V ",
+      "note": "s15"
+    },
+    {
+      "display": "n-2",
+      "tts": "n minus 2",
+      "note": "s15"
+    },
+    {
+      "display": "n-1",
+      "tts": "n minus 1",
+      "note": "s15"
+    },
+    {
+      "display": "TDD",
+      "tts": "T-D-D",
+      "note": "s15b"
+    },
+    {
+      "display": "XP",
+      "tts": "X-P",
+      "note": "s15b"
+    },
+    {
+      "display": "hardware/software",
+      "tts": "hardware-software",
+      "note": "whisper QA: s02b: slash was read aloud"
+    },
+    {
+      "display": "1M-token",
+      "tts": "one-million-token",
+      "note": "p16 rewrite: s15"
+    }
+  ]
+}
