@@ -2,6 +2,16 @@
   "description": "zh TTS pronunciation overrides (display -> tts) for Edge TTS. Applied before synthesis only; subtitles are cut from display text.",
   "overrides": [
     {
+      "display": "重塑",
+      "tts": "崇塑",
+      "note": "s03: user listening report: read zhòng sù, must be chóng sù (same fix as 重開→崇開)"
+    },
+    {
+      "display": "重置",
+      "tts": "崇置",
+      "note": "s07 從重置開始: preventive, chóng zhì (low-frequency 重X word like 重塑)"
+    },
+    {
       "display": "執行長",
       "tts": "執行掌",
       "note": "s01b 長=zhǎng"
