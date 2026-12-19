@@ -447,7 +447,10 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
         "ls1": "Lockstep",
         "ls2": "逐條比對" if zh else "compare",
         "chain": "boot ROM 開機檢查（兩個平台執行同一份 ROM，逐條指令比對）" if zh else "Boot-ROM checks (same ROM on both platforms, compared instruction by instruction)",
-        "bypass": "空白晶片：不檢查，直接執行燒錄程式" if zh else "Blank chip: skip checks, run the provisioner",
+        "bypass": "SB_EN = 0（空白晶片）：不檢查、不上鎖，直接執行燒錄程式" if zh else "SB_EN = 0 (blank chip): no checks, no lock, run the provisioner",
+        "nomatch": "不符" if zh else "fail",
+        "rej1": "拒絕：錯誤碼寫進 tohost，停在 ROM" if zh else "Reject: error code to tohost, halt in ROM",
+        "rej2": "payload 一條指令都不執行" if zh else "not one payload instruction runs",
         "chk": "Checker：預期結果由輸入推導（獨立的 RFC 8032 實作），不採信程式自己印的訊息"
         if zh
         else "Checker: expected outcome derived from the inputs (independent RFC 8032 model), not program output",
@@ -458,13 +461,15 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
         else "Negative tests 10/10: injected bugs (no sig check, no PMP L-bit) all caught",
         "final": "5 個情境 × 2 個平台：checker 全數 PASS（42 項檢查）" if zh else "5 scenarios × 2 platforms: all 42 checks PASS",
     }
+    # gate: (title, what it compares); the three checks branch down to their reject codes
     gates = (
-        [("讀 OTP 啟用位元", "空白 → 直接放行"), ("檢查 header", "不符 → 0x10"), ("公鑰雜湊＝OTP？", "不符 → 0x11"),
-         ("Ed25519 驗章", "不符 → 0x12"), ("鎖定 OTP＋PMP", "PMP 設 L：M 也得遵守"), ("跳到 payload", "開機放行 ✓")]
+        [("SB_EN = 1？", "讀 OTP word 0"), ("header 合法？", "magic、大小、進入點"), ("公鑰雜湊＝OTP？", "SHA-512 前 32 B"),
+         ("Ed25519 驗章", "簽 header＋payload"), ("鎖定 OTP＋PMP", "L 位元：M 也得遵守"), ("跳到 payload", "M 模式，開機放行")]
         if zh
-        else [("Read OTP enable", "blank → skip checks"), ("Check header", "fail → 0x10"), ("Key hash = OTP?", "fail → 0x11"),
-              ("Ed25519 verify", "fail → 0x12"), ("Lock OTP + PMP", "L-bit binds M-mode"), ("Jump to payload", "boot OK ✓")]
+        else [("SB_EN = 1?", "read OTP word 0"), ("Header valid?", "magic, size, entry"), ("Key hash = OTP?", "SHA-512, first 32 B"),
+              ("Ed25519 verify", "header + payload"), ("Lock OTP + PMP", "L-bit binds M-mode"), ("Jump to payload", "M-mode, boot OK")]
     )
+    rejects = {1: "0x10", 2: "0x11", 3: "0x12"}
     # scenario: (id, pill, otp text, image text, attack text, expected, vp/rtl value, stop gate, accept?)
     sc = [
         ("provision",
@@ -493,9 +498,10 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
 
     gx = [28 + i * 147.6 for i in range(6)]
     gc = [x + 63 for x in gx]
-    GY, GH = 248, 54
-    TY = GY + GH
-    BYPASS_Y = 316
+    GY, GH = 262, 58
+    BYPASS_Y = 249          # blank-chip bypass runs above the gates
+    FY, FH = 340, 26        # reject boxes below the three checks
+    FCY = FY + FH / 2
     SLOT, T = 5.0, 29.0
 
     def P(s: float) -> float:
@@ -517,11 +523,15 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
         dx = gc[stop] - gc[0]
         travel = 0.6 + 0.48 * stop
         if sid == "provision":
-            path = [(s + 0.4, 0, 0), (s + 1.0, 0, BYPASS_Y - TY), (s + 2.4, dx, BYPASS_Y - TY), (s + 3.0, dx, 0)]
-            t_stop = s + 3.0
-        else:
+            path = [(s + 0.4, 0, 0), (s + 0.8, 0, BYPASS_Y - GY), (s + 2.2, dx, BYPASS_Y - GY), (s + 2.6, dx, 0)]
+            t_stop = s + 2.6
+        elif ok:
             t_stop = s + 0.4 + travel
             path = [(s + 0.4, 0, 0), (t_stop, dx, 0)]
+        else:
+            t_gate = s + 0.4 + travel
+            t_stop = t_gate + 0.5
+            path = [(s + 0.4, 0, 0), (t_gate, dx, 0), (t_stop, dx - 36, FCY - GY)]  # left end of the reject box
         stop_times.append(t_stop)
         stops = [(0, "opacity: 0; transform: translate(0px, 0px);")]
         if s > 0:
@@ -538,18 +548,25 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
         anim_rules.append(kf(f"sbvTok{i}", stops) + f" .sbv-tok{i} {{ animation: sbvTok{i} {T:.0f}s infinite linear; }}")
         tok_col = "#34D399" if ok else "#F87171"
         tokens.append(
-            f'<g class="cv-anim sbv-tok{i}"><circle cx="{gc[0]:.1f}" cy="{TY:.1f}" r="12" fill="{tok_col}" fill-opacity="0.25"/>'
-            f'<circle cx="{gc[0]:.1f}" cy="{TY:.1f}" r="7" fill="{tok_col}" stroke="#F8FAFC" stroke-width="1.6"/></g>'
+            f'<g class="cv-anim sbv-tok{i}"><circle cx="{gc[0]:.1f}" cy="{GY:.1f}" r="12" fill="{tok_col}" fill-opacity="0.25"/>'
+            f'<circle cx="{gc[0]:.1f}" cy="{GY:.1f}" r="7" fill="{tok_col}" stroke="#F8FAFC" stroke-width="1.6"/></g>'
         )
         anim_rules.append(window(f"sbvMk{i}", t_stop + 0.1, s + 4.95) + f" .sbv-mk{i} {{ animation: sbvMk{i} {T:.0f}s infinite linear; }}")
         mx = gx[stop]
         col = "#34D399" if ok else "#F87171"
         sym = "✓" if ok else "✕"
+        rej_box = (
+            f'<rect x="{mx + 9:.1f}" y="{FY - 3}" width="108" height="{FH + 6}" rx="10" fill="rgba(248,113,113,0.18)" stroke="{col}" stroke-width="3"/>'
+            if not ok else ""
+        )
+        my = FY + FH / 2 if not ok else GY - 2
+        mcx = mx + 130 if not ok else mx + 122
         markers.append(
             f'<g class="cv-anim sbv-mk{i}">'
             f'<rect x="{mx - 3:.1f}" y="{GY - 3}" width="132" height="{GH + 6}" rx="11" fill="none" stroke="{col}" stroke-width="3.5"/>'
-            f'<circle cx="{mx + 122:.1f}" cy="{GY - 2}" r="13" fill="{col}"/>'
-            f'<text x="{mx + 122:.1f}" y="{GY + 3.5}" text-anchor="middle" class="cv-t" font-size="15" font-weight="900" fill="#0B1020">{sym}</text></g>'
+            f"{rej_box}"
+            f'<circle cx="{mcx:.1f}" cy="{my:.1f}" r="13" fill="{col}"/>'
+            f'<text x="{mcx:.1f}" y="{my + 5.5:.1f}" text-anchor="middle" class="cv-t" font-size="15" font-weight="900" fill="#0B1020">{sym}</text></g>'
         )
         anim_rules.append(window(f"sbvSl{i}", s, s + SLOT) + f" .sbv-sl{i} {{ animation: sbvSl{i} {T:.0f}s infinite linear; }}")
         rv = t_stop + 0.3
@@ -613,19 +630,28 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
     )
 
     gate_parts = [
-        f'<text x="28" y="238" class="cv-t" font-size="12.5" font-weight="700" fill="#BAE6FD">{esc(t["chain"])}</text>'
-        f'<path d="M{gc[0]:.1f},{GY + GH} L{gc[0]:.1f},{BYPASS_Y} L{gc[5]:.1f},{BYPASS_Y} L{gc[5]:.1f},{GY + GH + 4}" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#sbvArrG)"/>'
-        f'<rect x="300" y="{BYPASS_Y - 9}" width="320" height="18" rx="9" fill="#0A0F1E" stroke="rgba(52,211,153,0.6)"/>'
+        f'<text x="28" y="234" class="cv-t" font-size="12.5" font-weight="700" fill="#BAE6FD">{esc(t["chain"])}</text>'
+        f'<path d="M{gc[0]:.1f},{GY} L{gc[0]:.1f},{BYPASS_Y} L{gc[5]:.1f},{BYPASS_Y} L{gc[5]:.1f},{GY - 2}" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#sbvArrG)"/>'
+        f'<rect x="240" y="{BYPASS_Y - 9}" width="440" height="18" rx="9" fill="#0A0F1E" stroke="rgba(52,211,153,0.6)"/>'
         f'<text x="460" y="{BYPASS_Y + 4.5}" text-anchor="middle" class="cv-t" font-size="11.5" font-weight="700" fill="#A7F3D0">{esc(t["bypass"])}</text>'
+        f'<text x="{gx[4] + 6:.1f}" y="{FY + 10}" class="cv-t" font-size="11.5" font-weight="700" fill="#FECACA">{esc(t["rej1"])}</text>'
+        f'<text x="{gx[4] + 6:.1f}" y="{FY + 26}" class="cv-t" font-size="11.5" fill="#FCA5A5">{esc(t["rej2"])}</text>'
     ]
     for i, (l1, l2) in enumerate(gates):
         x = gx[i]
-        stroke = "#F87171" if 1 <= i <= 3 else ("#A78BFA" if i == 4 else ("#34D399" if i == 5 else "#60A5FA"))
+        stroke = "#60A5FA" if i <= 3 else ("#A78BFA" if i == 4 else "#34D399")
         gate_parts.append(
             f'<rect x="{x:.1f}" y="{GY}" width="126" height="{GH}" rx="9" fill="rgba(15,23,42,0.95)" stroke="{stroke}" stroke-width="1.8"/>'
-            f'<text x="{x + 63:.1f}" y="{GY + 23}" text-anchor="middle" class="cv-t" font-size="12.5" font-weight="800" fill="#F8FAFC">{esc(l1)}</text>'
-            f'<text x="{x + 63:.1f}" y="{GY + 42}" text-anchor="middle" class="cv-t" font-size="11" fill="#CBD5E1">{esc(l2)}</text>'
+            f'<text x="{x + 63:.1f}" y="{GY + 25}" text-anchor="middle" class="cv-t" font-size="12.5" font-weight="800" fill="#F8FAFC">{esc(l1)}</text>'
+            f'<text x="{x + 63:.1f}" y="{GY + 45}" text-anchor="middle" class="cv-t" font-size="11" fill="#CBD5E1">{esc(l2)}</text>'
         )
+        if i in rejects:
+            gate_parts.append(
+                f'<line x1="{x + 63:.1f}" y1="{GY + GH}" x2="{x + 63:.1f}" y2="{FY - 2}" stroke="#F87171" stroke-width="2" marker-end="url(#sbvArrR)"/>'
+                f'<text x="{x + 69:.1f}" y="{GY + GH + 14}" class="cv-t" font-size="10.5" font-weight="700" fill="#FCA5A5">{esc(t["nomatch"])}</text>'
+                f'<rect x="{x + 13:.1f}" y="{FY}" width="100" height="{FH}" rx="8" fill="rgba(127,29,29,0.70)" stroke="#F87171" stroke-width="1.6"/>'
+                f'<text x="{x + 73:.1f}" y="{FY + 17.5}" text-anchor="middle" class="cv-t" font-size="12.5" font-weight="800" fill="#FECACA">{esc(("拒絕 " if zh else "Reject ") + rejects[i])}</text>'
+            )
         if i < 5:
             gate_parts.append(
                 f'<line x1="{x + 126:.1f}" y1="{GY + GH / 2}" x2="{x + 145:.1f}" y2="{GY + GH / 2}" stroke="#64748B" stroke-width="2" marker-end="url(#sbvArrS)"/>'
@@ -635,36 +661,36 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
     cols = [28, 170, 420, 610, 710, 800, 892]
     centers = [(cols[k] + cols[k + 1]) / 2 for k in range(6)]
     rows: list[str] = [
-        f'<text x="28" y="356" class="cv-t" font-size="12.5" font-weight="700" fill="#DDD6FE">{esc(t["chk"])}</text>',
-        '<rect x="28" y="366" width="864" height="24" rx="6" fill="rgba(76,29,149,0.45)"/>',
+        f'<text x="28" y="394" class="cv-t" font-size="12.5" font-weight="700" fill="#DDD6FE">{esc(t["chk"])}</text>',
+        '<rect x="28" y="402" width="864" height="24" rx="6" fill="rgba(76,29,149,0.45)"/>',
     ]
     for k, h in enumerate(t["h"]):
         rows.append(
-            f'<text x="{(cols[k] + 10) if k < 3 else centers[k]:.1f}" y="383" text-anchor="{"start" if k < 3 else "middle"}" class="cv-t" font-size="12" font-weight="800" fill="#EDE9FE">{esc(h)}</text>'
+            f'<text x="{(cols[k] + 10) if k < 3 else centers[k]:.1f}" y="419" text-anchor="{"start" if k < 3 else "middle"}" class="cv-t" font-size="12" font-weight="800" fill="#EDE9FE">{esc(h)}</text>'
         )
     for i, s in enumerate(sc):
-        y = 394 + i * 44
+        y = 430 + i * 38
         col = "#34D399" if s[8] else "#F87171"
         rows.append(
-            f'<rect x="28" y="{y}" width="864" height="40" rx="8" fill="rgba(15,23,42,0.9)" stroke="rgba(148,163,184,0.25)"/>'
-            f'<g class="cv-anim sbv-sl{i}"><rect x="28" y="{y}" width="864" height="40" rx="8" fill="rgba(56,189,248,0.10)" stroke="#22D3EE" stroke-width="2"/></g>'
-            f'<text x="38" y="{y + 25}" class="cv-m" font-size="13" font-weight="800" fill="{col}">{esc(s[0])}</text>'
-            f'<text x="180" y="{y + 25}" class="cv-t" font-size="13" fill="#E2E8F0">{esc(s[4])}</text>'
-            f'<text x="430" y="{y + 25}" class="cv-t" font-size="13" font-weight="700" fill="{col}">{esc(s[5])}</text>'
+            f'<rect x="28" y="{y}" width="864" height="34" rx="8" fill="rgba(15,23,42,0.9)" stroke="rgba(148,163,184,0.25)"/>'
+            f'<g class="cv-anim sbv-sl{i}"><rect x="28" y="{y}" width="864" height="34" rx="8" fill="rgba(56,189,248,0.10)" stroke="#22D3EE" stroke-width="2"/></g>'
+            f'<text x="38" y="{y + 22}" class="cv-m" font-size="13" font-weight="800" fill="{col}">{esc(s[0])}</text>'
+            f'<text x="180" y="{y + 22}" class="cv-t" font-size="13" fill="#E2E8F0">{esc(s[4])}</text>'
+            f'<text x="430" y="{y + 22}" class="cv-t" font-size="13" font-weight="700" fill="{col}">{esc(s[5])}</text>'
             f'<g class="sbv-rv{i}">'
-            f'<text x="{centers[3]:.1f}" y="{y + 25}" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#67E8F9">{esc(s[6])}</text>'
-            f'<text x="{centers[4]:.1f}" y="{y + 25}" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#FCD34D">{esc(s[6])}</text>'
-            f'<rect x="{centers[5] - 30:.1f}" y="{y + 9}" width="60" height="22" rx="11" fill="#065F46" stroke="#34D399"/>'
-            f'<text x="{centers[5]:.1f}" y="{y + 24.5}" text-anchor="middle" class="cv-m" font-size="12.5" font-weight="900" fill="#ECFDF5">PASS</text>'
+            f'<text x="{centers[3]:.1f}" y="{y + 22}" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#67E8F9">{esc(s[6])}</text>'
+            f'<text x="{centers[4]:.1f}" y="{y + 22}" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#FCD34D">{esc(s[6])}</text>'
+            f'<rect x="{centers[5] - 30:.1f}" y="{y + 6}" width="60" height="22" rx="11" fill="#065F46" stroke="#34D399"/>'
+            f'<text x="{centers[5]:.1f}" y="{y + 21.5}" text-anchor="middle" class="cv-m" font-size="12.5" font-weight="900" fill="#ECFDF5">PASS</text>'
             "</g>"
         )
     table = "".join(rows)
 
     footer = (
-        '<rect x="28" y="622" width="300" height="34" rx="17" fill="rgba(6,78,59,0.75)" stroke="#34D399" stroke-width="1.6"/>'
-        f'<text x="178" y="644" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#ECFDF5">{esc(t["f1"])}</text>'
-        '<rect x="342" y="622" width="550" height="34" rx="17" fill="rgba(76,29,149,0.45)" stroke="#A78BFA" stroke-width="1.6"/>'
-        f'<text x="617" y="644" text-anchor="middle" class="cv-t" font-size="12" font-weight="700" fill="#EDE9FE">{esc(t["f2"])}</text>'
+        '<rect x="28" y="628" width="300" height="32" rx="16" fill="rgba(6,78,59,0.75)" stroke="#34D399" stroke-width="1.6"/>'
+        f'<text x="178" y="649" text-anchor="middle" class="cv-m" font-size="13" font-weight="800" fill="#ECFDF5">{esc(t["f1"])}</text>'
+        '<rect x="342" y="628" width="550" height="32" rx="16" fill="rgba(76,29,149,0.45)" stroke="#A78BFA" stroke-width="1.6"/>'
+        f'<text x="617" y="649" text-anchor="middle" class="cv-t" font-size="12" font-weight="700" fill="#EDE9FE">{esc(t["f2"])}</text>'
     )
 
     css = FONT_CSS + " " + mode_css(animated) + " " + anim
@@ -672,6 +698,7 @@ def render_secboot_vp_svg(lang: str, animated: bool = True) -> str:
         '<marker id="sbvArrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#34D399"/></marker>'
         '<marker id="sbvArrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#A78BFA"/></marker>'
         '<marker id="sbvArrS" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#64748B"/></marker>'
+        '<marker id="sbvArrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#F87171"/></marker>'
     )
     return (
         f'<svg class="cv-svg" viewBox="0 0 920 680" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(t["title"])}">'
