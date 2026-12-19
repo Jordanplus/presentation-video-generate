@@ -11,6 +11,45 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# .agents/skills/presentation-deck-skill/scripts -> repository root
+REPO_ROOT = HERE.parents[3]
+
+
+def _is_within(path: Path, base: Path) -> bool:
+    try:
+        path.relative_to(base)
+        return True
+    except ValueError:
+        return False
+
+
+def resolve_project_root(root_arg: str | None, deck_arg: str) -> tuple[Path, Path]:
+    """Return (project_root, deck_path).
+
+    With --root, --deck is relative to it (unchanged behaviour). Without --root,
+    --deck is relative to the cwd and the project root is inferred from the
+    <project>/scripts/slides.json layout. The repository root itself is never a
+    valid project root: building there scatters outputs into <repo>/output/.
+    """
+    if root_arg is not None:
+        root = Path(root_arg).resolve()
+        deck_path = Path(deck_arg)
+        if not deck_path.is_absolute():
+            deck_path = root / deck_path
+    else:
+        deck_path = Path(deck_arg).resolve()
+        if deck_path.parent.name != "scripts":
+            raise SystemExit(
+                f"ERROR: Cannot infer the project root from --deck {deck_arg} "
+                "(expected <project>/scripts/slides.json). Pass --root projects/<slug>."
+            )
+        root = deck_path.parent.parent
+    if root == REPO_ROOT:
+        raise SystemExit(
+            f"ERROR: Project root resolved to the repository root ({REPO_ROOT}). "
+            "Pass --root projects/<slug> so outputs land in projects/<slug>/output/slides."
+        )
+    return root, deck_path
 
 
 def find_chromium_binary() -> str | None:
@@ -38,16 +77,25 @@ def main() -> int:
     parser.add_argument("--formats", nargs="+", choices=["html", "pdf", "pptx"], default=["html", "pdf"])
     parser.add_argument("--no-embed-assets", action="store_true", help="Reference images by path instead of embedding")
     parser.add_argument("--verify", action="store_true", help="Run verify_deck.py after building")
-    parser.add_argument("--root", default=".", help="Repository root directory")
+    parser.add_argument(
+        "--root",
+        default=None,
+        help="Project root, e.g. projects/<slug> (default: inferred from --deck <project>/scripts/slides.json)",
+    )
     args = parser.parse_args()
 
-    root = Path(args.root).resolve()
-    deck_path = Path(args.deck)
-    if not deck_path.is_absolute():
-        deck_path = root / deck_path
+    root, deck_path = resolve_project_root(args.root, args.deck)
     out_dir = Path(args.output_dir)
     if not out_dir.is_absolute():
         out_dir = root / out_dir
+    out_dir = out_dir.resolve()
+    if _is_within(out_dir, REPO_ROOT) and not _is_within(out_dir, root):
+        print(
+            f"ERROR: --output-dir {out_dir} is inside the repository but outside the project root {root}. "
+            "Use the default (<project>/output/slides) or a directory outside the repository.",
+            file=sys.stderr,
+        )
+        return 1
 
     if not deck_path.is_file():
         print(f"ERROR: Deck file not found: {deck_path}", file=sys.stderr)
