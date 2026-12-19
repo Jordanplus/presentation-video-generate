@@ -15,6 +15,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from build_decks import resolve_project_root
+
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 EXTRA_SIMPLIFIED_CHARS = frozenset("机网与体优万价构确赶适并没")
 
@@ -364,13 +366,14 @@ def main() -> int:
     parser.add_argument("--langs", nargs="+", choices=["zh", "en"], default=["zh", "en"])
     parser.add_argument("--formats", nargs="+", choices=["html", "pdf", "pptx"], default=["html", "pdf"])
     parser.add_argument("--slug", default=None, help="Override deck slug")
-    parser.add_argument("--root", default=".", help="Repository root directory")
+    parser.add_argument(
+        "--root",
+        default=None,
+        help="Project root, e.g. projects/<slug> (default: inferred from --deck <project>/scripts/slides.json)",
+    )
     args = parser.parse_args()
 
-    root = Path(args.root).resolve()
-    deck_path = Path(args.deck)
-    if not deck_path.is_absolute():
-        deck_path = root / deck_path
+    root, deck_path = resolve_project_root(args.root, args.deck)
     out_dir = Path(args.dir)
     if not out_dir.is_absolute():
         out_dir = root / out_dir
