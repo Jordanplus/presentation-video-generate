@@ -46,16 +46,19 @@ description: >-
 
 ## Stage 3｜一鍵生成中英文互動 HTML 與原生 PPTX
 
-執行整合編譯器，於 `output/slides/` 產出 4 份成品（並可同時執行自動化驗收）：
+在 repo 根目錄執行整合編譯器，於 `projects/<slug>/output/slides/` 產出 4 份成品（並可同時執行自動化驗收）。`--deck`、`--output-dir` 的相對路徑都以 `--root` 為基準：
 
 ```bash
 python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
-  --deck scripts/slides.json \
-  --output-dir output/slides \
+  --root projects/<slug> \
+  --formats html pdf pptx \
   --verify
 ```
 
-產出檔案：
+- 省略 `--root` 時，從 `--deck` 推回 project 根目錄（`--deck projects/<slug>/scripts/slides.json` → `projects/<slug>`）；推不出來，或推出來的是 repo 根目錄，會直接報錯。
+- `--output-dir` 若落在 repo 內但不在該 project 底下（例如 repo 根目錄的 `output/slides`）會報錯；指到 repo 外（如暫存資料夾）則允許。
+
+產出檔案（位於 `projects/<slug>/` 之下）：
 - `output/slides/<slug>_zh.html`（繁體中文互動網頁簡報）
 - `output/slides/<slug>_en.html`（英文互動網頁簡報）
 - `output/slides/<slug>_zh.pptx`（繁體中文原生可編輯 PowerPoint）
@@ -88,8 +91,8 @@ python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
 
 ```bash
 python3 .agents/skills/presentation-deck-skill/scripts/verify_deck.py \
-  --deck scripts/slides.json \
-  --dir output/slides
+  --root projects/<slug> \
+  --formats html pdf pptx
 ```
 
 驗收紅線（須全數 `PASS`）：
