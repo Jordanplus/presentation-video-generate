@@ -135,7 +135,7 @@ export const Ch05S05: React.FC<SceneProps> = ({ scene, lang }) => {
         </Appear>
       </g>
 
-      <Appear at={rtl}>
+      <Appear at={rtl + 0.35}>
         <CodeCard x={0} y={CARD_Y} w={CARD_W} title="core/issue_read_operands.sv:595-601" lines={RTL} size={CODE} />
         <T x={CARD_W + 64} y={CARD_Y + 28} size={28} weight={700} color={INSN.add}>
           {zh ? "add 的 rs2 就是 a5" : "rs2 of add = a5"}

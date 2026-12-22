@@ -61,8 +61,9 @@ def main() -> None:
         h.update(json.dumps([sc, tl["totalFrames"]], ensure_ascii=False).encode())
         return h.hexdigest()
 
+    keys = {sc["id"]: key(sc) for sc in tl["scenes"]}  # taken now: a file edited during the render must count as changed
     todo = [sc for sc in tl["scenes"] if not ((chunks / f"{sc['id']}.mp4").exists() and (chunks / f"{sc['id']}.key").exists()
-                                             and (chunks / f"{sc['id']}.key").read_text() == key(sc))]
+                                             and (chunks / f"{sc['id']}.key").read_text() == keys[sc["id"]])]
     print(f"{name}: {len(todo)} of {len(tl['scenes'])} scenes to render", flush=True)
     if todo:
         bundle = chunks / ".bundle"
@@ -76,13 +77,13 @@ def main() -> None:
             got = int(probe(mp4, "stream=nb_frames", "v:0"))
             if got != n:
                 raise SystemExit(f"{sc['id']}: {got} frames, expected {n}")
-            (chunks / f"{sc['id']}.key").write_text(key(sc))
+            (chunks / f"{sc['id']}.key").write_text(keys[sc["id"]])
             print(f"  {sc['id']}: {n} frames, {n / (time.time() - t):.0f} frames/s", flush=True)
 
     listing = chunks / "concat.txt"
     listing.write_text("".join(f"file '{chunks / sc['id']}.mp4'\n" for sc in tl["scenes"]))
     track = out / f"{a.ep}_{a.lang}.wav"
-    level = json.loads(re.search(r"\{[^{}]*\}\s*$", run("ffmpeg", "-hide_banner", "-i", track, "-af", f"loudnorm=I={LUFS}:TP=-1.5:LRA=11:print_format=json",
+    level = json.loads(re.search(r"\{[^{}]*\}", run("ffmpeg", "-hide_banner", "-i", track, "-af", f"loudnorm=I={LUFS}:TP=-1.5:LRA=11:print_format=json",
                                                       "-f", "null", "-").stderr).group())
     norm = (f"loudnorm=I={LUFS}:TP=-1.5:LRA=11:linear=true:measured_I={level['input_i']}:measured_TP={level['input_tp']}:"
             f"measured_LRA={level['input_lra']}:measured_thresh={level['input_thresh']}:offset={level['target_offset']}")
