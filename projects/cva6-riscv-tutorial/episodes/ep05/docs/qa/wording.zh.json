@@ -1,0 +1,204 @@
+{
+ "review": "wording.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "71508976e869d3eccd1a",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "片名和八個章標題涵蓋合成、時序、兩個案例、面積功耗與安全開機，「多切一級」和旁白說法一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "6c3eabcdd4aeafb34070",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用 load 路徑多切一級會變快還是變慢當懸念，和第 4 集結尾的問題相同，聽得懂。"
+  },
+  "ch01_s02": {
+   "fingerprint": "5a4eae9393a42c6760de",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "254 乘以 1,383 ps 約 351 奈秒，算得正確；ps 有解釋，第 1 集與這一集的差別也說清楚。"
+  },
+  "ch01_s03": {
+   "fingerprint": "fdc43274739785869d8d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「介紹的專案」和第 4 集一致；合成、placement、繞線、tape-out、PPA 都先解釋。"
+  },
+  "ch02_s01": {
+   "fingerprint": "c01a1574b2051911d6e2",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "標題改成「以一個二選一多工器為例」後讀得順；3 個閘的說明和 netlist 相符，35 萬 8 千是合理的約數。"
+  },
+  "ch02_s02": {
+   "fingerprint": "5d3333a465cdade84b4d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "標準元件、臨界電壓、PDK 都有白話說明，也講明 ASAP7 不是晶圓廠的製程。"
+  },
+  "ch02_s03": {
+   "fingerprint": "3adde1ad52c66a28df43",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列改成「時脈邊緣到資料輸出」，和旁白的 154.5 ps 說法一致，也不再先用到還沒解釋的 tt。"
+  },
+  "ch03_s01": {
+   "fingerprint": "c9a57772f3ac064cf1a2",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "setup time 與 slack 用 1,000、970、900 ps 的例子算給觀眾聽，數字正確。"
+  },
+  "ch03_s02": {
+   "fingerprint": "c72b9cad69d0a267c474",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,364 ps 扣 5% 再扣 setup 得到 1,268.2，和報告相符；STA 與關鍵路徑都有解釋。"
+  },
+  "ch03_s03": {
+   "fingerprint": "c68b16144031d28c895b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "215 ps 現在明講只是 PMP 檢查，和條列及時序報告一致；88 個閘也與來源相符。"
+  },
+  "ch03_s04": {
+   "fingerprint": "4ec10a5c42839d67a466",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個 corner 各代表什麼、對應的週期和頻率，旁白與條列相同，也提醒這一集預設是 tt。"
+  },
+  "ch04_s01": {
+   "fingerprint": "a4e67526d8a4003571be",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「回到較早的這一版」把話題接回 1,323 與 1,581 ps 的比較，不會再和 1,364 ps 那一版搞混。"
+  },
+  "ch04_s02": {
+   "fingerprint": "37265fa6193934edcf53",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,581 → 1,983 ps、內部那段超過 1,200 ps、修時序工具停在同一處，都與實作指南和實驗報告相符；「元件」沿用第 2 章的說法，為什麼反而更慢聽一次就懂，也接得上下一幕的第二次嘗試。"
+  },
+  "ch04_s03": {
+   "fingerprint": "ef5453d07de07011228b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列「選出對的那一半」不會再被誤讀，和旁白用語相同；beat 沿用第 3 集的說法。"
+  },
+  "ch04_s04": {
+   "fingerprint": "fec86fac962670d1cf5b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,381、1,383 ps 與 633 到 723 MHz 的先後清楚，atomic 有解釋，執行時間短 12.6% 算得出來。"
+  },
+  "ch05_s01": {
+   "fingerprint": "ac834b24ab01206c0576",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "參數 0 和 1 的意思講得明白，也先用第 4 集的方法確認 1,365 條結果不變。"
+  },
+  "ch05_s02": {
+   "fingerprint": "41fdf7d16aed9922de81",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "每圈 5 變 6、4 變 5，整遍 254 變 317，多將近 25%，旁白與條列一致。"
+  },
+  "ch05_s03": {
+   "fingerprint": "c23a3c477ef7906c0d68",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "拆成兩句後跟得上：先設目標週期，再把路徑分組；1,307 ps 與 1.2% 沒有變動。"
+  },
+  "ch05_s04": {
+   "fingerprint": "984e306c970f87e823d5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "多 9% 週期、快 1.2% 時脈，相乘後慢 7.7%，計算正確，也回答了開場的問題。"
+  },
+  "ch05_s05": {
+   "fingerprint": "74a8ee71407385f6def2",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列改成「另外幾處不會」和「做完案例一的版本」，與旁白說法相同，也標明只是估計。"
+  },
+  "ch06_s01": {
+   "fingerprint": "87acaa07e84ef6e873a9",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「換成比較快的版本」和 ch02_s02 的說法呼應；62,459 到 68,415 確實多約一成。"
+  },
+  "ch06_s02": {
+   "fingerprint": "0643ded6010a35b69b41",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「用 netlist 模擬執行一個程式」分得清誰被模擬；22.8 mW 與每週期 31.5 皮焦耳換算相符。"
+  },
+  "ch06_s03": {
+   "fingerprint": "d4d915638976577dcaf6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改成還沒做 tape-out 前的簽核，也補上 sign-off，主詞通順；條列「實際的時脈樹」和 ch08_s01 寫法一致。"
+  },
+  "ch07_s01": {
+   "fingerprint": "e8bce6ed1f7d17ab593a",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "私鑰簽章、公鑰驗證、改 1 個 byte 就對不上的說法正確，用詞是台灣慣用的「數位簽章」；示範 SoC 不在交付範圍、保護機制來自核心，與 secure boot 文件相符，旁白和畫面條列一致。"
+  },
+  "ch07_s02": {
+   "fingerprint": "3a7e28375436e053e40e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "boot ROM、OTP、雜湊第一次出現都有解釋，OTP 位元只能從 0 變 1 的原因也有說明。"
+  },
+  "ch07_s03": {
+   "fingerprint": "a5afabdff1f0f166c03c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "標頭、公鑰雜湊、簽章三項檢查的順序和條列相同，150 萬條指令與紀錄相符。"
+  },
+  "ch07_s04": {
+   "fingerprint": "bb6d0f4bbe91331e66d6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "L 位元讓 M 模式也要遵守規則，接回第 2 集的 PMP 和關鍵路徑上的 215 ps，前後一致。"
+  },
+  "ch07_s05": {
+   "fingerprint": "329c4ed5056ca17fbbda",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "新句子點出連 M 模式讀 OTP 也會被擋下，和條列「通過驗證的程式，也讀不到 OTP」相符。"
+  },
+  "ch07_s06": {
+   "fingerprint": "51d138084e77a449316c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個映像檔各在哪一項被擋下說得清楚，並用拿掉簽章檢查確認 checker 會報 FAIL。"
+  },
+  "ch07_s07": {
+   "fingerprint": "7f5d98fcbc1bc716d0a1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「從程式碼和文件看出來的」和條列一致；JTAG 補上「除錯用的」後，聽得懂為什麼能控制 CPU。"
+  },
+  "ch08_s01": {
+   "fingerprint": "8573e6d68f4ef754f54f",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「功能是不是相同」不會再被聽成已經確定；DFT、CDC 都有解釋，未完成的項目和條列一致。"
+  },
+  "ch08_s02": {
+   "fingerprint": "6099cfdeabd2adf09cd9",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "五集各用一句回顧，5 變 4、多 15 個週期、4 個 beat、1,365 條都和前面各集相同。"
+  },
+  "ch08_s03": {
+   "fingerprint": "f2311afe45cd283e571e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "標題「記住三個習慣」和旁白「請記得三件事」相配，三件事與條列順序相同，商標聲明完整。"
+  }
+ }
+}

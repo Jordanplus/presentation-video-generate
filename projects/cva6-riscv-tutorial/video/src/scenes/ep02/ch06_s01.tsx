@@ -32,11 +32,11 @@ export const PageTable: React.FC<{ x: number; y: number; w: number; h: number; r
 export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
-  const modes = at("RISC-V 用特權模式", "RISC-V separates");
+  const modes = at("RISC-V 用特權模式", "RISC-V controls this");
   const three = at("CVA6 有三種", "CVA6 has three");
   const u = at("U 模式給一般程式", "U-mode is for");
   const s = at("S 模式給作業系統", "S-mode is for");
-  const m = at("M 模式權限最大", "M-mode has the most");
+  const m = at("M 模式權限最高", "M-mode has the most");
   const owner = at("page table 由它管理", "which manages the page tables");
   const sum = at("一開始的加總程式", "our original summing");
   const loop = at("全程都在 M 模式", "ran entirely in M-mode");
@@ -46,9 +46,9 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const barY = (i: number) => 4 + i * pitch;
   const mid = (i: number) => barY(i) + BH / 2;
   const bars: Array<{ letter: string; name: string; sub?: string; t: number; tSub: number }> = [
-    { letter: "U", name: zh ? "一般程式" : "ordinary programs", sub: zh ? "權限最小" : "least privilege", t: u, tSub: at("權限最小", "has the least privilege") },
+    { letter: "U", name: zh ? "一般程式" : "ordinary programs", sub: zh ? "權限最低" : "least privilege", t: u, tSub: at("權限最低", "has the least privilege") },
     { letter: "S", name: zh ? "作業系統" : "operating system", sub: zh ? "管理 page table" : "manages page tables", t: s, tSub: owner },
-    { letter: "M", name: zh ? "權限最大" : "most privilege", t: m, tSub: m },
+    { letter: "M", name: zh ? "權限最高" : "most privilege", t: m, tSub: m },
   ];
 
   return (
@@ -108,7 +108,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
 
       {/* an instruction above the mode's privilege */}
-      <Appear at={at("權限不夠的指令", "An instruction that needs")}>
+      <Appear at={at("權限不夠時", "An instruction that needs")}>
         <rect x={800} y={mid(0) - 36} width={210} height={72} rx={10} fill="none" stroke={THEME.textMuted} strokeWidth={2.5} strokeDasharray="8 7" />
       </Appear>
       <Appear at={at("在 U 模式執行 sfence.vma", "Execute sfence.vma in")}>

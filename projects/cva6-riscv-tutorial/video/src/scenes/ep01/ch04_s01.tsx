@@ -156,7 +156,7 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={queue}>
         <Arrow points={[[RA.x - 6, HY + HH / 2], [150, HY + HH / 2], [150, QY + QH / 2], [X0 - 8, QY + QH / 2]]} width={4} />
         <T x={X0} y={HY + HH / 2 - 28} size={26} color={THEME.textSecondary}>
-          {zh ? "整理好的指令" : "finished instructions"}
+          {zh ? "整理好的指令" : "complete instructions"}
         </T>
         <T x={X0} y={QY - 28} size={30} weight={700}>
           {zh ? "指令佇列" : "Instruction queue"}

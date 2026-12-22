@@ -1,0 +1,192 @@
+{
+ "review": "wording.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "362505b6cc96cc1e20f1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "片名和八個章標題依序是參考模型、現成測試、隨機測試、coverage、formal、檢查 checker、開 Linux，和各章內容相符，用詞自然。"
+  },
+  "ch01_s01": {
+   "fingerprint": "3f709d1000dc5002892b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "從程式印出 PASS 帶出「CPU 對不對」，verification 有白話解釋，也說清楚為什麼要在製造前找錯。"
+  },
+  "ch01_s02": {
+   "fingerprint": "288cf9e2b2e46b3a3698",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,365 條、26 種、192 種、其餘 166 種前後相符；max 把負 1 當成大正數的例子聽得懂。"
+  },
+  "ch01_s03": {
+   "fingerprint": "674fc56063bdbade48c4",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個問題和後面各章的順序一致，coverage 與 formal 第一次出現都有一句說明。"
+  },
+  "ch02_s01": {
+   "fingerprint": "020c92693b8b8fd915b4",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「介紹的專案」讀起來自然，和第 5 集同一說法；參考模型與 Spike 不管快慢這兩點說得清楚。"
+  },
+  "ch02_s02": {
+   "fingerprint": "c4f79c6e1498916a3a12",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "testbench 有解釋，逐條比對的欄位和條列相同，第一圈 ld 把 1 寫進 a5 與紀錄相符。"
+  },
+  "ch02_s03": {
+   "fingerprint": "d9e08eaba34fb7172bda",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "16 個沒比的計數器值和沒記錄的控制暫存器寫入值分開說明，不會讓人以為全部都比過。"
+  },
+  "ch02_s04": {
+   "fingerprint": "0c0277526cbf27e491f4",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 545 個事件的原因是字母 R 黏在 Spike 紀錄前面，UART 有解釋，結論沒有怪錯對象。"
+  },
+  "ch02_s05": {
+   "fingerprint": "9bdcab9f12a675ce7931",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "新標題的「黏上的字」和旁白「黏上去的字」對得上，551 也補了單位；1,410 次與 176 次和來源相同。"
+  },
+  "ch02_s06": {
+   "fingerprint": "a10c36a67810c74d6ba0",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "FAIL 的四種可能和條列一一對應；26 個問題、13 個模型錯誤、修好 10 個、剩 3 個，算得起來。"
+  },
+  "ch03_s01": {
+   "fingerprint": "de7636351b8a72cb0b89",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "自我檢查和逐條比對的差別，用多寫一個暫存器的例子講得明白；256 支與來源相符。"
+  },
+  "ch03_s02": {
+   "fingerprint": "784be18153dda847beb3",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改寫後先講 354 份全部相同，再解釋兩種配置，聽得順；「協同處理器」是台灣說法，數字沒有變。"
+  },
+  "ch03_s03": {
+   "fingerprint": "0b17a79d330444562fb6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明現成測試缺 PMP、Sv39 等項目，也缺多件事同時發生的組合，旁白和條列一致。"
+  },
+  "ch04_s01": {
+   "fingerprint": "cfa149920092137a3ea1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "隨機測試為何需要參考模型、產生器刻意挑哪些情況，都用白話說明，沒有生硬譯詞。"
+  },
+  "ch04_s02": {
+   "fingerprint": "31e84c45d2c9e1855a74",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "seed 與 regression 第一次出現都有白話解釋，「應該產生同一支程式」和下一幕做不到重現相接；200 個約 3,400 萬條、700 個約 1 億 2,400 萬條、位址轉換測試找到 1 個錯誤，都與驗證報告相符，旁白和畫面條列一致。"
+  },
+  "ch04_s03": {
+   "fingerprint": "624b275d55caafd1f63b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "同一個 seed 產生不同程式的原因說到 Python 的 set 順序，第 131 號程式與第 92,613 個事件和紀錄相符。"
+  },
+  "ch04_s04": {
+   "fingerprint": "a525eabd39a80b2333ed",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "mtvec 有解釋，寫成全 1 後中斷剛好進來的先後順序清楚，也說明兩邊都合法、不是設計錯誤。"
+  },
+  "ch05_s01": {
+   "fingerprint": "a747a4890437ffccc7b6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "line 和 toggle coverage 各用一句話說明，add 跑一億次的例子說明了條數為什麼不夠。"
+  },
+  "ch05_s02": {
+   "fingerprint": "7dbf4f0a58ce8706070d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「分母不是直接拿全部的程式碼來算」接得上後面的排除與 waiver；97.1%、82.22% 和兩個門檻都正確。"
+  },
+  "ch05_s03": {
+   "fingerprint": "4dddf61f88dc763f02f7",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "bin 用第 1 集的兩個迴圈舉例，2,298 減 2,281 等於 17，旁白與條列一致。"
+  },
+  "ch05_s04": {
+   "fingerprint": "b24b27317ef6c8237f0b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "講明 coverage 只代表走過、不代表結果正確，也交代 pipeline 與 cache 內部狀態沒有量。"
+  },
+  "ch06_s01": {
+   "fingerprint": "587917624d6b23a634e3",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "PMP 接回第 2 集，formal 用「找不到反例就是證明」來說明，496 個 bit 與來源相符。"
+  },
+  "ch06_s02": {
+   "fingerprint": "dc8b5ef27220f2e5fd52",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改寫後不會再聽成「任何暫存器」，意思仍是所有位址與所有存得進去的設定；條列也改成「協同處理器」。"
+  },
+  "ch06_s03": {
+   "fingerprint": "21b69a30a460aff4fe87",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "假設太強會藏住錯誤，舉了 page 不可執行卻被執行的實例，cover 的用途也有說明。"
+  },
+  "ch06_s04": {
+   "fingerprint": "3e7f1c2108e53666f9e0",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "上游有定義，77 等於 71 加 6，計數器例子說明 EQY 比較的是修正前後的電路。"
+  },
+  "ch07_s01": {
+   "fingerprint": "707235a2eec13df7c85f",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "checker 與 negative test 都先解釋再使用，74 項中的 38 項和條列相同。"
+  },
+  "ch07_s02": {
+   "fingerprint": "99c4ead71919086a6d85",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "植入 27 個錯誤全部抓到，也講了只改註解的對照；負 1 和 1 做無號比較會選到負 1，正確。"
+  },
+  "ch07_s03": {
+   "fingerprint": "ed87026eea974ea259f4",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「各自都只有一支測試抓得到」不會再被聽成同一支測試；旁白與條列說法相同，範圍也交代清楚。"
+  },
+  "ch08_s01": {
+   "fingerprint": "a986f87ea88e5a62e026",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "tandem 的做法和代價都有說明，4 億 7,156 萬與條列的 471,563,393 相符，將近兩小時也正確。"
+  },
+  "ch08_s02": {
+   "fingerprint": "0dac739d6df6ba5a30e5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "未知值那句現在因果清楚；FPGA 與 CDC 有解釋，2 加 5 加 3 等於 10 項標準。"
+  },
+  "ch08_s03": {
+   "fingerprint": "647858221f1dc6b7345c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "補上 pipeline 後，「多切一級」知道切的是什麼，和下一集的開場問題相接；商標聲明完整。"
+  }
+ }
+}

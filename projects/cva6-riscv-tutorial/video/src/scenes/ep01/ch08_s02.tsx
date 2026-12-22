@@ -66,7 +66,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
     {
       icon: <Gates />, name: "core/commit_stage.sv", lines: "489",
       ask: zh ? "什麼時候能一次提交兩條？" : "When can two commit at once?",
-      find: "Commit Port 2", where: zh ? "第二個 port 的條件：第 330 行起" : "conditions of the second port: from line 330",
+      find: "Commit Port 2", where: zh ? "第二個 port 的條件：第 330 行起" : "conditions for the second port: from line 330",
       t: at("接著看 commit_stage", "Then the two commit ports"), tAsk: at("兩個 commit port", "commit ports in commit_stage"), tFind: at("兩個 commit port", "commit ports in commit_stage"), tWhere: at("兩個 commit port", "in commit_stage"),
     },
     {
@@ -87,7 +87,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
 
   return (
     <Stage scene={scene}>
-      <T x={NAME_X} y={14} size={26} color={THEME.textMuted}>{zh ? "檔案，與要帶著的問題" : "File, and the question to bring"}</T>
+      <T x={NAME_X} y={14} size={26} color={THEME.textMuted}>{zh ? "檔案，和讀的時候要問的問題" : "File, and the question to ask"}</T>
       <T x={FIND_X} y={14} size={26} color={THEME.textMuted}>{zh ? "搜尋這個字" : "Search for"}</T>
       {files.map((f, i) => {
         const y = top + i * pitch + h / 2;

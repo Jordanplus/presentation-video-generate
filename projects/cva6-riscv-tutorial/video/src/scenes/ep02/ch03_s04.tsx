@@ -6,7 +6,7 @@ import type { SceneProps } from "../../types";
 import { Code } from "../ep01/ch04_s02";
 
 /* Cycle 0 is the commit of the first ld. Per load: request, data, commit of the ld, commit of its add
- * (request and data: output/scratch/ep02_measure/overlap/mon/sim.log; commits: measurements.txt, part C). */
+ * (episodes/ep02/scripts/measurements/measurements.txt, part C). */
 type Run = Array<[number, number, number, number]>;
 const CHAIN: Run = Array.from({ length: 8 }, (_, i) => [20 * i - 17, 20 * i - 1, 20 * i, 20 * i + 1]);
 const REQ = [-17, -14, -11, -8, -5, 23, 26, 29];
@@ -93,7 +93,7 @@ export const Ch03S04: React.FC<SceneProps> = ({ scene, lang }) => {
       {[16, 386].map((y) => (
         <T key={y} x={x(-17) - 2} y={y} size={24} color={THEME.textMuted}>{zh ? "週期" : "cycle"}</T>
       ))}
-      <T x={0} y={16} size={26} weight={700}>{zh ? <><Code>ld</Code>、<Code>add</Code> 交錯</> : <><Code>ld</Code>, <Code>add</Code> in turn</>}</T>
+      <T x={0} y={16} size={26} weight={700}>{zh ? <><Code>ld</Code>、<Code>add</Code> 交錯</> : <><Code>ld</Code>, <Code>add</Code> alternating</>}</T>
       <T x={0} y={386} size={26} weight={700}>{zh ? <>先做 8 個 <Code>ld</Code></> : <>8 <Code>ld</Code> first</>}</T>
       <Appear at={t.two}>
         {program(TOP.a, (i, add) => 2 * i + (add ? 2 : 1), litA)}

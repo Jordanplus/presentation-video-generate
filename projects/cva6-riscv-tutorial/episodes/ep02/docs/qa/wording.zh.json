@@ -1,0 +1,186 @@
+{
+ "review": "wording.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "c2e4f0b28ecac0925961",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "集名與八個章名用 cache、虛擬記憶體、特權模式、例外等業界慣用說法，和第 1 集的預告對得上。"
+  },
+  "ch01_s01": {
+   "fingerprint": "526fe9119782b2251d3f",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "接回第 1 集原本版本的 5 週期與每 8 圈多出的 15 週期，問題問得清楚，數字與畫面相符。"
+  },
+  "ch01_s02": {
+   "fingerprint": "8f569b3744b722a50646",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "先複習依序發出與提交，再提出資料在哪裡、可不可以讀兩個問題，為全集分好前後半。"
+  },
+  "ch01_s03": {
+   "fingerprint": "276e3114aaffbe70bfd6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的重點「小而快的記憶體，存放副本」，和旁白定義一致，也和第 1 集的快取說明相同。"
+  },
+  "ch02_s01": {
+   "fingerprint": "eccddb46067a82cf9951",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "64 byte 一條 line、8 個數字、8 次 miss 算得正確；「占」與其他集的「佔」只是字形不同，不影響理解。"
+  },
+  "ch02_s02": {
+   "fingerprint": "e90b98dff63816fd7444",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "offset、index、tag 三段各講用途，6 加 6 個 bit 的說法與畫面欄位相同。"
+  },
+  "ch02_s03": {
+   "fingerprint": "cb4e5ae1cc62424113b4",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用兩個相差 4096 byte 的陣列說明為什麼要 8 個 way，64×8×64 byte 等於 32 KiB 正確。"
+  },
+  "ch02_s04": {
+   "fingerprint": "9e70ad85185f0a2ad054",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "428 減 318 等於 110，拆成 7×15 加 5，也交代了第 1 個 ld 不在計時內，帳目完整。"
+  },
+  "ch03_s01": {
+   "fingerprint": "ded65ebca3de2649515c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "依週期說明一次 miss 從送出請求到拿到資料，第 1、3、6、7 到 10、14、16 週期與畫面相同。"
+  },
+  "ch03_s02": {
+   "fingerprint": "215287bee85e9f6024db",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "先解釋 beat 再講實驗，每個 beat 多 5 週期使 miss 多 35 週期，算式 15 加 20 正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "6b9d59c11f8246cbb97b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "MSHR 先講用途再給全名，兩項內容與 8 筆的上限說得清楚，和畫面表格欄位一致。"
+  },
+  "ch03_s04": {
+   "fingerprint": "3f29449c6d3991af3417",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "比較兩種指令順序的 141 與 54 週期，並說明加總迴圈為何用不到多筆 MSHR，邏輯通順。"
+  },
+  "ch03_s05": {
+   "fingerprint": "a30f4bb7718079cc2355",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "write-through 與 write buffer 都有白話解釋，好處與代價各講一句，與三張卡片相符。"
+  },
+  "ch04_s01": {
+   "fingerprint": "3310ea36529d6b8dfb29",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用兩支程式互相碰到資料的情況引出虛擬位址與實體位址，用詞符合台灣教科書。"
+  },
+  "ch04_s02": {
+   "fingerprint": "baf9c7052c6e3ee7e451",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "39 減 12 等於 27 bit、一張大表 1 GiB、每段 9 bit 分三層，計算都對，也聽得懂。"
+  },
+  "ch04_s03": {
+   "fingerprint": "b3722ed580dc5a68318e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "旁白的「編號 1 的那一筆」和畫面改過的「編號 1」「編號 0」一致，不會誤會成第幾筆。"
+  },
+  "ch04_s04": {
+   "fingerprint": "c3c5b3cdb910cf367458",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的重點「由軟體來設」與畫面「編號 1 的那一筆」，和旁白相同，A、D 的處理方式也沒說錯。"
+  },
+  "ch04_s05": {
+   "fingerprint": "ef8e85f7484956d066db",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 1、42、61 週期與來源相符；畫面改成「會慢非常多」，和旁白最後一句的語氣一致。"
+  },
+  "ch05_s01": {
+   "fingerprint": "f8c5c021df173676c07c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "TLB 先講用途再給名稱，16 筆同時比對、128 次 ld 只查 1 次表，以及 sfence.vma 的理由都清楚。"
+  },
+  "ch05_s02": {
+   "fingerprint": "3b9d5d8a3091b50a8a8a",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明 TLB 與 cache 同時查的前提是最低 12 bit 不變，VIPT 在解釋之後才出現，順序恰當。"
+  },
+  "ch05_s03": {
+   "fingerprint": "f2b90bf70aede23bbb03",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的「而在 CVA6 的 RTL 裡」：指的對象明確，前後通順，和 tag 位元寬度的 RTL 來源相符。"
+  },
+  "ch06_s01": {
+   "fingerprint": "0905e0d1d55b7af4ef6f",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了權限「最低、最高」與「權限不夠時，有些指令不能執行」：搭配正確，旁白、重點、畫面都已統一。"
+  },
+  "ch06_s02": {
+   "fingerprint": "531723115de73d9b0d88",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的 PMP 句子與重點：主詞補上後通順，「第一筆符合的決定結果」與旁白、規格相同。"
+  },
+  "ch06_s03": {
+   "fingerprint": "178868b8b17a0f89e395",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "四項檢查的順序與畫面清單一致，並說明 hit 時檢查與讀 cache 同時進行，所以不會變慢。"
+  },
+  "ch07_s01": {
+   "fingerprint": "32a948b6e13897fee553",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "把 page fault 與 access fault 分成位址轉換與實體位址兩步來講，5 號 load access fault 的例子正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "fb2810e2c4e7c05a7aa5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的重點「第一次用到才準備記憶體」，和旁白、畫面同一句話，也接得上第 1 集的精確例外。"
+  },
+  "ch07_s03": {
+   "fingerprint": "1b0f925136590abe7afd",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明規格規定 page fault 優先、修正前的 CVA6 報成 access fault，並標明後果是推論，用詞謹慎。"
+  },
+  "ch07_s04": {
+   "fingerprint": "2276e53919e4d39d3d3d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了新標題「修正：只改一個條件」與新的第三個重點，和旁白中拿掉修正後測試 FAIL 的說明相符。"
+  },
+  "ch08_s01": {
+   "fingerprint": "198b792c1fa2bfd16dd1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了「用精確例外交給軟體處理」，與第 1 集和畫面卡片的叫法統一；1、16、61 週期不變。"
+  },
+  "ch08_s02": {
+   "fingerprint": "825bcede3863d042f986",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "畫面改成「匯流排上有什麼？」與「一路到 Linux 開機」，和旁白的提問及第 3 集預告吻合。"
+  }
+ }
+}

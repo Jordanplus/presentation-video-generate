@@ -170,6 +170,216 @@
    "display": "scoreboard",
    "tts": "score board",
    "note": "score was slurred"
+  },
+  {
+   "display": "量到",
+   "tts": "良到",
+   "note": "read liang4, should be liang2"
+  },
+  {
+   "display": "就得把",
+   "tts": "就要把",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "就得排隊",
+   "tts": "就要排隊",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "都得經過",
+   "tts": "都要經過",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "每筆 8 byte",
+   "tts": "每筆 8 個 byte",
+   "note": "sounded like 800"
+  },
+  {
+   "display": "KiB",
+   "tts": "K-B",
+   "note": "slurred; engineers say K-B"
+  },
+  {
+   "display": "GiB",
+   "tts": "G-B",
+   "note": "read as a word"
+  },
+  {
+   "display": "DRAM",
+   "tts": "D-Ram",
+   "note": "sounded like dream"
+  },
+  {
+   "display": "satp",
+   "tts": "S-A-T-P",
+   "note": "read as a word"
+  },
+  {
+   "display": "ecall",
+   "tts": "E-call",
+   "note": "sounded like echo"
+  },
+  {
+   "display": "sfence.vma",
+   "tts": "S-fence V-M-A",
+   "note": "read as one word, schwenz"
+  },
+  {
+   "display": "mcause",
+   "tts": "M cause",
+   "note": "the M was lost"
+  },
+  {
+   "display": "mtval",
+   "tts": "M T val",
+   "note": "the M was lost"
+  },
+  {
+   "display": "往上數",
+   "tts": "往上鼠",
+   "note": "read shu4, should be shu3"
+  },
+  {
+   "display": "每秒數",
+   "tts": "每秒鼠",
+   "note": "read shu4, should be shu3"
+  },
+  {
+   "display": "開不了",
+   "tts": "開不蓼",
+   "note": "read le, should be liao3"
+  },
+  {
+   "display": "開得了",
+   "tts": "開得蓼",
+   "note": "read le, should be liao3"
+  },
+  {
+   "display": "第一行",
+   "tts": "第一航",
+   "note": "read xing2, should be hang2"
+  },
+  {
+   "display": "第二行",
+   "tts": "第二航",
+   "note": "read xing2, should be hang2"
+  },
+  {
+   "display": "多轉了",
+   "tts": "多竱了",
+   "note": "read zhuan4, should be zhuan3"
+  },
+  {
+   "display": "當作",
+   "tts": "宕作",
+   "note": "read dang1, should be dang4"
+  },
+  {
+   "display": "MHz",
+   "tts": "megahertz",
+   "note": "read as Chinese zhao4 he4"
+  },
+  {
+   "display": "mtime",
+   "tts": "M time",
+   "note": "sounded like jump time"
+  },
+  {
+   "display": "mtimecmp",
+   "tts": "M time compare",
+   "note": "the end was slurred"
+  },
+  {
+   "display": "mepc",
+   "tts": "M-E-P-C",
+   "note": "sounded like M-U-C"
+  },
+  {
+   "display": "mtvec",
+   "tts": "M T vec",
+   "note": "slurred, like mtval"
+  },
+  {
+   "display": "mret",
+   "tts": "M ret",
+   "note": "sounded like M-red"
+  },
+  {
+   "display": "Mret",
+   "tts": "M ret",
+   "note": "sounded like M-red"
+  },
+  {
+   "display": "rdtime",
+   "tts": "R-D time",
+   "note": "the d was lost"
+  },
+  {
+   "display": "CLINT",
+   "tts": "\"clint\"",
+   "note": "the t was lost, clean or clink"
+  },
+  {
+   "display": "AXI",
+   "tts": "A-X-I",
+   "note": "slurred"
+  },
+  {
+   "display": "AXI4",
+   "tts": "A-X-I 4",
+   "note": "sounded like AXIS"
+  },
+  {
+   "display": "load 提",
+   "tts": "load-提",
+   "note": "the d of load was lost"
+  },
+  {
+   "display": "load 停",
+   "tts": "load-停",
+   "note": "the d of load was lost"
+  },
+  {
+   "display": "shell 腳本",
+   "tts": "\"shell,\" 腳本",
+   "note": "sounded like xiao4"
+  },
+  {
+   "display": "init 印",
+   "tts": "\"init\" 印",
+   "note": "the i was lost"
+  },
+  {
+   "display": "R 把",
+   "tts": "R, 把",
+   "note": "sounded like er2 ba3"
+  },
+  {
+   "display": "二進位的 1000",
+   "tts": "二進位的一零零零",
+   "note": "read as one thousand"
+  },
+  {
+   "display": "：S 模式",
+   "tts": "：S-模式",
+   "note": "the S was lost"
+  },
+  {
+   "display": "atomic 指令",
+   "tts": "\"atomic\" 指令",
+   "note": "the a was lost"
+  },
+  {
+   "display": "shell 都",
+   "tts": "\"shell,\" 都",
+   "note": "sounded like xiao1"
+  },
+  {
+   "display": "CLINT 的計",
+   "tts": "\"clint,\" 的計",
+   "note": "sounded like clean"
   }
  ]
 }

@@ -19,7 +19,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
     from: at("從第 3 週期", "From cycle 3"),
     to: at("到第 14 週期", "to cycle 14"),
     bus: at("我們只說它經過", "all we said was"),
-    road: at("這條路上到底有什麼", "What is on that road"),
+    road: at("這條路上到底有什麼", "What is along the way"),
     fork: at("請求怎麼知道", "How does the request know"),
     dev: at("而不是去鍵盤", "and not to a device"),
     cache: at("如果位址指到的不是", "And if the address"),
@@ -46,7 +46,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
         <Tile x={cx(4) + 3} y={LANE} w={10 * CELL - 6} h={LH} lines={[]} color={MISS} dashed />
       </Appear>
       <Appear at={t.bus}>
-        <T x={mid(8.5)} y={LANE + LH / 2} size={32} weight={700} color={MISS} anchor="middle">{zh ? "在匯流排上：？" : "on the bus: ?"}</T>
+        <T x={mid(8.5)} y={LANE + LH / 2} size={32} weight={700} color={MISS} anchor="middle">{zh ? "匯流排上有什麼？" : "on the bus: ?"}</T>
       </Appear>
 
       {/* the road opened up */}
@@ -97,7 +97,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
         <Arrow points={[[118, 641], [176, 641]]} color={INSN.ld} width={4} />
         <T x={196} y={641} size={32} weight={700}>
           {zh ? "下一集　匯流排、中斷、除錯" : "Next: Episode 3, Bus, Interrupts, Debug"}
-          <tspan fill={INSN.ld} fillOpacity={linux}>{zh ? "，一路開到 Linux" : ", and Booting Linux"}</tspan>
+          <tspan fill={INSN.ld} fillOpacity={linux}>{zh ? "，一路到 Linux 開機" : ", and Booting Linux"}</tspan>
         </T>
       </Appear>
       <Appear at={t.file}>

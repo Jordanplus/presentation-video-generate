@@ -35,7 +35,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
   const empty = at("格子還是空的", "the entry for this bne is empty");
   const rule = at("一條固定的規則", "a fixed rule");
   const first = at("從 0 加到 1", "the entry goes from zero to one");
-  const table = at("從此前端改信表格", "Now the front end trusts the table");
+  const table = at("從這時候起，前端改看表格", "Now the front end trusts the table");
   const second = at("變成 2", "One more update makes it two");
   const rest = at("之後就一路猜對", "every guess is right");
   const end = at("直到迴圈結束那一次", "until the loop ends");

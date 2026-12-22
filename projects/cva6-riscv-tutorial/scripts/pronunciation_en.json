@@ -18,8 +18,8 @@
   },
   {
    "display": "64 KiB",
-   "tts": "64 kibibytes",
-   "note": "from the NSYSU video"
+   "tts": "64 kibi-bytes",
+   "note": "like KiB"
   },
   {
    "display": "Ed25519",
@@ -48,8 +48,8 @@
   },
   {
    "display": "M-mode",
-   "tts": "M, mode",
-   "note": "from the NSYSU video"
+   "tts": "em-mode",
+   "note": "letter M without a pause, like S-mode and U-mode; \"M, mode\" was heard as \"and mode\""
   },
   {
    "display": "records",
@@ -140,6 +140,151 @@
    "display": "issue_read_operands",
    "tts": "issue reed operands",
    "note": "was \"red operands\""
+  },
+  {
+   "display": "KiB",
+   "tts": "kibi-bytes",
+   "note": "was \"K-B\", the wrong unit; \"kibibytes\" is less clear, \"kibuh-bytes\""
+  },
+  {
+   "display": "64 KiB D-cache",
+   "tts": "64 kibi-byte D-cache",
+   "note": "singular before a noun"
+  },
+  {
+   "display": "DRAM",
+   "tts": "D-RAM",
+   "note": "was \"dram\", one syllable"
+  },
+  {
+   "display": "satp",
+   "tts": "S-A-T-P",
+   "note": "letters; was \"sap\""
+  },
+  {
+   "display": "sfence.vma",
+   "tts": "S-fence V-M-A",
+   "note": "was \"sfens\", pause, \"V-M-A\""
+  },
+  {
+   "display": "mcause",
+   "tts": "M-cause",
+   "note": "was \"cause\", the M lost"
+  },
+  {
+   "display": "mtval",
+   "tts": "M-T-val",
+   "note": "letters; after \"into\" was heard as \"tem-t-val\""
+  },
+  {
+   "display": "ecall",
+   "tts": "E-call",
+   "note": "letter E; was heard as \"eckal\", \"a-call\""
+  },
+  {
+   "display": "PTEs",
+   "tts": "P T ease",
+   "note": "the E was lost: \"P-Ts\""
+  },
+  {
+   "display": "program uses",
+   "tts": "program yoozes",
+   "note": "verb; the voice says the noun (\"many uses\") after \"program\""
+  },
+  {
+   "display": "A means",
+   "tts": "Eay means",
+   "note": "letter A; was \"uh means\""
+  },
+  {
+   "display": "whose A bit",
+   "tts": "whose \"A\" bit",
+   "note": "letter A; was \"uh bit\"; Eay is \"ee-ay\" here"
+  },
+  {
+   "display": "alongside the data read",
+   "tts": "alongside the data reed",
+   "note": "noun; was \"red\". \"data read\" alone would hit \"data ready\""
+  },
+  {
+   "display": "UART",
+   "tts": "you-art",
+   "note": "said as a word; was spelled U-A-R-T"
+  },
+  {
+   "display": "PLIC",
+   "tts": "plick",
+   "note": "said as a word, like CLINT; was spelled P-L-I-C"
+  },
+  {
+   "display": "QEMU",
+   "tts": "Q-emu",
+   "note": "said as a word; was between letters and word"
+  },
+  {
+   "display": "mtime",
+   "tts": "M-time",
+   "note": "the M was lost: \"some time\""
+  },
+  {
+   "display": "mtimecmp",
+   "tts": "M-time-compare",
+   "note": "was \"M-time-k\", the end lost"
+  },
+  {
+   "display": "mtvec",
+   "tts": "M-T-vec",
+   "note": "letters like mtval; was heard as \"tvek\", \"and back\""
+  },
+  {
+   "display": "mepc",
+   "tts": "M-E-P-C",
+   "note": "letters; was one unclear syllable group, \"mepk\""
+  },
+  {
+   "display": "mret",
+   "tts": "M-ret",
+   "note": "letter M, like M-cause"
+  },
+  {
+   "display": "rdtime",
+   "tts": "R-D-time",
+   "note": "letters; was heard as \"her time\", \"for time\""
+  },
+  {
+   "display": "R brings",
+   "tts": "\"R\" brings",
+   "note": "letter R (AXI channel); was weak, \"er brings\""
+  },
+  {
+   "display": "read uses",
+   "tts": "reed yoozes",
+   "note": "noun, then verb; the voice says the noun \"use\" after \"a read\", and \"read yoozes\" was \"red\""
+  },
+  {
+   "display": "write uses",
+   "tts": "write yoozes",
+   "note": "verb; the voice says the noun after \"a write\""
+  },
+  {
+   "display": "engineers use",
+   "tts": "engineers yooz",
+   "note": "verb; the voice says the noun"
+  },
+  {
+   "display": "They read the core",
+   "tts": "They reed the core",
+   "note": "present tense; was \"red\""
+  },
+  {
+   "display": "claim read had",
+   "tts": "claim reed had",
+   "note": "noun; was \"red\". \"program read claim\" is past tense and stays"
+  },
+  {
+   "display": "binary 1000",
+   "tts": "binary one zero zero zero",
+   "note": "bits; was \"one thousand\""
   }
  ]
 }

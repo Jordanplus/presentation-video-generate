@@ -103,7 +103,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
         <g transform={mini(0)}><Overlap names={names} /></g>
       </Appear>
       <Appear at={t.rate} until={t.ask}>
-        <T x={cardX(0) + CW / 2} y={548} size={28} weight={700} anchor="middle">{zh ? "每個週期只多一條開始" : "one more starts each cycle"}</T>
+        <T x={cardX(0) + CW / 2} y={548} size={28} weight={700} anchor="middle">{zh ? "每個週期最多開始一條" : "one more starts each cycle"}</T>
         <Arrow points={[[cardX(0) + 60, 590], [cardX(0) + CW - 60, 590]]} />
         <T x={cardX(0) + CW / 2} y={624} size={26} color={THEME.textMuted} anchor="middle">{zh ? "時間" : "time"}</T>
       </Appear>
@@ -154,7 +154,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
         </g>
       </Appear>
       <Appear at={t.three} until={t.ask}>
-        <T x={cardX(2) + CW / 2} y={600} size={28} weight={700} anchor="middle">{zh ? "數字：第幾個發生" : "1 = first, 2 = second"}</T>
+        <T x={cardX(2) + CW / 2} y={600} size={28} weight={700} anchor="middle">{zh ? "數字：發生的先後順序" : "1 = first, 2 = second"}</T>
       </Appear>
       <Appear at={t.table} until={t.ask}>
         <T x={cardX(2) + CW / 2} y={548} size={28} weight={700} anchor="middle">{zh ? "scoreboard 記住每一條的狀態" : "the scoreboard tracks each one"}</T>
@@ -209,7 +209,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
         <Box x={0} y={632} w={1808} h={78} color={INSN.ld} strokeWidth={3} />
         <InsnCell x={20} y={644} w={110} h={54} insn="ld" size={30} />
         <Arrow points={[[142, 671], [206, 671]]} color={INSN.ld} width={4} />
-        <T x={228} y={671} size={36} weight={700}>{zh ? "下一集　記憶體與保護：快取、虛擬記憶體" : "Next: Episode 2, Memory and Protection"}</T>
+        <T x={228} y={671} size={36} weight={700}>{zh ? "下一集　快取、虛擬記憶體與權限" : "Next: Episode 2, Caches, Virtual Memory, and Protection"}</T>
       </Appear>
       <T x={0} y={748} size={22} color={THEME.textSecondary}>
         {zh

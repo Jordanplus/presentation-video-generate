@@ -69,7 +69,7 @@ export const Ch07S03: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={last}>
         <Box x={PM.x} y={SY} w={PM.w} h={EY + EH - SY} color={THEME.red} strokeWidth={5} />
       </Appear>
-      <Step {...PM} y={SY} h={SH} title={zh ? "PMP 檢查" : "PMP check"} sub={zh ? "實體位址的權限" : "rights on the address"} fail={pmp} failSub={zh ? "也不准寫" : "write denied too"} />
+      <Step {...PM} y={SY} h={SH} title={zh ? "PMP 檢查" : "PMP check"} sub={zh ? "實體位址的權限" : "address permissions"} fail={pmp} failSub={zh ? "也不准寫" : "write denied too"} />
       <Arrow points={[[PM.x + PM.w + 8, SM], [OUT.x - 8, SM]]} width={4} />
       <Box x={OUT.x} y={SY} w={OUT.w} h={SH} color={THEME.textMuted} />
       <T x={OUT.x + OUT.w / 2} y={SM} size={34} weight={700} color={THEME.textMuted} anchor="middle">

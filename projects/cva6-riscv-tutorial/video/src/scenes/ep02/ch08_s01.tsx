@@ -122,7 +122,7 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
           <Lines x={cardX(1) + 452} y={P + 82} lines={zh ? ["同一段", "時間"] : ["at the", "same time"]} size={24} anchor="start" color={THEME.textSecondary} />
         </>
       ))}
-      {card(2, t.exc, zh ? "沒通過：精確的例外" : "Not allowed: precise exception", (
+      {card(2, t.exc, zh ? "沒通過：精確例外" : "Not allowed: precise exception", (
         <>
           <rect x={cardX(2) + 28} y={P + 46} width={150} height={72} rx={10} fill={THEME.redBg} stroke={THEME.red} strokeWidth={3} />
           <T x={cardX(2) + 103} y={P + 82} size={32} weight={700} color={THEME.red} mono anchor="middle">ld</T>

@@ -7,26 +7,26 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 32 幕
-- **預估總時長**：中文約 `20:59`、英文約 `24:58`；兩種語言各自成片
+- **預估總時長**：中文約 `21:11`、英文約 `25:00`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?） | 3 | 01:56 | 02:12 |
-| Ch 2 | 合成：替 RTL 挑邏輯閘（Synthesis: Choosing Gates for the RTL） | 3 | 02:08 | 02:19 |
+| Ch 1 | 開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?） | 3 | 01:56 | 02:13 |
+| Ch 2 | 合成：替 RTL 挑邏輯閘（Synthesis: Choosing Gates for the RTL） | 3 | 02:08 | 02:20 |
 | Ch 3 | 時序分析：最快能跑多快（Static Timing Analysis: How Fast Can It Go?） | 4 | 02:32 | 02:58 |
-| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:01 | 03:22 |
-| Ch 5 | 案例二：load 多切一級（Case 2: One More Stage for the Load） | 5 | 03:15 | 03:56 |
-| Ch 6 | 面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them） | 3 | 01:57 | 02:14 |
-| Ch 7 | 安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?） | 7 | 04:18 | 05:32 |
-| Ch 8 | 還差什麼，與五集總回顧（What Is Still Missing, and a Look Back） | 3 | 01:53 | 02:25 |
+| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:03 | 03:22 |
+| Ch 5 | 案例二：load 多切一級（Case 2: One More Stage for the Load） | 5 | 03:16 | 03:56 |
+| Ch 6 | 面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them） | 3 | 02:00 | 02:14 |
+| Ch 7 | 安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?） | 7 | 04:23 | 05:32 |
+| Ch 8 | 還差什麼，與五集總回顧（What Is Still Missing, and a Look Back） | 3 | 01:54 | 02:26 |
 
 ---
 
 ## Chapter 1｜開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?）
 
-### `ch01_s01` — From RTL to Gates: Would One More Stage Help? (`diagram` · ZH ~35.6s / EN ~45.8s)
+### `ch01_s01` — From RTL to Gates: Would One More Stage Help? (`diagram` · ZH ~35.6s / EN ~47.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：從 RTL 到邏輯閘：多切一級會變快嗎？
 - **畫面中文重點字卡**：前四集看的是 RTL：對硬體的描述 / 這一集：變成邏輯閘，看它能跑多快 / 問題：在 load 的路徑上加一級暫存器，變快還是變慢？
@@ -38,7 +38,7 @@
 前四集看的都是 RTL：ld 怎麼走過 pipeline、怎麼查 cache、請求怎麼走出核心，又怎麼驗證它是對的。但 RTL 只是一份描述，還不是電路。這一集，我們把它變成邏輯閘，看它能跑多快。先給你一個問題。假設分析工具說：load 交回結果的那段電路太長，拖慢了時脈。最直覺的做法，是在中間加一級暫存器，切成兩段。加完之後，程式會變快，還是變慢？先選一個答案，後面用實測來對。
 
 **【English Narration】**  
-For four episodes we've been looking at RTL: how a load moves through the pipeline, looks up the cache, sends its request off the core, and how we verify it. But RTL is only a description, not a circuit. In this episode we turn it into logic gates and see how fast it can run. First, a question. Suppose an analysis tool says the path that returns a load's result is too long and is holding back the clock. The obvious fix is to add a register in the middle and split it in two. Does the program get faster, or slower? Pick an answer. We'll check it against measurements.
+For four episodes we've been looking at RTL: how a load moves through the pipeline, looks up its data in the cache, sends its request off the core, and how we verify it. But RTL is only a description, not a circuit. In this episode we turn it into logic gates and see how fast it can run. First, a question. Suppose an analysis tool says the path that returns a load's result is too long and is holding back the clock. The obvious fix is to add a register in the middle and split it in two. Does the program get faster, or slower? Pick an answer. We'll check it against measurements.
 
 ---
 
@@ -67,7 +67,7 @@ Whether a program is fast comes down to execution time: the number of cycles tim
 - **程式化動畫規格**：橫向流程 5 個方塊，依序出現：RTL →「合成 | Synthesis」→「Placement」→「繞線 | Routing」→「Tape-out」。合成與 Placement 之間的箭頭上標 netlist。① 逐一說到各步驟時對應方塊亮起。② 說到「只做到 placement 之前」時，在合成後畫一條垂直虛線，左側底色亮、標「本專案 | This project」，右側方塊變灰。③ 說到三件事時，下方依序出現三張卡：Performance「能跑多快 | How fast」、Power「耗多少電 | How much power」、Area「佔多大面積 | How much silicon」，最後合成 PPA 三個大字。
 
 **【中文旁白】**  
-從 RTL 到晶片，中間要走幾步。第一步是合成：把 RTL 換成邏輯閘和它們的連線，結果叫 netlist。接著是 placement，決定每個閘放在哪裡；然後是繞線，用金屬線把它們接起來。全部檢查完，把設計交給晶圓廠製造，叫 tape-out。這個系列跟著的專案只做到 placement 之前：合成、時序分析，加上功耗估算。這時候量到的數字叫 pre-layout。我們會看三件事：跑多快、耗多少電、佔多大面積，英文是 performance、power、area，合起來就是業界常說的 PPA。
+從 RTL 到晶片，中間要走幾步。第一步是合成：把 RTL 換成邏輯閘和它們的連線，結果叫 netlist。接著是 placement，決定每個閘放在哪裡；然後是繞線，用金屬線把它們接起來。全部檢查完，把設計交給晶圓廠製造，叫 tape-out。這個系列介紹的專案只做到 placement 之前：合成、時序分析，加上功耗估算。這時候量到的數字叫 pre-layout。我們會看三件事：跑多快、耗多少電、佔多大面積，英文是 performance、power、area，合起來就是業界常說的 PPA。
 
 **【English Narration】**  
 Getting from RTL to a chip takes several steps. First, synthesis turns the RTL into logic gates and the connections between them. The result is called a netlist. Next, placement decides where every gate sits, and routing connects them with metal wires. Once everything checks out, the design goes to the fab. That handoff is called tape-out. The project we follow in this series stops just before placement: it does synthesis, timing analysis, and a power estimate. Numbers taken at this point are called pre-layout. We'll look at three things: performance, power, and area, or PPA for short.
@@ -78,7 +78,7 @@ Getting from RTL to a chip takes several steps. First, synthesis turns the RTL i
 
 ### `ch02_s01` — What Synthesis Does: A Real 2-to-1 Mux (`diagram` · ZH ~40.2s / EN ~42.9s)
 
-- **畫面中文標題（`MainVideoZh`）**：合成在做什麼：一個真的二選一多工器
+- **畫面中文標題（`MainVideoZh`）**：合成在做什麼：以一個二選一多工器為例
 - **畫面中文重點字卡**：RTL 只說輸出是什麼，沒說用哪些閘 / Yosys 替這個多工器挑了 3 個閘 / 整個 core complex：357,847 個元件
 - **畫面英文標題（`MainVideoEn`）**：What Synthesis Does: A Real 2-to-1 Mux
 - **畫面英文重點字卡**：RTL says what the output is, not which gates to use / Yosys picked 3 gates for this mux / The whole core complex: 357,847 cells
@@ -92,26 +92,26 @@ So what does synthesis actually do? Here's a real example. CVA6's cache subsyste
 
 ---
 
-### `ch02_s02` — Standard Cells, the PDK, and ASAP7 (`diagram` · ZH ~46.1s / EN ~50.0s)
+### `ch02_s02` — Standard Cells, the PDK, and ASAP7 (`diagram` · ZH ~46.1s / EN ~50.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：標準元件、PDK 與 ASAP7
 - **畫面中文重點字卡**：標準元件：功能、面積固定；延遲、耗電依負載查表 / PDK：在某個製程上做設計所需的整包資料 / ASAP7：學術用的預測型 7 nm PDK，不是晶圓廠的製程
 - **畫面英文標題（`MainVideoEn`）**：Standard Cells, the PDK, and ASAP7
-- **畫面英文重點字卡**：A standard cell: fixed function and area; delay and power looked up by load / PDK: the data package for designing in one process / ASAP7: an academic, predictive 7 nm PDK, not a foundry process
+- **畫面英文重點字卡**：A standard cell: fixed function and area; delay and power depend on output load / PDK: the data package for designing in one process / ASAP7: an academic, predictive 7 nm PDK, not a foundry process
 - **程式化動畫規格**：左側畫一張元件清單表，欄位：功能 | Function、面積 | Area、延遲 | Delay、漏電 | Leakage；三列都是 NAND2：「標準 | Baseline」、「推力大 | Stronger drive」（面積箭頭↑、延遲箭頭↓）、「低臨界電壓 | Low threshold voltage」（延遲箭頭↓、漏電箭頭↑）。只畫箭頭，不寫數字。① 說到「好幾種版本」時三列依序出現。② 說到「PDK」時，表格被收進標「PDK」的資料夾，裡面另外兩份文件標「設計規則 | Design rules」「電晶體模型 | Transistor models」。③ 說到「ASAP7」時，資料夾換上標籤 ASAP7，旁邊兩行：✓「可以重現 | Reproducible」、✗「不是真實製程的規格 | Not a real process spec」。
 
 **【中文旁白】**  
 剛才那份清單，叫標準元件庫。每個元件的功能和面積是固定的；延遲和耗電事先算好，做成表格，依它要推動的負載來查。同一種功能有好幾種版本：推力大的比較快，但面積也大；臨界電壓低，也就是電晶體比較容易導通的，也比較快，但漏電比較多。元件庫來自製程的 PDK，也就是在某個製程上做設計需要的整包資料。這個專案用的是 ASAP7，一套學術用的 PDK，用來預測 7 奈米製程的特性，不是任何一家晶圓廠的製程。所以這一集的數字，都不能當成真實晶片的規格。
 
 **【English Narration】**  
-That list of parts is called a standard cell library. Every cell has a fixed function and area. Its delay and power come from tables worked out in advance, and depend on the load it drives. The same function comes in several versions. A stronger drive is faster but larger. A lower threshold voltage, meaning transistors that turn on more easily, is also faster, but it leaks more. The library comes with the process design kit, or PDK: everything you need to design for a given process. This project uses ASAP7, an academic PDK that predicts how a 7-nanometer process behaves. It isn't any foundry's process. So none of the numbers in this episode are specs for a real chip.
+That list of parts is called a standard cell library. Every cell has a fixed function and area. Its delay and power come from tables worked out in advance, and depend on the electrical load it drives. The same function comes in several versions. A stronger drive is faster but larger. A lower threshold voltage, meaning transistors that turn on more easily, is also faster, but it leaks more. The library comes with the process design kit, or PDK: everything you need to design for a given process. This project uses ASAP7, an academic PDK that predicts how a 7-nanometer process behaves. It isn't any foundry's process. So none of the numbers in this episode are specs for a real chip.
 
 ---
 
 ### `ch02_s03` — Cache SRAM: A Black Box with Estimated Timing (`diagram` · ZH ~41.7s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：cache 的 SRAM：時序是估計值的黑盒子
-- **畫面中文重點字卡**：cache 的陣列用 SRAM，不用正反器（flip-flop） / ASAP7 沒有公開的 memory compiler，專案自己寫了 fakeram / 核心共 32 塊；tt 的時脈到資料：154.5 ps（估計）
+- **畫面中文重點字卡**：cache 的陣列用 SRAM，不用正反器（flip-flop） / ASAP7 沒有公開的 memory compiler，專案自己寫了 fakeram / 核心共 32 塊；時脈邊緣到資料輸出：154.5 ps（典型條件，估計）
 - **畫面英文標題（`MainVideoEn`）**：Cache SRAM: A Black Box with Estimated Timing
 - **畫面英文重點字卡**：Cache arrays use SRAM macros, not flip-flops / ASAP7 has no public memory compiler, so the project wrote fakeram / 32 macros in the core; tt clock-to-data: 154.5 ps (estimated)
 - **程式化動畫規格**：左：兩個方塊「I-cache 32 KiB」「D-cache 32 KiB」，說到「flip-flop」時方塊內先填滿小格 flip-flop 並打叉，再換成 SRAM macro。中：黑盒子 fakeram，外框標「尺寸 | Size」「接腳 | Pins」「時序 | Timing」，內部標「?」。說到「32 塊」時展開 4 列小表：I-cache tag 64×45 ×8、I-cache data 64×512 ×8、D-cache directory 64×48 ×8、D-cache data 256×128 ×8。右：說到「我們那條 ld」時畫小波形：clk 上升緣到 read data 有效之間標 154.5 ps，旁註「估計，來自論文 | Estimated from a published thesis」。
@@ -165,7 +165,7 @@ This check is called static timing analysis, or STA. Static means no program has
 
 ---
 
-### `ch03_s03` — The Core's Slowest Path Is a Load Returning Its Result (`diagram` · ZH ~38.3s / EN ~45.8s)
+### `ch03_s03` — The Core's Slowest Path Is a Load Returning Its Result (`diagram` · ZH ~38.5s / EN ~45.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：核心最慢的路徑：load 交回結果
 - **畫面中文重點字卡**：CSR → MMU → PMP → load unit ↔ D-cache → issue → scoreboard / 光是 PMP 檢查就約 215 ps / 一個週期內要穿過 88 個閘
@@ -174,7 +174,7 @@ This check is called static timing analysis, or STA. Static means no program has
 - **程式化動畫規格**：一條橫向分段長條，總長 1,268 ps，各段寬度按比例，標名稱與延遲：CSR 48、MMU 155、PMP 215、load unit 34、D-cache 126、load unit 149、issue 220、scoreboard 321（單位 ps，由報告各模組第一個與最後一個 cell 的時間相減）。① 說到「控制暫存器 CSR」起，長條由左到右逐段亮起，跟著旁白點名的模組。② 說到「215 ps」時 PMP 段放大標字。③ 說到「第 2 集」時，PMP 段上方出現小標「第 2 集 | Episode 2」。④ 說到「切一刀」時，在 issue 段的前面畫一條垂直虛線與剪刀圖示，標「在這裡加暫存器？ | Add a register here?」。
 
 **【中文旁白】**  
-這條最慢的路徑，是在做什麼？就是一條 load 要交回結果。訊號從控制暫存器 CSR 出發，經過負責位址轉換的 MMU，再由 PMP 檢查這個位址能不能讀，光這一段就要 215 ps。接著，load unit 和 D-cache 互相確認，把結果交給 issue，最後記進 scoreboard。第 2 集說過，一次 load 要通過好幾道檢查；從時序的角度看，最後的檢查和交回結果，全部擠在同一個週期裡，一路要穿過 88 個閘。所以在這裡切一刀，聽起來很合理。
+這條最慢的路徑，是在做什麼？就是一條 load 要交回結果。訊號從控制暫存器 CSR 出發，經過負責位址轉換的 MMU，再由 PMP 檢查這個位址能不能讀，光是 PMP 檢查就要 215 ps。接著，load unit 和 D-cache 互相確認，把結果交給 issue，最後記進 scoreboard。第 2 集說過，一次 load 要通過好幾道檢查；從時序的角度看，最後的檢查和交回結果，全部擠在同一個週期裡，一路要穿過 88 個閘。所以在這裡切一刀，聽起來很合理。
 
 **【English Narration】**  
 What is this slowest path doing? It's a load handing back its result. The signal starts at a CSR, goes through the MMU, which translates addresses, and then the PMP checks whether this address may be read. That check alone takes 215 picoseconds. Next, the load unit and the D-cache confirm the access, the result goes to the issue stage, and it's recorded in the scoreboard. In Episode 2 we saw that a load has to pass several checks. In timing terms, the last of them and the return of the result share a single cycle, through 88 gates in a row. So cutting it in two sounds perfectly reasonable.
@@ -199,7 +199,7 @@ Even with one design, every chip comes out slightly faster or slower, and voltag
 
 ## Chapter 4｜案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck）
 
-### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~47.8s / EN ~58.8s)
+### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~48.3s / EN ~58.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：最慢的路徑在 CPU 外面
 - **畫面中文重點字卡**：核心單獨 1,323 ps；core complex 1,581 ps（較早的 RTL） / 最慢的路徑：I/O 端的 128 → 64 bit 寬度轉換 / 全部共用一個時脈，所以全部跟著慢
@@ -208,33 +208,33 @@ Even with one design, every chip comes out slightly faster or slower, and voltag
 - **程式化動畫規格**：方塊圖：左「CPU 核心 | CPU core」標 1,323 ps，中「主 crossbar | Main crossbar」，分兩路：上路往「記憶體 port | Memory port」→「DRAM」，下路經紅色方塊「寬度轉換 128→64 bit | Width converter」→「I/O：UART…」。外框標「core complex：1,581 ps」。① 說到兩個週期數時，核心與外框各自標數字。② 說到「轉換寬度的電路」時紅色方塊閃爍。③ 說到「我們的陣列在主記憶體」時，一個標 ld a5,0(a4) 的點走上路，不經過紅色方塊。④ 說到「共用一個時脈」時，一條 clk 線貫穿所有方塊。角落小字：v1.0.0-rc3（2026-12-09）的 RTL。
 
 **【中文旁白】**  
-現在可以找瓶頸了。在這個專案較早的一版 RTL 上，核心單獨分析，最短週期是 1,323 ps。剛才報告裡的 1,364 ps 是後來的版本，變長的原因還沒有查清楚。但在這一版，把匯流排和周邊一起放進來的 core complex，卻要 1,581 ps。也就是說，限制頻率的不是 CPU。最慢的路徑在核心外面，是匯流排上一個轉換寬度的電路：核心這邊的資料是 128 bit，UART 這類 I/O 那邊是 64 bit，中間要轉換。我們的陣列在主記憶體，那些 ld 不會經過它。但是整個 core complex 共用一個時脈，它慢，大家都要跟著慢。
+現在可以找瓶頸了。在這個專案較早的一版 RTL 上，核心單獨分析，最短週期是 1,323 ps。剛才報告裡的 1,364 ps 是後來的版本，變長的原因還沒有查清楚。回到較早的這一版：把匯流排和周邊一起放進來的 core complex，要 1,581 ps。也就是說，限制頻率的不是 CPU。最慢的路徑在核心外面，是匯流排上一個轉換寬度的電路：核心這邊的資料是 128 bit，UART 這類 I/O 那邊是 64 bit，中間要轉換。我們的陣列在主記憶體，那些 ld 不會經過它。但是整個 core complex 共用一個時脈，它慢，大家都要跟著慢。
 
 **【English Narration】**  
 Now we can look for the bottleneck. In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds. The 1,364 in the report we just read is from a later version, and exactly why it grew hasn't been worked out. In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581. So the CPU wasn't what limited the frequency. The slowest path was outside the core, in a circuit that converts data width: 128 bits on the core side, 64 bits on the side with I/O devices like the UART. Our array is in main memory, so those loads never go through that converter. But the whole core complex shares one clock. If the converter is slow, everything runs slow with it.
 
 ---
 
-### `ch04_s02` — First Try: Registers Around It Made It Slower (`diagram` · ZH ~42.9s / EN ~47.1s)
+### `ch04_s02` — First Try: Registers Around It Made It Slower (`diagram` · ZH ~44.4s / EN ~46.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：第一次嘗試：前後加暫存器，反而更慢
-- **畫面中文重點字卡**：轉換電路前後各加一級暫存器：1,581 → 1,983 ps / 最長的延遲超過 1,200 ps，藏在轉換電路裡面 / 暫存器要切在長路徑的中間才有用
+- **畫面中文重點字卡**：轉換電路前後各加一級暫存器：1,581 → 1,983 ps / 最長的延遲超過 1,200 ps，藏在轉換電路裡面 / 暫存器要加在長路徑的中間才有用
 - **畫面英文標題（`MainVideoEn`）**：First Try: Registers Around It Made It Slower
 - **畫面英文重點字卡**：Registers before and after the converter: 1,581 → 1,983 ps / The long delay, over 1,200 ps, was inside the converter / A register helps only when it splits the long part
-- **程式化動畫規格**：上下兩列時間長條。上列「修改前 | Before」：一段前置電路 + 紅色長段「轉換電路內部 | Inside the converter」+ 一段後置電路，標 1,581 ps。① 說到「前後各加一級暫存器」時，下列「修改後 | After」出現：紅色長段的左右各插一個暫存器方塊，長段內標「> 1,200 ps」，總結果標 1,983 ps（紅字）。② 說到「卡在同一個地方」時，下列旁出現扳手圖示與「自動修時序停住 | Automatic repair got stuck」。③ 說到「切在長路徑的中間」時，在紅色長段正中央畫虛線與剪刀，標「要切這裡 | The cut has to go here」。
+- **程式化動畫規格**：上下兩列時間長條。上列「修改前 | Before」：一段前置電路 + 紅色長段「轉換電路內部 | Inside the converter」+ 一段後置電路，標 1,581 ps。① 說到「前後各加一級暫存器」時，下列「修改後 | After」出現：紅色長段的左右各插一個暫存器方塊，長段內標「> 1,200 ps」，總結果標 1,983 ps（紅字）。② 說到「卡在同一個地方」時，下列旁出現扳手圖示與「自動修時序停住 | Automatic repair got stuck」。③ 說到「加在長路徑的中間」時，在紅色長段正中央畫虛線與剪刀，標「要切這裡 | The cut has to go here」。
 
 **【中文旁白】**  
-最直覺的修法，是在這個電路的前後各加一級暫存器，把它和其他電路隔開。結果，週期從 1,581 ps 變成 1,983 ps，反而更慢。為什麼？因為最長的延遲藏在轉換電路裡面，那一段自己就超過 1,200 ps。前後加暫存器，只是把路徑的起點移到它前面，裡面一點都沒有變短。合成之後，本來有工具會自動換上比較快的元件來修時序，這次也卡在同一個地方。所以，暫存器要切在長路徑的中間才有用；動手之前，先看報告，延遲到底花在哪裡。
+最直覺的修法，是在這個電路的前後各加一級暫存器，把它和其他電路隔開。結果，週期從 1,581 ps 變成 1,983 ps，反而更慢。為什麼？因為最長的延遲藏在轉換電路裡面，那一段自己就超過 1,200 ps。前後加暫存器，只是讓最慢的路徑改從它裡面開始，那一段一點都沒有變短。合成之後，本來有工具會自動換上比較快的元件來修時序，這次也卡在同一個地方。所以，暫存器要加在長路徑的中間才有用；動手之前，先看報告，弄清楚延遲到底花在哪裡。
 
 **【English Narration】**  
-The obvious fix is to put a register before and after this circuit and isolate it. The result? The period went from 1,581 picoseconds to 1,983. It got slower. The longest delay was hidden inside the converter, and that section alone took more than 1,200. Registers on either side just moved the start of the path to its front door. Nothing inside got shorter. After synthesis, a tool normally repairs timing by swapping in faster cells, but this time it got stuck at that very spot. So a register helps only if it cuts the long path in the middle. Read the report first, and see where the delay is.
+The obvious fix is to put a register before and after this circuit and isolate it. The result? The period went from 1,581 picoseconds to 1,983. It got slower. The longest delay was hidden inside the converter, and that section alone took more than 1,200. Registers on either side just moved the start of the path inside it. Nothing in there got shorter. After synthesis, a tool normally repairs timing by swapping in faster cells, but this time it got stuck at that very spot. So a register helps only if it cuts the long path in the middle. Read the report first, and see where the delay is.
 
 ---
 
 ### `ch04_s03` — Second Try: Is This Circuit Needed at All? (`diagram` · ZH ~43.2s / EN ~45.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：第二次嘗試：這個電路真的需要嗎？
-- **畫面中文重點字卡**：每筆 I/O 存取都只有一個 beat，最多 8 byte / 8 byte＝64 bit：不必拆，選對一半就好 / 轉換器換成一個多工器：1,504 ps
+- **畫面中文重點字卡**：每筆 I/O 存取都只有一個 beat，最多 8 byte / 8 byte＝64 bit：不必拆，選出對的那一半就好 / 轉換器換成一個多工器：1,504 ps
 - **畫面英文標題（`MainVideoEn`）**：Second Try: Is This Circuit Needed at All?
 - **畫面英文重點字卡**：Every I/O access is one beat of at most 8 bytes / 8 bytes = 64 bits: nothing to split, just pick a half / Converter replaced by a multiplexer: 1,504 ps
 - **程式化動畫規格**：左「通用轉換器 | General converter」方塊，內有「beat 計數器 | Beat counter」「讀取佇列 | Read queue」。右「實際的需求 | What is needed」：一條 128 bit 的資料，分上下兩半各 64 bit，一個多工器依哪一半有效選出 64 bit。① 說到「拆成好幾個 beat」時，左側把一筆寬資料切成兩個 beat 送出。② 說到「都只有一個 beat，最多 8 個 byte」時，出現小表：beat 數 1、最多 8 byte。③ 說到「選出對的那一半」時，右側多工器動作，旁附 RTL（cva6_cc.sv，3 行）：
@@ -310,7 +310,7 @@ Cycles first. We took the same RTL, changed only this parameter to 1, and reran 
 
 ---
 
-### `ch05_s03` — Clock Period: Only 1.2% Shorter (`diagram` · ZH ~39.3s / EN ~47.9s)
+### `ch05_s03` — Clock Period: Only 1.2% Shorter (`diagram` · ZH ~40.2s / EN ~47.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：週期長度：只縮短 1.2%
 - **畫面中文重點字卡**：核心單獨：1,323 → 1,307 ps / 以 1,000 ps 為目標，最差的 10 組相差不到 10 ps / 只切一條，其他幾條還是一樣長
@@ -319,7 +319,7 @@ Cycles first. We took the same RTL, changed only this parameter to 1, and reran 
 - **程式化動畫規格**：水平長條圖，標題「1,000 ps 目標下的 slack | Slack at a 1,000 ps target」，10 列依序：取指令 | Frontend −305.9、load 結果 | Load result −305.8（標色）、除法器 | Divider −305.5、ALU −305.5、效能計數器 | Performance counters −304.7、指令佇列 | Instruction queue −301.3、LSU 位址 | LSU address −299.6、CSR −298.8、乘法器 | Multiplier −296.8；第 10 組在報告表格中沒有列出，所以只畫這 9 列。① 說到「1,307」時上方出現 1,323 → 1,307 ps（−1.2%）。② 說到「最差的 10 組」時長條依序出現，幾乎一樣長。③ 說到「切短了 load」時 load 那條縮短，其他不變，一條垂直虛線停在其他長條的末端。角落小字：v1.0.0-rc3 的 RTL，pre-layout，tt；目前的 RTL 核心單獨是 1,364 ps（ch03_s02），變慢的原因專案沒有逐條分析。另一行小字：各組這麼接近，有一部分是時序修復工具把來不及的路徑都修到同一個目標。
 
 **【中文旁白】**  
-再看週期短了多少。這個實驗是在案例一修改之前的 RTL 上做的，當時核心單獨是 1,323 ps。load 多切一級，重新合成、重新分析，得到 1,307 ps，只縮短 1.2%。為什麼這麼少？因為 load 只是許多條慢路徑的其中一條。把目標設成 1,000 ps，來不及的路徑依所在的電路分組，最差的 10 組，slack 相差不到 10 ps：取指令、ALU、除法器、乘法器，全都差不多長。切短了 load，其他幾條還是一樣長，所以週期幾乎沒有動。
+再看週期短了多少。這個實驗是在案例一修改之前的 RTL 上做的，當時核心單獨是 1,323 ps。load 多切一級，重新合成、重新分析，得到 1,307 ps，只縮短 1.2%。為什麼這麼少？因為 load 只是許多條慢路徑的其中一條。把目標週期設成 1,000 ps，再把來不及的路徑，依所在的電路分組。最差的 10 組，slack 相差不到 10 ps：取指令、ALU、除法器、乘法器，全都差不多長。切短了 load，其他幾條還是一樣長，所以週期幾乎沒有動。
 
 **【English Narration】**  
 Now, how much shorter did the period get? This experiment used the RTL from before the Case 1 changes, when the core on its own was at 1,323 picoseconds. With the extra load stage, it came to 1,307, just 1.2 percent shorter. Why so little? Because the load is only one of many slow paths. Set the target to 1,000 picoseconds, group the failing paths by circuit, and the ten worst groups have slacks within 10 picoseconds of each other. Instruction fetch, the ALU, the divider, and the multiplier are all about equally long. Shorten the load path, and the rest are as long as ever, so the period barely moves.
@@ -345,7 +345,7 @@ Now put the two together. CoreMark originally took 718,855 cycles. With the extr
 ### `ch05_s05` — When Would a Deeper Pipeline Pay Off? (`diagram` · ZH ~40.5s / EN ~50.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：什麼時候加深 pipeline 才划算？
-- **畫面中文重點字卡**：長度接近的路徑要一起切：4 處會增加週期數，另加幾處不會的 / 估計：約 1,000 ps，CoreMark 週期數多 12–21% / 和案例一之後相比，估計快 10–21%；沒有實作
+- **畫面中文重點字卡**：長度接近的路徑要一起切：4 處會增加週期數，另外幾處不會 / 估計：約 1,000 ps，CoreMark 週期數多 12–21% / 和做完案例一的版本相比，估計快 10–21%；沒有實作
 - **畫面英文標題（`MainVideoEn`）**：When Would a Deeper Pipeline Pay Off?
 - **畫面英文重點字卡**：All the long paths must be cut together: 4 costly places, plus a few cheap ones / Estimate: about 1,000 ps, with 12–21% more CoreMark cycles / Estimated net gain over the Case 1 design: 10–21%. Not built
 - **程式化動畫規格**：沿用 ch05_s03 的長條圖。① 說到「一起切」時，4 條標色並各畫一刀：load、乘法器 | Multiplier、取指令 | Frontend、LSU 位址與 DTLB | LSU address and DTLB；其餘幾條以淺色一刀表示「不影響週期數 | No cycle cost」。所有長條一起縮到約 1,000 ps 的虛線。② 說到「估計」起，右側表格出現：週期長度 約 1,000 ps；CoreMark 週期數 +12–21%；整體效能（與案例一之後相比）+10–21%，每格都加「估計 | Estimated」標籤。③ 說到「沒有做出來」時，整張表加虛線外框。角落小字：ALU 的 bypass 迴圈約 980 ps，是再往下的限制。
@@ -360,23 +360,23 @@ Does that mean a deeper pipeline never pays off? Not quite, but you'd have to cu
 
 ## Chapter 6｜面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them）
 
-### `ch06_s01` — Area: Mostly About Getting the Data Ready (`diagram` · ZH ~40.2s / EN ~45.8s)
+### `ch06_s01` — Area: Mostly for Supplying Instructions and Data (`diagram` · ZH ~41.7s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：面積：大部分用來準備資料
 - **畫面中文重點字卡**：core complex 合成後：62,459 µm²，邊長約 0.25 mm / 兩個 cache 合計約 48%；其中 SRAM 佔全部的 36% / 執行單元：約 5%
-- **畫面英文標題（`MainVideoEn`）**：Area: Mostly About Getting the Data Ready
-- **畫面英文重點字卡**：Core complex after synthesis: 62,459 µm², about 0.25 mm on a side / The two caches: about 48%; SRAM alone: 36% / Execute units: about 5%
+- **畫面英文標題（`MainVideoEn`）**：Area: Mostly for Supplying Instructions and Data
+- **畫面英文重點字卡**：Core complex after synthesis: 62,459 µm², about 0.25 mm on a side / The two caches: about 48%; SRAM alone: 36% / Execution units: about 5%
 - **程式化動畫規格**：面積比例的矩形圖（treemap），總和 62,459 µm²，方塊依面積：D-cache 16,881、I-cache 13,101、issue 5,680、記憶體端 atomic 電路 | Memory atomics 3,486、MMU 3,452、執行單元 | Execute 3,358、主 crossbar 2,778、LSU 2,746、取指令 | Frontend 2,383、I/O 路徑 1,696、PLIC 1,485、其他 | Others 5,413。兩個 cache 內以斜線區標 SRAM（10,136 與 12,398）。① 說到「邊長」時外框標 0.25 mm。② 說到「將近一半」時兩個 cache 高亮，標 48%。③ 說到「執行單元」時該小塊高亮，標 5%。④ 說到最後一句時，外框旁出現 62,459 → 68,415 µm²（+9.5%）。
 
 **【中文旁白】**  
-接著看面積。整個 core complex 合成之後是 62,459 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換快，面積會再多大約一成，到 68,415 平方微米。
+接著看面積。整個 core complex 合成之後是 62,459 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換成比較快的版本，面積會再多大約一成，到 68,415 平方微米。
 
 **【English Narration】**  
-Next, area. After synthesis, the whole core complex takes 62,459 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execute units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many loads, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,415 square microns.
+Next, area. After synthesis, the whole core complex takes 62,459 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execution units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many other gates, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,415 square microns.
 
 ---
 
-### `ch06_s02` — Power: Compare Energy per Cycle (`diagram` · ZH ~41.0s / EN ~47.1s)
+### `ch06_s02` — Power: Compare Energy per Cycle (`diagram` · ZH ~41.5s / EN ~46.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：功耗：比較每個週期的能量
 - **畫面中文重點字卡**：723 MHz（tt）、執行 Dhrystone：22.8 mW / 案例一前後：19.8 → 22.8 mW，但每週期 31.3 → 31.5 pJ / SRAM 約佔一半
@@ -385,23 +385,23 @@ Next, area. After synthesis, the whole core complex takes 62,459 square microns.
 - **程式化動畫規格**：左：流程小圖「netlist 模擬 | Gate-level simulation」→「訊號翻轉次數 | Switching activity」→「功耗 | Power」。中：兩組並排長條，第一組 mW：19.8（633 MHz）與 22.8（723 MHz）；第二組 pJ／週期：31.3 與 31.5。① 說到「記下每條線翻轉了幾次」時左圖出現。② 說到「19.8」時第一組長條出現，③ 說到「換算成每個週期的能量」時第二組出現，兩條幾乎等高。右：④ 說到「組成」時圓環圖：SRAM 50.8%、組合邏輯 | Combinational 30.5%、循序邏輯 | Sequential 18.8%。角落小字：不含時脈樹、繞線與 glitch。
 
 **【中文旁白】**  
-功耗怎麼估？先拿合成出來的 netlist 模擬一個程式，記下每條線翻轉了幾次，因為訊號每翻轉一次，就要花一次能量；再換算成功率。執行測試程式 Dhrystone 時，結果是 22.8 mW。比較功耗的時候要小心。案例一修改之前是 19.8 mW，看起來變耗電了，其實主要是時脈變快，每秒做的事變多。換算成每個週期的能量，修改前是 31.3 皮焦耳，修改後是 31.5，幾乎一樣。看組成，SRAM 大約佔一半，其中一個原因是 I-cache 每次取指令都要讀 8 個 way。
+功耗怎麼估？先用合成出來的 netlist 模擬執行一個程式，記下每條線翻轉了幾次，因為訊號每翻轉一次，就要花一次能量；再換算成功率。執行測試程式 Dhrystone 時，結果是 22.8 mW。比較功耗的時候要小心。案例一修改之前是 19.8 mW，看起來變耗電了，其實主要是時脈變快，每秒做的事變多。換算成每個週期的能量，修改前是 31.3 皮焦耳，修改後是 31.5，幾乎一樣。看組成，SRAM 大約佔一半，其中一個原因是 I-cache 每次取指令都要讀 8 個 way。
 
 **【English Narration】**  
-How do you estimate power? You simulate a program on the netlist and record how often each wire switches, because every transition costs energy. Then you convert that into power. Running the Dhrystone benchmark, the result is 22.8 milliwatts. Be careful when you compare, though. Before the Case 1 changes it was 19.8, so the design seems to use more power now. Most of that is just the faster clock doing more work every second. Per cycle, it was 31.3 picojoules before and 31.5 after, practically the same. SRAM accounts for about half of the total. One reason is that the I-cache reads all 8 ways on every fetch.
+How do you estimate power? You simulate a program on the netlist and record how often each wire switches, because every transition costs energy. Then you convert that into power. Running the Dhrystone benchmark, the result is 22.8 milliwatts. Be careful when you compare, though. Before the Case 1 changes it was 19.8, so the design looks less efficient now. Most of the increase is just the faster clock doing more work every second. Per cycle, it was 31.3 picojoules before and 31.5 after, practically the same. SRAM accounts for about half of the total. One reason is that the I-cache reads all 8 ways on every fetch.
 
 ---
 
-### `ch06_s03` — How Far Can You Trust Pre-Layout Numbers? (`diagram` · ZH ~35.4s / EN ~41.2s)
+### `ch06_s03` — How Far Can You Trust Pre-Layout Numbers? (`diagram` · ZH ~36.8s / EN ~41.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：pre-layout 的數字能信多少？
-- **畫面中文重點字卡**：沒算進去的：繞線、真的時脈樹、真的 SRAM / 做完 placement 之後，週期會變長 / 適合比較兩個版本，不適合當規格
+- **畫面中文重點字卡**：沒算進去的：繞線、實際的時脈樹、實際的 SRAM / 做完 placement 之後，週期會變長 / 適合比較兩個版本，不適合當規格
 - **畫面英文標題（`MainVideoEn`）**：How Far Can You Trust Pre-Layout Numbers?
 - **畫面英文重點字卡**：Not included: wires, a real clock tree, real SRAM / After placement the period gets longer / Good for comparing two versions, not for a datasheet
 - **程式化動畫規格**：左欄「沒有算進去 | Not included」清單，逐條跟著旁白出現：線長 = 0 | Wire length = 0；時脈同時到達 | Ideal clock；SRAM 是估計值 | Estimated SRAM；學術用 PDK | Academic PDK；開源工具，非簽核 | Open-source tools, not sign-off。右欄：說到「同一套條件」時出現兩個標「版本 A」「版本 B」的方塊放在同一個天平上，標 ✓「可以比 | Fair comparison」；說到「其他晶片的規格」時出現 pre-layout 數字與「規格表 | Datasheet」之間打叉，標 ✗「不能比 | Not comparable」。
 
 **【中文旁白】**  
-這些數字能信多少？先看哪些東西沒有算進去。沒有 placement 和繞線，所以線長當成 0；時脈假設同時到達每一個 flip-flop；SRAM 是估計值；製程是學術用的；工具是開源的，還不是量產前的簽核。真的擺上去、把線接起來，週期會變長。那為什麼還要算？因為在同一套條件下比較兩個版本，看得出方向：案例一有效，案例二沒有效。至於絕對數字，不要拿去和其他晶片的規格比。
+這些數字能信多少？先看哪些東西沒有算進去。沒有 placement 和繞線，所以線長當成 0；時脈假設同時到達每一個 flip-flop；SRAM 是估計值；製程是學術用的；工具是開源的，也還沒有做 tape-out 前的簽核，也就是 sign-off。真的擺上去、把線接起來，週期會變長。那為什麼還要算？因為在同一套條件下比較兩個版本，看得出方向：案例一有效，案例二沒有效。至於絕對數字，不要拿去和其他晶片的規格比。
 
 **【English Narration】**  
 How far can you trust these numbers? Start with what they leave out. There's no placement or routing, so wire length counts as zero. The clock is assumed to reach every flip-flop at the same instant. The SRAM figures are estimates, the process is academic, and with open-source tools this isn't production sign-off. Once the gates are placed and wired, the period will get longer. So why bother? Because comparing two versions under the same conditions shows which way a change goes. Case 1 worked. Case 2 didn't. Just don't hold the absolute values up against another chip's datasheet.
@@ -410,7 +410,7 @@ How far can you trust these numbers? Start with what they leave out. There's no 
 
 ## Chapter 7｜安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?）
 
-### `ch07_s01` — The Problem, and Digital Signatures (`diagram` · ZH ~36.1s / EN ~46.2s)
+### `ch07_s01` — The Problem, and Digital Signatures (`diagram` · ZH ~37.1s / EN ~46.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：問題，以及數位簽章
 - **畫面中文重點字卡**：開機映像檔可能被別人換掉 / 私鑰簽章、公鑰驗證；改 1 個 byte 簽章就不符 / 這是示範用的 SoC，不在交付的 core complex 裡
@@ -419,10 +419,10 @@ How far can you trust these numbers? Start with what they leave out. There's no 
 - **程式化動畫規格**：左「原廠 | Vendor」：映像檔 | Image ＋ 私鑰 | Private key →「簽章 | Sign」→ 映像檔＋簽章。右「晶片 | Chip」：映像檔＋簽章 ＋ 公鑰 | Public key →「驗證 | Verify」→ ✓ 或 ✗。① 說到「換掉」時，中間出現一個人影圖示把映像檔換成紅色映像檔。② 說到「私鑰」「公鑰」時左右兩側依序出現。③ 說到「改了一個 byte」時，映像檔中一格變紅，右側結果變成 ✗。④ 說到「示範」時，下方出現範圍框：core complex（實線）外面接 OTP 與 secure boot ROM（虛線，標「示範 | Demo」）。
 
 **【中文旁白】**  
-晶片做好了，還有一個問題：開機時載入的程式，真的是原廠的嗎？這個檔案叫開機映像檔，拿得到板子的人，可能把它換掉。解法是數位簽章：原廠用自己保管的私鑰簽章，晶片用公開的公鑰驗證。映像檔改了一個 byte，簽章就對不上；沒有私鑰，也做不出新的簽章。這個專案在 CVA6 上做了示範，用 Ed25519 簽章。示範的 SoC 不屬於交付的 core complex，但用到的保護機制，核心本來就有。
+假設晶片已經做好了，還有一個問題：開機時載入的程式，真的是原廠的嗎？這個檔案叫開機映像檔，拿得到板子的人，可能把它換掉。解法是數位簽章：原廠用自己保管的私鑰簽章，晶片用公開的公鑰驗證。映像檔改了一個 byte，簽章就對不上；沒有私鑰，也做不出新的簽章。這個專案在 CVA6 上做了示範，用 Ed25519 簽章。示範的 SoC 不屬於交付的 core complex，但用到的保護機制，核心本來就有。
 
 **【English Narration】**  
-The chip is made, but one question remains. Is the program it loads at boot really the vendor's? That file is called the boot image, and anyone who can get at the board might swap it. The answer is a digital signature. The vendor signs the image with a private key that stays secret, and a public key verifies it. Change even one byte, and the signature no longer matches. Without the private key, nobody can make a new one. This project built a demo on CVA6, using Ed25519 signatures. The demo SoC isn't part of the delivered core complex, but the protection it relies on is already in the core.
+Suppose the chip has been made. One question remains. Is the program it loads at boot really the vendor's? That file is called the boot image, and anyone who can get at the board might swap it. The answer is a digital signature. The vendor signs the image with a private key that stays secret, and a public key verifies it. Change even one byte, and the signature no longer matches. Without the private key, nobody can make a new one. This project built a demo on CVA6, using Ed25519 signatures. The demo SoC isn't part of the delivered core complex, but the protection it relies on is already in the core.
 
 ---
 
@@ -462,7 +462,7 @@ After reset, the boot ROM performs three checks, in order. First, the image star
 
 ---
 
-### `ch07_s04` — Lock the Doors Before Leaving (`diagram` · ZH ~32.2s / EN ~40.4s)
+### `ch07_s04` — Lock the Doors Before Leaving (`diagram` · ZH ~32.2s / EN ~40.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：離開之前先上鎖
 - **畫面中文重點字卡**：上鎖的 PMP 規則，連 M 模式都要遵守，直到重置 / boot ROM：只能讀和執行；OTP：完全不能碰 / 擋下 OTP 讀取的，是關鍵路徑上那 215 ps 的 PMP 檢查
@@ -474,11 +474,11 @@ After reset, the boot ROM performs three checks, in order. First, the image star
 檢查通過，跳到程式之前，還要上鎖，用的是第 2 集的 PMP。平常 M 模式的權限最高，沒上鎖的 PMP 規則擋不住它。但 L 位元設成 1 的規則，連 M 模式都要遵守，而且到下次重置之前都改不了。boot ROM 鎖了兩條規則：自己這塊只能讀和執行，OTP 完全不能碰。之後誰想用 load 讀 OTP，擋下它的就是關鍵路徑上那段 215 ps 的 PMP 檢查。
 
 **【English Narration】**  
-Once the checks pass, before jumping to the program, the ROM sets two locks, using the PMP from Episode 2. Normally M mode has the highest privilege, and an unlocked PMP rule doesn't stop it. But once a rule's L bit is set to 1, even M mode has to obey it, and it can't be changed until the next reset. The ROM's own region can only be read and executed, and the OTP can't be touched. From then on, what stops any load from reading the OTP is that 215-picosecond PMP check on the critical path.
+Once the checks pass, before jumping to the program, the ROM sets two locks, using the PMP from Episode 2. M mode has the highest privilege, so an unlocked PMP rule doesn't stop it. But once a rule's L bit is set to 1, even M mode has to obey it, and it can't be changed until the next reset. The ROM's own region can only be read and executed, and the OTP can't be touched. From then on, what stops any load from reading the OTP is that 215-picosecond PMP check on the critical path.
 
 ---
 
-### `ch07_s05` — Demo: One Chip, Five Boots (`diagram` · ZH ~32.7s / EN ~47.5s)
+### `ch07_s05` — Demo: One Chip, Five Boots (`diagram` · ZH ~34.1s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：Demo：同一顆晶片，連續開機五次
 - **畫面中文重點字卡**：第 1 次，空白晶片：燒錄程式寫入 OTP / 第 2 次，原廠簽章：檢查全部通過才執行 / 通過驗證的程式，也讀不到 OTP
@@ -504,7 +504,7 @@ Once the checks pass, before jumping to the program, the ROM sets two locks, usi
 ⑬ 「load access fault」（中英相同）：出現 "payload: PASS 1 M-mode OTP read: load access fault"，高亮；左欄 OTP 的鎖頭閃一次；第 2 列標「執行」。
 
 **【中文旁白】**  
-現在實際跑一次：用 RTL 模擬一顆晶片，連續開機五次，畫面上是它真正印出的內容。第一次，晶片是空白的，OTP 全是 0，檢查還沒啟用。boot ROM 直接執行燒錄程式，把公鑰雜湊和啟用位元寫進 OTP。第二次，換上原廠簽章的映像檔。這次檢查啟用了：標頭正確，公鑰相符，signature OK，上鎖，然後才執行。這個程式在 M 模式去讀 OTP，得到 load access fault。
+現在實際跑一次：用 RTL 模擬一顆晶片，連續開機五次，畫面上是它真正印出的內容。第一次，晶片是空白的，OTP 全是 0，檢查還沒啟用。boot ROM 直接執行燒錄程式，把公鑰雜湊和啟用位元寫進 OTP。第二次，換上原廠簽章的映像檔。這次檢查啟用了：標頭正確，公鑰相符，signature OK，上鎖，然後才執行。這個程式就算在 M 模式讀 OTP，也會被擋下，得到 load access fault。
 
 **【English Narration】**  
 Now let's run it. This chip is simulated from the RTL, and we'll boot it five times in a row. What you see is real output. First boot. The chip is blank. The OTP is all zeros, so checking is off, and the ROM goes straight to a provisioning program. It burns the key hash and the enable bit into the OTP. Second boot, with an image the vendor signed. Now checking is on. The header is valid, the key matches the OTP, and then, signature OK. The ROM sets its locks, and only then does the program run. In M mode, it tries to read the OTP and gets a load access fault.
@@ -532,11 +532,11 @@ Now let's run it. This chip is simulated from the RTL, and we'll boot it five ti
 接下來三次，都應該被拒絕。第三次，同一個映像檔，簽完之後改了一個 byte。公鑰還是原廠的，所以過了前兩項，算到簽章才被擋下。第四次，同樣的程式，換別人的金鑰來簽。簽章本身沒錯，但公鑰的雜湊和 OTP 不同，拒絕。第五次，沒有標頭，第一項就擋下。這三個映像檔，一條指令都沒有執行。判定的是 checker，不看程式印了什麼：它從映像檔和 OTP 算出預期結果，再比對執行紀錄。故意拿掉 ROM 的簽章檢查，checker 就報 FAIL。
 
 **【English Narration】**  
-The next three should all be refused. Third boot: the same image, with one byte changed after signing. The key is still the vendor's, so it passes the first two checks, but the signature check stops it. Fourth boot: the same program, signed with someone else's key. The signature itself is fine, but the key's hash doesn't match the OTP. Refused. Fifth boot: no header. Refused at the first check. Not one instruction from those three images ran. A checker decides that, not what the program prints. It works out the expected result from the image and the OTP, then compares it with the run's record. Take the signature check out of the ROM, and the checker reports a failure.
+The next three should all be refused. Third boot: the same image, with one byte changed after signing. The key is still the vendor's, so it passes the first two checks, but the signature check stops it. Fourth boot: the same program, signed with someone else's key. The signature itself is fine, but the key's hash doesn't match the OTP. Refused. Fifth boot: no header. Refused at the first check. Not one instruction from those three images ran. A checker decides that, not what the program prints. It works out the expected result from the image and the OTP, then compares it with the execution log. Take the signature check out of the ROM, and the checker reports a failure.
 
 ---
 
-### `ch07_s07` — What This Demo Does Not Protect Against (`diagram` · ZH ~40.7s / EN ~54.6s)
+### `ch07_s07` — What This Demo Does Not Protect Against (`diagram` · ZH ~43.2s / EN ~54.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：這個示範防不住什麼
 - **畫面中文重點字卡**：檢查之後記憶體被改：映像檔在 DRAM 原地驗證，只驗一次 / 換回簽章正確的舊版：沒有版本號可以比 / JTAG：沒有身分驗證 / 以上從程式碼和文件看出來，示範沒有測；也不是完整的清單
@@ -549,7 +549,7 @@ The next three should all be refused. Third boot: the same image, with one byte 
 ④ 「它防的是什麼」／"against what"：三張卡縮到右側，左側出現一個框，框內「防得住 | Covered」：檢查之前映像檔被改、別人的金鑰、沒有標頭 | Image changed before the check, another key, no header；框外「防不住 | Not covered」：上面三項，下方小字「不是完整的清單 | Not a complete list」。框線加亮，表示邊界 | Boundary。
 
 **【中文旁白】**  
-那它防不住什麼？至少有三點，來自程式碼和文件，示範沒有測。第一，檢查之後，記憶體又被改掉。boot ROM 直接在 DRAM 裡驗證映像檔，驗完就跳過去執行，不會再檢查。執行前或執行中有人改了內容，它不會知道。第二，換回舊版。舊版就算有漏洞，原廠的簽章還是對的；OTP 只有啟用位元和公鑰雜湊，沒有版本號，分不出新舊。第三，JTAG 沒有身分驗證，接得上的人就能控制 CPU。所以聽到「安全」，要接著問：它防的是什麼，不防什麼？
+那它防不住什麼？至少有三點，是從程式碼和文件看出來的，示範沒有測。第一，檢查之後，記憶體又被改掉。boot ROM 直接在 DRAM 裡驗證映像檔，驗完就跳過去執行，不會再檢查。執行前或執行中有人改了內容，它不會知道。第二，換回舊版。舊版就算有漏洞，原廠的簽章還是對的；OTP 只有啟用位元和公鑰雜湊，沒有版本號，分不出新舊。第三，除錯用的 JTAG 介面沒有身分驗證，接得上的人就能控制 CPU。所以聽到「安全」，要接著問：它防的是什麼，不防什麼？
 
 **【English Narration】**  
 So what doesn't this demo protect against? At least three things, taken from the code and the documents; the demo doesn't test them. First, memory that changes after the check. The ROM verifies the image where it sits in DRAM, jumps to it, and never checks again. If someone changes that memory before the program starts, or while it's running, the ROM won't know. Second, an old version. It may have a known bug, but its signature is still valid. The OTP holds only an enable bit and a key hash, with no version number, so the ROM can't tell old from new. Third, JTAG has no authentication. Anyone who can connect controls the CPU. So when someone calls a chip secure, ask: against what? Every security claim has a boundary.
@@ -558,19 +558,19 @@ So what doesn't this demo protect against? At least three things, taken from the
 
 ## Chapter 8｜還差什麼，與五集總回顧（What Is Still Missing, and a Look Back）
 
-### `ch08_s01` — What Still Stands Between This and Tape-Out (`diagram` · ZH ~34.9s / EN ~45.8s)
+### `ch08_s01` — What Still Stands Between This and Tape-Out (`diagram` · ZH ~35.6s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：離 tape-out 還差什麼
-- **畫面中文重點字卡**：placement、繞線、時脈樹、真的 SRAM / 可測試性設計（DFT）、跨時脈域分析（CDC） / netlist 與 RTL 的等價性檢查、商用工具簽核 / 還沒有上 FPGA
+- **畫面中文重點字卡**：placement、繞線、時脈樹、實際的 SRAM / 可測試性設計（DFT）、跨時脈域分析（CDC） / netlist 與 RTL 的等價性檢查、商用工具簽核 / 還沒有上 FPGA
 - **畫面英文標題（`MainVideoEn`）**：What Still Stands Between This and Tape-Out
-- **畫面英文重點字卡**：Placement, routing, clock tree, real SRAM / DFT, and clock domain crossing (CDC) analysis / Netlist-vs-RTL equivalence check and commercial sign-off / No FPGA run yet
+- **畫面英文重點字卡**：Placement, routing, clock tree, real SRAM / DFT, and clock domain crossing (CDC) analysis / RTL-to-netlist equivalence check and commercial sign-off / No FPGA run yet
 - **程式化動畫規格**：檢查清單，左「已完成 | Done」：RTL、模擬與驗證 | Simulation and verification、合成 | Synthesis、pre-layout STA、功耗估算 | Power estimate，皆打勾。右「還沒做 | Not done」逐條跟著旁白出現，方框留空：實體設計 | Physical design（小字：不在本專案範圍 | Out of scope here）、真的 SRAM | Real SRAM macros、DFT、CDC、LEC、商用簽核 | Commercial sign-off、FPGA。說到 DFT 時旁邊小圖：一排 flip-flop 串成一條鏈；說到 CDC 時小圖：jtag clk 與 core clk 兩個波形，中間一條訊號跨過去。
 
 **【中文旁白】**  
-離 tape-out 還差多遠？照專案自己的清單，placement、繞線和時脈樹不在範圍內；SRAM 也要換成真的。可測試性設計，簡稱 DFT，還沒有加，它是讓工廠測出製造缺陷的電路。跨時脈域分析，簡稱 CDC，還沒有做：JTAG 和系統用不同的時脈，訊號跨過去可能出錯，現在的模擬看不到。netlist 和 RTL 的功能相同，也還沒有用工具證明。FPGA 也還沒上。最後，還要用商用工具和真實製程做簽核。
+離 tape-out 還差多遠？照專案自己的清單，placement、繞線和時脈樹不在範圍內；SRAM 也要換成真的。可測試性設計，簡稱 DFT，還沒有加，它是讓工廠測出製造缺陷的電路。跨時脈域分析，簡稱 CDC，還沒有做：JTAG 和系統用不同的時脈，訊號跨過去可能出錯，現在的模擬看不到。netlist 和 RTL 的功能是不是相同，也還沒有用工具證明。FPGA 也還沒上。最後，還要用商用工具和真實製程做簽核。
 
 **【English Narration】**  
-So how far is this from tape-out? By the project's own list, placement, routing, and the clock tree are out of scope, and the SRAM has to be replaced with the real thing. Design for test, or DFT, hasn't been added. That's the circuitry that lets the factory find manufacturing defects. Clock domain crossing analysis, or CDC, hasn't been done. JTAG and the system run on different clocks. A signal crossing between them can go wrong, and today's simulations can't see it. No tool has proven that the netlist matches the RTL. Nothing has run on an FPGA. And it still needs sign-off with commercial tools and a real process.
+So how far is this from tape-out? By the project's own list, placement, routing, and the clock tree are out of scope, and the SRAM has to be replaced with the real thing. Design for test, or DFT, hasn't been added. That's the circuitry that lets production test find manufacturing defects. Clock domain crossing analysis, or CDC, hasn't been done. JTAG and the system run on different clocks. A signal crossing between them can go wrong, and the current simulations can't see it. No tool has proven that the netlist matches the RTL. Nothing has run on an FPGA. And it still needs sign-off with commercial tools and a real process.
 
 ---
 
@@ -592,7 +592,7 @@ Let's look back at this one load. In Episode 1 it went through six pipeline stag
 
 ### `ch08_s03` — Three Habits to Take with You (`diagram` · ZH ~38.5s / EN ~47.1s)
 
-- **畫面中文標題（`MainVideoZh`）**：帶走三個習慣
+- **畫面中文標題（`MainVideoZh`）**：記住三個習慣
 - **畫面中文重點字卡**：效能＝週期數 × 週期長度，兩邊都要量 / PASS 要有意義，測試得抓得到錯 / 看到數字先問：什麼製程、哪個 corner、跑什麼程式？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：Three Habits to Take with You
 - **畫面英文重點字卡**：Performance = cycles × period: measure both / A PASS counts only if the test can catch a bug / For any number, ask: which process, which corner, which program? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW

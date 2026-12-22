@@ -162,7 +162,7 @@ export const Ch01S03: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={t.send}>{cell(0, R1, sendWord, HIT)}</Appear>
       <Appear at={t.one}>{cell(1, R1, dataWord, HIT)}</Appear>
       <Appear at={t.outside}>
-        <Lines x={0} y={R2 + RH / 2} lines={zh ? ["資料在外面的", "記憶體"] : ["data in outside", "memory"]} size={26} anchor="start" />
+        <Lines x={0} y={R2 + RH / 2} lines={zh ? ["資料在外面的", "記憶體"] : ["data in external", "memory"]} size={26} anchor="start" />
         {cell(0, R2, sendWord, MISS)}
       </Appear>
       <Appear at={t.wait}>

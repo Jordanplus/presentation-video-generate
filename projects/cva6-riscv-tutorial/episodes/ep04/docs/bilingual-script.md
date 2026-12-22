@@ -7,7 +7,7 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 30 幕
-- **預估總時長**：中文約 `19:49`、英文約 `24:15`；兩種語言各自成片
+- **預估總時長**：中文約 `19:57`、英文約 `24:22`；兩種語言各自成片
 
 ## 章節時長總覽
 
@@ -15,12 +15,12 @@
 | :--- | :--- | :---: | :---: | :---: |
 | Ch 1 | 答案對，不等於 CPU 對（A Right Answer Is Not a Right CPU） | 3 | 01:56 | 02:12 |
 | Ch 2 | 和參考模型逐條比對（Comparing Against a Reference Model） | 6 | 03:54 | 04:48 |
-| Ch 3 | 現成的指令集測試（Ready-Made ISA Tests） | 3 | 02:01 | 02:29 |
-| Ch 4 | 隨機測試，和一次真實的 FAIL（Random Tests, and One Real FAIL） | 4 | 02:35 | 03:06 |
-| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:27 | 03:11 |
-| Ch 6 | Formal：不跑測試，直接證明（Formal: Proof Without Running Tests） | 4 | 02:59 | 03:29 |
-| Ch 7 | 誰來檢查 checker？（Who Checks the Checkers?） | 3 | 01:58 | 02:25 |
-| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Step, and What Is Left） | 3 | 02:00 | 02:35 |
+| Ch 3 | 現成的指令集測試（Ready-Made ISA Tests） | 3 | 02:03 | 02:29 |
+| Ch 4 | 隨機測試，和一次真實的 FAIL（Random Tests, and One Real FAIL） | 4 | 02:35 | 03:09 |
+| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:29 | 03:11 |
+| Ch 6 | Formal：不跑測試，直接證明（Formal: Proof Without Running Tests） | 4 | 03:00 | 03:30 |
+| Ch 7 | 誰來檢查 checker？（Who Checks the Checkers?） | 3 | 01:59 | 02:26 |
+| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left） | 3 | 02:02 | 02:38 |
 
 ---
 
@@ -85,7 +85,7 @@ So verification has to answer three questions. First, what counts as correct? We
 - **程式化動畫規格**：Top centre: a document icon 'RISC-V 指令集規格 / RISC-V ISA specification', with [ZH「公開的指令集規格」 | EN "public specification"]. Two arrows go down. Left arrow to box 'Spike（參考模型，軟體） / Spike (reference model, software)', with [ZH「叫 Spike」 | EN "called Spike"]; inside it a single box '一次執行一條 / one instruction at a time'. Right arrow to box 'CVA6 RTL（在模擬器 Verilator 上執行） / CVA6 RTL (simulated with Verilator)' containing six small stage boxes and a 'cache' box. With [ZH「同一支程式」 | EN "Take one program"] a file icon '同一支程式 / same program' feeds both boxes; each outputs a list '每條指令的結果 / result of every instruction', and the two lists meet in a circle '比對 / compare'.
 
 **【中文旁白】**  
-第一個問題：什麼才算對？RISC-V 有一份公開的指令集規格，寫明每條指令做完之後，暫存器和記憶體該變成什麼樣子。把這份規格寫成一支軟體，就是參考模型。這個系列跟著的專案，在開源的 CVA6 上修正錯誤、再做驗證，它用的參考模型叫 Spike。它一次執行一條指令，不模擬 pipeline，也不模擬 cache，所以它不能告訴你程式跑多快，只能告訴你每條指令的結果應該是什麼。做法是：同一支程式，在 Spike 上跑一次，在 CVA6 的 RTL 模擬上也跑一次，再把兩邊拿來比。
+第一個問題：什麼才算對？RISC-V 有一份公開的指令集規格，寫明每條指令做完之後，暫存器和記憶體該變成什麼樣子。把這份規格寫成一支軟體，就是參考模型。這個系列介紹的專案，在開源的 CVA6 上修正錯誤、再做驗證，它用的參考模型叫 Spike。它一次執行一條指令，不模擬 pipeline，也不模擬 cache，所以它不能告訴你程式跑多快，只能告訴你每條指令的結果應該是什麼。做法是：同一支程式，在 Spike 上跑一次，在 CVA6 的 RTL 模擬上也跑一次，再把兩邊拿來比。
 
 **【English Narration】**  
 First question: what counts as correct? RISC-V has a public specification. It says what the registers and memory must look like after each instruction. Write that specification as a piece of software, and you have a reference model. The project we follow in this series, which adds bug fixes and verification to the open-source CVA6, uses one called Spike. It executes one instruction at a time and models neither the pipeline nor the cache. So it can't tell you how fast a program runs, only what each instruction should produce. Take one program, run it on Spike, run it again on a simulation of the CVA6 RTL, and compare the two.
@@ -142,7 +142,7 @@ What about the version that prints? Each log line is one event, and the comparis
 
 ### `ch02_s05` — Clean the Log, and It Stops at 551: Both Are Right (`diagram` · ZH ~36.8s / EN ~47.1s)
 
-- **畫面中文標題（`MainVideoZh`）**：清掉雜字再比，停在 551：兩邊都對
+- **畫面中文標題（`MainVideoZh`）**：去掉黏上的字再比，停在第 551 個事件：兩邊都對
 - **畫面中文重點字卡**：第 551 個事件：讀到的 UART 狀態不同 / 印 176 個字元：RTL 讀狀態 1,410 次，Spike 176 次 / 程式走哪條路，取決於裝置有多快
 - **畫面英文標題（`MainVideoEn`）**：Clean the Log, and It Stops at 551: Both Are Right
 - **畫面英文重點字卡**：Event 551: the UART status read differs / 176 characters: RTL reads the status 1,410 times, Spike 176 / The program's path depends on how fast the device is
@@ -190,16 +190,16 @@ With a reference in hand, we need programs to run. riscv-tests is a public set o
 
 ---
 
-### `ch03_s02` — riscv-arch-test: Compare Signatures With a Second Model (`diagram` · ZH ~42.2s / EN ~50.4s)
+### `ch03_s02` — riscv-arch-test: Compare Signatures With a Second Model (`diagram` · ZH ~43.7s / EN ~50.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：riscv-arch-test：再請另一個模型核對
 - **畫面中文重點字卡**：程式把結果依序存進記憶體：signature / Sail：RISC-V 官方模型，不同於 Spike / 177 支 × 2 種配置＝354 份，全部相同
 - **畫面英文標題（`MainVideoEn`）**：riscv-arch-test: Compare Signatures With a Second Model
 - **畫面英文重點字卡**：Each program stores its results in memory: the signature / Sail: RISC-V's official model, separate from Spike / 177 tests x 2 configurations = 354 signatures, all equal
-- **程式化動畫規格**：Left: box '測試程式 / test program' with an arrow to a memory strip of 8 cells filling one by one, label 'signature', with [ZH「叫做 signature」 | EN "called the signature"]. Two copies of the strip: upper from 'CVA6 RTL', lower from 'Sail（官方模型） / Sail (official model)', with [ZH「另一個參考模型 Sail」 | EN "another reference model, Sail"]; an equals sign between them, label '一字不差 / identical'. Around the whole flow a thin frame labelled 'RISCOF', with [ZH「RISCOF」 | EN "RISCOF"]. Bottom: '177 支 × 2 種配置 = 354 份 signature，全部相同 / 177 tests x 2 configurations = 354 signatures, all identical', with [ZH「354 份」 | EN "354 signatures"]; small note '兩種配置：有、沒有協處理器介面 / two configurations: with and without the coprocessor interface'.
+- **程式化動畫規格**：Left: box '測試程式 / test program' with an arrow to a memory strip of 8 cells filling one by one, label 'signature', with [ZH「叫做 signature」 | EN "called the signature"]. Two copies of the strip: upper from 'CVA6 RTL', lower from 'Sail（官方模型） / Sail (official model)', with [ZH「另一個參考模型 Sail」 | EN "another reference model, Sail"]; an equals sign between them, label '一字不差 / identical'. Around the whole flow a thin frame labelled 'RISCOF', with [ZH「RISCOF」 | EN "RISCOF"]. Bottom: '177 支 × 2 種配置 = 354 份 signature，全部相同 / 177 tests x 2 configurations = 354 signatures, all identical', with [ZH「354 份」 | EN "354 signatures"]; small note '兩種配置：有、沒有協同處理器介面 / two configurations: with and without the coprocessor interface'.
 
 **【中文旁白】**  
-第二組是 riscv-arch-test，用來檢查設計是否符合 RISC-V 指令集。它的做法不同：程式把算出來的值，依序存進一塊記憶體，跑完再把這塊記憶體整個讀出來，叫做 signature。接著用另一個參考模型 Sail 跑同一支程式，兩份 signature 必須一字不差。Sail 是 RISC-V 官方的模型，多一份答案，就多一次核對。這個專案選了 177 支，在兩種配置上都跑，差別是有沒有協處理器介面，也就是讓核心外接自訂運算電路的介面，共 354 份，全部相同。負責執行和比對的工具，叫 RISCOF。
+第二組是 riscv-arch-test，用來檢查設計是否符合 RISC-V 指令集。它的做法不同：程式把算出來的值，依序存進一塊記憶體，跑完再把這塊記憶體整個讀出來，叫做 signature。接著用另一個參考模型 Sail 跑同一支程式，兩份 signature 必須一字不差。Sail 是 RISC-V 官方的模型，多一份答案，就多一次核對。這個專案選了 177 支，在兩種配置上都跑，共 354 份，全部相同。兩種配置的差別，是有沒有協同處理器介面，也就是讓核心外接自訂運算電路的介面。負責執行和比對的工具，叫 RISCOF。
 
 **【English Narration】**  
 The second set is riscv-arch-test, which checks that a design follows the RISC-V instruction set. It works differently. The program stores each result into a block of memory, and at the end we read out the whole block. That block is called the signature. Then we run the same program on another reference model, Sail, and the two signatures must be identical. Sail is RISC-V's official model, so it gives us a second opinion. The project selected 177 tests and ran them on two configurations, with and without the coprocessor interface, which lets you attach your own custom circuits to the core. That makes 354 signatures, and all of them match. The tool that runs and compares them is called RISCOF.
@@ -240,51 +240,51 @@ If people can't write them all, let the computer do it. For random testing you w
 
 ---
 
-### `ch04_s02` — A Seed Must Give the Same Program Again (`diagram` · ZH ~37.1s / EN ~41.2s)
+### `ch04_s02` — A Seed Must Give the Same Program Again (`diagram` · ZH ~37.3s / EN ~42.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 seed，要能產生同一支程式
-- **畫面中文重點字卡**：seed：決定隨機程式內容的一個數字 / 平常的 regression：200 個 seed，約 3,400 萬條 / 長跑：700 個 seed，約 1 億 2,400 萬條，0 不一致
+- **畫面中文重點字卡**：seed：決定隨機程式內容的一個數字 / 平常的 regression：200 個 seed，每種配置約 3,400 萬條 / 長跑：700 個 seed，每種配置約 1 億 2,400 萬條，全部一致
 - **畫面英文標題（`MainVideoEn`）**：A Seed Must Give the Same Program Again
-- **畫面英文重點字卡**：Seed: the number a random program is generated from / Every regression: 200 seeds, about 34 million instructions / Long run: 700 seeds, about 124 million, no mismatch
-- **程式化動畫規格**：Top: 'seed 7' -> generator -> 'program A', and again 'seed 7' -> generator -> 'program A', an equals sign between the two, with [ZH「同一個 seed」 | EN "The same seed"]. (seed 7 is only an example; label it '示意 / example'.) Below, two horizontal bars to scale: 'regression：200 seeds，34,214,401 條 / instructions' with [ZH「200 個 seed」 | EN "200 seeds"] and '長跑 / long run：700 seeds，123,829,493 條 / instructions' with [ZH「700 個 seed」 | EN "700 seeds"], both ending in '0 不一致 / 0 mismatches'. Note under the bars: '沒有協處理器介面的配置；另一種配置數字相近 / configuration without the coprocessor interface; the other one is similar'. Right corner, with [ZH「找到過一個」 | EN "did find one"]: small box 'MMU 隨機測試 / MMU random test：1 個 RTL 錯誤 / 1 RTL bug (AE0031)'.
+- **畫面英文重點字卡**：Seed: the number a random program is generated from / Every regression: 200 seeds, about 34 million instructions per configuration / Long run: 700 seeds, about 124 million per configuration, no mismatch
+- **程式化動畫規格**：Top: 'seed 7' -> generator -> 'program A', and again 'seed 7' -> generator -> 'program A', an equals sign between the two, with [ZH「同一個 seed」 | EN "The same seed"]. (seed 7 is only an example; label it '示意 / example'.) Below, two horizontal bars to scale: 'regression：200 seeds，34,214,401 條 / instructions' with [ZH「200 個 seed」 | EN "200 seeds"] and '長跑 / long run：700 seeds，123,829,493 條 / instructions' with [ZH「700 個 seed」 | EN "700 seeds"], both ending in '全部一致 / 0 mismatches'. Note under the bars: '沒有協同處理器介面的配置；另一種配置數字相近 / configuration without the coprocessor interface; the other one is similar'. Right corner, with [ZH「找到過一個」 | EN "did find one"]: small box 'MMU 隨機測試 / MMU random test：1 個 RTL 錯誤 / 1 RTL bug (AE0031)'.
 
 **【中文旁白】**  
-每支隨機程式，都由一個數字決定，叫做 seed，種子。同一個 seed 應該產生同一支程式，這樣發現錯誤之後，才能再產生一次來找原因。設計改過之後，要把所有測試重跑一遍，這叫 regression。其中的隨機測試用 200 個 seed，每種配置約 3,400 萬條指令。另外有一次長跑，用 700 個 seed，約 1 億 2,400 萬條，沒有一條不一致。這組測試沒有找到新的 RTL 錯誤；另一組專門測位址轉換的，找到過一個。
+每支隨機程式，都由一個數字決定，叫做 seed，種子。同一個 seed 應該產生同一支程式，這樣發現錯誤之後，才能再產生一次來找原因。設計改過之後，要把所有測試重跑一遍，這叫 regression。其中的隨機測試用 200 個 seed，每種配置約 3,400 萬條指令。另外有一次長跑，用 700 個 seed，每種配置約 1 億 2,400 萬條，全部一致。這組測試沒有找到新的 RTL 錯誤；另一組專門測位址轉換的，找到過一個。
 
 **【English Narration】**  
-Every random program comes from a single number, called the seed. The same seed should always produce the same program, so when something fails you can generate it again and look for the cause. After a design change, you rerun all the tests. That is called a regression. In it, the random test uses 200 seeds, about 34 million instructions per configuration. There was also one long run with 700 seeds, about 124 million instructions, without a single mismatch. This set has not found a new RTL bug. A separate random test, aimed at address translation, did find one.
+Every random program comes from a single number, called the seed. The same seed should always produce the same program, so when something fails you can generate it again and look for the cause. After a design change, you rerun all the tests. That is called a regression. In it, the random test uses 200 seeds, about 34 million instructions per configuration. There was also one long run with 700 seeds, about 124 million instructions per configuration, without a single mismatch. This set has not found a new RTL bug. A separate random test, aimed at address translation, did find one.
 
 ---
 
-### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~39.3s / EN ~46.2s)
+### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~39.3s / EN ~47.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 seed，每次都是不同的程式
 - **畫面中文重點字卡**：第 131 號程式，第 92,613 個事件：指令位址不同 / seed 1 執行 3 次，得到 3 支不同的程式 / 原因：逐一取出 Python 的 set，順序不固定
 - **畫面英文標題（`MainVideoEn`）**：Same Seed, a Different Program Every Time
 - **畫面英文重點字卡**：Program 131, event 92,613: the instruction addresses differ / Seed 1, run three times: three different programs / Cause: looping over a Python set, which has no fixed order
-- **程式化動畫規格**：Top: real log line in red, with [ZH「第 92,613 個事件」 | EN "event 92,613"]: 'rnd_isa_131 … TANDEM-MISMATCH at event 92613: pc differs'. Middle, with [ZH「執行三次」 | EN "run three times"]: 'seed 1' with three arrows to three differently coloured files 'program A', 'program B', 'program C', red not-equal signs between them. Bottom: code diff, file name 'dv/random_isa/gen.py': red line '- for reg in {a, b}:' and green line '+ for reg in dict.fromkeys((a, b)):   # in order', the red one with [ZH「一個 set」 | EN "a Python set"], the green one with [ZH「有固定順序的寫法」 | EN "a form with a fixed order"].
+- **程式化動畫規格**：Top: real log line in red, with [ZH「第 92,613 個事件」 | EN "event 92,613"]: 'rnd_isa_131 … TANDEM-MISMATCH at event 92613: pc differs'. Middle, with [ZH「執行三次」 | EN "run three times"]: 'seed 1' with three arrows to three differently coloured files 'program A', 'program B', 'program C', red not-equal signs between them. Bottom: code diff, file name 'dv/random_isa/gen.py': red line '- for reg in {a, b}:' and green line '+ for reg in dict.fromkeys((a, b)):   # in order', the red one with [ZH「一個 set」 | EN "a Python set"], the green one with [ZH「有固定順序的寫法」 | EN "in a fixed order"].
 
 **【中文旁白】**  
 2026 年 12 月的一次完整 regression，隨機測試 FAIL 了。第 131 號程式，在第 92,613 個事件，RTL 和 Spike 的指令位址不同。照理說，用同一個 seed 再產生一次，就能重現。但是這支產生器做不到：同一個 seed，每次產生的程式都不同。seed 1 執行三次，得到三支不同的程式。原因在產生器的 Python 程式碼：它從一個 set，也就是集合裡，逐一取出暫存器名稱，而集合的順序，每次執行都可能不同。修正很小：改成有固定順序的寫法。
 
 **【English Narration】**  
-In a full regression in December 2026, the random test failed. In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses. Normally you generate the program again from the same seed and replay the failure. This generator could not do that. It produced a different program every time, even with the same seed. Seed 1, run three times, gave three different programs. The cause was in the generator's Python code. It looped over register names stored in a Python set, and the order of a set can change from one run to the next. The fix was small: a form with a fixed order.
+In a full regression in December 2026, the random test failed. In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses. Normally you generate the program again from the same seed and replay the failure. This generator could not do that. It produced a different program every time, even with the same seed. Seed 1, run three times, gave three different programs. The cause was in the generator's Python code. It looped over register names stored in a Python set, and the order of a set can change from one run to the next. The fix was small: loop over the names in a fixed order.
 
 ---
 
-### `ch04_s04` — Why They Differed: Two Legal Answers (`diagram` · ZH ~38.8s / EN ~49.6s)
+### `ch04_s04` — Why They Differed: Two Legal Answers (`diagram` · ZH ~38.8s / EN ~51.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：為什麼不一致：兩個都合法的答案
 - **畫面中文重點字卡**：mtvec：存放中斷處理程式的入口位址 / 測試把它寫成全 1，還沒還原，中斷就來了 / RTL 和 Spike 修正這個值的方式不同，都合法
 - **畫面英文標題（`MainVideoEn`）**：Why They Differed: Two Legal Answers
-- **畫面英文重點字卡**：mtvec holds the address of the trap handler / The test wrote all ones; an interrupt came before it was restored / RTL and Spike correct that value differently, both legally
+- **畫面英文重點字卡**：mtvec holds the address of the trap handler / The test wrote all ones; an interrupt came before it was restored / RTL and Spike make that value legal in different ways; both are allowed
 - **程式化動畫規格**：Instruction timeline, top to bottom: 'csrw mtvec, 全 1 / all ones' ; amber lightning '中斷 / interrupt' ; 'csrw mtvec, 原來的值 / original value'. The first and last appear with [ZH「先把它寫成」 | EN "first writes"], the lightning with [ZH「就在這兩條之間」 | EN "between those two instructions"]. From the lightning two arrows: 'CVA6 RTL：入口對齊到 256 byte / aligns the base to 256 bytes' -> '位址 A / address A' and 'Spike：照寫入的值 / keeps the value as written' -> '位址 B / address B', with [ZH「跳到不同的地方」 | EN "jumped to different places"]. A document icon 'RISC-V 規格：兩種都可以 / RISC-V spec: both allowed' with [ZH「規格兩種都允許」 | EN "The specification allows both"]. Last, with [ZH「全部 PASS」 | EN "everything passed"]: green badge '修正產生器 → 重跑 PASS / generator fixed -> rerun PASS'.
 
 **【中文旁白】**  
 那一次為什麼不一致？程式正在測一個控制暫存器 mtvec，它存放中斷處理程式的入口位址。測試先把它寫成每個 bit 都是 1，下一條指令再還原。偏偏中斷就在這兩條之間進來，CPU 只好拿這個奇怪的值去算入口。RTL 和 Spike 修正這個值的方式不同，於是跳到不同的地方，而規格兩種都允許。所以設計沒有錯，是測試走進了沒有唯一答案的地方。修正後，會進中斷的程式不再這樣寫，重跑全部 PASS。
 
 **【English Narration】**  
-So why did the two sides differ in that run? The program was testing a control register called mtvec, which holds the address of the interrupt handler. The test first writes all ones into it and restores it with the next instruction. The interrupt happened to arrive between those two instructions, so the CPU had to work out the handler's address from that odd value. The RTL and Spike correct such a value in different ways, so they jumped to different places. The specification allows both. The design was fine. The test had wandered into a spot with no single right answer. After the fix, programs that take interrupts no longer do this, and in the rerun everything passed.
+So why did the two sides differ in that run? The program was testing a control register called mtvec, which holds the address of the trap handler. The test first writes all ones into it and restores it with the next instruction. The interrupt happened to arrive between those two instructions, so the CPU had to work out the handler's address from that odd value. The RTL and Spike turn such a value into a legal one in different ways, so they jumped to different places. The specification allows both. The design was fine. The test had wandered into a spot with no single right answer. After the fix, programs that take interrupts no longer do this, and in the rerun everything passed.
 
 ---
 
@@ -306,23 +306,23 @@ More than a hundred million instructions. Is that enough? The count can't answer
 
 ---
 
-### `ch05_s02` — CVA6's Numbers: 97.1% and 82.22% (`diagram` · ZH ~36.6s / EN ~47.9s)
+### `ch05_s02` — CVA6's Numbers: 97.1% and 82.22% (`diagram` · ZH ~38.8s / EN ~48.3s)
 
 - **畫面中文標題（`MainVideoZh`）**：CVA6 的數字：97.1% 和 82.22%
 - **畫面中文重點字卡**：line 97.1%，門檻 95%：達到 / toggle 82.22%，門檻 85%：沒達到 / line 原本 100%，加了新電路才下降 / waiver：排除某一項，要附理由和證據
 - **畫面英文標題（`MainVideoEn`）**：CVA6's Numbers: 97.1% and 82.22%
 - **畫面英文重點字卡**：Line 97.1%, target 95%: met / Toggle 82.22%, target 85%: not met / Line was 100% until new circuits were added / Waiver: an exclusion with its reason and evidence
-- **程式化動畫規格**：Two horizontal gauges. 'line' filled to 97.1% with a target mark at 95% and a green tick, with [ZH「97.1%」 | EN "97.1 percent"]; 'toggle' filled to 82.22% with a target mark at 85% and an amber cross, with [ZH「82.22%」 | EN "82.22 percent"]. Below, with [ZH「本來是 100%」 | EN "used to be 100 percent"], a two-step line: '100%（12 月 9 日 / Dec 9）' -> '加入新電路 / new circuits added' -> '97.1%（12 月 14 日 / Dec 14）'. Then, with [ZH「分母是算過的」 | EN "the denominator"], a funnel for line: '登記的點 / points registered 16,699' -> '排除 / excluded: 2,720 + 2,240 + 1,129 + 420' -> '計入 / counted 10,190' -> '走過 / covered 9,894'; the word 'waiver' appears next to 1,129 with [ZH「waiver」 | EN "waiver"].
+- **程式化動畫規格**：Two horizontal gauges. 'line' filled to 97.1% with a target mark at 95% and a green tick, with [ZH「97.1%」 | EN "97.1 percent"]; 'toggle' filled to 82.22% with a target mark at 85% and an amber cross, with [ZH「82.22%」 | EN "82.22 percent"]. Below, with [ZH「本來是 100%」 | EN "used to be 100 percent"], a two-step line: '100%（12 月 9 日 / Dec 9）' -> '加入新電路 / new circuits added' -> '97.1%（12 月 14 日 / Dec 14）'. Then, with [ZH「分母不是直接拿全部的程式碼來算」 | EN "the denominator"], a funnel for line: '登記的點 / points registered 16,699' -> '排除 / excluded: 2,720 + 2,240 + 1,129 + 420' -> '計入 / counted 10,190' -> '走過 / covered 9,894'; the word 'waiver' appears next to 1,129 with [ZH「waiver」 | EN "waiver"].
 
 **【中文旁白】**  
-CVA6 量出來的結果是：line 97.1%，超過專案訂的門檻 95%；toggle 82.22%，沒有達到 85% 的門檻。這裡有兩件事值得學。第一，line 本來是 100%，後來加了新電路，測試還沒補齊，數字就掉下來。所以設計一改，coverage 就要重新量。第二，分母是算過的。有些程式碼在這個設計裡不可能執行到，例如已經關掉的功能，就要排除。人工排除的每一項叫做 waiver，都要寫明理由和證據，否則數字再高也沒有意義。
+CVA6 量出來的結果是：line 97.1%，超過專案訂的門檻 95%；toggle 82.22%，沒有達到 85% 的門檻。這裡有兩件事值得學。第一，line 本來是 100%，後來加了新電路，測試還沒補齊，數字就掉下來。所以設計一改，coverage 就要重新量。第二，分母不是直接拿全部的程式碼來算。有些程式碼在這個設計裡不可能執行到，例如已經關掉的功能，就要排除。人工排除的每一項叫做 waiver，都要寫明理由和證據，否則數字再高也沒有意義。
 
 **【English Narration】**  
-Here is what CVA6 measures. Line coverage is 97.1 percent, above the project's target of 95. Toggle coverage is 82.22 percent, short of its target of 85. There are two lessons here. First, line coverage used to be 100 percent. Then new circuits came in without a full set of tests, and the number dropped. So whenever the design changes, you measure again. Second, look at the denominator. Some code can never run in this design, for example a feature that is switched off, so it is excluded. Each item that a person excludes is called a waiver. It needs a written reason and evidence. Without that, even a high number means nothing.
+Here are the numbers for CVA6. Line coverage is 97.1 percent, above the project's target of 95. Toggle coverage is 82.22 percent, short of its target of 85. There are two lessons here. First, line coverage used to be 100 percent. Then new circuits came in without a full set of tests, and the number dropped. So whenever the design changes, you measure again. Second, look at the denominator. Some code can never run in this design, for example a feature that is switched off, so it is excluded. Each item that a person excludes is called a waiver. It needs a written reason and evidence. Without that, even a high number means nothing.
 
 ---
 
-### `ch05_s03` — Functional Coverage: A List of Situations (`diagram` · ZH ~39.3s / EN ~51.2s)
+### `ch05_s03` — Functional Coverage: A List of Situations (`diagram` · ZH ~39.3s / EN ~50.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：Functional coverage：列出想看到的情況
 - **畫面中文重點字卡**：由人照規格列出情況，每一個叫 bin / 我們的兩個迴圈，剛好落在兩個 bin / 2,298 個 bin：命中 2,281，其餘 17 個不可能發生
@@ -334,7 +334,7 @@ Here is what CVA6 measures. Line coverage is 97.1 percent, above the project's t
 code coverage 只看程式碼，看不出某種情況有沒有發生過。所以還有第二種，functional coverage：先由人照著規格，列出想看到的情況，再統計測試有沒有遇到。每一種情況，叫做一個 bin。例如 load 的結果，被緊接著的下一條指令使用，是一個 bin；隔一條才用，是另一個 bin。這剛好就是第 1 集的迴圈：原本的版本，和對調後的版本。這個專案列了 2,298 個 bin，命中 2,281 個。其餘 17 個，在這種配置下不可能發生，都附了理由。
 
 **【English Narration】**  
-Code coverage looks only at the code. It can't tell you whether a particular situation ever came up. So there is a second kind, functional coverage. People read the specification and list the situations they want to see. Then a tool counts whether the tests ran into them. Each situation is called a bin. For example, a load whose result is used by the very next instruction is one bin. A load whose result is used one instruction later is another. Those happen to be the original and the swapped version of our loop from Episode 1. This project lists 2,298 bins, and its tests hit 2,281. The other 17 cannot happen in this configuration, and each has a written reason.
+Code coverage looks only at the code. It can't tell you whether a particular situation ever came up. So there is a second kind, functional coverage. People read the specification and list the situations they want to see. Then a tool records whether the tests hit them. Each situation is called a bin. For example, a load whose result is used by the very next instruction is one bin. A load whose result is used one instruction later is another. Those happen to be the original and the swapped version of our loop from Episode 1. This project lists 2,298 bins, and its tests hit 2,281. The other 17 cannot happen in this configuration, and each has a written reason.
 
 ---
 
@@ -362,45 +362,45 @@ Coverage has one big limitation. It tells you a place was reached, not that the 
 - **畫面中文重點字卡**：PMP：8 筆設定，共 496 個 bit，還要加上位址 / 組合太多，不可能一一模擬 / formal 問：有沒有任何輸入，讓這個條件不成立？
 - **畫面英文標題（`MainVideoEn`）**：Simulation Shows Examples; Formal Covers All Inputs
 - **畫面英文重點字卡**：PMP: 8 entries, 496 bits of settings, plus the address / Too many combinations to simulate / Formal asks: is there any input that breaks this statement?
-- **程式化動畫規格**：Left, with [ZH「8 筆設定」 | EN "8 sets of settings"]: box 'PMP' with inputs '8 × (8 bit 權限設定 / permission settings + 54 bit 位址設定 / address setting) = 496 bit' and '要存取的位址 / access address'; output '允許／擋下 / allow or deny'. Right top, with [ZH「一個一個例子」 | EN "one example after another"]: panel '模擬 / simulation', a large rectangle '所有輸入 / all inputs' with a dozen scattered dots. Right bottom, with [ZH「換一個做法」 | EN "takes a different approach"]: panel 'formal', the same rectangle fully shaded, and a question box '有沒有任何輸入讓條件不成立？ / is there any input that breaks it?' with two exits: '有 → 給你那一組輸入 / yes: here is that input' with [ZH「找得到」 | EN "If there is"] and '沒有 → 證明成立 / no: proved' with [ZH「找不到」 | EN "If there is none"].
+- **程式化動畫規格**：Left, with [ZH「8 筆設定」 | EN "8 entries"]: box 'PMP' with inputs '8 × (8 bit 權限設定 / permission settings + 54 bit 位址設定 / address setting) = 496 bit' and '要存取的位址 / access address'; output '允許／擋下 / allow or deny'. Right top, with [ZH「一個一個例子」 | EN "one example after another"]: panel '模擬 / simulation', a large rectangle '所有輸入 / all inputs' with a dozen scattered dots. Right bottom, with [ZH「換一個做法」 | EN "takes a different approach"]: panel 'formal', the same rectangle fully shaded, and a question box '有沒有任何輸入讓條件不成立？ / is there any input that breaks it?' with two exits: '有 → 給你那一組輸入 / yes: here is that input' with [ZH「找得到」 | EN "If there is"] and '沒有 → 證明成立 / no: proved' with [ZH「找不到」 | EN "If there is none"].
 
 **【中文旁白】**  
 模擬再多，也只是一個一個例子。以 PMP 為例，就是第 2 集講過的，決定誰能存取哪一段記憶體的電路。它有 8 筆設定，光是設定暫存器就有 496 個 bit，還要加上存取的位址，組合多到不可能一一模擬。formal verification，形式驗證，換一個做法：把電路當成數學式子，再寫下一個必須成立的條件，問工具：有沒有任何一組輸入，會讓它不成立？找得到，工具就把那組輸入給你看；找不到，就證明了這個條件對所有輸入都成立。不用寫測試程式，也不用挑數值。
 
 **【English Narration】**  
-However much you simulate, you are only trying one example after another. Take PMP from Episode 2, the circuit that decides who may access which part of memory. It has 8 sets of settings. Those setting registers alone hold 496 bits, and then there is the address being accessed. You could never simulate every combination. Formal verification takes a different approach. It treats the circuit as a mathematical formula. You state a condition that must always hold and ask the tool: is there any input at all that breaks it? If there is, the tool shows you that input. If there is none, the condition is proved for every input. You write no test programs and pick no values.
+However much you simulate, you are only trying one example after another. Take PMP from Episode 2, the circuit that decides who may access which part of memory. It has 8 entries. The registers for those entries alone hold 496 bits, and then there is the address being accessed. You could never simulate every combination. Formal verification takes a different approach. It treats the circuit as a mathematical formula. You state a condition that must always hold and ask the tool: is there any input at all that breaks it? If there is, the tool shows you that input. If there is none, the condition is proved for every input. You write no test programs and pick no values.
 
 ---
 
-### `ch06_s02` — What Was Proved: PMP and the Decoder (`diagram` · ZH ~40.5s / EN ~47.9s)
+### `ch06_s02` — What Was Proved: PMP and the Decoder (`diagram` · ZH ~41.5s / EN ~49.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：證明了什麼：PMP 和 decoder
-- **畫面中文重點字卡**：property：你要證明的那句話 / PMP：擋下的情況，和規格說的完全一致 / decoder：每一個 32-bit 指令碼，合法與否都照規格 / 12 個區塊，共 27 個 property（只做了沒有協處理器介面的配置）
+- **畫面中文重點字卡**：property：你要證明的那句話 / PMP：擋下的情況，和規格說的完全一致 / decoder：每一個 32-bit 指令碼，合法與否都照規格 / 12 個區塊，共 27 個 property（只做了沒有協同處理器介面的配置）
 - **畫面英文標題（`MainVideoEn`）**：What Was Proved: PMP and the Decoder
 - **畫面英文重點字卡**：Property: the statement you want proved / PMP: denies exactly when the spec's rules deny / Decoder: every 32-bit word, legal or illegal, as the spec says / 27 properties in 12 blocks, only on the configuration without the coprocessor interface
-- **程式化動畫規格**：Top: two boxes fed by the same '任意輸入 / any input': 'CVA6 的 PMP 電路 / CVA6 PMP circuit' and '照規格另外寫的判斷 / decision written from the spec'; outputs meet in '必須一致 / must agree', with [ZH「另外寫一份」 | EN "a second PMP decision"]. Middle: code box, file name 'formal/pmp/fv_pmp.sv': 'data_ok : assert (lsu_ex_out.valid == !data_allow &&' and '    (data_allow || (lsu_ex_out.cause == lsu_cause && …)));', with 'lsu_ex_out.valid' labelled 'CVA6 擋下 / CVA6 denies' and '!data_allow' labelled '規格不允許 / spec denies', with [ZH「CVA6 擋下」 | EN "CVA6 denies"]. Small note under the code: '前提：存取已對齊，設定是暫存器存得進去的值 / assumes aligned accesses and settings the registers can hold'. Lower: '2^32 ≈ 43 億 / 4.3 billion' next to a 'decoder' box, with [ZH「43 億」 | EN "4.3 billion"]. Bottom counter: '12 個區塊 / blocks，27 個 property', with [ZH「27 個」 | EN "27 properties"].
+- **程式化動畫規格**：Top: two boxes fed by the same '任意輸入 / any input': 'CVA6 的 PMP 電路 / CVA6 PMP circuit' and '照規格另外寫的判斷 / decision written from the spec'; outputs meet in '必須一致 / must agree', with [ZH「另外寫一份」 | EN "a second version of the PMP check"]. Middle: code box, file name 'formal/pmp/fv_pmp.sv': 'data_ok : assert (lsu_ex_out.valid == !data_allow &&' and '    (data_allow || (lsu_ex_out.cause == lsu_cause && …)));', with 'lsu_ex_out.valid' labelled 'CVA6 擋下 / CVA6 denies' and '!data_allow' labelled '規格不允許 / spec denies', with [ZH「CVA6 擋下」 | EN "CVA6 denies"]. Small note under the code: '前提：存取已對齊，設定是暫存器存得進去的值 / assumes aligned accesses and settings the registers can hold'. Lower: '2^32 ≈ 43 億 / 4.3 billion' next to a 'decoder' box, with [ZH「43 億」 | EN "4.3 billion"]. Bottom counter: '12 個區塊 / blocks，27 個 property', with [ZH「27 個」 | EN "27 properties"].
 
 **【中文旁白】**  
-要證明什麼，得自己寫清楚，寫下來的這句話叫做 property。PMP 的做法是：不看 CVA6 的程式碼，照著規格另外寫一份判斷。然後要求兩邊完全一致：CVA6 擋下一次存取的時候，規格也必須說不允許；CVA6 放行的時候，規格也必須允許。工具證明了，任何位址，加上任何暫存器存得進去的設定，都是如此。decoder 也一樣：32 個 bit 的指令碼有 43 億種，每一種是合法還是非法，都和規格一致。整個專案在 12 個區塊上，證明了 27 個 property。
+要證明什麼，得自己寫清楚，寫下來的這句話叫做 property。PMP 的做法是：不看 CVA6 的程式碼，照著規格另外寫一份判斷。然後要求兩邊完全一致：CVA6 擋下一次存取的時候，規格也必須說不允許；CVA6 放行的時候，規格也必須允許。工具證明了，不管是哪個位址，配上暫存器存得進去的哪一種設定，都是如此。decoder 也一樣：32 個 bit 的指令碼有 43 億種，每一種是合法還是非法，都和規格一致。整個專案在 12 個區塊上，證明了 27 個 property。
 
 **【English Narration】**  
-You have to spell out what you want proved. That statement is called a property. For PMP, the project wrote a second PMP decision straight from the specification, without looking at CVA6's code. Then it requires the two to agree completely. When CVA6 denies an access, the specification must deny it too. When CVA6 allows it, the specification must allow it. The tool proved this for any address and any settings the registers can hold. The decoder gets the same treatment. A 32-bit instruction word has about 4.3 billion possible values, and for each one, the choice between legal and illegal matches the specification. In all, the project proved 27 properties across 12 blocks.
+You have to spell out what you want proved. That statement is called a property. For PMP, the project wrote a second version of the PMP check straight from the specification, without looking at CVA6's code. Then it requires the two to agree completely. When CVA6 denies an access, the specification must deny it too. When CVA6 allows it, the specification must allow it. The tool proved this for any address and any settings the registers can hold. The decoder gets the same treatment. A 32-bit instruction word has about 4.3 billion possible values, and for each one, the choice between legal and illegal matches the specification. In all, the project proved 27 properties across 12 blocks.
 
 ---
 
-### `ch06_s03` — A Wrong Assumption Can Hide a Real Bug (`diagram` · ZH ~46.3s / EN ~56.2s)
+### `ch06_s03` — A Wrong Assumption Can Hide a Real Bug (`diagram` · ZH ~46.3s / EN ~55.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：假設寫錯，會把真的錯誤藏起來
 - **畫面中文重點字卡**：假設：告訴工具哪些輸入不用考慮 / 有一條寫得太強，藏住了位址轉換的錯誤 / cover：確認要檢查的情況真的會發生
 - **畫面英文標題（`MainVideoEn`）**：A Wrong Assumption Can Hide a Real Bug
 - **畫面英文重點字卡**：Assumption: which inputs the tool may ignore / One was too strong and hid a real address-translation bug / Cover: show that the situation can really happen
-- **程式化動畫規格**：A large rectangle '所有輸入 / all inputs'. With [ZH「要加上假設」 | EN "add assumptions"] a boundary labelled '假設 / assumption' shades out the right third as '不考慮 / ignored'. With [ZH「寫得太強」 | EN "too strong"] the boundary moves left and a red dot '真的錯誤 / real bug' ends up inside the ignored part. With [ZH「把假設改正」 | EN "corrected the assumption"] the boundary moves back right, the dot is outside the ignored part and flashes, with the text 'load 的轉換結果被存進取指令用的 TLB → 不可執行的 page 被執行 / a load's translation went into the instruction TLB, so a non-executable page was executed (CVA6-3757)', with [ZH「不允許執行的 page」 | EN "not allowed to execute"]. Last, with [ZH「叫做 cover」 | EN "called a cover"], a second small rectangle completely shaded, caption '假設互相矛盾 → 沒有輸入可檢查，一律 PASS / contradicting assumptions: nothing left to check, always PASS', and next to it a green dot 'cover：找出一個實例 / find one real example'.
+- **程式化動畫規格**：A large rectangle '所有輸入 / all inputs'. With [ZH「要加上假設」 | EN "add assumptions"] a boundary labelled '假設 / assumption' shades out the right third as '不考慮 / ignored'. With [ZH「寫得太強」 | EN "too strong"] the boundary moves left and a red dot '真的錯誤 / real bug' ends up inside the ignored part. With [ZH「把假設改正」 | EN "corrected the assumption"] the boundary moves back right, the dot is outside the ignored part and flashes, with the text 'load 的轉換結果被存進取指令用的 TLB → 不可執行的 page 被執行 / a load's translation went into the instruction TLB, so a non-executable page was executed (CVA6-3757)', with [ZH「不允許執行的 page」 | EN "not marked executable"]. Last, with [ZH「叫做 cover」 | EN "called a cover"], a second small rectangle completely shaded, caption '假設互相矛盾 → 沒有輸入可檢查，一律 PASS / contradicting assumptions: nothing left to check, always PASS', and next to it a green dot 'cover：找出一個實例 / find one real example'.
 
 **【中文旁白】**  
 formal 也有陷阱。工具會嘗試所有輸入，包括真實電路不會出現的，所以要加上假設，告訴它哪些不用考慮。但是假設寫得太強，會把真的錯誤一起排除。這個專案就遇過：位址轉換的一條假設，漏看了 load 會暫停等待的情況。後來對照 CVA6 社群回報的問題，把假設改正，工具馬上找到錯誤：不允許執行的 page，裡面的程式居然被執行了。另外，假設如果互相矛盾，就沒有輸入可以檢查，什麼都會 PASS。所以還要請工具找出一個實際的例子，證明要檢查的情況真的會發生，這叫做 cover。
 
 **【English Narration】**  
-Formal has traps of its own. The tool tries every input, including ones the real circuit never sees. So you add assumptions that tell it what to ignore. But if an assumption is too strong, it rules out real bugs as well. It happened in this project. One assumption about address translation overlooked a case where a load pauses and waits. Later the team checked it against an issue reported in the CVA6 community and corrected the assumption. The tool found the bug right away: code was being executed from a page that is not allowed to execute. Also, if assumptions contradict each other, no inputs are left to check, and everything passes. So you also ask the tool for a real example, to show that the situation can happen. That is called a cover.
+Formal has pitfalls of its own. The tool considers every input, including ones the real circuit never sees. So you add assumptions that tell it what to ignore. But if an assumption is too strong, it rules out real bugs as well. It happened in this project. One assumption about address translation overlooked a case where a load pauses and waits. Later the team checked it against an issue reported in the CVA6 community and corrected the assumption. The tool found the bug right away: code was being executed from a page that is not marked executable. Also, if assumptions contradict each other, no inputs are left to check, and everything passes. So you also ask the tool for a real example, to show that the situation can happen. That is called a cover.
 
 ---
 
@@ -409,7 +409,7 @@ Formal has traps of its own. The tool tries every input, including ones the real
 - **畫面中文標題（`MainVideoZh`）**：EQY：修正有沒有改到別的地方？
 - **畫面中文重點字卡**：上游 CVA6 之上，加了 77 個修改，大多是修正錯誤 / EQY：比較修改前後的電路 / 例：同一週期提交兩條，計數器只加 1 / 71 個做了比較，6 個用其他證據說明
 - **畫面英文標題（`MainVideoEn`）**：EQY: Did the Fix Change Only What It Should?
-- **畫面英文重點字卡**：77 changes on top of upstream CVA6, mostly bug fixes / EQY compares the circuit before and after a change / Example: event counter, two commits in a cycle counted as one / 71 changes compared this way, 6 explained by other evidence
+- **畫面英文重點字卡**：77 changes on top of upstream CVA6, mostly bug fixes / EQY compares the circuit before and after a change / Example: event counter, two commits in a cycle counted as one / 71 changes compared this way, 6 covered by other evidence
 - **程式化動畫規格**：Top: 'CVA6 上游 / upstream CVA6' + '77 個修改 / 77 changes', with [ZH「77 個修改」 | EN "77 changes"]. Middle: two copies of a block 'perf_counters', left '修正前 / before', right '修正後 / after', each cut into small tiles; all tiles get green equals signs except one amber tile '計數器的下一個值 / next counter value', with [ZH「只有計數器的下一個值不同」 | EN "only the next counter value differs"]. Beside it a mini table for one cycle: commit port 0 'ld', commit port 1 'ld'; '修正前 +1 / before +1', '修正後 +2 / after +2', with [ZH「卻只算一次」 | EN "counted them as one"]; and a condition label '只在兩條同時提交時不同，已證明 / differs only when both commit together (proved)', with [ZH「而且證明」 | EN "it proved"]. Bottom: bar split '71' and '6', with [ZH「71 個」 | EN "71 were compared"]. Tool name 'EQY' in the title bar.
 
 **【中文旁白】**  
@@ -454,68 +454,68 @@ The next step is called bug injection. You put one hand-picked bug into the RTL,
 
 ---
 
-### `ch07_s03` — What 27 out of 27 Does Not Mean (`diagram` · ZH ~38.0s / EN ~48.3s)
+### `ch07_s03` — What 27 out of 27 Does Not Mean (`diagram` · ZH ~39.0s / EN ~48.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：27 個全抓到，不代表什麼
-- **畫面中文重點字卡**：27 個裡，有 7 個只被一支測試抓到 / 錯誤是人工挑的，只在兩種配置之一做過 / 它的意思是：抓得到這 27 個，不是抓得到所有錯誤
+- **畫面中文重點字卡**：27 個裡，有 7 個各自只有一支測試抓得到 / 錯誤是人工挑的，只在兩種配置之一做過 / 它的意思是：抓得到這 27 個，不是抓得到所有錯誤
 - **畫面英文標題（`MainVideoEn`）**：What 27 out of 27 Does Not Mean
-- **畫面英文重點字卡**：7 of the 27 were caught by a single test / Bugs were hand-picked, on one of the two configurations / It means: the tests catch these 27, not every possible bug
+- **畫面英文重點字卡**：7 of the 27 were each caught by only one test / Bugs were hand-picked, on one of the two configurations / It means: the tests catch these 27, not every possible bug
 - **程式化動畫規格**：Bipartite picture: left 27 bug squares, right a column of tests. Most squares have several lines to tests (drawn thin); 7 squares have a single thick amber line, with [ZH「有 7 個」 | EN "Seven of them"]. One of the 7 is labelled 'max' and its only line goes to 'arch-test: max-01', with [ZH「只有一支發現」 | EN "only one test"]. With [ZH「哪天被拿掉」 | EN "were ever removed"] that test fades out, the line breaks and the 'max' square turns red: '這三組都抓不到 / none of the three sets catches it'. The number of lines for the other squares is schematic, note '線數為示意 / number of lines is schematic'. Bottom, with [ZH「正確的說法」 | EN "the right way to say it"]: two sentences, green tick '抓得到這 27 個錯誤 / catches these 27 bugs', red cross '抓得到所有錯誤 / catches every bug'.
 
 **【中文旁白】**  
-27 個全部抓到，要看清楚它代表什麼。其中有 7 個，只被一支測試抓到。剛才的 max 就是：這次跑的三組測試裡，只有一支發現。那支測試要是哪天被拿掉，這三組就都抓不到這個錯誤了。另外，這 27 個是人工挑的，不是用工具大量產生的，而且只在兩種配置的其中一種上做過。所以正確的說法是：這些測試抓得到這 27 個錯誤，而不是抓得到所有錯誤。報告這種數字的時候，範圍要一起講。
+27 個全部抓到，要看清楚它代表什麼。其中有 7 個，各自都只有一支測試抓得到。剛才的 max 就是：這次跑的三組測試裡，只有一支發現。那支測試要是哪天被拿掉，這三組就都抓不到這個錯誤了。另外，這 27 個是人工挑的，不是用工具大量產生的，而且只在兩種配置的其中一種上做過。所以正確的說法是：這些測試抓得到這 27 個錯誤，而不是抓得到所有錯誤。報告這種數字的時候，範圍要一起講。
 
 **【English Narration】**  
-Be clear about what 27 out of 27 means. Seven of them were caught by just one test. The max bug is one of those. In the three sets of tests that ran, only one test noticed it. If that test were ever removed, none of the three sets would catch the bug. Also, a person picked these 27 bugs. They were not generated in large numbers by a tool, and the experiment was done on only one of the two configurations. So the right way to say it is that these tests catch these 27 bugs, not that they catch every bug. Whenever you report a number like this, report its scope along with it.
+Be clear about what 27 out of 27 means. Seven of them were each caught by just one test. The max bug is one of those. In the three sets of tests that ran, only one test noticed it. If that test were ever removed, none of the three sets would catch the bug. Also, a person picked these 27 bugs. They were not generated in large numbers by a tool, and the experiment was done on only one of the two configurations. So the right way to say it is that these tests catch these 27 bugs, not that they catch every bug. Whenever you report a number like this, report its scope along with it.
 
 ---
 
-## Chapter 8｜和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Step, and What Is Left）
+## Chapter 8｜和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left）
 
-### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~36.8s / EN ~47.9s)
+### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~36.8s / EN ~48.3s)
 
 - **畫面中文標題（`MainVideoZh`）**：開 Linux 的同時，核對 4.7 億個事件
 - **畫面中文重點字卡**：tandem：RTL 走一步，Spike 跟一步，一不同就停 / 讀裝置的值，由 RTL 交給 Spike / 到 shell 共 471,563,393 個事件，全部一致，不到 2 小時
 - **畫面英文標題（`MainVideoEn`）**：472 Million Events, Checked While Linux Boots
 - **畫面英文重點字卡**：Tandem: Spike runs one step for each RTL step, stops at the first difference / Device reads: the RTL hands its value to Spike / 471,563,393 events to the shell, all match, under 2 hours
-- **程式化動畫規格**：Two lanes side by side, 'CVA6 RTL' and 'Spike', in one frame '同一個模擬程式 / one simulation program'. A token moves one step in the RTL lane, then one in the Spike lane, with an equals sign after each pair, with [ZH「跟著執行一條」 | EN "follows with the same one"]. Label 'tandem' with [ZH「tandem」 | EN "tandem"]. With [ZH「直接由 RTL 交給 Spike」 | EN "goes straight from the RTL to Spike"] a device box 'UART、中斷控制器… / UART, interrupt controller…' connects to the RTL lane only, and an amber arrow '讀到的值 / value read' goes from the RTL lane to the Spike lane (904,296 次 / times). Bottom: progress line 'boot ROM → OpenSBI → Linux → shell' with a counter running up to '471,563,393', then the real output line 'TANDEM-MATCH events 471563393', with [ZH「4 億 7,156 萬」 | EN "472 million"]. Footnote: '6,932 秒；沒有協處理器介面的配置 / 6,932 s; configuration without the coprocessor interface'.
+- **程式化動畫規格**：Two lanes side by side, 'CVA6 RTL' and 'Spike', in one frame '同一個模擬程式 / one simulation program'. A token moves one step in the RTL lane, then one in the Spike lane, with an equals sign after each pair, with [ZH「跟著執行一條」 | EN "follows with the same one"]. Label 'tandem' with [ZH「tandem」 | EN "tandem"]. With [ZH「直接由 RTL 交給 Spike」 | EN "goes straight from the RTL to Spike"] a device box 'UART、中斷控制器… / UART, interrupt controller…' connects to the RTL lane only, and an amber arrow '讀到的值 / value read' goes from the RTL lane to the Spike lane (904,296 次 / times). Bottom: progress line 'boot ROM → OpenSBI → Linux → shell' with a counter running up to '471,563,393', then the real output line 'TANDEM-MATCH events 471563393', with [ZH「4 億 7,156 萬」 | EN "472 million"]. Footnote: '6,932 秒；沒有協同處理器介面的配置 / 6,932 s; configuration without the coprocessor interface'.
 
 **【中文旁白】**  
 最大的一次比對，是讓 RTL 開機進 Linux。這次不是跑完再比，而是把 Spike 連進模擬程式裡：RTL 每提交一條，Spike 就跟著執行一條，一有不同就停，這叫 tandem。那 UART 快慢不同的問題呢？讀裝置得到的值，直接由 RTL 交給 Spike，兩邊就會走同一條路。代價是，裝置給的值對不對，這個方法查不到。從開機到 shell，一共比了 4 億 7,156 萬個事件，包括指令、例外和中斷，全部一致，跑了將近兩個小時。
 
 **【English Narration】**  
-The biggest comparison is booting Linux on the RTL. This time we don't compare afterwards. Spike is linked into the simulation. Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference. That is called tandem. But what about the UART running at a different speed? When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path. The price is that this method can't tell whether the device's value was right. From power-on to the shell, it compared about 472 million events: instructions, exceptions, and interrupts. All of them matched, in just under two hours.
+The biggest comparison is booting Linux on the RTL. This time we don't compare afterward. Spike is linked into the simulation. Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference. That is called tandem verification. But what about the UART running at a different speed? When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path. The price is that this method can't tell whether the device's value was right. From reset to the shell, it compared about 472 million events: instructions, exceptions, and interrupts. All of them matched, in just under two hours.
 
 ---
 
-### `ch08_s02` — What Has Not Been Done Yet (`diagram` · ZH ~42.2s / EN ~52.1s)
+### `ch08_s02` — What Has Not Been Done Yet (`diagram` · ZH ~44.1s / EN ~55.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：還沒做的事
 - **畫面中文重點字卡**：還沒放上 FPGA：沒有真實速度的長時間執行 / 不同時脈之間的訊號（CDC）沒有用工具檢查 / 沒有用商用工具再驗一次 / 專案自訂的 10 項標準：2 項達成、5 項部分、3 項未達成
 - **畫面英文標題（`MainVideoEn`）**：What Has Not Been Done Yet
 - **畫面英文重點字卡**：Not on an FPGA: no long runs at real speed / No tool check of clock-domain crossings (CDC) / No commercial simulator or sign-off tools / Own exit criteria: 2 met, 5 partly, 3 not met
-- **程式化動畫規格**：Left: four empty checkboxes appearing one by one: 'FPGA：真實速度、長時間 / real speed, long runs' with [ZH「FPGA」 | EN "FPGA"]; 'CDC：不同時脈之間的訊號 / signals between clocks' with a tiny picture of two clocks 'JTAG clock' and 'CPU clock' of different period and an arrow between two flip-flops, with [ZH「CDC」 | EN "CDC"]; '未知值 X / unknown value X' with a bit drawn as '0 / 1' and a crossed-out 'X', with [ZH「只有 0 和 1」 | EN "only 0 and 1"]; '商用工具 / commercial tools' with [ZH「商用工具」 | EN "commercial tools"]. Right, with [ZH「10 項標準」 | EN "ten criteria"]: ten squares E1–E10 in three colours: green E3, E4 '達成 / met'; amber E2, E5, E6, E7, E8 '部分達成 / partly met'; red E1, E9, E10 '未達成 / not met'.
+- **程式化動畫規格**：Left: four empty checkboxes appearing one by one: 'FPGA：真實速度、長時間 / real speed, long runs' with [ZH「FPGA」 | EN "FPGA"]; 'CDC：不同時脈之間的訊號 / signals between clocks' with a tiny picture of two clocks 'JTAG clock' and 'CPU clock' of different period and an arrow between two flip-flops, with [ZH「CDC」 | EN "CDC"]; '未知值 X / unknown value X' with a bit drawn as '0 / 1' and a crossed-out 'X', with [ZH「只有 0 和 1」 | EN "can only be 0 or 1"]; '商用工具 / commercial tools' with [ZH「商用工具」 | EN "commercial tools"]. Right, with [ZH「10 項標準」 | EN "ten criteria"]: ten squares E1–E10 in three colours: green E3, E4 '達成 / met'; amber E2, E5, E6, E7, E8 '部分達成 / partly met'; red E1, E9, E10 '未達成 / not met'.
 
 **【中文旁白】**  
-到這裡，可以說它全對了嗎？還不行，要講清楚哪些還沒做。第一，還沒有放到 FPGA，也就是可以燒錄電路的晶片上，用接近真實的速度長時間執行。第二，訊號從一個時脈傳到另一個時脈，叫做 CDC，還沒有用工具檢查。第三，這個模擬器裡，訊號只有 0 和 1，沒有初始化的未知值，它顯示不出來。第四，全部都是開源工具的結果，還沒用商用工具再驗一次。專案替開源階段訂了 10 項標準，目前達成 2 項，部分達成 5 項，3 項還沒達成。
+到這裡，可以說它全對了嗎？還不行，要講清楚哪些還沒做。第一，還沒有放到 FPGA，也就是可以燒錄電路的晶片上，用接近真實的速度長時間執行。第二，訊號從一個時脈傳到另一個時脈，叫做 CDC，還沒有用工具檢查。第三，這個模擬器裡，訊號只有 0 和 1；如果有訊號忘了初始化，本來該是未知值，它顯示不出來。第四，全部都是開源工具的結果，還沒用商用工具再驗一次。專案替開源階段訂了 10 項標準，目前達成 2 項，部分達成 5 項，3 項還沒達成。
 
 **【English Narration】**  
-So can we say it is all correct now? Not yet. We should be clear about what has not been done. First, the design has not run on an FPGA, a chip you can program with your own circuit, for long periods at close to real speed. Second, signals that cross from one clock to another, called CDC, have not been checked with a tool. Third, in this simulator a signal has only 0 and 1, so the unknown value of an uninitialized register never shows up. Fourth, all of these results come from open-source tools. No commercial tools have confirmed them. For its open-source stage, the project set ten criteria. So far two are met, five are partly met, and three are not met.
+So can we say it is all correct now? Not yet. We should be clear about what has not been done. First, the design has not run on an FPGA, a chip you can program with your own circuit, so there have been no long runs at close to real speed. Second, places where signals cross from one clock domain to another, called CDC, have not been checked with a tool. Third, in this simulator a signal can only be 0 or 1, so the unknown value of an uninitialized register never shows up. Fourth, all of these results come from open-source tools. No commercial tools have confirmed them. For its open-source stage, the project set ten criteria. So far two are met, five are partly met, and three are not met.
 
 ---
 
-### `ch08_s03` — No Failure Found Is Not the Same as No Bugs (`diagram` · ZH ~40.7s / EN ~54.6s)
+### `ch08_s03` — No Failure Found Is Not the Same as No Bugs (`diagram` · ZH ~41.0s / EN ~54.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：沒找到錯，不等於沒有錯
-- **畫面中文重點字卡**：答案正確，只涵蓋一支程式走過的路徑 / 參考模型＋coverage＋formal＋negative test / 下一集：從 RTL 到邏輯閘，多切一級會更快嗎？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
+- **畫面中文重點字卡**：答案正確，只涵蓋一支程式走過的路徑 / 參考模型＋coverage＋formal＋negative test / 下一集：從 RTL 到邏輯閘，pipeline 多切一級會更快嗎？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：No Failure Found Is Not the Same as No Bugs
 - **畫面英文重點字卡**：A right answer covers only the paths one program took / Reference model + coverage + formal + negative tests / Next, Ep. 5: from RTL to gates. Does one more stage make it faster? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：Return to the picture of ch01_s01: result card '2080  PASS' and the question 'CVA6 沒有錯？ / Is CVA6 correct?'. With [ZH「不代表」 | EN "No"] the question mark is replaced by '走過的路徑，沒有出過影響答案的錯 / on the paths it took, no error changed the result'. Then the three cards of ch01_s03 return, each with its answer: card 1 '參考模型 / Reference model' with [ZH「獨立的標準答案」 | EN "independent answer"]; card 2 'Coverage、Formal' with [ZH「測過了哪些情況」 | EN "which situations were tested"]; card 3 'Negative test、植入錯誤 / bug injection' with [ZH「檢查真的抓得到錯」 | EN "the checks really catch errors"]. Last, end card with [ZH「下一集」 | EN "Next time"]: 'Ep. 5  從 RTL 到閘 / From RTL to Gates' with a small sketch of the load path cut by one extra register and '變快？變慢？ / faster? slower?'. Bottom of the end card, small but readable, the trademark sentence of the last bullet, held to the end.
 
 **【中文旁白】**  
-回到一開始的問題：程式算出正確答案，代表 CPU 沒有錯嗎？不代表。它最多只說明，這支程式走過的路徑，沒有出過影響答案的錯。要更有把握，就要有獨立的標準答案，要量出測過了哪些情況，要對關鍵的區塊做 formal 證明，還要確認檢查真的抓得到錯。就算都做了，也要說清楚哪些沒有檢查。下一集，我們把 RTL 變成真正的邏輯閘，看它能跑多快、佔多大面積。如果把 load 那一段多切一級，會變快，還是變慢？我們下一集見。
+回到一開始的問題：程式算出正確答案，代表 CPU 沒有錯嗎？不代表。它最多只說明，這支程式走過的路徑，沒有出過影響答案的錯。要更有把握，就要有獨立的標準答案，要量出測過了哪些情況，要對關鍵的區塊做 formal 證明，還要確認檢查真的抓得到錯。就算都做了，也要說清楚哪些沒有檢查。下一集，我們把 RTL 變成真正的邏輯閘，看它能跑多快、佔多大面積。如果把 load 那一段 pipeline 多切一級，會變快，還是變慢？我們下一集見。
 
 **【English Narration】**  
-Back to where we started. The program got the right answer. Does that mean the CPU has no bugs? No. At most, it means that nothing went wrong on the paths this program took that changed the result. To be more confident, you need an independent answer to compare against. You need to measure which situations were tested, prove the critical blocks with formal, and confirm that the checks really catch errors. And even after all that, you still have to say what was not checked. Next time, we turn the RTL into real logic gates and see how fast it runs and how much area it takes. If we cut the load path into one more pipeline stage, does it get faster or slower? See you in the next episode.
+Back to where we started. The program got the right answer. Does that mean the CPU has no bugs? No. At most, it means that on the paths this program took, nothing went wrong that changed the result. To be more confident, you need an independent answer to compare against. You need to measure which situations were tested, prove the critical blocks with formal, and confirm that the checks really catch errors. And even after all that, you still have to say what was not checked. Next time, we turn the RTL into real logic gates and see how fast it runs and how much area it takes. If we split the load path with one more pipeline stage, does it get faster or slower? See you in the next episode.
 
 ---

@@ -7,7 +7,7 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 30 幕
-- **預估總時長**：中文約 `20:15`、英文約 `21:46`；兩種語言各自成片
+- **預估總時長**：中文約 `20:18`、英文約 `21:45`；兩種語言各自成片
 
 ## 章節時長總覽
 
@@ -15,9 +15,9 @@
 | :--- | :--- | :---: | :---: | :---: |
 | Ch 1 | 開場：對調兩條指令（Opening: Swap Two Instructions） | 3 | 02:09 | 02:15 |
 | Ch 2 | 夠用的 RISC-V（Just Enough RISC-V） | 3 | 01:59 | 02:03 |
-| Ch 3 | 為什麼要 pipeline：CVA6 的六級（Why a Pipeline, and CVA6's Six Stages） | 4 | 02:34 | 02:43 |
-| Ch 4 | 前端：取指令，還要會猜（The Front End: Fetching and Guessing） | 5 | 03:26 | 03:42 |
-| Ch 5 | Issue：資料準備好了嗎？（Issue: Is the Data Ready?） | 5 | 03:23 | 03:45 |
+| Ch 3 | 為什麼要 pipeline：CVA6 的六級（Why a Pipeline, and CVA6's Six Stages） | 4 | 02:35 | 02:42 |
+| Ch 4 | 前端：取指令，還要會猜（The Front End: Fetching and Guessing） | 5 | 03:27 | 03:42 |
+| Ch 5 | Issue：資料準備好了嗎？（Issue: Is the Data Ready?） | 5 | 03:25 | 03:45 |
 | Ch 6 | 運算單元：各要花多久？（Functional Units: How Long Does Each One Take?） | 3 | 01:59 | 02:10 |
 | Ch 7 | Commit：依序提交，並回答開場的問題（Commit, and the Answer） | 4 | 02:38 | 02:54 |
 | Ch 8 | 自己動手（Try It Yourself） | 3 | 02:07 | 02:13 |
@@ -142,7 +142,7 @@ One instruction involves several jobs: fetch it, work out what it is, get its da
 
 ---
 
-### `ch03_s02` — CVA6's Six Stages (`diagram` · ZH ~38.3s / EN ~38.8s)
+### `ch03_s02` — CVA6's Six Stages (`diagram` · ZH ~38.8s / EN ~37.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：CVA6 的六級
 - **畫面中文重點字卡**：PC Gen → Fetch → Decode → Issue → Execute → Commit / Issue：資料準備好了才發出 / Commit：結果正式生效
@@ -151,10 +151,10 @@ One instruction involves several jobs: fetch it, work out what it is, get its da
 - **程式化動畫規格**：Six boxes left to right joined by arrows, a thin vertical flip-flop bar between neighbours: '1 PC Gen', '2 Fetch', '3 Decode', '4 Issue', '5 Execute', '6 Commit'. Under each box one line, appearing when the narration names it: 'where to fetch next／下一個取指令位址', 'get it from the instruction cache／從指令快取拿進來', 'what is it, which registers／是什麼、用哪些暫存器', 'operands ready?／資料準備好了嗎？', 'compute or access memory／運算或讀寫記憶體', 'write the register／寫進暫存器'. A capsule 'ld' moves along the boxes in step with the narration. Last cue (ZH '今天的答案'): the Issue box gets a bright outline and the tag 'the answer is here／答案在這裡'.
 
 **【中文旁白】**  
-CVA6 的 pipeline 有六級。第一級 PC Generation，決定下一次要從哪個位址取指令；PC 是 program counter，存的就是這個位址。第二級 Fetch，從指令快取把指令拿進來；快取是離核心很近的小記憶體。第三級 Decode，看懂這是什麼指令、要用哪些暫存器。第四級 Issue，確認需要的資料都準備好了，才把指令發出去。第五級 Execute，真正做運算，或是讀寫記憶體。第六級 Commit，讓結果正式生效，寫進暫存器。今天的答案就藏在第四級，Issue。
+CVA6 的 pipeline 有六級。第一級 PC Generation，決定下一次要從哪個位址取指令；PC 是 program counter，存的就是這個位址。第二級 Fetch，從指令快取把指令拿進來；快取是核心裡一塊小而快的記憶體。第三級 Decode，看懂這是什麼指令、要用哪些暫存器。第四級 Issue，確認需要的資料都準備好了，才把指令發出去。第五級 Execute，真正做運算，或是讀寫記憶體。第六級 Commit，讓結果正式生效，寫進暫存器。今天的答案就藏在第四級，Issue。
 
 **【English Narration】**  
-CVA6's pipeline has six stages. One, PC Generation, picks the address to fetch from next. PC stands for program counter, which holds that address. Two, Fetch, brings the instruction in from the instruction cache, a small memory right next to the core. Three, Decode, works out what the instruction is and which registers it uses. Four, Issue, checks that its data is ready, and only then sends it on. Five, Execute, computes or accesses memory. Six, Commit, makes the result official by writing the register. Today's answer is hiding in stage four: Issue.
+CVA6's pipeline has six stages. One, PC Generation, picks the address to fetch from next. PC stands for program counter, which holds that address. Two, Fetch, brings the instruction in from the instruction cache, a small memory inside the core. Three, Decode, works out what the instruction is and which registers it uses. Four, Issue, checks that its data is ready, and only then sends it on. Five, Execute, computes or accesses memory. Six, Commit, makes the result official by writing the register. Today's answer is hiding in stage four: Issue.
 
 ---
 
@@ -204,16 +204,16 @@ Now we can ask a sharper question. CVA6 issues at most one instruction per cycle
 第一種空格，是指令還沒取進來。CVA6 的前端每次從指令快取拿 4 個 byte，可能是一條一般指令，或是兩條壓縮指令。麻煩的是，指令不一定對齊這個 4 byte 的邊界。我們的 bne 就是這樣：前半段在這一次取到的資料裡，後半段要等下一次。前端裡有一個叫 realign 的電路，專門把兩半接回一條完整的指令。整理好的指令先放進一個小佇列排隊。有了這個緩衝，後面偶爾停一下，前端還是可以先往前取。
 
 **【English Narration】**  
-The first cause: the instruction isn't here yet. CVA6's front end fetches four bytes at a time from the instruction cache. That could be one regular instruction or two compressed ones. The catch is that instructions don't always line up with those four-byte boundaries. Our bne is a real example: its first half arrives in one fetch and its second half in the next. A circuit called realign joins the halves back together. Finished instructions line up in a small queue. With that buffer, the front end can keep fetching ahead even when the later stages pause.
+The first cause: the instruction isn't here yet. CVA6's front end fetches four bytes at a time from the instruction cache. That could be one regular instruction or two compressed ones. The catch is that instructions don't always line up with those four-byte boundaries. Our bne is a real example: its first half arrives in one fetch and its second half in the next. A circuit called realign joins the halves back together. Complete instructions line up in a small queue. With that buffer, the front end can keep fetching ahead even when the later stages pause.
 
 ---
 
 ### `ch04_s02` — A Branch Forces the Front End to Guess (`diagram` · ZH ~43.9s / EN ~45.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：遇到分支，前端只能先猜
-- **畫面中文重點字卡**：答案要到 Execute 才知道，可是下一次取指令不能等 / 猜對：我們的迴圈不浪費週期；猜錯：丟掉重來 / BHT：會不會跳／BTB：跳去哪裡／RAS：返回哪裡
+- **畫面中文重點字卡**：答案要到 Execute 才知道，可是下一次取指令不能等 / 猜對：我們的迴圈不浪費週期；猜錯：丟掉重來 / BHT：會不會跳／BTB：跳去哪裡／RAS：函式結束後回到哪裡
 - **畫面英文標題（`MainVideoEn`）**：A Branch Forces the Front End to Guess
-- **畫面英文重點字卡**：The answer comes in Execute; the next fetch cannot wait that long / Right guess: no cycle lost in our loop. Wrong guess: discard and refetch / BHT: taken or not? / BTB: jump to where? / RAS: return to where?
+- **畫面英文重點字卡**：The answer comes in Execute; the next fetch cannot wait that long / Right guess: no cycle lost in our loop. Wrong guess: discard and refetch / BHT: taken or not? / BTB: where to jump? / RAS: where to return?
 - **程式化動畫規格**：Top: the six stage boxes; a bne capsule at 'Fetch' with a fork behind it: upper path 'back to ld／跳回 ld', lower path 'go on／往下走'. Cue 1 (ZH '得等到第五級'): the Execute box shows 'a4 = a1 ?' and a dotted line 'answer known here／這裡才知道答案' back to the front end. Cue 2 ('前端就先猜'): the upper path lights up with a tag 'guess: taken／猜會跳'. Cue 3 ('猜對了'): green check 'no cycle lost／不浪費週期'; ('猜錯了'): red cross 'discard, refetch／丟掉重取'. Cue 4 ('三個小表格'): bottom row, three table icons: 'BHT 64 entries: taken or not?／會不會跳', 'BTB 16 entries: target of jumps through a register／經由暫存器跳躍的目的地', 'RAS depth 2: return address／函式返回位址'. The BHT icon stays highlighted with 'our loop uses this one／我們的迴圈用這個'.
 
 **【中文旁白】**  
@@ -240,7 +240,7 @@ The BHT, or branch history table, has sixty-four entries, and the branch's addre
 
 ---
 
-### `ch04_s04` — Seen in Simulation: Iteration 3 Is Mispredicted (`diagram` · ZH ~44.1s / EN ~48.8s)
+### `ch04_s04` — Seen in Simulation: Iteration 3 Is Mispredicted (`diagram` · ZH ~44.9s / EN ~48.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：實測看得到：第 3 圈猜錯
 - **畫面中文重點字卡**：空的格子：改用固定規則「往回跳就猜會跳」（第 1、2 圈猜對） / 第一次更新：0 → 1，表格說「不跳」（第 3 圈猜錯） / 第二次更新：變成 2 → 一路猜對，直到迴圈結束
@@ -249,7 +249,7 @@ The BHT, or branch history table, has sixty-four entries, and the branch's addre
 - **程式化動畫規格**：A row of iteration cards 1 to 5, and '64' after an ellipsis. Above each card the state of the BHT entry when that bne is predicted, below it the guess and a check or a cross: 1 'empty -> rule: taken', check; 2 'empty -> rule: taken', check; 3 'counter 1 -> not taken', red cross; 4 'counter 2 or more -> taken', check; 5 'counter 2 or more -> taken', check; 64 'taken', red cross with 'loop ends／迴圈結束'. Cue 1 (ZH '格子還是空的'): cards 1 and 2 with the rule 'backward = taken／往回跳＝猜會跳'. Cue 2 ('從 0 加到 1'): an arrow from the result of iteration 1's bne to the entry, the entry shows '0 -> 1'. Cue 3 ('第 3 圈就猜錯了'): card 3. Cue 4 ('變成 2'): cards 4 and 5. Corner note: 'waveform: the bne of iteration 2 was fetched before the first update／波形確認：第 2 圈的 bne 在第一次更新之前就取進來了'. Small source line: 'frontend.sv:289-298'.
 
 **【中文旁白】**  
-實測裡，這個表格真的猜錯過。第一次跑迴圈時，這條 bne 對應的格子還是空的，前端就改用一條固定的規則：往回跳的分支，一律猜會跳。迴圈正是往回跳，所以第 1 圈猜對；第 2 圈的 bne 取進來時，格子還沒更新，用同一條規則，也猜對。等第 1 圈的 bne 算出結果，這一格才從 0 加到 1。從此前端改信表格，而 1 代表猜不跳，所以第 3 圈就猜錯了。再更新一次，變成 2，之後就一路猜對，直到迴圈結束那一次。這不是電路壞了，是預測器還在累積紀錄。
+實測裡，這個表格真的猜錯過。第一次跑迴圈時，這條 bne 對應的格子還是空的，前端就改用一條固定的規則：往回跳的分支，一律猜會跳。迴圈正是往回跳，所以第 1 圈猜對；第 2 圈的 bne 取進來時，格子還沒更新，用同一條規則，也猜對。等第 1 圈的 bne 算出結果，這一格才從 0 加到 1。從這時候起，前端改看表格，而 1 代表猜不跳，所以第 3 圈就猜錯了。再更新一次，變成 2，之後就一路猜對，直到迴圈結束那一次。這不是電路壞了，是預測器還在累積紀錄。
 
 **【English Narration】**  
 In our measurements, this table really does get one wrong. The first time the loop runs, the entry for this bne is empty, so the front end falls back on a fixed rule: a backward branch is assumed taken. Loops jump backward, so iteration one is guessed correctly. So is iteration two, because its bne is fetched before the entry gets any update. When the first bne resolves, the entry goes from zero to one. Now the front end trusts the table, and one means not taken, so iteration three is guessed wrong. One more update makes it two, and every guess is right until the loop ends. The circuit isn't broken. It's still building up history.
@@ -338,7 +338,7 @@ Putting a result in the scoreboard isn't the same as writing the register. That 
 
 ---
 
-### `ch05_s05` — When Can a Load's Result Be Used? (`diagram` · ZH ~41.2s / EN ~47.5s)
+### `ch05_s05` — When Can a Load's Result Be Used? (`diagram` · ZH ~42.4s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：Load 的結果，什麼時候能用？
 - **畫面中文重點字卡**：第 1 週期：算位址，向資料快取要資料 / 第 2 週期：資料回來，add 這時才能發出 / ALU 的結果第 1 週期就有，早一個週期 / 這個空格叫做 load-use 延遲
@@ -347,7 +347,7 @@ Putting a result in the scoreboard isn't the same as writing the register. That 
 - **程式化動畫規格**：Upper half, timeline of sum_a (pass 2) with cycles 0, 1, 2, 3. Row ld: 0 'issue／發出', 1 'address -> D-cache／算位址、問快取', 2 'data／資料回來'. Row add: 1 empty slot 'a5 not ready: stall／a5 還沒好：停', 2 'issue／發出' with an arrow from ld's data in the same cycle. For comparison a dimmed row 'if it were an ALU instruction／如果是 ALU 指令': 0 issue, 1 result. Cue 1 (ZH '第 0 週期') to cue 3 ('第 2 週期') draw the ld row; cue 4 ('晚了一個') the comparison row; cue 5 ('只能停一個週期') the add row. Lower half, code card, title 'core/issue_read_operands.sv:595-601', exactly: 'if (rs2_has_raw[i]) begin' / '  if (rs2_valid[i]) begin' / '    forward_rs2[i] = 1'b1;' / '  end else begin  // the operand is not available -> stall' / '    stall_raw[i] = 1'b1;' / '    stall_rs2[i] = 1'b1;' / '  end'; highlight 'stall_raw[i] = 1'b1;'. Note beside it: 'rs2 of add = a5／add 的 rs2 就是 a5'. Cue: 'ZH 畫面上這段 RTL'. Colours used for the four instructions in the whole episode: ld cyan, add amber, addi green, bne violet; an empty slot is a hatched grey cell with a red outline.
 
 **【中文旁白】**  
-那 load 呢？把 ld 發出的週期當成第 0 週期。第 1 週期，LSU，也就是負責讀寫記憶體的單元，算出位址，把請求送進資料快取。第 2 週期，資料才回來。如果是做加法的 ALU，第 1 週期就有結果，load 晚了一個週期。所以緊跟在後面的 add，在第 1 週期檢查資料時，發現 a5 還沒好，只能停一個週期。畫面上這段 RTL 就是這個判斷：有相依，結果又還不能用，就拉高 stall。這個空格，叫做 load-use 延遲。這還是資料已經在快取裡，最快的情況。
+那 load 呢？把 ld 發出的週期當成第 0 週期。第 1 週期，LSU，也就是負責讀寫記憶體的單元，算出位址，把請求送進資料快取。第 2 週期，資料才回來。如果是做加法的 ALU，第 1 週期就有結果，load 晚了一個週期。所以緊跟在後面的 add，在第 1 週期檢查資料時，發現 a5 還沒好，只能停一個週期。畫面上這段 RTL 就是這個判斷：有相依，結果又還不能用，就拉高 stall。這個空格，叫做 load-use 延遲。而且這還是最快的情況，也就是資料已經在快取裡。
 
 **【English Narration】**  
 What about a load? Call the cycle when ld issues cycle zero. In cycle one, the LSU, the unit that handles memory access, computes the address and sends a request to the data cache. In cycle two, the data comes back. The ALU, which does our additions, has its result in cycle one. A load is one cycle later. So when the add right behind it checks for a5 in cycle one, it isn't ready, and add has to wait a cycle. This RTL decides: if there's a dependence and no result yet, assert stall. That bubble is called the load-use delay. And that's the best case, with the data already in the cache.
@@ -375,7 +375,7 @@ The third cause is a busy unit. Let's start with the fastest one, the ALU. It ha
 ### `ch06_s02` — Multiply Takes 2 Cycles, Divide Many More (`diagram` · ZH ~46.1s / EN ~49.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：乘法要 2 個週期，除法要很多個
-- **畫面中文重點字卡**：乘法器：中間有一級暫存器；實測 2.24 週期 / 除法器：一步算一個位元；實測 62 位元的數 65 週期，11 位元的 14 週期 / 除法進行中，不能再發出 ALU、分支、乘法
+- **畫面中文重點字卡**：乘法器：中間有一級正反器；實測 2.24 週期 / 除法器：一步算一個位元；實測 62 位元的數 65 週期，11 位元的 14 週期 / 除法進行中，不能再發出 ALU、分支、乘法
 - **畫面英文標題（`MainVideoEn`）**：Multiply Takes 2 Cycles, Divide Many More
 - **畫面英文重點字卡**：Multiplier: one pipeline register inside; measured 2.24 cycles / Divider: one bit per step; measured 65 cycles for a 62-bit number, 14 for an 11-bit one / While dividing, no new ALU, branch or multiply can issue
 - **程式化動畫規格**：Two blocks. Left 'Multiplier／乘法器': cloud - flip-flop bar - output, two clock ticks, label 'measured／實測 2.24'. Right 'Divider／除法器': one subtract block with a feedback loop through a register, a step counter running, label 'measured／實測 65 (62-bit number / 3, plus one ori／62 位元的數 ÷ 3，加一條 ori), 14 (11-bit number／11 位元的數)'. Bottom: horizontal bar chart 'cycles until a dependent instruction can go／相依的指令要等多久', bars: ALU 1 (from the waveform), mul 2.24, load hit 2.13, div + ori 14 (11-bit dividend／被除數 11 位元), div + ori 65 (62-bit dividend／被除數 62 位元); note on the mul and load bars 'includes loop overhead of the test program／含量測程式本身的開銷'. Cue 1 (ZH '乘法器中間放了一級'): left block. Cue 2 ('除法更慢'): right block. Cue 3 ('65 個週期'): bar chart. Cue 4 ('沒做完之前'): a divide in progress, and behind it add, bne and mul with locks at the issue stage; ld and store stay unlocked.
@@ -408,7 +408,7 @@ Last comes the LSU, the load-store unit. It can handle loads back to back, witho
 
 ### `ch07_s01` — Commit in Order, So Exceptions Are Precise (`diagram` · ZH ~41.0s / EN ~43.8s)
 
-- **畫面中文標題（`MainVideoZh`）**：依序提交，例外才會精確
+- **畫面中文標題（`MainVideoZh`）**：依序提交，才有精確例外
 - **畫面中文重點字卡**：Commit 從最老的指令開始看 / ld 出錯：後面的結果還在 scoreboard，清掉就好 / 暫存器剛好停在 ld 之前的狀態
 - **畫面英文標題（`MainVideoEn`）**：Commit in Order, So Exceptions Are Precise
 - **畫面英文重點字卡**：Commit starts from the oldest instruction / ld fails: younger results are still in the scoreboard, simply discard them / The registers look as if execution stopped right before the ld
@@ -472,7 +472,7 @@ So did those two commit ports help at all? We can test it. We copied the configu
 
 ## Chapter 8｜自己動手（Try It Yourself）
 
-### `ch08_s01` — Read a Commit Trace (`diagram` · ZH ~43.9s / EN ~44.2s)
+### `ch08_s01` — Read a Commit Trace (`diagram` · ZH ~43.9s / EN ~44.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：讀懂一份 commit trace
 - **畫面中文重點字卡**：每提交一條就一行：週期、位址、特權模式、機器碼 / 相鄰兩個 ld 相減就是一圈：1877 − 1873 ＝ 4 / 它只說何時提交；要知道原因，看 issue stage 的波形
@@ -484,7 +484,7 @@ So did those two commit ports help at all? We can test it. We copied the configu
 這些數字都可以自己查。CVA6 用開源的模擬工具 Verilator 跑完，會留下一個文字檔，每提交一條指令就寫一行，叫做 commit trace。一行的開頭依序是：提交的週期、指令的位址、當時的特權模式，和機器碼。特權模式留到下一集。找出迴圈第一條指令的位址，把相鄰兩次出現的週期相減，就是一圈花了多久。畫面上是對調後的版本，剛好相差 4 個週期；前兩行的週期一樣，就是一起提交的 ld 和 addi。這份紀錄只說何時提交，想知道為什麼停住，要看 issue stage 的波形。
 
 **【English Narration】**  
-You can check these numbers yourself. When CVA6 runs in Verilator, an open-source simulator, it leaves behind a text file with one line per committed instruction: the commit trace. Each line starts with the commit cycle, the address, the privilege mode, which we'll cover next episode, and the machine code. Find the first instruction of the loop, subtract the cycles of two neighboring appearances, and that's one iteration. Here, in the swapped version, it's exactly four. The first two lines share a cycle: that's ld and addi committing together. The trace only says when, though. To see why something stalled, look at the issue stage's waveform.
+You can check these numbers yourself. When CVA6 runs in Verilator, an open-source simulator, it leaves behind a text file with one line per committed instruction: the commit trace. Each line starts with the commit cycle, the address, the privilege mode, which we'll cover next episode, and the machine code. Find the first instruction of the loop, subtract the cycle numbers of two consecutive occurrences, and that's one iteration. Here, in the swapped version, it's exactly four. The first two lines share a cycle: that's ld and addi committing together. The trace only says when, though. To see why something stalled, look at the issue stage's waveform.
 
 ---
 
@@ -510,7 +510,7 @@ If you'd like to read the RTL, here's a good order. Start with the scoreboard, o
 - **畫面中文重點字卡**：Pipeline 讓指令重疊；CVA6 每週期最多發出 1 條 / Load 的結果比 ALU 晚 1 個週期，馬上要用就會空一格 / 依序發出、可以亂序做完、依序提交 / 下一集：每 8 圈就有一圈多 15 個週期，為什麼？
 - **畫面英文標題（`MainVideoEn`）**：Recap, and a Question for Next Time
 - **畫面英文重點字卡**：A pipeline overlaps instructions; CVA6 issues at most 1 per cycle / A load's result comes 1 cycle later than an ALU's: use it at once and a slot stays empty / Issue in order, finish out of order, commit in order / Next: every 8th iteration takes 15 extra cycles. Why?
-- **程式化動畫規格**：Three recap cards, one per point, each with a miniature of an earlier picture: overlapped bars (ch03_s01), the empty slot (ch07_s03), the scoreboard (ch05_s02). Cue (ZH '最後留一個問題'): the cards shrink to the top; a bar chart 'cycles per iteration, original version, first pass／每圈週期，原本的版本，第一遍' for iterations 4 to 24 draws: all bars 5, except iterations 8, 16 and 24 with 20, labelled '+15'. Next to it a dim chart 'second pass／第二遍': all bars 5. End card, last 3 seconds: 'Next: Episode 2, Memory and Protection／下一集：記憶體與保護' and the legal line 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
+- **程式化動畫規格**：Three recap cards, one per point, each with a miniature of an earlier picture: overlapped bars (ch03_s01), the empty slot (ch07_s03), the scoreboard (ch05_s02). Cue (ZH '最後留一個問題'): the cards shrink to the top; a bar chart 'cycles per iteration, original version, first pass／每圈週期，原本的版本，第一遍' for iterations 4 to 24 draws: all bars 5, except iterations 8, 16 and 24 with 20, labelled '+15'. Next to it a dim chart 'second pass／第二遍': all bars 5. End card, last 3 seconds: 'Next: Episode 2, Caches, Virtual Memory, and Protection／下一集　快取、虛擬記憶體與權限' and the legal line 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
 
 **【中文旁白】**  
 回顧三個重點。第一，pipeline 讓指令重疊執行，CVA6 每個週期最多發出一條。第二，load 的結果比 ALU 晚一個週期，緊接著就要用，就會空一格；移一條不相干的指令過來，就能填滿。第三，指令依序發出，可以亂序做完，再依序提交，靠 scoreboard 記住每一條的狀態。最後留一個問題。第一次跑這個陣列，每 8 圈就有一圈多花了 15 個週期；第二次再跑，就完全沒有了。那 15 個週期裡，ld 到底在等什麼？下一集，我們就跟著它，走進快取和虛擬記憶體。

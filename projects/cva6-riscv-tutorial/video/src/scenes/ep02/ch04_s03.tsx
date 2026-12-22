@@ -30,7 +30,7 @@ export const Ch04S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const t = {
     prog: at("這是一支打開 Sv39", "This example program"),
-    rtl: at("在 RTL 模擬上執行", "runs on the RTL simulation"),
+    rtl: at("在 RTL 模擬上執行", "runs in RTL simulation"),
     va: at("要存取畫面上", "accesses the virtual address"),
     satp: at("叫 satp 的控制暫存器", "a control register called satp"),
     root: at("裡面寫著第一層表", "which says where the root"),
@@ -106,7 +106,7 @@ export const Ch04S03: React.FC<SceneProps> = ({ scene, lang }) => {
           </Appear>
           <Appear at={l.f}>
             <Arrow points={[[cx(i), FY + FH + 4], [cx(i), Y - 4]]} color={PAGE} width={4} />
-            <T x={cx(i) + 20} y={(FY + FH + Y) / 2} size={24} weight={700} color={PAGE}>{zh ? `第 ${l.idx} 筆` : `entry ${l.idx}`}</T>
+            <T x={cx(i) + 20} y={(FY + FH + Y) / 2} size={24} weight={700} color={PAGE}>{zh ? `編號 ${l.idx}` : `entry ${l.idx}`}</T>
           </Appear>
           <Appear at={l.read}>
             <rect x={x(i) + 4} y={rowY(l.idx) + 3} width={CW - 8} height={ROW - 6} rx={6} fill={PAGE} fillOpacity={0.3} stroke={PAGE} strokeWidth={3} />

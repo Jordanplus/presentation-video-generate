@@ -1,0 +1,192 @@
+{
+ "review": "wording.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "4f3c0bd843ac0a2dc4de",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "集名與八個章名都是台灣工程師會用的說法，pipeline、commit、issue 保留英文，數字 5 變 4 與內文一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "f9fd02150f73c3bb216d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用對調兩條指令、5 週期變 4 週期開場，並先解釋什麼是一個週期；標題、重點與畫面數字一致。"
+  },
+  "ch01_s02": {
+   "fingerprint": "cfa83c1f9d5750d783ab",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "介紹 CVA6 與 RISC-V 規格的分別，並說明週期數來自 RTL 模擬與固定延遲的記憶體模型，沒有誇大。"
+  },
+  "ch01_s03": {
+   "fingerprint": "399c3dc9b9660165e28e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "預告五集內容與需要的基礎，用詞是正反器、匯流排、邏輯閘等台灣說法，與畫面五張卡片相符。"
+  },
+  "ch02_s01": {
+   "fingerprint": "53b4fec71b2c7a4c3469",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明先 load 再運算再 store，以及 a0、a4、a5、a1 的角色；旁白、重點與畫面對四個暫存器的說法相同。"
+  },
+  "ch02_s02": {
+   "fingerprint": "ca4185c9c21349917849",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐條解釋 ld、add、addi、bne，每條都先講全名或動作，再講和迴圈的關係，聽得懂。"
+  },
+  "ch02_s03": {
+   "fingerprint": "4da0bfff86ff07da7b9e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "壓縮指令 2＋2＋2＋4＝10 byte 的算法正確；畫面已改成「邊界」，和第 4 章旁白的用詞相同。"
+  },
+  "ch03_s01": {
+   "fingerprint": "d88495593613299a591c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用 24 週期對 9 週期說明重疊執行，也講清楚單一指令沒有變快，算式與畫面一致。"
+  },
+  "ch03_s02": {
+   "fingerprint": "e090b23aadec683f8c50",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的快取說明：「核心裡一塊小而快的記憶體」通順，和第 2 集的 cache 定義相同，六級的順序也對。"
+  },
+  "ch03_s03": {
+   "fingerprint": "2ccf8ecf89f71afc7bc8",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "把六級對應到 frontend、id_stage 等 module 名稱，並用組合邏輯加正反器解釋 issue_q，說法正確。"
+  },
+  "ch03_s04": {
+   "fingerprint": "dd9b5e8c9740ab726433",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "先定義 single-issue 與 bubble，再列出三種空格來源，和後面第 4、5、6 章的順序對得上。"
+  },
+  "ch04_s01": {
+   "fingerprint": "4ed6ed1324691760984c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明每次取 4 byte、bne 跨邊界由 realign 接回，旁白的「整理好的指令」與畫面標籤相同。"
+  },
+  "ch04_s02": {
+   "fingerprint": "ca91d8357354d0e505fa",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的 RAS 重點「函式結束後回到哪裡」，和旁白、畫面同一個意思，比原本的「返回哪裡」清楚。"
+  },
+  "ch04_s03": {
+   "fingerprint": "ea15b100be274afa680d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "2 位元計數器的加減、0 到 3 的意義，以及為什麼不只用一個位元，講得正確又能用聽的跟上。"
+  },
+  "ch04_s04": {
+   "fingerprint": "96244df3963d25ce24ba",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的「從這時候起，前端改看表格」：前後通順，第 3 圈猜錯的原因不變，畫面動畫的對應字串也已同步。"
+  },
+  "ch04_s05": {
+   "fingerprint": "d4842783c0d390758e20",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐格說明猜錯後的 5 個空格，9 減 4 等於 5，與畫面的五個步驟一一對應。"
+  },
+  "ch05_s01": {
+   "fingerprint": "af12b95e31595fb9170b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "解釋資料相依，以及 addi 為什麼可以移到 add 前面、bne 為什麼不行，推理完整。"
+  },
+  "ch05_s02": {
+   "fingerprint": "ebf9c9c44dd40297dcf2",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "把 scoreboard 說成一張 8 格的表，發出佔格、提交空出，三種查詢結果與畫面相同。"
+  },
+  "ch05_s03": {
+   "fingerprint": "8600c56e51d592092874",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "17 個週期與早 15 個週期的數字彼此對得上，「亂序寫回」在解釋之後才出現。"
+  },
+  "ch05_s04": {
+   "fingerprint": "b3dd97eddec1b2c8051e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "先講等提交太慢，再講 forwarding 與寫回 port，addi 到 bne 的例子和畫面時序一致。"
+  },
+  "ch05_s05": {
+   "fingerprint": "b39bb5528d3de167c1ca",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的結尾「而且這還是最快的情況，也就是資料已經在快取裡」，語意清楚；畫面「查快取」也自然。"
+  },
+  "ch06_s01": {
+   "fingerprint": "865c2b3fb3a15ab0d350",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明 ALU 是組合邏輯、branch unit 拿比較結果對照猜測，與第 4 章的分支預測銜接得上。"
+  },
+  "ch06_s02": {
+   "fingerprint": "cdf09b32669f1c319712",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了改過的重點「一級正反器」，和旁白、畫面、第 3 章的說法統一；2.24、65、14 週期都沒有變。"
+  },
+  "ch06_s03": {
+   "fingerprint": "3b41f9cc8616856795d1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明 load 可連續處理、store 要等提交才寫入，畫面「算位址、查快取」與 ch05_s05 用詞相同。"
+  },
+  "ch07_s01": {
+   "fingerprint": "d8032aee395795540eb9",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "查了新標題「依序提交，才有精確例外」：是通順的中文，精確例外也和旁白結尾、第 2 集的叫法一致。"
+  },
+  "ch07_s02": {
+   "fingerprint": "93df1d53596348df4294",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "兩個 commit port 的條件說得清楚，最後留下問題不先下結論，與下一段接得順。"
+  },
+  "ch07_s03": {
+   "fingerprint": "d54e368a24ea5e76aa87",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐週期排出原本與對調後的發出順序，5 變 4 的答案和畫面格子完全相同。"
+  },
+  "ch07_s04": {
+   "fingerprint": "8aebb4ccd672e238e6b8",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "實驗只改 commit port 數，254、255、318 與來源相符；畫面改成「不是這個系列用的設定」，觀眾看得懂。"
+  },
+  "ch08_s01": {
+   "fingerprint": "691f893571041e7067de",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "教觀眾用 commit trace 相減算一圈的週期，1877 減 1873 等於 4，欄位順序與畫面相同。"
+  },
+  "ch08_s02": {
+   "fingerprint": "9c4b7e94adee8a652d74",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "建議的讀檔順序合理；畫面欄名改成「檔案，和讀的時候要問的問題」，是自然的中文。"
+  },
+  "ch08_s03": {
+   "fingerprint": "c94b7558b1d4e84c00fd",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個重點和前面各章一致；畫面改成「每個週期最多開始一條」及下一集主題，也與第 2 集集名相符。"
+  }
+ }
+}

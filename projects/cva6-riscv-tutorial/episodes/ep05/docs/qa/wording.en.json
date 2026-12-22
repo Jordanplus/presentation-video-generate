@@ -1,0 +1,204 @@
+{
+ "review": "wording.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "ab0e479dd42d063d30dc",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "集名、tagline 與八個章名都通順，Case 1、Case 2 與內文的稱呼一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "998323031d51b69f4bf5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "looks up its data in the cache 搭配正確；開場問題講清楚是在 load 回傳路徑中間加一級暫存器。"
+  },
+  "ch01_s02": {
+   "fingerprint": "375a3aa1e69cfc09ac10",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "254 個週期乘 1,383 ps 約 351 ns，計算正確，cycles 與 period 的取捨也說明了。"
+  },
+  "ch01_s03": {
+   "fingerprint": "30b60f3a4dc875fbd0e9",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "synthesis、placement、routing、tape-out 的順序正確，並交代專案停在 placement 之前。"
+  },
+  "ch02_s01": {
+   "fingerprint": "06ef411267c764231b27",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "二選一 mux 合成出 inverter、NAND 與 OR-AND-invert 三個 gate，357,847 講成約 358,000 沒問題。"
+  },
+  "ch02_s02": {
+   "fingerprint": "04f7f4418a37738e0c72",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "electrical load 避免和 load 指令混淆，重點的 output load 意思相同；ASAP7 的學術性質也講明。"
+  },
+  "ch02_s03": {
+   "fingerprint": "1b65802a95ab6401d1d6",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "memory compiler、black box、SRAM macro 用詞標準；32 塊與 154.5 ps 都標明是估計。"
+  },
+  "ch03_s01": {
+   "fingerprint": "37f56f9e3cb9b6cc802a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "setup time 與 slack 的例子：1,000 減 30 是 970，900 到達剩 70，計算正確。"
+  },
+  "ch03_s02": {
+   "fingerprint": "b7472a794081ae0d668d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "STA 與 critical path 定義正確；1,364 ps 扣 5% 與 setup 後是 1,268.2，slack 不到 1 ps。"
+  },
+  "ch03_s03": {
+   "fingerprint": "9d3e1472539484121215",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "路徑 CSR、MMU、PMP、load unit、issue、scoreboard 與重點同順序，215 ps 和 88 個 gate 有來源。"
+  },
+  "ch03_s04": {
+   "fingerprint": "34420748cbd777796a62",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "tt、ss、ff 三個 corner 的條件與頻率 723、495、909 MHz，旁白與重點相同。"
+  },
+  "ch04_s01": {
+   "fingerprint": "c9ac2c6ec743a4ada338",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說清楚 1,323 與 1,364 是不同版本的 RTL，也說明 converter 為什麼會拖慢整個 core complex。"
+  },
+  "ch04_s02": {
+   "fingerprint": "309f5eac0f486e70dcd6",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "已核對 1,581 → 1,983 ps、內部超過 1,200 ps、修時序的工具停在同一處，與 implementation-guide.md 和 pipeline-depth 報告相符；「moved the start of the path inside it」的 it 指轉換電路，符合來源所說的起點移進內部，旁白與 bullet 一致。"
+  },
+  "ch04_s03": {
+   "fingerprint": "c84f7d0a3d2da67f224c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "beat、multiplexer、error response 用詞正確；8 byte 等於 64 bit，所以只要選一半。"
+  },
+  "ch04_s04": {
+   "fingerprint": "d4249be2658f289c515c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,381 與合併後的 1,383 ps 有分開說；633 到 723 MHz、執行時間短 12.6% 都和來源一致。"
+  },
+  "ch05_s01": {
+   "fingerprint": "eaa35ecbc694215645d5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "NrLoadPipeRegs 由 0 改 1、結果晚一個週期、1,365 條一致，passes straight through 說法自然。"
+  },
+  "ch05_s02": {
+   "fingerprint": "08f424500f3a22bb0277",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "原版 5 變 6、交換版 4 變 5，254 變 317 接近 25%，數字與敘述都對。"
+  },
+  "ch05_s03": {
+   "fingerprint": "218a254865ef2b803520",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "週期只短 1.2%，因為其他路徑一樣長；十組相差在 10 ps 內，旁白與重點一致。"
+  },
+  "ch05_s04": {
+   "fingerprint": "49bdc62f6b7ef2414a0c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "週期數多 9%、時間多 7.7%，951 與 1,024 微秒重算過，結論 slower 清楚。"
+  },
+  "ch05_s05": {
+   "fingerprint": "f1468b784ca3f87aee41",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "四處要加級、約 1,000 ps、快 10 到 21% 都標明是估計且沒有實作。"
+  },
+  "ch06_s01": {
+   "fingerprint": "bc9f9d8591bc380fbe7f",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "execution units 旁白與重點已統一；many other gates 避開 load 的歧義，62,459 加約 10% 是 68,415。"
+  },
+  "ch06_s02": {
+   "fingerprint": "565d1e48ba2e37e99b00",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "looks less efficient 正好帶出每週期 31.3 對 31.5 pJ 幾乎相同，前後邏輯接得上。"
+  },
+  "ch06_s03": {
+   "fingerprint": "1baf28e33367cb5b7a78",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "把 pre-layout 沒算的項目列清楚，sign-off、datasheet 用法符合業界習慣。"
+  },
+  "ch07_s01": {
+   "fingerprint": "323127324e7a85eff3c9",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "已核對 Ed25519、改 1 byte 即被拒絕、示範 SoC 不在交付範圍，與 secure_boot/README.md 和 verification-report.md 相符；開頭改成 Suppose 的假設語氣後，和前一場的 pre-layout 限制不衝突，旁白與 bullet 一致。"
+  },
+  "ch07_s02": {
+   "fingerprint": "f5eb3e9299270e5540ee",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "boot ROM 與 OTP 的說明正確，OR 寫入所以 1 回不到 0，也解釋了 hash。"
+  },
+  "ch07_s03": {
+   "fingerprint": "2be5e861e98f6ac6899a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三項檢查依序是 header、公鑰 hash、signature，約 150 萬條指令幾乎都在第三項。"
+  },
+  "ch07_s04": {
+   "fingerprint": "0c3872738406dd50a4c9",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "M mode 權限最高、所以沒鎖的規則擋不住它，改後因果正確；L bit 與 215 ps 都保留。"
+  },
+  "ch07_s05": {
+   "fingerprint": "730cac12d3be6165b348",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第一次開機燒 OTP、第二次驗證通過後執行，再讀 OTP 得到 load access fault，和實際輸出相符。"
+  },
+  "ch07_s06": {
+   "fingerprint": "5c6e79c0d985fec1dabf",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "execution log 比 run's record 自然；三個映像檔各在簽章、key hash、header 被擋下，順序正確。"
+  },
+  "ch07_s07": {
+   "fingerprint": "20effe176428339ab30c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明沒防到的三件事，並講明是從程式碼與文件讀出來、沒有在示範裡測過。"
+  },
+  "ch08_s01": {
+   "fingerprint": "d7544bbad8f56ebe4cd8",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "production test、the current simulations 是正確說法；DFT、CDC、RTL 對 netlist 的檢查都標為未做。"
+  },
+  "ch08_s02": {
+   "fingerprint": "27064db1c3e70a293ab4",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "回顧五集的數字：5 變 4、多 15 個週期、4 個 beat、1,365 條，和前面各集相同。"
+  },
+  "ch08_s03": {
+   "fingerprint": "9f46e29abfacaaa666a3",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個習慣與收尾自然，Verilator、Yosys、OpenSTA 大小寫正確，商標聲明也在。"
+  }
+ }
+}

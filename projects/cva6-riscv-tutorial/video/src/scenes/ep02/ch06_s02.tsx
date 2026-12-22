@@ -51,7 +51,7 @@ export const Ch06S02: React.FC<SceneProps> = ({ scene, lang }) => {
     { text: zh ? "查 page table" : "page table walks", w: zh ? 240 : 272, t: at("還有查 page table", "the reads of a page table walk") },
   ];
   const rows: Array<{ range: string; rwx: string; mono?: boolean }> = [
-    { range: zh ? "關閉（只當第 1 筆的起點）" : "off (only the start of entry 1)", rwx: "" },
+    { range: zh ? "關閉（只當編號 1 的起點）" : "off (only the start of entry 1)", rwx: "" },
     { range: zh ? "0x1_0000_0000 到程式結尾" : "0x1_0000_0000 to program end", rwx: "RWX" },
     { range: zh ? "0x8000_0000 起，4 KiB" : "0x8000_0000, 4 KiB", rwx: "R" },
     ...Array.from({ length: 5 }, () => ({ range: zh ? "關閉" : "off", rwx: "" })),
@@ -86,7 +86,7 @@ export const Ch06S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       </g>
       <Appear at={setup}>
-        {level(my, "M", zh ? "權限最大" : "most privilege")}
+        {level(my, "M", zh ? "權限最高" : "most privilege")}
         <Arrow points={[[SW + 6, my + SH / 2 + 10], [TX - 6, my + SH / 2 + 10]]} color={THEME.textPrimary} width={4} />
         <T x={(SW + TX) / 2} y={my + SH / 2 - 20} size={26} color={THEME.textSecondary} anchor="middle">
           {zh ? "設定" : "writes"}
@@ -181,7 +181,7 @@ export const Ch06S02: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={at("S 和 U 模式一律不准", "S-mode and U-mode are refused")}>
         <Box x={1280} y={none8} w={528} h={58} color={THEME.textPrimary} />
         <T x={1306} y={none8 + 29} size={28} weight={700} color={THEME.red}>
-          {zh ? "S、U：不准" : "S, U: refused"}
+          {zh ? "S、U：不准" : "S, U: denied"}
         </T>
       </Appear>
       <Appear at={at("M 模式可以", "while M-mode is allowed")}>

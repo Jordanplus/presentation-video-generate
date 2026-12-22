@@ -118,7 +118,7 @@ export const Ch07S04: React.FC<SceneProps> = ({ scene, lang }) => {
           <InsnCell key={insn} x={SB.x + 24 + i * 174} y={FY + 66} w={164} h={64} insn={insn} size={30} />
         ))}
         <T x={SB.x + SB.w / 2} y={FY + 164} size={26} weight={600} color={THEME.textSecondary} anchor="middle">
-          {zh ? "有積著的指令時，第二個 port 清得快一點" : "the second port clears a pile-up sooner"}
+          {zh ? "指令積在一起時，第二個 port 清得快一點" : "the second port clears a pile-up sooner"}
         </T>
       </Appear>
       <Appear at={answer}>
@@ -128,8 +128,8 @@ export const Ch07S04: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Source>
         {zh
-          ? "RTL 模擬，第二遍（資料已在快取）。只有一個 port 的模型是為了這個實驗做的，不是交付的設定"
-          : "RTL simulation, second pass (data already in the cache). The one-port model was built for this experiment; it is not a delivered configuration"}
+          ? "RTL 模擬，第二遍（資料已在快取）。只有一個 port 的模型是為了這個實驗做的，不是這個系列用的設定"
+          : "RTL simulation, second pass (data already in the cache). The one-port model was built for this experiment; it is not the configuration used in this series"}
       </Source>
     </Stage>
   );

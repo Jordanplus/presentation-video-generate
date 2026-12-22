@@ -40,7 +40,7 @@ export const Ch06S03: React.FC<SceneProps> = ({ scene, lang }) => {
     last: at("這就帶到最後一級", "the last stage"),
   };
   const lit = 0.4 + 0.6 * useAppear(t.store);
-  const steps = zh ? ["發出", "算位址、問快取", "資料回來"] : ["issue", "address → D-cache", "data comes back"];
+  const steps = zh ? ["發出", "算位址、查快取", "資料回來"] : ["issue", "address → D-cache", "data comes back"];
   const slot = (x0: number, state: "live" | "erased") => (
     <g>
       {state === "live" ? (

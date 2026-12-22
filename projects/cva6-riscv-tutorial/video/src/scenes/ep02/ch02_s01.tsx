@@ -41,7 +41,7 @@ export const Ch02S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const sec = useCurrentFrame() / useVideoConfig().fps;
   const t = {
     eight: at("不是一次搬 8 個 byte", "8 bytes at a time"),
-    block: at("而是一次搬一整塊", "It moves in a whole block"),
+    block: at("而是一次搬一整塊", "It moves a whole block"),
     name: at("這一塊叫做 cache line", "that block is called"),
     size: at("的一條 line 是 64 byte", "a line is 64 bytes"),
     fits: at("剛好放得下 8 個數字", "exactly enough for eight"),

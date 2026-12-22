@@ -97,7 +97,7 @@ export const Ch04S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={now}>
         <Box x={x(0)} y={SY} w={BW} h={SH} color={THEME.textPrimary} fill="none" strokeWidth={6} />
-        <T x={mid(0)} y={24} size={26} weight={700} anchor="middle">{zh ? "下一次取哪裡？" : "fetch where next?"}</T>
+        <T x={mid(0)} y={24} size={26} weight={700} anchor="middle">{zh ? "下一次取哪裡？" : "where to fetch next?"}</T>
         <Arrow points={[[mid(4), SY + SH + 6], [mid(4), LOOP_Y], [mid(0), LOOP_Y], [mid(0), SY + SH + 6]]} color={INSN.bne} width={4} dashed />
         <T x={(mid(0) + mid(4)) / 2} y={LOOP_Y + 26} size={26} weight={600} color={INSN.bne} anchor="middle">
           {zh ? "要不要跳，到第 5 級才知道；第 1 級現在就要用" : "taken or not: known in stage 5, needed in stage 1 now"}
@@ -112,7 +112,7 @@ export const Ch04S02: React.FC<SceneProps> = ({ scene, lang }) => {
           <Box x={236} y={rowY(0)} w={390} h={RH} color={INSN.bne} fill="#251F45" strokeWidth={5} />
         </g>
         <T x={260} y={rowY(0) + RH / 2} size={30} weight={700}>{zh ? "跳回 " : "back to "}<Code>ld</Code></T>
-        <T x={260} y={rowY(2) + RH / 2} size={30} weight={700} color={THEME.textMuted}>{zh ? "不跳，往下走" : "don't jump: go on"}</T>
+        <T x={260} y={rowY(2) + RH / 2} size={30} weight={700} color={THEME.textMuted}>{zh ? "不跳，往下走" : "not taken: fall through"}</T>
       </Appear>
       <Appear at={guess}>
         <T x={602} y={rowY(0) + RH / 2} size={28} weight={700} color={INSN.bne} anchor="end">{zh ? "先猜這邊" : "the guess"}</T>
@@ -140,7 +140,7 @@ export const Ch04S02: React.FC<SceneProps> = ({ scene, lang }) => {
         <Mark x={1748} y={rowY(2) + RH / 2} ok={false} />
       </Appear>
       <Appear at={wrong} until={drop - 0.35}>
-        <T x={cx(2)} y={rowY(2) + RH / 2} size={26} weight={600} color={THEME.textMuted} anchor="middle">{zh ? "取錯的指令" : "wrong ones"}</T>
+        <T x={cx(2)} y={rowY(2) + RH / 2} size={26} weight={600} color={THEME.textMuted} anchor="middle">{zh ? "取錯的指令" : "wrong path"}</T>
       </Appear>
       <Appear at={drop}>
         <T x={cx(2)} y={rowY(2) + RH / 2} size={26} weight={700} color={THEME.red} anchor="middle">{zh ? "取錯的：丟掉" : "wrong: discarded"}</T>

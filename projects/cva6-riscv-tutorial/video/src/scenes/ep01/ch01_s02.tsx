@@ -35,7 +35,7 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const insns: Array<[Insn, string]> = [
     ["ld", zh ? "從記憶體讀資料" : "read from memory"],
     ["add", zh ? "兩個數相加" : "add two numbers"],
-    ["bne", zh ? "不相等就跳" : "jump if not equal"],
+    ["bne", zh ? "不相等就跳" : "branch if not equal"],
   ];
   const work: Array<[string, number]> = [
     [zh ? "修正錯誤" : "bug fixes", at("修正了一些錯誤", "fixes some bugs")],

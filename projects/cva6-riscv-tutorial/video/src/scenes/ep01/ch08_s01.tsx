@@ -41,7 +41,7 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
   // The lines light up one after another when the narration says how they come about.
   const lit = TRACE.map((_, i) => 0.35 + 0.65 * useAppear(line + i * 0.5));
   const first = at("找出迴圈第一條", "Find the first instruction");
-  const minus = at("相減", "subtract the cycles");
+  const minus = at("相減", "subtract the cycle numbers");
   const four = at("剛好相差 4", "it's exactly four");
   const same = at("前兩行的週期一樣", "The first two lines share");
   const when = at("只說何時提交", "only says when");

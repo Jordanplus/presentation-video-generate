@@ -1,0 +1,186 @@
+{
+ "review": "wording.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "82c16d4e0904a32614a0",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "影片與八章標題自然，Caches, Virtual Memory, and Protection 涵蓋全集內容，TLB、PMP、D-Cache 寫法正確。"
+  },
+  "ch01_s01": {
+   "fingerprint": "b765ed560c10b5aaa319",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "每 8 圈有一圈 20 週期、多 15，第二遍消失；數字和第 1 集結尾的問題一致。"
+  },
+  "ch01_s02": {
+   "fingerprint": "2b06646e11be52f2c6af",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "複習六級 pipeline 與 LSU，提出「資料在哪」「可不可以讀」兩個問題，和畫面標的章節範圍相符。"
+  },
+  "ch01_s03": {
+   "fingerprint": "da16846520bb3a9c6d3e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "core 內 1 週期、external memory 16 週期；旁白、bullet、畫面都已統一用 external memory，cache 的定義也通順。"
+  },
+  "ch02_s01": {
+   "fingerprint": "594f7d7168a584f1d023",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "cache line 64 bytes、8 條 line、8 次 miss；moves a whole block at a time 是自然的說法，和前一句對得上。"
+  },
+  "ch02_s02": {
+   "fingerprint": "02ef133fd9ce27e9b43e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "offset、index、tag 三段；兩處 which picks the … 文法完整，6 + 6 bit 與 64 sets 沒有改動。"
+  },
+  "ch02_s03": {
+   "fingerprint": "c85ff1d9f00758940e24",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "8-way 的理由與 64 × 8 × 64 bytes = 32 KiB 正確，push each other out 口語自然。"
+  },
+  "ch02_s04": {
+   "fingerprint": "f400cf2966520ec1f826",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "428 - 318 = 110 = 105 + 5；新標題 Do the Numbers Add Up? 和旁白用同一句，before we started counting 清楚。"
+  },
+  "ch03_s01": {
+   "fingerprint": "d947ce7b7c1c0d5b4fed",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "一次 miss 的時間軸 1、3、6、7–10、14、16 週期都和模擬輸出相符，16 - 1 = 15。"
+  },
+  "ch03_s02": {
+   "fingerprint": "4cdca372b322bbbee4c0",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "一條 line 分 4 個 beat，每 beat 多等 5 週期，miss 由 15 變 35，計算與術語都正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "38dffb718b5735252810",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "MSHR 的用途與 8 個 entry；outstanding misses 是標準術語，標題與 bullet 說法相容。"
+  },
+  "ch03_s04": {
+   "fingerprint": "375deff8b3fe448aa9ad",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改變順序後 141 變 54 週期，misses overlap 說法正確，畫面的 alternating 也比原來清楚。"
+  },
+  "ch03_s05": {
+   "fingerprint": "ac0bc9335eee64f3c934",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "write-through、write miss 不搬 line、8-entry write buffer 都和來源相符，代價也有交代。"
+  },
+  "ch04_s01": {
+   "fingerprint": "57306f668caafe195306",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "由第一個問題轉到第二個問題，virtual／physical address 與各程式各自的 mapping 講得清楚。"
+  },
+  "ch04_s02": {
+   "fingerprint": "711530da72533c6db1f1",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "Sv39 的 27-bit page number、三段 9 bits、單層表要 1 GiB，計算正確，單位寫法一致。"
+  },
+  "ch04_s03": {
+   "fingerprint": "a2560aa3cdddeaa0b0ef",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐級查 root[1]、l1[0]、l0[0]；runs in RTL simulation 介係詞正確，和前後動詞並列通順。"
+  },
+  "ch04_s04": {
+   "fingerprint": "c9f7a00513891c6c8bcd",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "PTE 各 bit 的意思正確，也說清楚 CVA6 的 A、D 由軟體設定。"
+  },
+  "ch04_s05": {
+   "fingerprint": "4a5a3ab826eb7e7fda4c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "walk 從第 1 到第 42 週期、資料在第 61 週期到，和量測相符，page table walker 用詞一致。"
+  },
+  "ch05_s01": {
+   "fingerprint": "8462832e416edc726243",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "兩個 16-entry TLB、128 次 load 只 walk 一次、sfence.vma 清掉舊內容，a copy can go stale 很道地。"
+  },
+  "ch05_s02": {
+   "fingerprint": "1f4d090b4b90f1d61474",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "VIPT：offset 加 index 剛好 12 bits，第 0 週期同時查、第 1 週期比 tag，說明正確。"
+  },
+  "ch05_s03": {
+   "fingerprint": "4ac8382034c2501ec35b",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "每個 way 最多 4 KiB 的原因；to make the cache bigger, you add ways 文法正確，64 KiB／16 ways 沒有改動。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5c4d211f0eb4876495a5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個 privilege mode；controls this with privilege modes 接得上前面的問句，execution starts after reset 正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "21b85d879e397fa348b4",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "PMP 8 個 entry、編號最小的 match 決定結果；畫面改用 denied，和 bullet 一致。"
+  },
+  "ch06_s03": {
+   "fingerprint": "46948a51600ea62224a8",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "對齊、page 權限、PMP、記憶體錯誤四項檢查，順序和畫面相同，命中時仍是下一個週期拿到資料。"
+  },
+  "ch07_s01": {
+   "fingerprint": "6474e7547468b6862792",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "page fault 與 access fault 的分別；cause code 是標準用語，does not allow 句子通順，cause 5 正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "be4cd569c079ae400c35",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "demand paging 的流程與 precise exception 的關係正確；畫面 first write to this page 和旁白的第一次存取相符。"
+  },
+  "ch07_s03": {
+   "fingerprint": "c8b0e8ab8213b5922272",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "兩個檢查都不過時規格先報 page fault（15），修正前報 access fault（7），推論也有標明是 inference。"
+  },
+  "ch07_s04": {
+   "fingerprint": "259a4e250b9f343620e5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "修正條件與 Spike 對照、拿掉修正後 test FAILs，因果清楚，cause 15／7 正確。"
+  },
+  "ch08_s01": {
+   "fingerprint": "e74c5b9334fd3bbc30c0",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "收尾的 1、16、61 週期都和前面一致；amounts of time、brought the total to 文法與搭配正確。"
+  },
+  "ch08_s02": {
+   "fingerprint": "06854ca192ce4d60b89d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 3 到第 14 週期 request 在 D-cache 外面；What is along the way? 自然，第 3 集預告名稱和正式標題一致。"
+  }
+ }
+}

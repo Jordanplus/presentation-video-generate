@@ -82,12 +82,12 @@ export const Ch05S05: React.FC<SceneProps> = ({ scene, lang }) => {
           <Step cycle={0} y={LD_Y} h={RH} color={INSN.ld}>{issue}</Step>
         </Appear>
         <Appear at={at("第 1 週期，LSU", "In cycle one, the LSU")}>
-          <Step cycle={1} y={LD_Y} h={RH} color={INSN.ld}>{zh ? "算位址、問快取" : "address → D-cache"}</Step>
+          <Step cycle={1} y={LD_Y} h={RH} color={INSN.ld}>{zh ? "算位址、查快取" : "address → D-cache"}</Step>
         </Appear>
         <Appear at={at("第 2 週期，資料", "In cycle two")}>
           <Step cycle={2} y={LD_Y} h={RH} color={INSN.ld}>{zh ? "資料回來" : "data comes back"}</Step>
         </Appear>
-        <Appear at={at("這還是資料已經在快取裡", "And that's the best case")}>
+        <Appear at={at("而且這還是最快的情況", "And that's the best case")}>
           <T x={x(3) + 24} y={LD_Y + RH / 2 - 18} size={26} color={THEME.textSecondary}>
             {zh ? "這是最快的情況：" : "this is the best case:"}
           </T>

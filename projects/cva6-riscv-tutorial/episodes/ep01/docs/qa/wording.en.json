@@ -1,0 +1,192 @@
+{
+ "review": "wording.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "0fd973a2793e29692d4a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "影片、章節標題與 tagline 都是自然的美式寫法，CVA6、RISC-V、RTL 大小寫正確，5→4 週期與內文一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "1cf854ec74428b582ac7",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "對調中間兩條指令，每圈 5 週期變 4 週期；「a fifth less」換算正確，iteration 第一次出現就有解釋。"
+  },
+  "ch01_s02": {
+   "fingerprint": "33a8a4064ca41f9f5198",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "介紹 CVA6 是開源 64-bit core、每週期最多 issue 一條、已在 RTL 模擬 boot Linux；畫面改成 branch if not equal，和 bne 的定義相符。"
+  },
+  "ch01_s03": {
+   "fingerprint": "bc3d1af5c876f3e90ab6",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "五集路線圖與先備知識；各集主題和旁白的順序一致，flip-flops、combinational logic 用詞正確。"
+  },
+  "ch02_s01": {
+   "fingerprint": "30bb870d7b182036d166",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明資料要先 load 進暫存器才能算；a0、a4、a5、a1 的角色在旁白、bullet 與圖上一致。"
+  },
+  "ch02_s02": {
+   "fingerprint": "3cc8bc311a354af6741a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐條解釋 ld、add、addi、bne；load doubleword、branch if not equal、fall through 都是標準說法。"
+  },
+  "ch02_s03": {
+   "fingerprint": "6bf0f655aa69dbf2a8e5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "壓縮指令 2+2+2+4 = 10 bytes 對 16 bytes 正確；畫面改成 4-byte boundary，是業界講法。"
+  },
+  "ch03_s01": {
+   "fingerprint": "49c10f1ccb9b4f54dc91",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "pipeline 重疊執行，24 週期對 9 週期計算正確，也講清楚單一指令並沒有變快。"
+  },
+  "ch03_s02": {
+   "fingerprint": "c2038cf58294d6626d74",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "六級 pipeline 的工作；改後的「a small memory inside the core」文法通順，和第 2 集對 cache 的說法一致。"
+  },
+  "ch03_s03": {
+   "fingerprint": "490288402fcdb5d6c287",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "RTL 裡的 frontend、id_stage 到 commit_stage 名稱正確，issue_q 的描述和畫面上的程式碼相符。"
+  },
+  "ch03_s04": {
+   "fingerprint": "262fe1909689fba93ab7",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "single-issue 下 4 條指令至少 4 週期，引出 bubble 的三個成因，推論順暢。"
+  },
+  "ch04_s01": {
+   "fingerprint": "76c690c5a0dd049ef214",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "每次取 4 bytes、bne 跨兩次 fetch、realign 接回；Complete instructions 和畫面的 complete instructions 一致。"
+  },
+  "ch04_s02": {
+   "fingerprint": "d3bdf803e187887593bd",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "分支預測與 BHT／BTB／RAS；bullet 改後三個問句句型正確，畫面的 not taken: fall through、wrong path 都是標準用語。"
+  },
+  "ch04_s03": {
+   "fingerprint": "e64fdf446535188288b3",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "64 個 entry 的 2-bit counter，加減、停在 0 和 3、2 以上猜 taken，都和來源相符。"
+  },
+  "ch04_s04": {
+   "fingerprint": "a41ee8b9a17ec00baada",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 3 圈猜錯的原因：entry 空時用固定規則，第一次更新 0→1 後改看表格；旁白、bullet 與畫面一致。"
+  },
+  "ch04_s05": {
+   "fingerprint": "621e89ed61135000003f",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "猜錯多 5 週期（9 對 4）；五個步驟和畫面逐項對得上，補上 the data 後句子完整。"
+  },
+  "ch05_s01": {
+   "fingerprint": "a194096bb9f6c21ef59d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "data dependence 的定義與 addi 可以移到 add 前面的理由正確，bne 必須留在 addi 後面也有交代。"
+  },
+  "ch05_s02": {
+   "fingerprint": "d936c929827012dd0af5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "scoreboard 8 個 entry，記錄目的暫存器、結果、是否完成，commit 才釋放；用詞正確。"
+  },
+  "ch05_s03": {
+   "fingerprint": "cadd111377e2e0cf492e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "依序 issue、亂序完成；17 週期、早 15 週期和波形來源相符，out-of-order write-back 是標準詞。"
+  },
+  "ch05_s04": {
+   "fingerprint": "517b8f1faaeaa5385d39",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "forwarding 從 write-back port 直接拿結果，bne 同週期 issue，和畫面的 RTL 一致。"
+  },
+  "ch05_s05": {
+   "fingerprint": "5d39ba6656f436da9c69",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "load 的結果比 ALU 晚一個週期，load-use delay 與 assert stall 都是標準說法，週期編號一致。"
+  },
+  "ch06_s01": {
+   "fingerprint": "4193c322b01425f93c6e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "ALU 是 purely combinational，branch unit 比對預測，signals a misprediction 的動詞搭配正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "caeafefbf7094886eac5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "乘法 2.24 週期、除法 65 與 14 週期都和量測相符，也說明多出的部分是測試程式的開銷。"
+  },
+  "ch06_s03": {
+   "fingerprint": "695f6e883512b570948a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "LSU 的 load 可以連續送出，store 先放 store buffer、commit 後才寫；back to back 用得自然。"
+  },
+  "ch07_s01": {
+   "fingerprint": "0d58e4530bbd253cd6f5",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "依序 commit 與 precise exception 的關係講得正確，暫存器狀態停在 ld 之前。"
+  },
+  "ch07_s02": {
+   "fingerprint": "2820af4ed570ce444677",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "兩個 commit port 與第二個 port 的條件和 commit_stage 來源相符，結尾先不下結論，接得上下一段。"
+  },
+  "ch07_s03": {
+   "fingerprint": "799b6de1c88dc437863a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐週期對照 0/2/3/4/5 與 0/1/2/3/4，清楚回答 5 變 4，load 本身沒有變快。"
+  },
+  "ch07_s04": {
+   "fingerprint": "b35e36df7eb53f1e1ed1",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "只改 NrCommitPorts 的實驗，254→255、318→318 正確；畫面註腳改成 not the configuration used in this series，意思清楚。"
+  },
+  "ch08_s01": {
+   "fingerprint": "f00094432a67259b98fb",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "commit trace 的欄位與算法；cycle numbers of two consecutive occurrences 精準自然，1877 - 1873 = 4 正確。"
+  },
+  "ch08_s02": {
+   "fingerprint": "8dbe2b3ad1c0f0b75fb7",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "讀 RTL 的順序與要追的訊號；畫面的 conditions for、the question to ask 搭配正確。"
+  },
+  "ch08_s03": {
+   "fingerprint": "98512de572c441794599",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "畫面預告「Next: Episode 2, Caches, Virtual Memory, and Protection」已和第 2 集正式標題一致；旁白、標題、bullet 自然且彼此相符，每 8 圈多 15 個週期、第 2 遍沒有，與 demo-results.md 相符。"
+  }
+ }
+}

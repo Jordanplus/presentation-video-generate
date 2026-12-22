@@ -56,7 +56,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
   const entry = (r: number, value: string, table: string, index: number, flags: number) => (
     <g>
       <T x={0} y={rowY(r) + 26} size={34} weight={700} mono>{value}</T>
-      <T x={0} y={rowY(r) + 64} size={22} color={THEME.textSecondary}><Code>{table}</Code>{zh ? ` 的第 ${index} 筆` : `, entry ${index}`}</T>
+      <T x={0} y={rowY(r) + 64} size={22} color={THEME.textSecondary}><Code>{table}</Code>{zh ? ` 編號 ${index} 的那一筆` : `, entry ${index}`}</T>
       {FLAGS.map((f, b) => {
         const on = (flags >> b) & 1;
         return (

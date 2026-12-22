@@ -1,0 +1,192 @@
+{
+ "review": "wording.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "e0677ae1492a2bcb47ae",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "集名、tagline 與八個章名都自然；第 8 章的 Lockstep 是業界說法，和逐步比對 Spike 的內容相符。"
+  },
+  "ch01_s01": {
+   "fingerprint": "1930dd9469e42603c970",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明答案 2,080 與 PASS 不代表 CPU 正確，並定義 verification；build new silicon、before fabrication 都是自然說法。"
+  },
+  "ch01_s02": {
+   "fingerprint": "814c58b969b2c3f088df",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,365 條、26 種、192 種、166 種沒碰到，數字互相吻合；max 把 -1 當成很大的正數，說法正確。"
+  },
+  "ch01_s03": {
+   "fingerprint": "c0337e599cead76a80ff",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "三個問題和後面各章的順序一致，reference model、coverage、formal 用詞標準。"
+  },
+  "ch02_s01": {
+   "fingerprint": "ea7a78e14b7c2b433698",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明 Spike 逐條執行規格、不模擬 pipeline 與 cache，旁白與三條重點一致。"
+  },
+  "ch02_s02": {
+   "fingerprint": "600778efba27bac01e9b",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "testbench 逐條記錄 commit 並和 Spike 比對；第一條 ld 把 1 寫進 a5，和來源紀錄相同。"
+  },
+  "ch02_s03": {
+   "fingerprint": "5442b9b4cdc729d2da16",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "1,365 條一致、略過 16 個計數器值、CSR 寫入值沒比對，三個範圍限制都講清楚。"
+  },
+  "ch02_s04": {
+   "fingerprint": "1f11607cb0b607352feb",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 545 個事件的 FAIL 來自 UART 字元 R 黏在 Spike 的 log 行首，因果順序英文聽得懂。"
+  },
+  "ch02_s05": {
+   "fingerprint": "78b051a1bcc219462817",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 551 個事件是 UART 狀態不同；176 個字元對 1,410 次與 176 次讀取，和來源一致。"
+  },
+  "ch02_s06": {
+   "fingerprint": "bc95d8a944546ec00019",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "FAIL 的四種原因；26 個問題、13 個模型錯誤、修 10 個避開 3 個，加總正確。"
+  },
+  "ch03_s01": {
+   "fingerprint": "5ecbcd0423ce1d480ec8",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "self-checking test 的說明正確，256 支程式與為什麼還要和 Spike 比對都交代了。"
+  },
+  "ch03_s02": {
+   "fingerprint": "f4d1929da046b1952fc1",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "signature、Sail、RISCOF 用法正確；177 支乘 2 種配置等於 354 個 signature。"
+  },
+  "ch03_s03": {
+   "fingerprint": "ba321a687d6ebf169149",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "列出 riscv-arch-test 沒測的功能，再帶到多件事同時發生的組合，miss、add、interrupt 的例子和重點一致。"
+  },
+  "ch04_s01": {
+   "fingerprint": "79caf69f4802a3b8139e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "隨機程式沒有預期答案，所以要靠 reference model；edge values、dependences 都是驗證常用詞。"
+  },
+  "ch04_s02": {
+   "fingerprint": "d07d9edde1a258a298eb",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "已核對 200 個 seed 約 3,400 萬條、700 個 seed 約 1 億 2,400 萬條與 verification-report.md 相符；補上 per configuration 後旁白與 bullet 一致，regression 的定義、代名詞與前後場景的銜接都清楚。"
+  },
+  "ch04_s03": {
+   "fingerprint": "a5fdcc42c2f59c9ed0cb",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改過的句子 loop over the names in a fixed order 文法正確，也接得上前一句的 Python set。（字卡外提醒：diagram_spec 的英文提示詞仍是舊句 a form with a fixed order，旁白裡已找不到。）"
+  },
+  "ch04_s04": {
+   "fingerprint": "f0096429f2bb33f486e8",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "trap handler 與第 3 集 mtvec 的說法一致；兩邊用不同方式把值變合法、規格都允許，旁白與重點相同。"
+  },
+  "ch05_s01": {
+   "fingerprint": "8d9c791f4ad3a3bd535e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "line 與 toggle coverage 的定義正確，用一億次 add 說明條數不等於涵蓋範圍，很清楚。"
+  },
+  "ch05_s02": {
+   "fingerprint": "7bfa3f90673974b1e8fb",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "開頭改成 Here are the numbers for CVA6 很自然；97.1／95、82.22／85 和 waiver 的定義都保留。"
+  },
+  "ch05_s03": {
+   "fingerprint": "0e6092607d9ade15752b",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "records whether the tests hit them 符合 bin 的慣用搭配；2,281 加 17 等於 2,298。"
+  },
+  "ch05_s04": {
+   "fingerprint": "42ce2702af84e22a2b95",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明走到不等於檢查過、沒列出的情況沒有 bin，語氣與限制都恰當。"
+  },
+  "ch06_s01": {
+   "fingerprint": "13921e48f3f256502055",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "8 entries 與第 2 集的 PMP 說法一致，496 bit 正確。（字卡外提醒：diagram_spec 的英文提示詞仍是舊的 8 sets of settings，旁白裡已找不到。）"
+  },
+  "ch06_s02": {
+   "fingerprint": "ec6852c0f302ac43b34d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "a second version of the PMP check 比原來的 decision 自然，雙向一致的意思沒變；27 個 property、12 個 block 正確。（字卡外提醒：diagram_spec 的提示詞仍是 a second PMP decision。）"
+  },
+  "ch06_s03": {
+   "fingerprint": "3513b32c43dbedfdfccd",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "pitfalls、considers every input、not marked executable 都正確，也沒有把 formal 說成逐一嘗試。（字卡外提醒：diagram_spec 的提示詞仍是 not allowed to execute。）"
+  },
+  "ch06_s04": {
+   "fingerprint": "5ec7dd66e6f3b8a73d66",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "EQY 比對修改前後的電路；71 加 6 等於 77，covered by other evidence 旁白與重點一致。"
+  },
+  "ch07_s01": {
+   "fingerprint": "67df14d34b699f6d5614",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "negative test 的解釋正確，74 項裡有 38 項，拿掉修正就要 FAIL 的例子好懂。"
+  },
+  "ch07_s02": {
+   "fingerprint": "0c944f01df34e8997d73",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "bug injection 一次植入一個，27 個全抓到；只改註解的對照組說明得清楚。"
+  },
+  "ch07_s03": {
+   "fingerprint": "77296e39659f40d6f143",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "each caught by just one test 消除了「七個被同一支測試抓到」的誤解，重點也同步改好。"
+  },
+  "ch08_s01": {
+   "fingerprint": "d39e50781d882d86d83c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "afterward、tandem verification、From reset 都是美式標準說法；4.72 億個事件、不到兩小時和來源一致。"
+  },
+  "ch08_s02": {
+   "fingerprint": "5de5161645d6585d613b",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "FPGA 沒跑過、CDC 是跨 clock domain 的地方、訊號只能是 0 或 1，三句改得正確；2＋5＋3 等於 10 項。（字卡外提醒：diagram_spec 的提示詞仍是 only 0 and 1。）"
+  },
+  "ch08_s03": {
+   "fingerprint": "9059f369157a4f591902",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改過的 on the paths this program took 語序順，和 ch01_s02 說法相同；split the load path with one more pipeline stage 也接得上第 5 集。"
+  }
+ }
+}

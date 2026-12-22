@@ -174,7 +174,7 @@ export const Ch04S05: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={t.every}>
         <rect x={x(1) - 6} y={WY - 30} width={42 * PX + 12} height={RH + 42} rx={12} fill="none" stroke={THEME.textPrimary} strokeWidth={4} />
-        <T x={1808} y={NY + RH / 2} size={30} weight={700} anchor="end">{zh ? <>每個 <Code>ld</Code> 都這樣查？慢非常多</> : "a walk on every load: far slower"}</T>
+        <T x={1808} y={NY + RH / 2} size={30} weight={700} anchor="end">{zh ? <>每個 <Code>ld</Code> 都這樣查？會慢非常多</> : "a walk on every load: far slower"}</T>
       </Appear>
       <Appear at={t.cost + 0.35}>
         <Source>{zh ? "RTL 模擬：加總迴圈第 1 遍的第 1 個 load，陣列在虛擬位址 0x4000_0000，記憶體是 testbench 的 DRAM 模型" : "RTL simulation: the first load of the summing loop, array at virtual address 0x4000_0000, memory is the testbench's DRAM model"}</Source>

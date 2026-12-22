@@ -117,7 +117,7 @@ export const Ch02S03: React.FC<SceneProps> = ({ scene, lang }) => {
           </g>
         ))}
         <T x={8 * BYTE} y={16} size={28} weight={700} color={INSN.bne} anchor="middle">
-          {zh ? "bne 跨過 4 byte 的界線：取指令比較麻煩" : "bne crosses a 4-byte line: harder to fetch"}
+          {zh ? "bne 跨過 4 byte 的邊界：取指令比較麻煩" : "bne crosses a 4-byte boundary: harder to fetch"}
         </T>
       </Appear>
 

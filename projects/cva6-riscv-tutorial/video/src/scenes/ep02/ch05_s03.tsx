@@ -39,7 +39,7 @@ export const Ch05S03: React.FC<SceneProps> = ({ scene, lang }) => {
     two: at("兩個不同的實體位址", "Two different physical addresses"),
     line: at("被當成同一條 line", "be taken for the same line"),
     wrong: at("讀到錯的資料", "read the wrong data"),
-    grow: at("增加 way 的數量", "to add ways"),
+    grow: at("增加 way 的數量", "you add ways"),
     s16: at("64 KiB 配 16 個 way", "With 64 KiB and 16 ways"),
     four: at("一個 way 還是 4 KiB", "each way is still 4 KiB"),
     now: at("現在的 32 KiB", "Today's 32 KiB"),

@@ -122,7 +122,7 @@ export const Ch07S01: React.FC<SceneProps> = ({ scene, lang }) => {
         </T>
       </Appear>
       {[
-        { x: 350, name: "mcause", text: zh ? "原因的編號" : "number of the reason", t: at("把原因的編號寫進", "writes a number for the reason") },
+        { x: 350, name: "mcause", text: zh ? "原因的編號" : "cause code", t: at("把原因的編號寫進", "writes a cause code") },
         { x: 760, name: "mtval", text: zh ? "出錯的位址" : "offending address", t: at("把出錯的位址寫進", "the offending address into") },
       ].map((r, i) => (
         <Appear key={r.name} at={r.t}>

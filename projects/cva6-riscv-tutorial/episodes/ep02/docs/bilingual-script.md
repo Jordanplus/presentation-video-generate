@@ -7,20 +7,20 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 29 幕
-- **預估總時長**：中文約 `20:02`、英文約 `23:58`；兩種語言各自成片
+- **預估總時長**：中文約 `20:04`、英文約 `24:00`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
 | Ch 1 | 接回上一集：ld 算出位址之後（Back to the Load: What Happens After the Address） | 3 | 01:55 | 02:14 |
-| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:36 | 03:06 |
-| Ch 3 | CVA6 的 D-cache：那 15 個週期（The CVA6 D-Cache: Where the 15 Cycles Go） | 5 | 03:24 | 04:12 |
-| Ch 4 | 虛擬記憶體：位址要先轉換（Virtual Memory: Translating Addresses） | 5 | 03:45 | 04:16 |
+| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:36 | 03:09 |
+| Ch 3 | CVA6 的 D-cache：那 15 個週期（The CVA6 D-Cache: Where the 15 Cycles Go） | 5 | 03:24 | 04:11 |
+| Ch 4 | 虛擬記憶體：位址要先轉換（Virtual Memory: Translating Addresses） | 5 | 03:45 | 04:15 |
 | Ch 5 | TLB，以及跟 cache 同時查（The TLB, and Looking Up Both at Once） | 3 | 02:03 | 02:35 |
-| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:11 | 02:32 |
-| Ch 7 | 例外：檢查沒通過會怎樣（Exceptions: When a Check Fails） | 4 | 02:49 | 03:21 |
-| Ch 8 | 小結與下集預告（Recap and What Comes Next） | 2 | 01:19 | 01:42 |
+| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:13 | 02:32 |
+| Ch 7 | 例外：檢查沒通過會怎樣（Exceptions: When a Check Fails） | 4 | 02:49 | 03:20 |
+| Ch 8 | 小結與下集預告（Recap and What Comes Next） | 2 | 01:18 | 01:44 |
 
 ---
 
@@ -61,22 +61,22 @@ A quick recap. CVA6 is a RISC-V processor with a six-stage pipeline. Instruction
 ### `ch01_s03` — Why Is Memory Slow? (`diagram` · ZH ~38.5s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：記憶體為什麼慢？
-- **畫面中文重點字卡**：資料在核心內：1 個週期拿到 / 資料在外面的記憶體：16 個週期 / cache：核心裡小而快的副本 / 找到叫 hit，找不到叫 miss
+- **畫面中文重點字卡**：資料在核心內：1 個週期拿到 / 資料在外面的記憶體：16 個週期 / cache：核心裡小而快的記憶體，存放副本 / 找到叫 hit，找不到叫 miss
 - **畫面英文標題（`MainVideoEn`）**：Why Is Memory Slow?
-- **畫面英文重點字卡**：Data inside the core: 1 cycle / Data in outside memory: 16 cycles / Cache: a small, fast copy inside the core / Found = hit, not found = miss
+- **畫面英文重點字卡**：Data inside the core: 1 cycle / Data in external memory: 16 cycles / Cache: a small, fast memory inside the core / Found = hit, not found = miss
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left: a box 'CVA6 core / 核心' with 'LSU' inside. Far right: a tall box 'Memory / 記憶體' with the small tag 'testbench model, not a real DRAM / 模擬用的模型，不是真實 DRAM'. At 〔下一個週期就拿到｜one cycle after〕 a short teal arrow inside the core with '1 cycle'. At 〔得等 16 個週期｜the wait is 16 cycles〕 a long amber round trip to Memory with a counter running 0 to 16. At 〔小而快的記憶體｜a small, fast memory〕 a box 'D-cache' appears between the LSU and the core's edge. At 〔叫做 hit｜called a hit〕 the word HIT (teal) on the short path; at 〔叫做 miss｜called a miss〕 the word MISS (amber) on the long path.
 
 **【中文旁白】**  
 為什麼不能每次都直接去記憶體拿？因為遠。在我們的模擬裡，資料如果就在核心裡面，ld 送出請求之後，下一個週期就拿到。要到外面的記憶體拿，得等 16 個週期。這裡用的是簡化的記憶體模型，不是真實的 DRAM，換一種記憶體，數字就不同。解決的辦法，是在核心裡放一塊小而快的記憶體，把用過的資料留一份副本。這塊記憶體就是 cache，中文叫快取。在 cache 裡找到資料，叫做 hit；找不到，叫做 miss。
 
 **【English Narration】**  
-Why not simply go to memory every time? Because it is far away. In our simulation, if the data is already inside the core, the load gets it one cycle after it sends the request. If the data has to come from outside memory, the wait is 16 cycles. This is a simplified memory model, not a real DRAM, so a different memory would give a different number. The solution is to put a small, fast memory inside the core and keep a copy of the data we have used. That memory is the cache. Finding the data there is called a hit, and not finding it is called a miss.
+Why not simply go to memory every time? Because it is far away. In our simulation, if the data is already inside the core, the load gets it one cycle after it sends the request. If the data has to come from external memory, the wait is 16 cycles. This is a simplified memory model, not a real DRAM, so a different memory would give a different number. The solution is to put a small, fast memory inside the core and keep a copy of the data we have used. That memory is the cache. Finding the data there is called a hit, and not finding it is called a miss.
 
 ---
 
 ## Chapter 2｜Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways）
 
-### `ch02_s01` — Moving One Cache Line at a Time (`diagram` · ZH ~37.3s / EN ~41.2s)
+### `ch02_s01` — Moving One Cache Line at a Time (`diagram` · ZH ~37.3s / EN ~42.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：一次搬一條 cache line
 - **畫面中文重點字卡**：cache line：一次搬動的單位，64 byte / 64 ÷ 8 = 8 個數字 / 64 個數字 = 8 條 line = 8 次 miss
@@ -88,11 +88,11 @@ Why not simply go to memory every time? Because it is far away. In our simulatio
 cache 和記憶體之間搬資料，不是一次搬 8 個 byte，而是一次搬一整塊。這一塊叫做 cache line。CVA6 的一條 line 是 64 byte，剛好放得下 8 個數字。所以讀第 1 個數字的時候 miss，硬體會把第 1 到第 8 個一起搬進來，接下來的 7 次 ld 全部都是 hit。讀到第 9 個，它在下一條 line，又 miss 一次。64 個數字剛好占 8 條 line，所以應該有 8 次 miss。CVA6 裡面有硬體計數器，實際量到的也是 8 次。
 
 **【English Narration】**  
-Data does not move between memory and the cache 8 bytes at a time. It moves in a whole block, and that block is called a cache line. In CVA6 a line is 64 bytes, exactly enough for eight of our numbers. So when the load of the first number misses, the hardware brings in numbers one through eight together, and the next seven loads all hit. Number nine sits in the next line, so it misses again. Sixty-four numbers fill exactly eight lines, so we expect eight misses. CVA6 has hardware counters for this, and they measured eight.
+Data does not move between memory and the cache 8 bytes at a time. It moves a whole block at a time, and that block is called a cache line. In CVA6 a line is 64 bytes, exactly enough for eight of our numbers. So when the load of the first number misses, the hardware brings in numbers one through eight together, and the next seven loads all hit. Number nine sits in the next line, so it misses again. Sixty-four numbers fill exactly eight lines, so we expect eight misses. CVA6 has hardware counters for this, and they measured eight.
 
 ---
 
-### `ch02_s02` — The Address Picks the Place: Sets and Tags (`diagram` · ZH ~36.3s / EN ~47.9s)
+### `ch02_s02` — The Address Picks the Place: Sets and Tags (`diagram` · ZH ~36.3s / EN ~49.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：用位址決定放在哪裡：set 與 tag
 - **畫面中文重點字卡**：offset（6 bit）：line 裡的哪一個 byte / index（6 bit）：64 個 set 的哪一個 / tag（其餘高位）：確認是不是要找的那一條
@@ -104,7 +104,7 @@ Data does not move between memory and the cache 8 bytes at a time. It moves in a
 搬進 cache 的 line 要放在哪裡？如果哪裡都能放，找的時候就得把每一格都比一遍。CVA6 把放資料的 cache，也就是 D-cache，分成 64 組，每一組叫一個 set，由位址決定放哪一組。位址切成三段：最低的 6 個 bit 叫 offset，指出 64 byte 裡的哪一個 byte。往上 6 個 bit 叫 index，指出是哪一個 set。剩下的高位叫 tag，跟資料一起存進 cache。要找資料時，先用 index 選出 set，再比對存著的 tag，一樣才是 hit。
 
 **【English Narration】**  
-Where in the cache does a new line go? If it could go anywhere, finding it again would mean checking every slot. CVA6 splits the D-cache, the cache that holds data, into 64 groups called sets, and the address decides which set a line belongs to. The address is cut into three fields. The lowest 6 bits are the offset, which byte within the 64. The next 6 bits are the index, which set. The remaining upper bits are the tag, and the tag is stored next to the data. To look something up, the index selects a set, then the stored tag is compared with ours. Only if they match is it a hit.
+Where in the cache does a new line go? If it could go anywhere, finding it again would mean checking every slot. CVA6 splits the D-cache, the cache that holds data, into 64 groups called sets, and the address decides which set a line belongs to. The address is cut into three fields. The lowest 6 bits are the offset, which picks the byte within the 64. The next 6 bits are the index, which picks the set. The remaining upper bits are the tag, and the tag is stored next to the data. To look something up, the index selects a set, then the stored tag is compared with ours. Only if they match is it a hit.
 
 ---
 
@@ -124,11 +124,11 @@ Using only the index creates a problem: different addresses land in the same set
 
 ---
 
-### `ch02_s04` — Checking the Books: 110 Fewer Cycles (`diagram` · ZH ~38.5s / EN ~47.5s)
+### `ch02_s04` — Do the Numbers Add Up? 110 Fewer Cycles (`diagram` · ZH ~38.5s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：對帳：第二遍為什麼少 110 個週期
 - **畫面中文重點字卡**：第 1 遍 428，第 2 遍 318，差 110 / 7 次 miss × 15 = 105 / 加上 1 次分支預測錯誤的 5 = 110
-- **畫面英文標題（`MainVideoEn`）**：Checking the Books: 110 Fewer Cycles
+- **畫面英文標題（`MainVideoEn`）**：Do the Numbers Add Up? 110 Fewer Cycles
 - **畫面英文重點字卡**：Pass 1: 428, pass 2: 318, difference 110 / 7 misses x 15 = 105 / Plus 5 for one branch mispredict = 110
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Two horizontal bars on one scale: 'pass 1 / 第 1 遍' 428 (teal base with seven amber notches of 15 and one grey notch of 5) and 'pass 2 / 第 2 遍' 318 (all teal). Bars grow at 〔第一遍花 428 個週期｜pass one takes 428 cycles〕 and 〔第二遍 318 個｜pass two takes 318〕; a bracket '110' marks the difference at 〔相差 110｜a difference of 110〕. The notches of pass 1 fly out into an addition: '7 x 15 = 105' at 〔一共 105｜which makes 105〕, '+ 5' at 〔分支預測錯誤｜branch mispredict〕, '= 110' at 〔剛好就是 110｜exactly 110〕. At 〔開始計時之前｜before the clock started〕 a dimmed amber notch appears left of the zero line of pass 1, labelled 'miss of the first ld / 第 1 個 ld 的 miss'.
 
@@ -136,7 +136,7 @@ Using only the index creates a problem: different addresses land in the same set
 現在可以解釋第二遍了。整個陣列只有 512 byte，第一遍跑完，8 條 line 都還留在 cache 裡，所以第二遍一次 miss 都沒有。我們來對帳。從第 1 個 ld 提交開始算，第一遍花 428 個週期，第二遍 318 個，相差 110。這段時間裡有 7 次 miss，每次多 15 個週期，一共 105。再加上上一集看過的那次分支預測錯誤，多 5 個週期，剛好就是 110。那第 1 個 ld 自己的 miss 呢？它發生在開始計時之前，所以不在這筆帳裡。
 
 **【English Narration】**  
-Now we can explain the second pass. The whole array is only 512 bytes, so when the first pass ends, all eight lines are still in the cache, and the second pass never misses. Do the numbers add up? Let's check. Counting from the commit of the first load, pass one takes 428 cycles and pass two takes 318, a difference of 110. That window contains seven misses at 15 extra cycles each, which makes 105. Add the 5 cycles of the one branch mispredict we saw last time, and we get exactly 110. What about the first load's own miss? It happened before the clock started, so it is not in this count.
+Now we can explain the second pass. The whole array is only 512 bytes, so when the first pass ends, all eight lines are still in the cache, and the second pass never misses. Do the numbers add up? Let's check. Counting from the commit of the first load, pass one takes 428 cycles and pass two takes 318, a difference of 110. That window contains seven misses at 15 extra cycles each, which makes 105. Add the 5 cycles of the one branch mispredict we saw last time, and we get exactly 110. What about the first load's own miss? It happened before we started counting, so it is not in this count.
 
 ---
 
@@ -174,19 +174,19 @@ Why four pieces? Because the bus to memory carries only 16 bytes at a time. Each
 
 ---
 
-### `ch03_s03` — MSHRs: Remembering Misses in Flight (`diagram` · ZH ~35.4s / EN ~46.2s)
+### `ch03_s03` — MSHRs: Remembering Misses in Flight (`diagram` · ZH ~35.4s / EN ~45.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：MSHR：記住哪些 miss 還沒回來
 - **畫面中文重點字卡**：MSHR：每一筆記錄一個還沒完成的 miss / 內容：等哪一條 line、交給哪一條 load / CVA6 有 8 筆：最多同時記住 8 個 miss
 - **畫面英文標題（`MainVideoEn`）**：MSHRs: Remembering Misses in Flight
-- **畫面英文重點字卡**：MSHR: one entry per unfinished miss / Holds: which line, and which load gets the data / CVA6 has 8: it can track up to 8 misses at a time
+- **畫面英文重點字卡**：MSHR: one entry per outstanding miss / Holds: which line, and which load gets the data / CVA6 has 8: it can track up to 8 misses at a time
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Centre: a table 'MSHR' with 8 rows (0-7) and three columns 'valid', 'line address / line 位址', 'which load / 哪一條 load'. It appears at 〔叫做 MSHR｜made of MSHRs〕. At 〔就填一筆｜fills in one entry〕 row 0 fills with '1', '0x1_0000_1040', 'load #0'. Then two more misses fill rows 1 and 2 while row 0 is still valid; three amber request arrows are on the bus together at 〔同時記住 8 個還沒完成的 miss｜keep track of up to eight unfinished misses〕. At 〔新的 miss 就得排隊｜a new miss has to wait in line〕 all rows are valid and a ninth miss sits in a small box 'waiting / 等待' beside the table; then row 0 clears and the ninth enters.
 
 **【中文旁白】**  
 等一條 line 要這麼久，能不能在等的時候，先去要下一條？可以，但是 D-cache 必須記得自己在等什麼。記錄這件事的表，叫做 MSHR，全名是 miss status holding register。每發生一次 miss，就填一筆，寫下兩件事：在等哪一條 line，還有資料回來之後要交給哪一條 load。CVA6 的 D-cache 有 8 筆 MSHR，所以最多可以同時記住 8 個還沒完成的 miss。8 筆都用完了，新的 miss 就得排隊，等前面有一筆完成。
 
 **【English Narration】**  
-If a line takes this long to arrive, can we ask for the next one while we wait? Yes, but the D-cache has to remember what it is waiting for. The table that remembers is made of MSHRs, short for miss status holding registers. Every miss fills in one entry, and the entry records two things: which line we are waiting for, and which load should get the data when it comes back. The CVA6 D-cache has 8 MSHRs, so it can keep track of up to eight unfinished misses at a time. When all eight are taken, a new miss has to wait in line until one of them finishes.
+If a line takes this long to arrive, can we ask for the next one while we wait? Yes, but the D-cache has to remember what it is waiting for. The table that remembers is made of MSHRs, short for miss status holding registers. Every miss fills in one entry, and the entry records two things: which line we are waiting for, and which load should get the data when it comes back. The CVA6 D-cache has 8 MSHRs, so it can keep track of up to eight outstanding misses at a time. When all eight are taken, a new miss has to wait until one of them finishes.
 
 ---
 
@@ -256,7 +256,7 @@ A mapping cannot have an entry for every byte, so it works in units of 4 KiB, ca
 
 ---
 
-### `ch04_s03` — Following One Page Table Walk (`diagram` · ZH ~48.5s / EN ~53.3s)
+### `ch04_s03` — Following One Page Table Walk (`diagram` · ZH ~48.5s / EN ~52.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：跟著硬體查一次表
 - **畫面中文重點字卡**：satp：第一層表在哪裡 / root[1] → l1[0] → l0[0] → 資料的 page / 多讀三次記憶體：page table walk
@@ -268,14 +268,14 @@ A mapping cannot have an entry for every byte, so it works in units of 4 KiB, ca
 來看一次真的查表。這是一支打開 Sv39 的範例程式，在 RTL 模擬上執行，要存取畫面上這個虛擬位址。硬體先看一個叫 satp 的控制暫存器，裡面寫著第一層表在哪裡。位址的第一段 9 個 bit，值是 1，所以讀第一層編號 1 的那一筆，得到第二層表的位置。第二段是 0，讀第二層編號 0 的那一筆，得到第三層表的位置。第三段也是 0，讀第三層編號 0 的那一筆，裡面寫的就是資料所在的 page。把 page 的起點，加上最低的 12 個 bit，就是實體位址。查一次要多讀三次記憶體，這個過程叫 page table walk。
 
 **【English Narration】**  
-Here is a real lookup. This example program turns Sv39 on, runs on the RTL simulation, and accesses the virtual address on screen. The hardware starts from a control register called satp, which says where the root table is. The first 9-bit field is 1, so it reads entry 1 of the root table, which points to the second-level table. The second field is 0, so it reads entry 0 there, which points to the third-level table. The third field is also 0, and entry 0 of that table names the page that holds the data. Add the lowest 12 bits to the start of that page, and you have the physical address. That is three extra memory reads, and the procedure is called a page table walk.
+Here is a real lookup. This example program turns Sv39 on, runs in RTL simulation, and accesses the virtual address on screen. The hardware starts from a control register called satp, which says where the root table is. The first 9-bit field is 1, so it reads entry 1 of the root table, which points to the second-level table. The second field is 0, so it reads entry 0 there, which points to the third-level table. The third field is also 0, and entry 0 of that table names the page that holds the data. Add the lowest 12 bits to the start of that page, and you have the physical address. That is three extra memory reads, and the procedure is called a page table walk.
 
 ---
 
 ### `ch04_s04` — Inside a Page Table Entry (`diagram` · ZH ~47.8s / EN ~54.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：PTE：一筆裡面有什麼
-- **畫面中文重點字卡**：PTE：page table 的一筆，64 bit / V 有效；R／W／X 可讀、可寫、可執行 / U：U 模式的程式可以用 / A 存取過、D 寫過：CVA6 請軟體來設
+- **畫面中文重點字卡**：PTE：page table 的一筆，64 bit / V 有效；R／W／X 可讀、可寫、可執行 / U：U 模式的程式可以用 / A 存取過、D 寫過：CVA6 由軟體來設
 - **畫面英文標題（`MainVideoEn`）**：Inside a Page Table Entry
 - **畫面英文重點字卡**：PTE: one page table entry, 64 bits / V valid; R/W/X readable, writable, executable / U: user programs may use the page / A accessed, D dirty: software sets them on CVA6
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Centre: a 64-bit PTE bar: 'other / 其他' (63-54), 'page number (44 bits) / page 編號' (53-10), 'RSW' (9-8), then single-bit cells D A G U X W R V (7 to 0). The cells light up one at a time: V at 〔V 表示這一筆有效｜V means the entry is valid〕; R, W, X at 〔可讀、可寫、可執行｜readable, writable, and executable〕; U at 〔U 表示｜U means〕; A at 〔A 表示｜A means〕; D at 〔D 表示｜D means〕. Below, two real PTEs from the previous scene decoded into the cells: '0x4000_1c01: V only -> pointer to l1' at 〔指向下一層的表｜just points to the next table〕 and '0x4000_14c7: V R W A D -> data page 0x1_0000_5000'. At 〔都會產生例外｜raises an exception〕 a third PTE '0x4000_1007: V R W, A = 0, D = 0' with a red mark 'load -> page fault'.
@@ -347,41 +347,41 @@ There is one more problem. The cache needs an address, but we only know the real
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. An address bar with a fixed vertical dashed line between bit 12 and bit 11, labelled 'above: may change / 上面：轉換後可能會變' and 'below: never changes / 下面：不變'. Row 1 (now): 'index + offset = 12 bits', ends exactly at the line, teal tick. Row 2 at 〔多用一個 bit｜one more bit〕: 'index + offset = 13 bits', the extra cell 'bit 12' crosses the line and turns red; the tag field starts at bit 13, and bit 12 of the physical address is marked 'not compared / 沒有比對' at 〔不會被比對｜never compared〕. At 〔同一條 line｜the same line〕 two physical addresses that differ only in bit 12, 0x1_0000_1000 and 0x1_0000_0000, both point at one line with a red X (example addresses / 位址為示意). Bottom table 'size / ways / bytes per way': 32 KiB, 8, 4 KiB (now, teal); 64 KiB, 8, 8 KiB (red X); 64 KiB, 16, 4 KiB (teal) at 〔64 KiB 配 16 個 way｜64 KiB and 16 ways〕. Small print: 'only the 32 KiB, 8-way configuration is verified / 只有 32 KiB、8 way 這組經過驗證'.
 
 **【中文旁白】**  
-在 CVA6 裡，VIPT 帶來一個限制：cache 的每個 way，最多 4 KiB。假設要把 D-cache 加大到 64 KiB，還是 8 個 way，那麼一個 way 就變成 8 KiB，index 要多用一個 bit。但是這個 bit 屬於 page 編號，轉換之後可能會變。而在這個寫法裡，tag 只存 index 上面的 bit，這個 bit 沒有存進去，也就不會被比對。結果，兩個不同的實體位址會被當成同一條 line，讀到錯的資料。所以要加大，就增加 way 的數量：64 KiB 配 16 個 way，一個 way 還是 4 KiB。現在的 32 KiB 配 8 個 way，剛好就在上限。
+在 CVA6 裡，VIPT 帶來一個限制：cache 的每個 way，最多 4 KiB。假設要把 D-cache 加大到 64 KiB，還是 8 個 way，那麼一個 way 就變成 8 KiB，index 要多用一個 bit。但是這個 bit 屬於 page 編號，轉換之後可能會變。而在 CVA6 的 RTL 裡，tag 只存 index 上面的 bit，這個 bit 沒有存進去，也就不會被比對。結果，兩個不同的實體位址會被當成同一條 line，讀到錯的資料。所以要加大，就增加 way 的數量：64 KiB 配 16 個 way，一個 way 還是 4 KiB。現在的 32 KiB 配 8 個 way，剛好就在上限。
 
 **【English Narration】**  
-In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Why? Suppose we wanted a 64 KiB D-cache and kept 8 ways. Each way would become 8 KiB, and the index would need one more bit. But that bit belongs to the page number, so translation may change it. And in this design, the stored tag covers only the bits above the index, so this bit is not stored and never compared. Two different physical addresses would then be taken for the same line, and a load would read the wrong data. So the way to grow is to add ways. With 64 KiB and 16 ways, each way is still 4 KiB. Today's 32 KiB with 8 ways sits exactly at the limit.
+In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Why? Suppose we wanted a 64 KiB D-cache and kept 8 ways. Each way would become 8 KiB, and the index would need one more bit. But that bit belongs to the page number, so translation may change it. And in this design, the stored tag covers only the bits above the index, so this bit is not stored and never compared. Two different physical addresses would then be taken for the same line, and a load would read the wrong data. So to make the cache bigger, you add ways. With 64 KiB and 16 ways, each way is still 4 KiB. Today's 32 KiB with 8 ways sits exactly at the limit.
 
 ---
 
 ## Chapter 6｜特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What）
 
-### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~44.4s / EN ~50.0s)
+### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~44.9s / EN ~50.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：三種特權模式：M、S、U
 - **畫面中文重點字卡**：U：一般程式 / S：作業系統，管理 page table / M：權限最高，重置後從這裡開始 / 往上求助：ecall
 - **畫面英文標題（`MainVideoEn`）**：Three Privilege Modes: M, S, U
-- **畫面英文重點字卡**：U: ordinary programs / S: the operating system, owns the page tables / M: highest privilege, where reset starts / Asking for help: ecall
+- **畫面英文重點字卡**：U: ordinary programs / S: the operating system, owns the page tables / M: highest privilege, where execution starts after reset / Asking for help: ecall
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Three stacked layers, bottom to top 'M', 'S', 'U', each a wide bar: 'U: programs / 一般程式' at 〔U 模式給一般程式｜U-mode is for ordinary programs〕, 'S: operating system / 作業系統' with a small page-table icon at 〔S 模式給作業系統｜S-mode is for the operating system〕, 'M: highest privilege / 權限最高' with a tag 'reset' at 〔重置之後｜after reset〕. At 〔sfence.vma｜sfence.vma〕 the text 'sfence.vma' in the U bar gets a red X 'illegal instruction'. At 〔ecall｜ecall〕 an arrow 'ecall' leaves the U bar for the layers below, and a return arrow 'return / 返回' comes back up. At 〔全程都在 M 模式｜ran entirely in M-mode〕 one real trace line: '511 0x100000700 M (0x0000631c)' with the 'M' circled and the caption 'commit trace of the loop / 迴圈的 commit trace'.
 
 **【中文旁白】**  
-page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最小。S 模式給作業系統，page table 由它管理。M 模式權限最大，處理器重置之後就在這個模式。權限不夠的指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 ecall 這條指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
+page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最低。S 模式給作業系統，page table 由它管理。M 模式權限最高，處理器重置之後就在這個模式。權限不夠時，有些指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 ecall 這條指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
 
 **【English Narration】**  
-Who manages the page tables? Certainly not ordinary programs. RISC-V separates powers with privilege modes, and CVA6 has three. U-mode is for ordinary programs and has the least privilege. S-mode is for the operating system, which manages the page tables. M-mode has the most privilege, and it is where the processor starts after reset. An instruction that needs more privilege than you have will not run. Execute sfence.vma in U-mode, for example, and the hardware raises an exception. When a program needs help, it executes the ecall instruction, which hands control to more privileged software. By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk.
+Who manages the page tables? Certainly not ordinary programs. RISC-V controls this with privilege modes, and CVA6 has three. U-mode is for ordinary programs and has the least privilege. S-mode is for the operating system, which manages the page tables. M-mode has the most privilege, and it is where the processor starts after reset. An instruction that needs more privilege than you have will not run. Execute sfence.vma in U-mode, for example, and the hardware raises an exception. When a program needs help, it executes the ecall instruction, which hands control to more privileged software. By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk.
 
 ---
 
-### `ch06_s02` — PMP: Even the OS Gets Checked (`diagram` · ZH ~45.4s / EN ~52.1s)
+### `ch06_s02` — PMP: Even the OS Gets Checked (`diagram` · ZH ~46.8s / EN ~52.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：PMP：連作業系統也要檢查
-- **畫面中文重點字卡**：PMP：實體位址的存取權限，由 M 模式設定 / 8 筆設定，編號最小而符合的那筆決定 / 都不符合：S、U 不准，M 可以
+- **畫面中文重點字卡**：PMP：實體位址的存取權限，由 M 模式設定 / 8 筆設定，從編號最小的看起，第一筆符合的決定結果 / 都不符合：S、U 不准，M 可以
 - **畫面英文標題（`MainVideoEn`）**：PMP: Even the OS Gets Checked
 - **畫面英文重點字卡**：PMP: access rights on physical addresses, set by M-mode / 8 entries; the lowest-numbered match decides / No match: S and U denied, M allowed
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left: a table of 8 rows 'entry 0-7', columns 'physical range / 實體位址範圍', 'R W X'. Rows 0-2 are the real settings of sw/examples/05_user_pmp: entry 0 'OFF (lower bound 0x1_0000_0000)'; entry 1 '0x1_0000_0000 to end of program / 到程式結尾', 'R W X'; entry 2 '0x8000_0000, 4 KiB', 'R'. Rows 3-7 'OFF'. It appears at 〔8 筆設定｜8 entries〕. Right: an arrow 'physical address' runs down the rows; at 〔第一筆符合的就決定結果｜the first one that matches decides〕 it stops at row 2 and reads 'R' -> teal 'load ok'. At 〔沒有任何一筆符合｜If none match〕 a second arrow passes all rows and ends in a small box 'S, U: denied / 不准; M: allowed / 可以'. At 〔把 page table 指到不該碰的地方｜points a page table at memory it should not touch〕 a chain 'virtual -> page table -> physical -> PMP' with a red X at PMP. At the last sentence three labels light up beside the PMP box: 'fetch / 取指令', 'load and store / 讀寫資料', 'page table walk / 查表'.
 
 **【中文旁白】**  
-作業系統可以管一般程式，那誰來限制作業系統？這是 PMP 的工作，全名是 physical memory protection。M 模式的軟體最多可以寫 8 筆設定，每一筆指定一段實體位址，可不可以讀、寫、執行。檢查時從編號最小的開始看，第一筆符合的就決定結果。如果沒有任何一筆符合，S 和 U 模式一律不准，M 模式可以。重點是，PMP 檢查的是轉換之後的實體位址。所以，就算作業系統把 page table 指到不該碰的地方，還是會被擋下來。在 CVA6 裡，取指令、讀寫資料，還有查 page table，都要經過這個檢查。
+作業系統可以管一般程式，那誰來限制作業系統？這是 PMP 的工作，全名是 physical memory protection。M 模式的軟體最多可以寫 8 筆設定，每一筆指定一段實體位址，以及這段位址可不可以讀、寫、執行。檢查時從編號最小的開始看，第一筆符合的就決定結果。如果沒有任何一筆符合，S 和 U 模式一律不准，M 模式可以。重點是，PMP 檢查的是轉換之後的實體位址。所以，就算作業系統把 page table 指到不該碰的地方，還是會被擋下來。在 CVA6 裡，取指令、讀寫資料，還有查 page table，都要經過這個檢查。
 
 **【English Narration】**  
 The operating system controls the programs, but what keeps the operating system in check? That is the job of PMP, physical memory protection. M-mode software can set up to 8 entries, each saying whether a range of physical addresses may be read, written, or executed. The check starts from the lowest-numbered entry, and the first one that matches decides. If none match, S-mode and U-mode are refused, while M-mode is allowed. The key point is that PMP looks at the physical address, after translation. So even if the operating system points a page table at memory it should not touch, PMP still blocks the access. In CVA6, instruction fetches, loads and stores, and the reads of a page table walk all go through this check.
@@ -406,7 +406,7 @@ Let's put it all together. A program running under an operating system executes 
 
 ## Chapter 7｜例外：檢查沒通過會怎樣（Exceptions: When a Check Fails）
 
-### `ch07_s01` — Page Fault Versus Access Fault (`diagram` · ZH ~44.6s / EN ~52.1s)
+### `ch07_s01` — Page Fault Versus Access Fault (`diagram` · ZH ~44.6s / EN ~50.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：page fault 和 access fault
 - **畫面中文重點字卡**：page fault：位址轉換這一步不通過 / access fault：實體位址這一步不通過 / mcause：原因；mtval：出錯的位址
@@ -418,14 +418,14 @@ Let's put it all together. A program running under an operating system executes 
 檢查沒有通過，就產生例外。最容易搞混的是這兩種。page fault，是位址轉換這一步不通過：page table 裡沒有這個 page，或是權限不允許。access fault，是實體位址這一步不通過：PMP 不准，或是記憶體回報錯誤。兩種的處理方式一樣。這條 ld 不會提交，硬體把原因的編號寫進 mcause 暫存器，把出錯的位址寫進 mtval，然後跳到軟體事先準備好的處理程式。畫面上是範例程式在 RTL 上實際跑出來的結果：U 模式的程式去讀 PMP 沒有開放的位址，得到 5 號，也就是 load access fault。
 
 **【English Narration】**  
-When a check fails, the hardware raises an exception. Two kinds are easy to mix up. A page fault means the translation step failed: the page is not in the page table, or its permissions say no. An access fault means the physical access failed: PMP refused it, or memory reported an error. Both are handled the same way. The load does not commit. The hardware writes a number for the reason into the mcause register and the offending address into mtval, then jumps to a handler that software prepared in advance. On screen is real output from an example program on the RTL. A U-mode program reads an address that PMP has not opened up, and it gets cause 5, a load access fault.
+When a check fails, the hardware raises an exception. Two kinds are easy to mix up. A page fault means the translation step failed: the page is not in the page table, or its permissions say no. An access fault means the physical access failed: PMP refused it, or memory reported an error. Both are handled the same way. The load does not commit. The hardware writes a cause code into the mcause register and the offending address into mtval, then jumps to a handler that software prepared in advance. On screen is real output from an example program on the RTL. A U-mode program reads an address that PMP does not allow, and it gets cause 5, a load access fault.
 
 ---
 
 ### `ch07_s02` — A Page Fault Is Not Always Bad News (`diagram` · ZH ~40.5s / EN ~49.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：page fault 不一定是壞事
-- **畫面中文重點字卡**：demand paging：第一次用到才對應 / 處理程式填好 PTE，執行 sfence.vma / 回到原來那條指令，重做一次
+- **畫面中文重點字卡**：demand paging：第一次用到才準備記憶體 / 處理程式填好 PTE，執行 sfence.vma / 回到原來那條指令，重做一次
 - **畫面英文標題（`MainVideoEn`）**：A Page Fault Is Not Always Bad News
 - **畫面英文重點字卡**：Demand paging: map a page on first use / The handler fills in the PTE, runs sfence.vma / Then the same instruction runs again
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. A circular flow of five numbered boxes built clockwise: '1 sd to a new page / 寫一個新的 page' at 〔第一次用到它｜for the first time〕; '2 page fault'; '3 handler: map the page / 填好 PTE' at 〔把 PTE 填好｜fill in the PTE〕; '4 sfence.vma' at 〔執行 sfence.vma｜execute sfence.vma〕; '5 run the same instruction again / 重做同一條指令' at 〔重做一次｜run again〕, arrow back to 1, which now turns teal. Right: code card from sw/examples/06_sv39/main.c (5 lines): if (!(l0[idx] & PTE_V)) { l0[idx] = PTE(page_c, PTE_V | PTE_R | PTE_W | PTE_A | PTE_D); demand_maps++; } __asm__ volatile("sfence.vma" ::: "memory"); Bottom at 〔demand paging｜demand paging〕: the real output line 'page faults: 1 load (A), 1 store (D), 1 mapped on demand', last part highlighted.
@@ -456,8 +456,8 @@ Now for a real RTL bug. Suppose a program writes to a read-only page. That shoul
 
 ### `ch07_s04` — The Fix Is One Condition (`diagram` · ZH ~40.5s / EN ~47.5s)
 
-- **畫面中文標題（`MainVideoZh`）**：修正只有一個條件
-- **畫面中文重點字卡**：前面已經有例外，PMP 就不改它 / 取指令的路徑本來就對，讀寫資料的沒有 / 先寫出會 FAIL 的測試，再確認修正有效
+- **畫面中文標題（`MainVideoZh`）**：修正：只改一個條件
+- **畫面中文重點字卡**：前面已經有例外，PMP 就不改它 / 取指令的路徑本來就對，讀寫資料的沒有 / 拿掉修正，測試就會 FAIL：證明抓得到這個錯誤
 - **畫面英文標題（`MainVideoEn`）**：The Fix Is One Condition
 - **畫面英文重點字卡**：If an exception is already set, PMP leaves it alone / The fetch path had it right; the data path did not / A test that FAILs without the fix proves the fix
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Top: a diff card 'core/pmp/src/pmp_data_if.sv' (5 lines). Red, before: 'if (lsu_valid_i && !data_allow_o &&' / ' !(lsu_exception_i.valid &&' / ' (lsu_exception_i.cause inside {riscv::LD_ADDR_MISALIGNED, riscv::ST_ADDR_MISALIGNED}))) begin'. Green, after: 'if (lsu_valid_i && !data_allow_o && !lsu_exception_i.valid) begin'. The green line appears at 〔只改一個條件｜changing one condition〕 with '!lsu_exception_i.valid' underlined. Bottom: a results table, columns 'RTL', 'Spike', 'result / 結果'. Row 'with the fix / 有修正': 15, 15, PASS at 〔兩邊都報 page fault，15 號｜both report a page fault, cause 15〕. Row 'without the fix / 拿掉修正': 7, 15, FAIL at 〔測試結果是 FAIL｜the test FAILs〕. At 〔真的抓得到這個錯誤｜can actually catch this bug〕 the FAIL cell is circled. Caption: 'test: rv64si-p-pmp_after_page_fault'.
@@ -472,7 +472,7 @@ How do you fix it? By changing one condition: if an exception has already been r
 
 ## Chapter 8｜小結與下集預告（Recap and What Comes Next）
 
-### `ch08_s01` — Three Timings for One Load (`diagram` · ZH ~40.5s / EN ~52.9s)
+### `ch08_s01` — Three Timings for One Load (`diagram` · ZH ~40.2s / EN ~55.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：一條 ld 的三種時間
 - **畫面中文重點字卡**：TLB 和 cache 都 hit：1 個週期 / cache miss：16 個週期 / TLB 也 miss：61 個週期（我們的實驗） / 條件：RTL 模擬、簡化的記憶體模型
@@ -481,10 +481,10 @@ How do you fix it? By changing one condition: if an exception has already been r
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Three horizontal bars on one cycle scale 0-61: 'TLB hit, cache hit' 1 (teal) at 〔1 個週期｜1 cycle〕; 'cache miss' 16 (amber, with a bracket '+15') at 〔16 個週期｜16 cycles〕; 'TLB miss + cache miss' 61 (red-amber, split at 42 'walk / 查表' and 45-61 'data / 資料') at 〔61 個週期｜61 cycles〕. Caption under the bars at 〔簡化的記憶體模型｜a simplified memory model〕: 'RTL simulation (cv64a60ax_nofd), testbench memory model / RTL 模擬，測試用記憶體模型'. Then three small cards: 'keep copies: cache, TLB / 留副本' at 〔留在近的地方｜close at hand〕, 'check in parallel / 同時檢查' at 〔同時進行｜run alongside〕, 'precise exceptions / 精確例外' at 〔精確的例外｜a precise exception〕.
 
 **【中文旁白】**  
-總結這一集。同一條 ld，拿到資料的時間差很多。TLB 和 cache 都 hit，1 個週期。cache miss，要從記憶體搬一條 line，16 個週期，比 hit 多 15 個，這就是一開始的答案。如果連 TLB 都 miss，還要先查三層 page table，我們的實驗是 61 個週期。這些數字來自 RTL 模擬和簡化的記憶體模型，換一種記憶體就會變。原則不變：cache 和 TLB，都是把用過的結果留在近的地方；權限檢查和讀資料同時進行；沒通過，就用精確的例外交給軟體處理。
+總結這一集。同一條 ld，拿到資料的時間差很多。TLB 和 cache 都 hit，1 個週期。cache miss，要從記憶體搬一條 line，16 個週期，比 hit 多 15 個，這就是一開始的答案。如果連 TLB 都 miss，還要先查三層 page table，我們的實驗是 61 個週期。這些數字來自 RTL 模擬和簡化的記憶體模型，換一種記憶體就會變。原則不變：cache 和 TLB，都是把用過的結果留在近的地方；權限檢查和讀資料同時進行；沒通過，就用精確例外交給軟體處理。
 
 **【English Narration】**  
-Let's wrap up. The same load can take very different times to get its data. If the TLB and the cache both hit, 1 cycle. On a cache miss, a line has to come from memory, and it takes 16 cycles, 15 more than a hit. That is the answer to our opening question. If the TLB misses as well, a three-level walk comes first, and in our experiment that made 61 cycles. These numbers come from RTL simulation with a simplified memory model, and a different memory will change them. The principles stay the same. Caches and TLBs keep what you have used close at hand. Permission checks run alongside the data read. And when a check fails, a precise exception hands the problem to software.
+Let's wrap up. The same load can take very different amounts of time to get its data. If the TLB and the cache both hit, 1 cycle. On a cache miss, a line has to come from memory, and it takes 16 cycles, 15 more than a hit. That is the answer to our opening question. If the TLB misses as well, a three-level walk comes first, and in our experiment that brought the total to 61 cycles. These numbers come from RTL simulation with a simplified memory model, and a different memory will change them. The principles stay the same. Caches and TLBs keep what you have used close at hand. Permission checks run alongside the data read. And when a check fails, a precise exception hands the problem to software.
 
 ---
 
@@ -500,6 +500,6 @@ Let's wrap up. The same load can take very different times to get its data. If t
 最後回頭看那次 miss。從第 3 週期 D-cache 送出請求，到第 14 週期最後一個 beat 回來，我們只說它經過匯流排。這條路上到底有什麼？請求怎麼知道要去記憶體，而不是去鍵盤或網路這類周邊？如果位址指到的不是記憶體，還可以放進 cache 嗎？下一集，我們跟著這個請求離開核心，看看還要加上哪些東西，才能啟動 Linux。想先自己找答案，可以從 D-cache 的 miss handler 開始讀，檔名在畫面上。我們下一集見。
 
 **【English Narration】**  
-One last look at that miss. From cycle 3, when the D-cache sends the request, to cycle 14, when the last beat comes back, all we said was that it travels over the bus. What is on that road? How does the request know to go to memory, and not to a device such as a keyboard or a network port? And if the address is not memory, may it still go into the cache? In the next episode we follow the request out of the core, and see what else a processor needs before it can boot Linux. To look for answers yourself, start with the D-cache miss handler, the file on screen. See you next time.
+One last look at that miss. From cycle 3, when the D-cache sends the request, to cycle 14, when the last beat comes back, all we said was that it travels over the bus. What is along the way? How does the request know to go to memory, and not to a device such as a keyboard or a network port? And if the address is not memory, may it still go into the cache? In the next episode we follow the request out of the core, and see what else a processor needs before it can boot Linux. To look for answers yourself, start with the D-cache miss handler, the file on screen. See you next time.
 
 ---

@@ -32,7 +32,7 @@ export const Ch04S05: React.FC<SceneProps> = ({ scene, lang }) => {
       t: at("第一格", "One: bne finishes"),
     },
     { stage: "PC Gen", text: zh ? "改用正確的位址" : "switch to the correct address", t: at("第二格", "Two: the front end") },
-    { stage: "Fetch", text: zh ? "指令快取送出資料" : "the instruction cache delivers", t: at("第三格", "Three: the instruction cache") },
+    { stage: "Fetch", text: zh ? "指令快取送出資料" : "the instruction cache delivers the data", t: at("第三格", "Three: the instruction cache") },
     { stage: "Fetch", text: zh ? "整理指令，放進佇列" : "line up the instruction, queue it", t: at("第四格", "Four: the front end") },
     { stage: "Decode", text: zh ? "解碼" : "work out what the instruction is", t: at("第五格", "Five: decode") },
   ];
