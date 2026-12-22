@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|SendUserFile|mcp__claude-artifacts__publish_files|mcp__claude-artifacts__upload_asset|mcp__claude_ai_Google_Drive__create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/scripts/qa_gate.py\" hook",
+            "timeout": 120,
+            "statusMessage": "確認影片／投影片的檢查是否完成…"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/scripts/qa_gate.py\" hook",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

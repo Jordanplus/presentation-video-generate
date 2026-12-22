@@ -19,6 +19,12 @@
 
 ## 2. 跨專案共用技能指令（以 `PROJECT=projects/<slug>` 帶入）
 
+### 全部關卡｜查看還缺哪些檢查（`scripts/qa_gate.py`）
+```bash
+python3 scripts/qa_gate.py status <slug>/<unit>
+```
+說明見 [README.md](../README.md) 的「檢查沒做完就不能出片」。
+
 ### Gate 1｜單一腳本驗證與審稿稿生成
 ```bash
 python3 projects/<slug>/scripts/validate_script.py

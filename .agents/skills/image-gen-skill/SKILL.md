@@ -15,6 +15,8 @@ description: >-
 
 ---
 
+> **檢查紀錄**：影片或投影片用到的圖片、YouTube 封面，都要由沒有參與製圖的審稿員逐張看過。用 `python3 scripts/qa_gate.py template <專案>/<單元> images.<zh|en>`（封面是 `cover.<zh|en>`） 產生審查表，由審稿員自己逐張填寫；審稿員除了這份審查表，不改任何檔案。沒有這份紀錄，出片腳本會停下來（見根目錄 `README.md` 的「檢查沒做完就不能出片」）。
+
 ## 雙後端自適應架構（Dual-Backend Architecture）
 
 執行生圖前，先檢查目前環境可用的生圖後端：

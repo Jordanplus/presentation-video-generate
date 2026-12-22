@@ -64,7 +64,9 @@ python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
 - `output/slides/<slug>_zh.pptx`（繁體中文原生可編輯 PowerPoint）
 - `output/slides/<slug>_en.pptx`（英文原生可編輯 PowerPoint）
 
-亦可單獨呼叫子腳本：
+正式版會先確認用詞、配音、圖片的檢查和使用者的核准，缺一項就停下來；只想先看效果，加 `--draft`（輸出到 `output/slides/draft/`，檔名含 `_draft`）。
+
+亦可單獨呼叫子腳本（只供預覽；正式版一律用 `build_decks.py`，它會記錄成品的檢查結果）：
 - 僅產 HTML：`build_web_deck.py --deck scripts/slides.json --lang zh --output output/slides/<slug>_zh.html --peer-file <slug>_en.html`
 - 僅產 PPTX：`build_pptx_deck.py --deck scripts/slides.json --lang en --output output/slides/<slug>_en.pptx`
 
@@ -101,6 +103,12 @@ python3 .agents/skills/presentation-deck-skill/scripts/verify_deck.py \
 3. **英文版 0 中文字串**：`_en.html` 與 `_en.pptx`（含頁面文字與演講者備忘稿）不得出現任何 CJK 字元。
 4. **HTML 結構與互動完整性**：所有頁數吻合 `slides.json`、內嵌圖片可解析、互動控制與列印 CSS 完整。
 5. **PPTX OOXML 結構完整性**：ZIP 校驗無損、所有 `.xml`/`.rels` 解析無誤、`[Content_Types].xml` 與關聯目標完整、圖片為合法 PNG/JPEG、每頁皆含對應演講者備忘稿。
+
+---
+
+## Stage 5｜逐頁看成品
+
+`verify_deck.py` 只檢查結構和用詞，看不出文字超出、重疊或圖文不符。成品輸出後，由沒有參與製作的審稿員逐頁看（Claude Code 可以直接讀 PDF 的頁面）。用 `python3 scripts/qa_gate.py template <專案>/<單元> picture.<zh|en>` 產生審查表，由審稿員自己逐頁填寫；審稿員除了這份審查表，不改任何檔案。沒有這份紀錄，就不能交付（見根目錄 `README.md` 的「檢查沒做完就不能出片」）。
 
 ---
 
