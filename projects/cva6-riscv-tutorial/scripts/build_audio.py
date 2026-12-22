@@ -109,7 +109,7 @@ def subtitle_chunks(text: str, zh: bool) -> list[tuple[int, int]]:
         elif zh and before == "、":
             cost[i] = 15
         elif before == " ":
-            cost[i] = 60
+            cost[i] = 110 if zh and text[i - 2].isascii() and after.isascii() else 60  # an English term stays in one piece
         elif zh and not before.isascii() and not after.isascii() and after not in "，、；：。？！）」" and before not in "（「":
             cost[i] = 40 if before in "的裡中上下時後了" else 90
     best = {0: (0, 0)}

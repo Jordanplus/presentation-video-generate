@@ -17,6 +17,12 @@
       "path": "tutorial:research/demo-results.md",
       "lines": "28",
       "quote": "（第 1 個 `ld` 也是一次）、第 2 遍 0 次。"
+    },
+    {
+      "claim": "iteration 3 is 10 cycles because of a branch mispredict (episode 1)",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "30",
+      "quote": "第 3 圈多 5 週期是分支預測錯誤"
     }
   ],
   "ch01_s02": [
@@ -51,6 +57,12 @@
       "path": "tutorial:research/demo-results.md",
       "lines": "5",
       "quote": "testbench 的 DRAM 是固定延遲的模型，不是真實 DRAM"
+    },
+    {
+      "claim": "cycle 0 is when the D-cache takes the load's request",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "8",
+      "quote": "Cycle 0: the D-cache takes the ld's request"
     }
   ],
   "ch02_s01": [
@@ -77,6 +89,18 @@
       "path": "tutorial:demo/01_array_sum/main.c",
       "lines": "14",
       "quote": "static uint64_t array_a[N] __attribute__((aligned(4096))) = TABLE;"
+    },
+    {
+      "claim": "the format of the counter line on screen",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "66",
+      "quote": "printf_(\"RESULT a_pass%d_events %lu\\n\", pass + 1, m);"
+    },
+    {
+      "claim": "8 misses in pass 1, 0 in pass 2 (the first ld is one of them)",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "28",
+      "quote": "（第 1 個 `ld` 也是一次）、第 2 遍 0 次。"
     }
   ],
   "ch02_s02": [
@@ -179,6 +203,12 @@
       "path": "tutorial:research/demo-results.md",
       "lines": "30",
       "quote": "硬體計數器量到第 1 遍共 2 次預測錯誤，另一次是迴圈結束時"
+    },
+    {
+      "claim": "the format of the counter line on screen",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "66",
+      "quote": "printf_(\"RESULT a_pass%d_events %lu\\n\", pass + 1, m);"
     }
   ],
   "ch03_s01": [
@@ -211,6 +241,24 @@
       "path": "build/cva6/core/cache_subsystem/hpdcache/docs/source/architecture.rst",
       "lines": "50-52",
       "quote": "the second stage (stage 1) responds to loads (in case of hit) and to stores; the third stage (stage 2) is only used by loads in case of miss."
+    },
+    {
+      "claim": "cycle 0: the request of the hit",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "9",
+      "quote": "cycle  0  LU req+gnt va=0000000100001038"
+    },
+    {
+      "claim": "cycle 0: the request of the miss",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "14",
+      "quote": "cycle  0  LU req+gnt va=0000000100001040"
+    },
+    {
+      "claim": "cycles 11 to 13: the first three pieces reach the D-cache",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "23-25",
+      "quote": "cycle 11  MH beat last=0   cycle 12  MH beat last=0   cycle 13  MH beat last=0"
     }
   ],
   "ch03_s02": [
@@ -243,6 +291,18 @@
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
       "lines": "38",
       "quote": "n= 0: iteration 8 takes 20 cycles, 15 more than a normal one (5); sum_a pass 1 428, pass 2 318"
+    },
+    {
+      "claim": "the wait comes before every beat, the first included",
+      "path": "rtl/tb/cva6_soc_tb.sv",
+      "lines": "724",
+      "quote": "every R beat the model offers waits n cycles before it goes through"
+    },
+    {
+      "claim": "pass 1 takes 568 cycles with the slower memory",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "40",
+      "quote": "sum_a pass 1 568, pass 2 318"
     }
   ],
   "ch03_s03": [
@@ -377,6 +437,12 @@
       "path": "build/cva6/core/cva6_mmu/cva6_mmu.sv",
       "lines": "562",
       "quote": "assign lsu_dtlb_hit_o = (en_ld_st_translation_i || en_ld_st_g_translation_i) ? dtlb_lu_hit : 1'b1;"
+    },
+    {
+      "claim": "the array's physical address",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "92",
+      "quote": "array_a 0x100001000"
     }
   ],
   "ch04_s02": [
@@ -403,6 +469,12 @@
       "path": "sw/examples/06_sv39/main.c",
       "lines": "21",
       "quote": "static uint64_t root[512] __attribute__((aligned(4096)));"
+    },
+    {
+      "claim": "512 entries of 8 bytes, a table is exactly one page",
+      "path": "third_party/cva6/docs/riscv-isa/riscv-isa-manual/src/supervisor.adoc",
+      "lines": "1715-1716",
+      "quote": "Sv39 page tables contain 2^9^ page table entries (PTEs), eight bytes each. A page table is exactly the size of a page"
     }
   ],
   "ch04_s03": [
@@ -441,6 +513,18 @@
       "path": "build/cva6/core/cva6_mmu/cva6_ptw.sv",
       "lines": "306",
       "quote": "//    a = pte.ppn × PAGESIZE and go to step 2."
+    },
+    {
+      "claim": "next table = (value >> 10) x 4096",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "18",
+      "quote": "#define PTE(pa, flags) (((uint64_t)(pa) >> 12) << 10 | (flags))"
+    },
+    {
+      "claim": "the addresses of the four pages",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "72",
+      "quote": "tables: root 0x100008000, l1 0x100007000, l0 0x100006000, page_a 0x100005000"
     }
   ],
   "ch04_s04": [
@@ -473,6 +557,48 @@
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
       "lines": "88-89",
       "quote": "cycle  9  PTW pte lvl=2 pte=0000000040001007   cycle 10  LU result va=0000000040001000 ex=1"
+    },
+    {
+      "claim": "the flag bits 9 to 0 mean the same in Sv39 as in Sv32",
+      "path": "third_party/cva6/docs/riscv-isa/riscv-isa-manual/src/supervisor.adoc",
+      "lines": "1721",
+      "quote": "Bits 9-0 have the same meaning as for Sv32."
+    },
+    {
+      "claim": "the page number is bits 53 to 10",
+      "path": "third_party/cva6/docs/riscv-isa/riscv-isa-manual/src/images/bytefield/sv39pte.edn",
+      "lines": "15",
+      "quote": "(draw-box \"53\" {:span 2 :text-anchor \"start\" :borders {}})"
+    },
+    {
+      "claim": "the first PTE on screen, entry 1 of root",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "75",
+      "quote": "cycle  3  PTW pte lvl=0 pte=0000000040001c01"
+    },
+    {
+      "claim": "the second PTE on screen, entry 0 of l0",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "79",
+      "quote": "cycle 41  PTW pte lvl=2 pte=00000000400014c7"
+    },
+    {
+      "claim": "the third PTE is entry 1 of l0: V, R, W, without A and D",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "71",
+      "quote": "l0[1] = PTE(page_b, PTE_V | PTE_R | PTE_W);"
+    },
+    {
+      "claim": "the handler sets A",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "39",
+      "quote": "l0[idx] |= PTE_A;                            /* accessed */"
+    },
+    {
+      "claim": "then the access runs again",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "46",
+      "quote": "/* mepc unchanged: the access runs again */"
     }
   ],
   "ch04_s05": [
@@ -543,6 +669,24 @@
       "path": "sw/examples/06_sv39/main.c",
       "lines": "45",
       "quote": "/* the TLB may hold the old PTE */"
+    },
+    {
+      "claim": "sfence.vma reaches the instruction TLB (i_itlb)",
+      "path": "build/cva6/core/cva6_mmu/cva6_mmu.sv",
+      "lines": "213",
+      "quote": ".flush_i       (flush_tlb_i),"
+    },
+    {
+      "claim": "the permissions V R W A D of the entry (0xc7)",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "59",
+      "quote": "cycle 42  PTW pte lvl=2 pte=00000000400004c7"
+    },
+    {
+      "claim": "sfence.vma reaches the data TLB (i_dtlb)",
+      "path": "build/cva6/core/cva6_mmu/cva6_mmu.sv",
+      "lines": "244",
+      "quote": ".flush_i       (flush_tlb_i),"
     }
   ],
   "ch05_s02": [
@@ -575,6 +719,18 @@
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
       "lines": "66-67",
       "quote": "cycle  1  LU tag paddr=00000100001008 kill=0   cycle  1  LU result va=0000000040000008 ex=0"
+    },
+    {
+      "claim": "RTL: the first line of the excerpt",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "229",
+      "quote": "assign req_port_o.address_index = (state_q == WAIT_FLUSH_GNT) ? flush_index_q :"
+    },
+    {
+      "claim": "the tag starts right above the index",
+      "path": "build/cva6/core/include/build_config_pkg.sv",
+      "lines": "166",
+      "quote": "cfg.DCACHE_TAG_WIDTH = cfg.PLEN - DCACHE_INDEX_WIDTH;"
     }
   ],
   "ch05_s03": [
@@ -601,6 +757,12 @@
       "path": "docs/ip/zh/hardware-user-guide.md",
       "lines": "389",
       "quote": "修改欄位後，RTL 仍會產生對應大小的 cache。但**修改後的設計沒有經過驗證**"
+    },
+    {
+      "claim": "the tag starts right above the index: from bit 12 today, from bit 13 with a 7-bit index",
+      "path": "build/cva6/core/include/build_config_pkg.sv",
+      "lines": "166",
+      "quote": "cfg.DCACHE_TAG_WIDTH = cfg.PLEN - DCACHE_INDEX_WIDTH;"
     }
   ],
   "ch06_s01": [
@@ -671,6 +833,36 @@
       "path": "docs/ip/zh/software-user-guide.md",
       "lines": "123",
       "quote": "| 2 | NAPOT | SRAM 的前 4 KiB | R |"
+    },
+    {
+      "claim": "entry 0 is off and only the lower bound of entry 1",
+      "path": "docs/ip/zh/software-user-guide.md",
+      "lines": "122",
+      "quote": "| 0 | OFF | `pmpaddr0` = DRAM base：TOR 的下界 | — |"
+    },
+    {
+      "claim": "entry 1: from the DRAM base to the end of the program, R W X",
+      "path": "docs/ip/zh/software-user-guide.md",
+      "lines": "123",
+      "quote": "| 1 | TOR | DRAM base 到 `_end`（程式與堆疊） | R、W、X |"
+    },
+    {
+      "claim": "the SRAM starts at 0x8000_0000",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "484",
+      "quote": "| SRAM（SoC） | `0x8000_0000` 起 64 KiB"
+    },
+    {
+      "claim": "the DRAM starts at 0x1_0000_0000",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "485",
+      "quote": "| DRAM（SoC） | `0x1_0000_0000` 起"
+    },
+    {
+      "claim": "the read that no entry matches: 0x400 x 8 = 0x2000 above the SRAM base",
+      "path": "sw/examples/05_user_pmp/main.c",
+      "lines": "37",
+      "quote": "\"r\"(&SRAM[0x400])"
     }
   ],
   "ch06_s03": [
@@ -703,6 +895,18 @@
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
       "lines": "64-67",
       "quote": "the next ld (TLB hit, D-cache hit)   cycle  0  LU req+gnt va=0000000040000008   cycle  1  LU tag paddr=00000100001008 kill=0   cycle  1  LU result va=0000000040000008 ex=0"
+    },
+    {
+      "claim": "the page permissions are checked in the cycle after the TLB lookup, on registered values",
+      "path": "build/cva6/core/cva6_mmu/cva6_mmu.sv",
+      "lines": "660",
+      "quote": "if (dtlb_hit_q && lsu_req_q) begin"
+    },
+    {
+      "claim": "the TLB hit is registered: lookup in cycle 0, use in cycle 1",
+      "path": "build/cva6/core/cva6_mmu/cva6_mmu.sv",
+      "lines": "854",
+      "quote": "dtlb_hit_q      <= dtlb_hit_n;"
     }
   ],
   "ch07_s01": [
@@ -741,6 +945,24 @@
       "path": "sw/examples/bsp/trap.S",
       "lines": "26",
       "quote": "csrr  t0, mcause"
+    },
+    {
+      "claim": "the output's first line",
+      "path": "sw/examples/05_user_pmp/expected.txt",
+      "lines": "1",
+      "quote": "U-mode read 0x5a5a from the read-only SRAM page"
+    },
+    {
+      "claim": "the output's second line: a store access fault",
+      "path": "sw/examples/05_user_pmp/expected.txt",
+      "lines": "2",
+      "quote": "fault 0: mcause 7 at 0x80000000"
+    },
+    {
+      "claim": "delegated exceptions go to S-mode",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "966",
+      "quote": "在 S、U 發生、且 `medeleg`／`mideleg` 委派的進 S"
     }
   ],
   "ch07_s02": [
@@ -773,6 +995,30 @@
       "path": "docs/ip/zh/hardware-user-guide.md",
       "lines": "244",
       "quote": "| Commit | `commit_stage`（`core/cva6.sv:1157`） | 依序提交，寫暫存器、執行 CSR 指令、處理例外與中斷 |"
+    },
+    {
+      "claim": "handler: the page is not mapped yet",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "34",
+      "quote": "if (!(l0[idx] & PTE_V)) {                      /* not mapped: map it now */"
+    },
+    {
+      "claim": "handler: fill in the PTE",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "36",
+      "quote": "l0[idx] = PTE(page_c, PTE_V | PTE_R | PTE_W | PTE_A | PTE_D);"
+    },
+    {
+      "claim": "handler: sfence.vma",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "45",
+      "quote": "__asm__ volatile(\"sfence.vma\" ::: \"memory\");   /* the TLB may hold the old PTE */"
+    },
+    {
+      "claim": "the first access to the page is a write",
+      "path": "sw/examples/06_sv39/main.c",
+      "lines": "55",
+      "quote": "va[1024] = 0xc0ffee;                           /* page 2: page fault, mapped on demand */"
     }
   ],
   "ch07_s03": [
@@ -843,6 +1089,12 @@
       "path": "docs/ip/zh/errata.md",
       "lines": "935",
       "quote": "拿掉修正時 test 3 FAIL：報 cause 7，Spike 報 15"
+    },
+    {
+      "claim": "the first two lines of the condition before the fix",
+      "path": "patches/cva6/0014-pmp-keeps-translation-faults.patch",
+      "lines": "26-27",
+      "quote": "-    if (lsu_valid_i && !data_allow_o && -        !(lsu_exception_i.valid &&"
     }
   ],
   "ch08_s01": [
@@ -863,6 +1115,12 @@
       "path": "tutorial:research/demo-results.md",
       "lines": "5",
       "quote": "testbench 的 DRAM 是固定延遲的模型，不是真實 DRAM"
+    },
+    {
+      "claim": "the walk part ends in cycle 45, when the load asks again",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "61",
+      "quote": "cycle 45  LU req+gnt va=0000000040000000"
     }
   ],
   "ch08_s02": [
