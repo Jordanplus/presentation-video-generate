@@ -148,6 +148,56 @@ const MissingPartsPicture: React.FC<{ lang: Lang }> = () => {
   );
 };
 
+/* ---- Episode 4: the program printed PASS, and the label covers half of a bug on the chip. ---- */
+const CHIP = { x: LEFT, y: 206, w: 1228 - LEFT, h: 380, pin: 26 };
+const PINS = 14;
+
+/* A beetle seen from above, head up, about 400 x 400 around (0, 0), with a dark rim that keeps it off the pins. */
+const BeetleShape: React.FC<{ color: string; rim?: number }> = ({ color, rim = 0 }) => (
+  <g stroke={color} strokeLinecap="round" strokeLinejoin="round">
+    {[1, -1].map((side) => (
+      <g key={side} transform={`scale(${side},1)`} fill="none" strokeWidth={24 + rim}>
+        <path d="M70,-62 L142,-92 L160,-158" />
+        <path d="M90,14 L172,14 L204,58" />
+        <path d="M76,86 L142,122 L156,188" />
+        <path d="M26,-160 L52,-206 L92,-218" strokeWidth={18 + rim} />
+      </g>
+    ))}
+    <circle cy={-128} r={52} fill={color} strokeWidth={rim} />
+    <ellipse cy={28} rx={104} ry={134} fill={color} strokeWidth={rim} />
+  </g>
+);
+
+const Beetle: React.FC = () => (
+  <g>
+    <BeetleShape color={THEME.bgDeep} rim={20} />
+    <BeetleShape color={THEME.red} />
+    <path d="M-80,-58 Q0,-92 80,-58 M0,-74 V162" stroke={THEME.bgDeep} strokeWidth={13} fill="none" />
+    <circle cx={-48} cy={6} r={20} fill={THEME.bgDeep} />
+    <circle cx={48} cy={6} r={20} fill={THEME.bgDeep} />
+  </g>
+);
+
+const HiddenBugPicture: React.FC<{ lang: Lang }> = () => (
+  <g>
+    {Array.from({ length: PINS }, (_, i) => CHIP.x + 44 + (i * (CHIP.w - 88 - 40)) / (PINS - 1)).map((x) => (
+      <rect key={x} x={x} y={CHIP.y - CHIP.pin} width={40} height={CHIP.h + 2 * CHIP.pin} rx={6} fill={THEME.cyan} />
+    ))}
+    <rect x={CHIP.x} y={CHIP.y} width={CHIP.w} height={CHIP.h} rx={16} fill={THEME.bgDeep} />
+    <rect x={CHIP.x + 3} y={CHIP.y + 3} width={CHIP.w - 6} height={CHIP.h - 6} rx={14} fill={THEME.cyan} fillOpacity={0.2} stroke={THEME.cyan} strokeWidth={6} />
+    <g transform="translate(964,403) rotate(68) scale(0.92)">
+      <Beetle />
+    </g>
+    <g transform="rotate(-4 490 396)">
+      <rect x={84} y={250} width={828} height={292} rx={18} fill={THEME.bgDeep} />
+      <rect x={96} y={262} width={804} height={268} rx={12} fill={THEME.emerald} />
+      <Txt x={498} y={490} size={262} color={THEME.bgDeep} anchor="middle">
+        PASS
+      </Txt>
+    </g>
+  </g>
+);
+
 /* ---- The series. A new episode is one entry here and two Stills in Root.tsx. ---- */
 interface CoverSpec {
   question: Record<Lang, string>;
@@ -158,6 +208,7 @@ const COVERS = {
   ep01: { question: { zh: "對調兩條，為什麼變快？", en: "Swap two, go faster?" }, Picture: SwapPicture },
   ep02: { question: { zh: "為什麼每 8 圈就卡一次？", en: "Why is every 8th slow?" }, Picture: EveryEighthPicture },
   ep03: { question: { zh: "要開 Linux，還缺什麼？", en: "What does Linux need?" }, Picture: MissingPartsPicture },
+  ep04: { question: { zh: "答案對，CPU 就沒錯嗎？", en: "Right answer, no bugs?" }, Picture: HiddenBugPicture },
 } satisfies Record<string, CoverSpec>;
 
 export type CoverProps = { ep: keyof typeof COVERS; lang: Lang };

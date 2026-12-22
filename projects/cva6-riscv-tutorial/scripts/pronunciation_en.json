@@ -310,6 +310,21 @@
    "display": "or a0",
    "tts": "or A-0",
    "note": "the letter A, not the article (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "riscv",
+   "tts": "RISC-five",
+   "note": "riscv-tests, riscv-arch-test: like RISC-V; was \"risk-vee\", \"risk\""
+  },
+  {
+   "display": "program use?",
+   "tts": "program yooz?",
+   "note": "verb; the voice says the noun at the end of \"does this program use?\", like \"program uses\""
+  },
+  {
+   "display": "ones the real circuit",
+   "tts": "ones the reel circuit",
+   "note": "was \"rayal\", \"rail\"; real before other words is right"
   }
  ]
 }

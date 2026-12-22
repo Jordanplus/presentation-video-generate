@@ -540,6 +540,96 @@
    "display": "改不了",
    "tts": "改不蓼",
    "note": "了 liǎo, as in 開不了"
+  },
+  {
+   "display": "得改設計",
+   "tts": "要改設計",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "得自己寫",
+   "tts": "要自己寫",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "量出",
+   "tts": "良出",
+   "note": "read liang4, should be liang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "重新量",
+   "tts": "重新良",
+   "note": "read liang4, should be liang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "沒有量。",
+   "tts": "沒有良。",
+   "note": "read liang4, should be liang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "記下一行",
+   "tts": "記下一航",
+   "note": "read xing2, should be hang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "一行紀錄",
+   "tts": "一航紀錄",
+   "note": "read xing2, should be hang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "拿掉一行",
+   "tts": "拿掉一航",
+   "note": "read xing2, should be hang2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "數的是真",
+   "tts": "鼠的是真",
+   "note": "read shu4, should be shu3 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "重跑",
+   "tts": "崇跑",
+   "note": "read zhong4, should be chong2 (ep04, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "字母 R",
+   "tts": "字母 R,",
+   "note": "heard as er2 (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "add 跑",
+   "tts": "\"add\" 跑",
+   "note": "heard as apple (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 的結果，被",
+   "tts": "load, 的結果，被",
+   "note": "the d of load was lost (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 那",
+   "tts": "load-那",
+   "note": "the d of load was lost (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "cache 內",
+   "tts": "cache-內",
+   "note": "cache ended in s (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "riscv-",
+   "tts": "RISC-five ",
+   "note": "read as risk; the test names riscv-tests, riscv-arch-test (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "是 formal，",
+   "tts": "是 formel，",
+   "note": "the l was lost (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "EQY",
+   "tts": "E Q Y",
+   "note": "heard as E-Q-I (ep04, recogniser, 2026-12-23)"
   }
  ]
 }

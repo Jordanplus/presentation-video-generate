@@ -11,6 +11,12 @@
       "path": "tutorial:output/demo/run/results.json",
       "lines": "22",
       "quote": "\"end\": \"rc 0, TOHOST 1, finish, 0 error line(s)\""
+    },
+    {
+      "claim": "PASS is the last line the program prints",
+      "path": "tutorial:output/demo/run/run/cv64a60ax_nofd/01_array_sum/sim.log",
+      "lines": "8-9",
+      "quote": "RESULT b_pass2_events 0 PASS"
     }
   ],
   "ch01_s02": [
@@ -43,6 +49,12 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "113",
       "quote": "程式結果與正確時相同，只有 checker 抓到"
+    },
+    {
+      "claim": "Which cells of the grid are lit: the 26 instructions, placed by their index in TABLE of the CVA6 repo's dv/isa_cov/isa.py (max is index 116)",
+      "path": "tutorial:episodes/ep04/scripts/evidence/insn_kinds.txt",
+      "lines": "5",
+      "quote": "('c_addi', 304), ('bne', 262), ('c_ld', 256), ('c_add', 256)"
     }
   ],
   "ch01_s03": [
@@ -135,6 +147,42 @@
       "path": "tutorial:demo/01_array_sum/main.c",
       "lines": "9",
       "quote": "#define EVENT 2   /* mhpmevent: 2 = L1 D-cache misses"
+    },
+    {
+      "claim": "mcycle on the RTL after the first run of sum_a: 0x372 = 882",
+      "path": "tutorial:output/demo/compare/rtl/rvfi.trace",
+      "lines": "496",
+      "quote": "00000001000007a8 b00027f3 0f 0000000000000372"
+    },
+    {
+      "claim": "D-cache misses on the RTL at that point: 8",
+      "path": "tutorial:output/demo/compare/rtl/rvfi.trace",
+      "lines": "497",
+      "quote": "00000001000007ac b03027f3 0f 0000000000000008"
+    },
+    {
+      "claim": "mcycle on Spike at the same instruction: 0x1ea = 490",
+      "path": "tutorial:output/demo/compare/spike/console.log",
+      "lines": "1105",
+      "quote": "(0xb00027f3) x15 0x00000000000001ea"
+    },
+    {
+      "claim": "mhpmcounter3 on Spike: 0",
+      "path": "tutorial:output/demo/compare/spike/console.log",
+      "lines": "1107",
+      "quote": "(0xb03027f3) x15 0x0000000000000000"
+    },
+    {
+      "claim": "Spike's mcycle is not a performance number: it models neither the pipeline nor the caches",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "43",
+      "quote": "它的 `mcycle` 不能當效能數字"
+    },
+    {
+      "claim": "4 writes to control registers were not checked",
+      "path": "tutorial:output/demo/compare/result.txt",
+      "lines": "11",
+      "quote": "\"csr_writes_unchecked\": 4"
     }
   ],
   "ch02_s04": [
@@ -161,6 +209,24 @@
       "path": "dv/trace_compare.py",
       "lines": "70",
       "quote": "COMMIT = re.compile(r\"^core\\s+\\d+: (\\d) 0x([0-9a-f]+) \\(0x([0-9a-f]+)\\)(.*)$\")"
+    },
+    {
+      "claim": "The RTL's events before and at 545: 0x100000422 (dfed) and 0x100000424 (00eb2023). Spike's line for 0x100000422 (event 544) is among the 545 that match",
+      "path": "tutorial:episodes/ep04/scripts/evidence/result_print.txt",
+      "lines": "20-25",
+      "quote": "R 3 0000000100000422 0000dfed"
+    },
+    {
+      "claim": "Spike's next line, 0x100000428 (842a, x8). The RTL executes the same instruction next: with the log cleaned, the comparison goes on to event 551",
+      "path": "tutorial:episodes/ep04/scripts/evidence/result_print.txt",
+      "lines": "21",
+      "quote": "core   0: 3 0x0000000100000428 (0x842a) x8  0x0000000100000a08"
+    },
+    {
+      "claim": "The RTL's execution log has a file of its own, apart from what the program prints",
+      "path": "tutorial:episodes/ep04/scripts/evidence/reproduce.sh",
+      "lines": "14",
+      "quote": "+rvfi_trace=rvfi.trace > sim.log"
     }
   ],
   "ch02_s05": [
@@ -193,6 +259,24 @@
       "path": "sw/examples/bsp/bsp.c",
       "lines": "17",
       "quote": "while (!(REG32(UART_LSR) & UART_LSR_THRE))"
+    },
+    {
+      "claim": "Characters 4 and 5 (U, L of RESULT): 9 status reads each on the RTL",
+      "path": "tutorial:episodes/ep04/scripts/evidence/polls.txt",
+      "lines": "1",
+      "quote": "first ten per character [1, 1, 8, 9, 9"
+    },
+    {
+      "claim": "The same characters on Spike: 1 read each",
+      "path": "tutorial:episodes/ep04/scripts/evidence/polls.txt",
+      "lines": "2",
+      "quote": "first ten per character [1, 1, 1, 1, 1"
+    },
+    {
+      "claim": "The code shown: lines 17-19, without the comment at the end of line 17",
+      "path": "sw/examples/bsp/bsp.c",
+      "lines": "18-19",
+      "quote": "REG32(UART_THR) = (uint8_t)c;"
     }
   ],
   "ch02_s06": [
@@ -219,6 +303,12 @@
       "path": "docs/errata.md",
       "lines": "173",
       "quote": "不是 Spike 的錯，但不補上就無法逐條比對"
+    },
+    {
+      "claim": "The other 13 of the 26: 2 build (AEM0001, 0002), 3 run environment (0003, 0005, 0011), 8 this platform (0010, 0013, 0015, 0017, 0022-0025)",
+      "path": "docs/errata.md",
+      "lines": "173-175",
+      "quote": "- **執行環境**：Linux 開機或 tandem 比對需要的參數。 - **建置**：macOS 上編不過。"
     }
   ],
   "ch03_s01": [
@@ -245,6 +335,30 @@
       "path": "CPU-Core-Verification-plan.md",
       "lines": "160",
       "quote": "例如某條指令多寫了一個不該寫的暫存器，自我檢查測試看不到，逐指令比對看得到。"
+    },
+    {
+      "claim": "The known value in memory",
+      "path": "third_party/riscv-tests/isa/rv64ui/ld.S",
+      "lines": "87",
+      "quote": "tdat1:  .dword 0x00ff00ff00ff00ff"
+    },
+    {
+      "claim": "The register tested (testreg) is x14",
+      "path": "third_party/riscv-tests/isa/macros/scalar/test_macros.h",
+      "lines": "218-219",
+      "quote": "#define TEST_LD_OP( testnum, inst, result, offset, base ) \\ TEST_CASE( testnum, x14, result, \\"
+    },
+    {
+      "claim": "The expected value is put into x7",
+      "path": "third_party/riscv-tests/isa/macros/scalar/test_macros.h",
+      "lines": "16",
+      "quote": "li  x7, MASK_XLEN(correctval);"
+    },
+    {
+      "claim": "Files shown: add.S, addi.S and bne.S in isa/rv64ui, mul.S in isa/rv64um",
+      "path": "third_party/riscv-tests/isa/rv64um/mul.S",
+      "lines": "23",
+      "quote": "TEST_RR_OP( 2,  mul, 0x00000000, 0x00000000, 0x00000000 );"
     }
   ],
   "ch03_s02": [
@@ -297,6 +411,18 @@
       "path": "third_party/riscv-tests/isa/rv64mi/Makefrag",
       "lines": "8-10",
       "quote": "csr \\ mcsr \\ illegal"
+    },
+    {
+      "claim": "What the locked version has tests for",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "98",
+      "quote": "只涵蓋鎖定版本有的測試：I、M、A、C、B、Zifencei 與 18 支 privilege"
+    },
+    {
+      "claim": "\"Some traps\": the privilege group is ecall, ebreak and 16 misaligned accesses",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "205-206",
+      "quote": "其 privilege 組只有 `ecall`、`ebreak` 與 16 支未對齊存取"
     }
   ],
   "ch04_s01": [
@@ -317,6 +443,12 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "750",
       "quote": "30% 的 seed 另外受理中斷"
+    },
+    {
+      "claim": "M, S and U mode changes are mixed in",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "750",
+      "quote": "委派到 S-mode、M／S／U 模式切換"
     }
   ],
   "ch04_s02": [
@@ -343,6 +475,12 @@
       "path": "CPU-Core-Verification-plan.md",
       "lines": "182",
       "quote": "找到 1 個新的 RTL 錯誤：AE0031"
+    },
+    {
+      "claim": "The other configuration is similar: 34,174,426 instructions in the regression",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "752",
+      "quote": "xif 34,174,426 條"
     }
   ],
   "ch04_s03": [
@@ -365,10 +503,16 @@
       "quote": "set 的順序隨 Python 每個 process 的 hash seed 改變"
     },
     {
-      "claim": "The fix: iterate in a fixed order",
+      "claim": "The fix: iterate in a fixed order (the removed line, for reg in {a, b}:, is in git show 2615e1e)",
       "path": "dv/random_isa/gen.py",
       "lines": "180",
       "quote": "for reg in dict.fromkeys((a, b)):   # in order: iterating a set of str follows the hash seed"
+    },
+    {
+      "claim": "The two PASS lines before the FAIL",
+      "path": "build/regression_superseded_2026-12-13/random-isa.log",
+      "lines": "93-94",
+      "quote": "PASS     cv64a60ax_nofd_xif/random PASS     cv64a60ax_nofd_xif/random/trace"
     }
   ],
   "ch04_s04": [
@@ -389,6 +533,18 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "419",
       "quote": "不是 RTL 的錯誤（§4.22）。產生器修正（`2615e1e`）後，這 2 項與 2026-12-14 其他重跑的項目一起在 `022c09f` 上重跑，全部 PASS"
+    },
+    {
+      "claim": "The two csrw instructions: all ones, then the original value",
+      "path": "dv/random_isa/gen.py",
+      "lines": "454",
+      "quote": "f\"li {u}, -1\", f\"csrw {name}, {u}\", f\"csrw {name}, {t}\""
+    },
+    {
+      "claim": "After the fix, programs that take interrupts no longer write all ones",
+      "path": "dv/random_isa/gen.py",
+      "lines": "447-449",
+      "quote": "with interrupts one may be taken between the write of all ones and the restore"
     }
   ],
   "ch05_s01": [
@@ -409,6 +565,18 @@
       "path": "build/cva6/core/alu.sv",
       "lines": "206",
       "quote": "(fu_data_i.operation == MAX)  ||"
+    },
+    {
+      "claim": "The long random run: 123,829,493 instructions",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "753",
+      "quote": "比對 nofd 123,829,493 條"
+    },
+    {
+      "claim": "The first and the last line of the RTL excerpt",
+      "path": "build/cva6/core/alu.sv",
+      "lines": "203-208",
+      "quote": "if ((fu_data_i.operation == SLTS) || (fu_data_i.operation == LTS)  || (fu_data_i.operation == GES)  || (fu_data_i.operation == MAX)  || (fu_data_i.operation == MIN)) sgn = 1'b1;"
     }
   ],
   "ch05_s02": [
@@ -435,6 +603,24 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "361",
       "quote": "此配置關掉的功能（硬體預取、write-back、H、FPU 等）、CPU 不會發出的交易類型，逐條引用原始碼行號"
+    },
+    {
+      "claim": "Line coverage was 100% on 2026-12-09",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "105",
+      "quote": "2026-12-09 `e402051` 是 line 100%"
+    },
+    {
+      "claim": "The waiver on screen: write-back paths, the configuration is write-through only",
+      "path": "dv/coverage/waivers.json",
+      "lines": "330",
+      "quote": "this configuration is write-through only (wbEn = 0)"
+    },
+    {
+      "claim": "The evidence on screen",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "121",
+      "quote": "DCacheType: config_pkg::HPDCACHE_WT,"
     }
   ],
   "ch05_s03": [
@@ -461,6 +647,24 @@
       "path": "dv/isa_cov/waivers.json",
       "lines": "2",
       "quote": "that no program can hit in this configuration, each with its reason and evidence"
+    },
+    {
+      "claim": "The bin: the most negative value divided by -1",
+      "path": "dv/isa_cov/cov.py",
+      "lines": "25",
+      "quote": "div, rem, divw, remw of the most negative value by -1"
+    },
+    {
+      "claim": "The bin: a branch not taken",
+      "path": "dv/isa_cov/cov.py",
+      "lines": "31",
+      "quote": "a branch taken (the next record is not at pc + length) or not"
+    },
+    {
+      "claim": "The bin: an exception (here an illegal instruction) in U mode",
+      "path": "dv/isa_cov/cov.py",
+      "lines": "34",
+      "quote": "an exception taken in mode U, S or M (cause names of TRAP_CAUSES)"
     }
   ],
   "ch05_s04": [
@@ -489,6 +693,12 @@
       "path": "formal/pmp/fv_pmp.sv",
       "lines": "3",
       "quote": "privilege level and PMP setting free"
+    },
+    {
+      "claim": "The settings byte: lock, reserved, address mode and the permissions",
+      "path": "formal/fv_pmp_pkg.sv",
+      "lines": "21-28",
+      "quote": "pmpcfg: L, reserved (2), A (2), X, W, R"
     }
   ],
   "ch06_s02": [
@@ -539,6 +749,48 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "299",
       "quote": "xif 配置沒有 formal"
+    },
+    {
+      "claim": "Properties per block: decoder 5",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "289",
+      "quote": "| decoder | `fdq`、`vec`、`hyp`、`legal_ok`、`illegal_ok` |"
+    },
+    {
+      "claim": "Properties per block: PMP 4",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "290",
+      "quote": "| pmp | `granule`、`data_ok`、`fetch_ok`、`pass_ok` |"
+    },
+    {
+      "claim": "Properties per block: CSR 3",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "291",
+      "quote": "| csr | `warl`、`read_ok`、`access_ok` |"
+    },
+    {
+      "claim": "Properties per block: MMU 5",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "292",
+      "quote": "| mmu | `walk_ok`、`entries`、`tlb_ok`、`sfence_ok`、`access_ok` |"
+    },
+    {
+      "claim": "Properties per block: seven blocks with 1 each, the I-cache and the LSU with 2",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "293",
+      "quote": "mult、hpdcache_uc、icache、wbuf、lsu、lrsc、amos | 各 1 個；icache 與 lsu 各 2 個"
+    },
+    {
+      "claim": "Properties per block: rtab 1",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "294",
+      "quote": "| rtab（2026-12-10） | `wake_waiter`"
+    },
+    {
+      "claim": "The second and third line of the property on screen",
+      "path": "formal/pmp/fv_pmp.sv",
+      "lines": "146-147",
+      "quote": "(data_allow || (lsu_ex_out.cause == lsu_cause && lsu_ex_out.tval == CVA6Cfg.XLEN'(lsu_vaddr_i))));"
     }
   ],
   "ch06_s03": [
@@ -565,6 +817,24 @@
       "path": "formal/decoder/fv_decoder.sv",
       "lines": "12",
       "quote": "The cover task proves each property's premise reachable (no vacuous pass)"
+    },
+    {
+      "claim": "What the assumption overlooked: a load waiting in WAIT_PAGE_OFFSET",
+      "path": "docs/errata.md",
+      "lines": "81",
+      "quote": "load 會在 `WAIT_PAGE_OFFSET` 等待、不送轉換請求"
+    },
+    {
+      "claim": "The load's translation (readable, execute permission not checked) went into the instruction TLB",
+      "path": "docs/errata.md",
+      "lines": "81",
+      "quote": "load 的轉換（只檢查過 R，沒檢查 X）就被寫進 ITLB"
+    },
+    {
+      "claim": "Fixed in this project",
+      "path": "docs/errata.md",
+      "lines": "81",
+      "quote": "已修（2026-11-18）"
     }
   ],
   "ch06_s04": [
@@ -609,6 +879,18 @@
       "path": "docs/errata.md",
       "lines": "144",
       "quote": "裡有幾個 patch（或 patch 的一部分）不是修 RTL 錯誤"
+    },
+    {
+      "claim": "Loads can commit on both ports in one cycle",
+      "path": "docs/errata.md",
+      "lines": "51",
+      "quote": "commit port 1 可以退休 ALU、LOAD、CTRL_FLOW、MULT、FPU 指令"
+    },
+    {
+      "claim": "After the fix the counter adds the number of instructions in the cycle",
+      "path": "docs/errata.md",
+      "lines": "51",
+      "quote": "每個事件是該拍的指令數（0 到 `NrCommitPorts`），計數器加上這個數"
     }
   ],
   "ch07_s01": [
@@ -661,6 +943,30 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "398",
       "quote": "只改註解的假錯誤必須判為「沒抓到」"
+    },
+    {
+      "claim": "Bugs per unit: ALU 3",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "428",
+      "quote": "| ALU | 3 | `03-alu-max-unsigned` |"
+    },
+    {
+      "claim": "Bugs per unit: branch 2, decoder 4, multiply and divide 2, LSU 4, CSR 2",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "429-433",
+      "quote": "| branch | 2 | — | | decoder | 4 | `09-decoder-c-illegal-tval-expanded` | | 乘除法 | 2 | — | | LSU | 4 | — | | CSR | 2 |"
+    },
+    {
+      "claim": "Bugs per unit: interrupts 3",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "434",
+      "quote": "| 中斷 | 3 | `20-irq-mti-before-msi` |"
+    },
+    {
+      "claim": "Bugs per unit: cache 3",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "436",
+      "quote": "| cache | 3 | — |"
     }
   ],
   "ch07_s03": [
@@ -687,6 +993,24 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "438",
       "quote": "只跑三組測試套件，不含 dram-stall、debug、random-mmu"
+    },
+    {
+      "claim": "The number of tests that caught each bug (the 27 caught_by fields): the first, 6",
+      "path": "flow/status/p5_bug_injection.json",
+      "lines": "120",
+      "quote": "\"unit\": \"ALU\", \"caught_by\": 6,"
+    },
+    {
+      "claim": "The number of tests that caught each bug: the last, 2",
+      "path": "flow/status/p5_bug_injection.json",
+      "lines": "517",
+      "quote": "\"unit\": \"cache\", \"caught_by\": 2,"
+    },
+    {
+      "claim": "The three sets of tests",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "423",
+      "quote": "跑 riscv-tests、arch-test、bench"
     }
   ],
   "ch08_s01": [
@@ -725,6 +1049,18 @@
       "path": "build/regression/rtl-linux.log",
       "lines": "89",
       "quote": "TANDEM-MATCH events 471563393"
+    },
+    {
+      "claim": "The rest of the output line on screen",
+      "path": "build/regression/rtl-linux.log",
+      "lines": "89",
+      "quote": "TANDEM-MATCH events 471563393 (R 471517122, T 40446, I 5825)"
+    },
+    {
+      "claim": "The long random run in the bar: 123,829,493 instructions",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "753",
+      "quote": "比對 nofd 123,829,493 條"
     }
   ],
   "ch08_s02": [
@@ -757,6 +1093,42 @@
       "path": "docs/ip/zh/verification-report.md",
       "lines": "114",
       "quote": "開源階段：E3、E4 達成；E2、E5、E6、E7、E8 部分達成；E1、E9、E10 未達成"
+    },
+    {
+      "claim": "Done so far: 354 signatures identical",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "98",
+      "quote": "兩種配置的 354 個 signature 與 Sail 0.16 逐字相同"
+    },
+    {
+      "claim": "Done so far: 123,829,493 random instructions, 0 mismatches",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "753",
+      "quote": "比對 nofd 123,829,493 條、xif 123,786,162 條，0 不一致"
+    },
+    {
+      "claim": "Done so far: 27 properties",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "284",
+      "quote": "12 個 block、27 個 property、83 個 cover"
+    },
+    {
+      "claim": "Done so far: 27 of 27 injected bugs caught",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "424",
+      "quote": "27 個全部抓到（`flow/status/p5_bug_injection.json`，30/30"
+    },
+    {
+      "claim": "Done so far: 471,563,393 events",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "275",
+      "quote": "471,563,393 個事件與 Spike 一致"
+    },
+    {
+      "claim": "The JTAG clock is one of the crossings no tool has checked",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "944",
+      "quote": "JTAG TCK、`rtc_i`、`irq_sources_i` 的跨時脈域與重置跨域沒有工具檢查"
     }
   ],
   "ch08_s03": [
@@ -771,6 +1143,18 @@
       "path": "docs/reports/2026-12-10-pipeline-depth.md",
       "lines": "16",
       "quote": "實測：只把 load 加一級（`NrLoadPipeRegs=1`）"
+    },
+    {
+      "claim": "The program executes 26 different instructions",
+      "path": "tutorial:episodes/ep04/scripts/evidence/insn_kinds.txt",
+      "lines": "2",
+      "quote": "different instructions executed: 26"
+    },
+    {
+      "claim": "27 of 27 injected bugs caught",
+      "path": "flow/status/p5_bug_injection.json",
+      "lines": "14-15",
+      "quote": "\"bugs\": 27, \"caught\": 27"
     }
   ]
 }
