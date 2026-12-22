@@ -1,0 +1,186 @@
+{
+ "review": "speech.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "85a0b3288b3c80043d7b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；「對調」「從」「加總」讀音都對。"
+  },
+  "ch01_s02": {
+   "fingerprint": "cb971c52241758d543ba",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只在 RISC-V 的寫法；CVA6、RTL 逐字母，「量測」「轉成」「還算」都對。"
+  },
+  "ch01_s03": {
+   "fingerprint": "77f57760aaef11dccb44",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；「看得懂」「匯流排」「中斷」和 load、RTL 都對。"
+  },
+  "ch02_s01": {
+   "fingerprint": "3b3fa359507dce25ee67",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「暫存器」讀成ㄓㄢˋ，是台灣讀音；「整數」「大得多」「相加」都對。"
+  },
+  "ch02_s02": {
+   "fingerprint": "b017d5e20271fdcf486f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；load 單獨截出來聽辨正確；ld 改用「欸樓 D」，辨識為 LD，列入試聽；「當位址」「還不」「for 迴圈」都對。"
+  },
+  "ch02_s03": {
+   "fingerprint": "c37fd329661fec559a7a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；ld、add、addi 三個都分得出來；bne 逐字母；「長 4 個」「長短」是ㄔㄤˊ；只有 L 和 D 之間停約 0.3 秒。"
+  },
+  "ch03_s01": {
+   "fingerprint": "97e5ee3cff85511c9831",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；「重疊」音高往上，是ㄔㄨㄥˊ；「切成」「條數」都對。"
+  },
+  "ch03_s02": {
+   "fingerprint": "041207d6047dbc6d9835",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對，六級的英文名稱都對；「暫存器」是台灣讀音。"
+  },
+  "ch03_s03": {
+   "fingerprint": "2ef89093f5585c2fccee",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；檔名裡的底線讀成「底線」，四個 stage 和 issue_q 讀法一致；其餘相符。"
+  },
+  "ch03_s04": {
+   "fingerprint": "05be6e33638389e32537",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；「空格」的空是四聲，「重疊」是ㄔㄨㄥˊ，「更準」「還沒」都對。"
+  },
+  "ch04_s01": {
+   "fingerprint": "6f4f838450bc8320b291",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；bne 逐字母；realign 被聽成 real line，音很接近，列入試聽。"
+  },
+  "ch04_s02": {
+   "fingerprint": "34727569da9a42b0e148",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「重新」是ㄔㄨㄥˊ，「得等到」改讀「要等到」，BHT、BTB、RAS 逐字母。"
+  },
+  "ch04_s03": {
+   "fingerprint": "2b0ac855f9ab953851e6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「到頂」被聽成「到底」，另外合成的對照句也一樣，是辨識的誤差；數字都對。"
+  },
+  "ch04_s04": {
+   "fingerprint": "c2239f132189c222b980",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對；兩處「更新」都是一聲，「對應」是四聲，bne 都在。"
+  },
+  "ch04_s05": {
+   "fingerprint": "87d60f5620a7806cdf87",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；ld 辨識為 LD；「空格」是四聲，「重新」是ㄔㄨㄥˊ，「切得」是一聲；bne 逐字母。"
+  },
+  "ch05_s01": {
+   "fingerprint": "8f6e28d41d2659a1e07c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三處 ld 整幕辨識都是 LD；「而 ld」單獨截出時聽不準、「只有 ld」的 L 和 D 之間停約 0.4 秒，都列入試聽；「相干」是一聲，「空格」是四聲。"
+  },
+  "ch05_s02": {
+   "fingerprint": "dc7648a9ae2d367ed48e",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「空出來」是四聲，「記住」前讀「要」；scoreboard、issue stage 都對。"
+  },
+  "ch05_s03": {
+   "fingerprint": "4fe2912b061d1c9839ea",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；兩處 ld 都辨識為 LD，17 和 15 個週期正確；add 後面停約 0.4 秒再讀「一停」，意思沒有斷錯。"
+  },
+  "ch05_s04": {
+   "fingerprint": "4290b1d671c99d0c0f3c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「當成」是四聲，「轉送」是三聲，bne、addi、forwarding、port 都對。"
+  },
+  "ch05_s05": {
+   "fingerprint": "d227968c4db8692421f0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；ld 辨識為 LD；stall 重新截句後辨識正確；load-use 仍常被聽成 low use，波形上 d 的位置有短暫阻斷，列入試聽；「當成」「空格」是四聲。"
+  },
+  "ch06_s01": {
+   "fingerprint": "7e71cb77419bc7b5342b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；ALU 逐字母，「相依」「當初」都對；其餘差異是同音字。"
+  },
+  "ch06_s02": {
+   "fingerprint": "bfdcaf5630b1fd35446c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「去量」音高先低後升，是ㄌㄧㄤˊ；「乘法」「被除數」和數字都對。"
+  },
+  "ch06_s03": {
+   "fingerprint": "9fcca66c5b8fb4c61e7c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；LSU 逐字母，store buffer 正確；「不應該」的應是一聲，「地處理」是輕聲。"
+  },
+  "ch07_s01": {
+   "fingerprint": "2402c74114060b97aa90",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 ld 都辨識為 LD，沒有多餘停頓；「應付」是四聲，「處理」是三聲；「暫存器」是台灣讀音；addi 正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "e4d563e33dc6ce877113",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；ld 辨識為 LD，addi 讀成 add-I；commit port、store 都對；沒有多餘停頓。"
+  },
+  "ch07_s03": {
+   "fingerprint": "9b7b559ef62c7a55d7e6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三處 ld 都辨識為 LD；整幕辨識把 addi 寫成 AD，但共振峰看得到後面的 I 音，第二處列入試聽；「空著」是一聲，「當成」是四聲，數字都對。"
+  },
+  "ch07_s04": {
+   "fingerprint": "b61bdb777e0ce0a0084f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；數字 254、255、318 都對；「積在一起」聽成 G，是同音。"
+  },
+  "ch08_s01": {
+   "fingerprint": "f1c148812cd85acb0dc9",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三處「行」都是ㄏㄤˊ，「相差」是一聲；ld 整句辨識為 LD，但 L 的母音偏暗，和 Verilator 一起列入試聽。"
+  },
+  "ch08_s02": {
+   "fingerprint": "991fed607eb2281b3f04",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；檔名和訊號名的底線讀成「底線」；「三百多行」是ㄏㄤˊ，「比較長」是ㄔㄤˊ，「回應」是四聲，「相干」是一聲；ld 辨識為 LD。"
+  },
+  "ch08_s03": {
+   "fingerprint": "ebd7ec519210c71bf594",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐句相符；「load 的」的「的」很輕，波形上確實有；「重疊」是ㄔㄨㄥˊ，「空一格」是四聲，「相干」是一聲；ld 辨識為 LD。"
+  }
+ }
+}
