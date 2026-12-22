@@ -1,0 +1,80 @@
+{
+ "description": "zh pronunciation for Edge TTS, all episodes (scripts/build_audio.py): display = subtitle, tts = spoken; longer entries win.",
+ "overrides": [
+  {
+   "display": "重置",
+   "tts": "崇置",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "這一行",
+   "tts": "這一航",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "2026 年",
+   "tts": "二零二六年",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "Ed25519",
+   "tts": "E-D 2 5 5 1 9",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "CVA6",
+   "tts": "C-V-A 6",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "RISC-V",
+   "tts": "RISC-five",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "OTP",
+   "tts": "O-T-P",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "PMP",
+   "tts": "P-M-P",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "RTL",
+   "tts": "R-T, L,",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "PPA",
+   "tts": "P-P-A",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "SoC",
+   "tts": "S-O-C",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "ROM",
+   "tts": "Rome，",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "L 位元",
+   "tts": "L-位元",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "I/O",
+   "tts": "I-O",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "checker",
+   "tts": "check-ker",
+   "note": "from the NSYSU video"
+  }
+ ]
+}

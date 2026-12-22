@@ -1,0 +1,55 @@
+{
+ "description": "en pronunciation for Edge TTS, all episodes (scripts/build_audio.py): display = subtitle, tts = spoken; longer entries win.",
+ "overrides": [
+  {
+   "display": "SoC",
+   "tts": "S-O-C",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "RTL",
+   "tts": "R-T-Elle",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "PPA",
+   "tts": "P-P-A",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "64 KiB",
+   "tts": "64 kibibytes",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "Ed25519",
+   "tts": "E-D 2 5 5 1 9",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "CVA6",
+   "tts": "C-V-A 6",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "RISC-V",
+   "tts": "RISC-five",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "OTP",
+   "tts": "O-T-P",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "PMP",
+   "tts": "P-M-P",
+   "note": "from the NSYSU video"
+  },
+  {
+   "display": "M-mode",
+   "tts": "M, mode",
+   "note": "from the NSYSU video"
+  }
+ ]
+}

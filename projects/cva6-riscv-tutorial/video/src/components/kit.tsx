@@ -14,12 +14,15 @@ export type Insn = keyof typeof INSN;
 
 const squash = (s: string) => s.replace(/\s+/g, " ");
 
-/** Second at which the narration reaches `phrase`: inside a sentence, in proportion to the characters before it.
- *  Throws when the narration does not contain the phrase, so that a changed script cannot leave a picture behind. */
+/** Second at which the narration reaches `phrase` (its first occurrence): the time of the word spoken there, or, in an
+ *  estimated timeline, in proportion to the characters of the sentence. Throws when the narration does not contain the
+ *  phrase, so that a changed script cannot leave a picture behind. */
 export function cueAt(scene: Scene, phrase: string): number {
   for (const c of scene.cues) {
     const i = squash(c.text).indexOf(squash(phrase));
-    if (i >= 0) return c.start + ((c.end - c.start) * i) / squash(c.text).length;
+    if (i < 0) continue;
+    const mark = c.marks?.filter(([at]) => at <= i).pop();
+    return mark ? mark[1] : c.start + ((c.end - c.start) * i) / squash(c.text).length;
   }
   throw new Error(`${scene.id}: the narration has no "${phrase}"`);
 }

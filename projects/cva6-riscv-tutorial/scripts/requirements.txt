@@ -1,0 +1,4 @@
+edge-tts
+mlx-whisper
+opencc-python-reimplemented
+pypinyin

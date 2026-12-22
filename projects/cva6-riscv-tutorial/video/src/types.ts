@@ -4,6 +4,8 @@ export interface Cue {
   start: number;
   end: number;
   text: string;
+  /** [character index in text, second at which it is spoken], from the voice service; absent in an estimated timeline. */
+  marks?: number[][];
 }
 
 export interface Scene {
