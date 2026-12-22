@@ -15,6 +15,56 @@
 
 ---
 
+## 五個 skill：做什麼、什麼時候用
+
+做影片或投影片時，每一步都有對應的 skill。它們放在 `.agents/skills/`；`.claude/skills/` 是指向同一份檔案的連結，讓 Claude Code 開工時自動載入。
+
+| skill | 做什麼 | 什麼時候用 | 做完要留下什麼 |
+| :--- | :--- | :--- | :--- |
+| [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md) | 檢查用詞：中文是不是台灣 IC 業界的說法，英文是不是美國工程師的說法。先用程式掃描，再由中、英文各一位獨立審稿 | 腳本寫完、配音之前；字幕產出後再掃一次 | 給你看的修改清單、逐幕的審稿紀錄 |
+| [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md) | 檢查配音：破音字、英文縮寫、中英夾雜的斷句有沒有念錯，字幕有沒有混進念法用的替代字 | 配音之前先看文字，配音之後逐幕檢查 | 逐幕的檢查紀錄，以及要請你試聽的時間點 |
+| [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md) | 產生 AI 插畫和 YouTube 封面，並檢查有沒有錯字、殘字和尺寸問題 | 需要插畫時；成片之後做封面 | 每張圖和封面的檢查紀錄 |
+| [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md) | 讓畫面跟著旁白的時間變化，算圖前逐幕看靜態圖，算圖後檢查成片 | 配音定稿之後 | 逐幕的畫面檢查紀錄，以及成片的量測結果 |
+| [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md) | 由同一份 `slides.json` 產生中、英文投影片（HTML、PDF、可編輯的 PPTX），再逐頁看成品 | 要交付投影片時 | 逐頁的檢查紀錄，以及 `verify_deck.py` 的結果 |
+
+---
+
+## 檢查沒做完就不能出片
+
+[`scripts/qa_gate.py`](scripts/qa_gate.py) 會記錄並確認每一項檢查。少一項，出片腳本和投影片輸出腳本就會停下來，並列出缺什麼；Claude Code 傳送成品給你之前也會再確認一次（[`.claude/settings.json`](.claude/settings.json)）。
+
+**Claude Code 一定要從這個 repo 的根目錄啟動。** 從子資料夾啟動時，出片腳本仍會檢查，但你的核准不會記錄，傳送前也不會再確認。
+
+| 階段 | 影片要完成的檢查 | 投影片要完成的檢查 |
+| :--- | :--- | :--- |
+| 輸出成品之前 | 腳本與引用、用詞審稿、配音、畫面、圖片、字幕與旁白一致、**你核准用詞** | 用詞審稿、配音（有的話）、圖片、**你核准用詞** |
+| 交付之前 | 封面、成品量測（長度、音量、黑畫面、字幕） | 逐頁看過成品、`verify_deck.py` |
+| 上架之前（不會自動擋下，要執行 `check --stage release` 確認） | **你核准成品** | **你核准成品** |
+
+- 「單元」是影片的一集（例如 `ep01`）或一份投影片（例如 `deck`），名稱以各專案的 `qa.json` 為準。
+- 審查紀錄放在各作品的 `docs/qa/`，以幕或頁為單位，給程式確認用；`docs/wording-qa-report.md` 則是給你看的修改清單。
+- 審過之後內容又改了，那一幕的紀錄就自動失效，只需重審那一幕；用詞改過，也要請你再核准一次。改到共用的畫面元件或投影片建置腳本時，用到它的每一幕都要重看。
+- 只想先看效果，加 `--draft`：不檢查，但檔名會標明 `draft`。
+- 核准只能由你自己給，Claude 不能代替。審稿的修改清單，用一般的話同意就可以；改完並重審通過之後，在 Claude Code 對話中輸入一行「核准 ep01 用詞」，看過成品後輸入「核准 ep01 成品」，就會自動記錄並告訴你結果。可以一次列多個單元（「核准 ep01 ep02 用詞」），也可以在最後加「中文」或「英文」。
+
+```bash
+python3 scripts/qa_gate.py status                                      # 每部作品缺什麼
+python3 scripts/qa_gate.py template cva6-riscv-tutorial/ep01 wording.zh # 產生審稿表；內容改過後重跑，只留下要重審的
+python3 scripts/qa_gate.py check cva6-riscv-tutorial/ep01 --stage deliver
+```
+
+新作品要在 `projects/<slug>/qa.json` 登記，否則無法輸出投影片，Claude Code 也不能交付。影片照 [cva6-riscv-tutorial/qa.json](projects/cva6-riscv-tutorial/qa.json) 寫；投影片這樣寫：
+
+```json
+{"works": [{"kind": "deck", "units": ["deck"], "langs": ["zh", "en"], "evidence": "docs/qa", "script": "scripts/slides.json", "out": "output/slides"}]}
+```
+
+**它擋不住的事**：程式只能確認每一幕都審過、而且審的是最新內容，不能確認審得夠不夠仔細；語音辨識也可能漏掉聲調錯誤。所以用詞清單和成片仍要由人看過、聽過。手動把檔案複製到別處再傳，或直接打開 `output/` 裡的檔案，也不在檢查範圍內。這套檢查只在 macOS 上測過；Windows 上 `.claude/skills/` 的連結要先開啟 git 的 `core.symlinks` 才有效。
+
+三部舊作品（AI-Driven Chip Design、中山大學演講、INT8-MAC 第 1 集）在這套檢查建立之前已完成，維持原狀。
+
+---
+
 ## 端到端製片與 QA 閉環總覽
 
 ```mermaid
@@ -22,7 +72,7 @@ flowchart TD
     P1["Phase 1｜撰寫單一來源腳本 scripts/script.json"] --> G1{"Gate 1｜validate_script.py<br/>0 禁詞・中英時長比 <= 1.35x"}
     G1 -->|FAIL| P1
     G1 -->|PASS| P2["Phase 2｜台美半導體用語審查 (srt-wording-qa-skill)"]
-    P2 --> G2{"Gate 2｜check_wording.py + 雙語唯讀審稿員<br/>台灣 zh-TW 慣用語・美國 en-US 工程英文"}
+    P2 --> G2{"Gate 2｜check_wording.py + 雙語獨立審稿員<br/>台灣 zh-TW 慣用語・美國 en-US 工程英文"}
     G2 -->|REVISE| P2
     G2 -->|0 ERROR| P3["Phase 3｜破音預審與雙語 TTS 合成 (audio-readout-qa-skill)"]
     P3 --> G3{"Gate 3｜覆寫零碰撞 + 獨立 MP3 實聽 + SRT 外洩檢查"}
@@ -34,7 +84,7 @@ flowchart TD
     P5 --> G5{"Gate 5｜tsc + verify_video_assets.py + 高潮影格開圖 QA"}
     G5 -->|遮擋/違規| P5
     G5 -->|PASS| P6["Phase 6｜分場景 GPU ANGLE 算圖與影音封裝"]
-    P6 --> G6{"Gate 6｜逐段 ffprobe + 成片 5 串流/時長 + 終端 SRT 雙檢"}
+    P6 --> G6{"Gate 6｜逐段 ffprobe + 成片串流/時長（舊作品為 5 串流） + 終端 SRT 雙檢"}
     G6 -->|異常| P6
     G6 -->|PASS| P7["Phase 7｜YouTube 封面企劃・疊字與成圖驗收 (image-gen-skill)"]
     P7 --> G7{"Gate 7｜5 項紅線開圖覆驗 + verify_thumbnail.py (1280x720 <= 2MB)"}
@@ -58,7 +108,7 @@ flowchart TD
 - **核心原則**：**寫稿與審稿去相關**，且**用語層與發音層分離**——本階段只修正真實文稿與 `.srt` 字幕顯示的正確詞彙，絕不為了遷就 TTS 讀音而把正確縮寫寫歪。
 - **操作與 Gate 2 硬性驗收**：
   1. **靜態掃描**：執行 `check_wording.py --script projects/<slug>/scripts/script.json`（或簡報 `--slides ...`）檢查陸式詞彙、簡體字（`ZH099`）與英文技術動詞誤用。
-  2. **雙語平行唯讀 Subagent 審查**：平行啟動唯讀（`EnableWriteTools: false`）之 `tw-semi-wording-reviewer`（對照 [tw-semiconductor-glossary.md](.agents/skills/srt-wording-qa-skill/references/tw-semiconductor-glossary.md)）與 `us-semi-wording-reviewer`（對照 [us-semiconductor-style.md](.agents/skills/srt-wording-qa-skill/references/us-semiconductor-style.md)），輸出逐幕報告 `docs/wording-qa-report.md`。
+  2. **雙語平行獨立 Subagent 審查**：平行啟動獨立審稿員（只能填自己的審查表，不改其他檔案）`tw-semi-wording-reviewer`（對照 [tw-semiconductor-glossary.md](.agents/skills/srt-wording-qa-skill/references/tw-semiconductor-glossary.md)）與 `us-semi-wording-reviewer`（對照 [us-semiconductor-style.md](.agents/skills/srt-wording-qa-skill/references/us-semiconductor-style.md)），輸出逐幕報告 `docs/wording-qa-report.md`。
   3. **修訂回驗**：核准改寫後重跑 `validate_script.py` 與 `check_wording.py`，須達成 **`0 ERROR`**。
 
 ### Phase 3｜破音字預審、TTS 合成與獨立實聽稽核（Gate 3）
@@ -69,7 +119,7 @@ flowchart TD
 - **操作與 Gate 3 硬性驗收**：
   1. **唯讀文本預審 ＋ 碰撞檢查**：對照 [pronunciation-patterns.md](.agents/skills/audio-readout-qa-skill/references/pronunciation-patterns.md) 補充字典，執行 `check_overrides.py --mode collisions` 確認 **`0 script collisions` 與無損往返還原**。
   2. **合成與單幕快取**：執行 `build_audio.py`（或純英版 `build_en_standalone.py`）產出各幕 `.mp3`、`.cues.json`、`.m4a`、`.srt` 與 `timeline.json`。
-  3. **分章獨立實聽 QA**：啟動唯讀 `zh-audio-qa-auditor` 以 `read_file` **直接實聽 `.mp3`** 逐句比對，遇 `FAIL` 僅刪該幕快取修音重產。
+  3. **分章獨立實聽 QA**：啟動獨立的 `zh-audio-qa-auditor` **實聽 `.mp3`** 逐句比對（不能播放聲音的環境，例如 Claude Code，改用 `projects/cva6-riscv-tutorial/scripts/check_speech.py` 轉成文字比對，並列出要請人試聽的時間點），遇 `FAIL` 僅刪該幕快取修音重產。
   4. **SRT 終端雙檢**：執行 `check_overrides.py --mode srt` 與 `check_wording.py --zh-srt ... --en-srt ...` 雙雙通過（0 替換詞外洩）。
 
 ### Phase 4｜雙後端 AI 情境插畫與透明元件生成（Gate 4）
@@ -86,7 +136,7 @@ flowchart TD
 
 ### Phase 6｜分場景 GPU ANGLE 斷點算圖與封裝驗收（Gate 6）
 - **對應技能**：[video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)（踩雷清單見 [windows-render-pitfalls.md](.agents/skills/video-storyboard-render-qa-skill/references/windows-render-pitfalls.md)）
-- **Gate 6 硬性驗收**：使用 `render_chapters.py --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle` 分場景算圖，封裝後通過 `ffprobe` 串流／時長驗證與 `.srt` 終端雙檢。
+- **Gate 6 硬性驗收**：新作品用會先確認檢查的出片腳本（照 `projects/cva6-riscv-tutorial/scripts/render.py`）分場景算圖；`render_chapters.py --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle` 只供舊作品重跑。封裝後通過 `ffprobe` 串流／時長驗證與 `.srt` 終端雙檢。
 
 ### Phase 7｜YouTube 高點擊率自訂封面產製與 QA（Gate 7）
 - **對應技能**：[image-gen-skill](.agents/skills/image-gen-skill/SKILL.md)（設計規範見 [design-and-qa-checklist.md](.agents/skills/image-gen-skill/references/design-and-qa-checklist.md)）
@@ -99,11 +149,11 @@ flowchart TD
 | Gate | 對應階段 | 負責技能 | 自動化檢核工具 | 人工 / 獨立 Subagent 檢核 | 失敗處置 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **Gate 1** | Phase 1 腳本 | — | `validate_script.py` | 審閱 `docs/bilingual-script.md` | 刪禁詞、調整單幕字數至 `<= 1.35x` |
-| **Gate 2** | Phase 2 用語 | `srt-wording-qa-skill` | `check_wording.py` | `tw-semi-wording-reviewer`＋`us-semi-wording-reviewer`（唯讀） | 更新 `script.json` / `slides.json` 並回驗 Gate 1–2 |
+| **Gate 2** | Phase 2 用語 | `srt-wording-qa-skill` | `check_wording.py` | `tw-semi-wording-reviewer`＋`us-semi-wording-reviewer`（獨立審稿） | 更新 `script.json` / `slides.json` 並回驗 Gate 1–2 |
 | **Gate 3** | Phase 3 配音 | `audio-readout-qa-skill` | `check_overrides.py --mode collisions/srt`、`check_wording.py` | `zh-polyphone-reviewer`＋`zh-audio-qa-auditor` 實聽 `.mp3` | 增補覆寫字典、刪 FAIL 幕重產＋全片重組 |
 | **Gate 4** | Phase 4 插畫 | `image-gen-skill` | `generate_image.py --check-env`、`verify_video_assets.py` | 逐張開圖確認 `0` 殘字與暗區留白 | 單張重抽並同步 `video/public/assets/` |
 | **Gate 5** | Phase 5 分鏡 | `video-storyboard-render-qa-skill` | `npx tsc --noEmit`、`verify_video_assets.py --root ...` | `remotion still` 高潮影格開圖目視 QA | 微調座標／字級並重抽該影格覆驗 |
-| **Gate 6** | Phase 6 算圖 | `video-storyboard-render-qa-skill` | `render_chapters.py` 逐段 `ffprobe`＋成品 `ffprobe` | 抽查成片音畫同步與軟字幕切換 | 單幕重算續接，無損重封 `.mkv`/`.mp4` |
+| **Gate 6** | Phase 6 算圖 | `video-storyboard-render-qa-skill` | 專案的 `render.py`＋`qa_gate.py media`（舊作品：`render_chapters.py`＋`ffprobe`） | 抽查成片音畫同步與軟字幕切換 | 單幕重算續接，重新封裝 `.mp4`（舊作品含 `.mkv`） |
 | **Gate 7** | Phase 7 封面 | `image-gen-skill` | `verify_thumbnail.py`（`1280×720`、`<= 2MB`） | 5 項紅線逐張開圖覆驗（含右下角安全區） | 調整版面座標／重新轉檔覆驗 |
 
 ---
@@ -128,18 +178,14 @@ python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
 
 ## 平台專用技能（`.agents/skills/`）與統一目錄結構
 
-### 平台共用技能清單
-- [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md)：台美半導體與 IC 設計雙語用語稽核（`zh-TW` / `en-US`、`check_wording.py` 與唯讀審稿員閉環）。
-- [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md)：中英雙語 TTS 破音字預審、覆寫碰撞檢查、SRT 還原檢查與獨立實聽稽核。
-- [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md)：雙後端 AI 生圖（`google-genai` `gemini-nano-banana-3` 優先＋`image-generator` 備援）、16:9 分鏡插畫、透明元件與 YouTube 封面產製／`verify_thumbnail.py` 驗收。
-- [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)：TTS 時間軸鎖定分鏡、插圖同步與 TSX 守護檢查（`verify_video_assets.py`）、高潮影格 QA、GPU ANGLE 算圖與雙軌封裝驗收。
-- [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md)：免算圖雙語簡報產製分支，單一 `slides.json` 同步輸出互動網頁簡報（`.html`）、`16:9` 深色 PDF 與零相依原生可編輯 PowerPoint（`.pptx`），內含 `verify_deck.py` 品質閘門。
-
 ### 統一 Monorepo 目錄結構（方案 A）
 
 ```text
 presentation-video-generate/
+├── CLAUDE.md                              # Claude Code 開工時自動載入的必做規則
 ├── .agents/skills/                        # 全平台共用 5 套製片／簡報／QA 技能
+├── .claude/                               # skills/（連結到 .agents/skills/）、settings.json（交付前檢查）
+├── scripts/qa_gate.py                     # 確認每項檢查都完成，少一項就停
 ├── shared/
 │   └── brand/arvinsa-logo-reverse.png     # 跨專案共用品牌識別標誌（主檔）
 ├── docs/                                  # 平台級規劃與規範文件

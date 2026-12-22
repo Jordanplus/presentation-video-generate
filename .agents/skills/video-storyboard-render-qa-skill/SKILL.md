@@ -29,10 +29,13 @@ description: >-
 
 1. 執行 `npx.cmd tsc --noEmit` 與 `video` 打包確認零錯誤，並確認全腳本與場景無禁詞。
 2. 使用 Remotion `still` 在每個代表性高潮影格輸出靜態圖並實際開圖檢視（確認字圖無重疊、圖例正確、邊距安全），發現遮擋即當場微調座標並重抽該張靜態圖覆驗。
+3. 完成後交給獨立審稿員看每一幕：用 `python3 scripts/qa_gate.py template <專案>/<單元> picture.<zh|en>` 產生審查表，由審稿員自己逐幕填寫；審稿員除了這份審查表，不改任何檔案。沒有這份紀錄，出片腳本會停下來（見根目錄 `README.md` 的「檢查沒做完就不能出片」）。
 
 ---
 
 ## Stage 3：Windows 斷點續算 GPU ANGLE 分場景渲染
+
+> **新作品**：用專案自己的出片腳本，照 `projects/cva6-riscv-tutorial/scripts/render.py` 的寫法，先確認檢查都做完才算圖；一種語言輸出一支 mp4，檔名含 `_zh` 或 `_en`。下面的 `render_chapters.py` 和 Stage 4 的雙音軌封裝只供舊作品重跑，它們不會確認檢查。
 
 Windows 長片（數十場景、數萬幀）**不可單次整部直推**，細節陷阱見 [windows-render-pitfalls.md](./references/windows-render-pitfalls.md)。
 

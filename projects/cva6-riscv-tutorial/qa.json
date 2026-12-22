@@ -1,0 +1,20 @@
+{
+ "works": [
+  {
+   "kind": "video",
+   "units": ["ep01", "ep02", "ep03", "ep04", "ep05"],
+   "langs": ["zh", "en"],
+   "evidence": "episodes/{unit}/docs/qa",
+   "script": "episodes/{unit}/scripts/script.json",
+   "validate": ["python3", "-B", "scripts/validate_script.py", "{unit}"],
+   "audio": "output/{unit}/audio/{scene}_{lang}.mp3",
+   "srt": "output/{unit}/{unit}.{lang}.srt",
+   "track": "output/{unit}/{unit}_{lang}.wav",
+   "timeline": "video/src/data/timeline_{unit}_{lang}.json",
+   "scene": "video/src/scenes/{unit}/{scene}.tsx",
+   "frame": "video/src/components/VideoFrame.tsx",
+   "cover": "output/{unit}/{unit}_cover_{lang}.jpg",
+   "film": "output/{unit}/{unit}_{lang}.mp4"
+  }
+ ]
+}

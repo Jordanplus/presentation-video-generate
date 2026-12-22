@@ -2,6 +2,7 @@
 """Render one episode in one language: scene by scene, then join, add sound and subtitles.
 
 usage: scripts/render.py ep01 zh|en [--draft] [--concurrency 8]
+Stops when a check of the episode is missing (scripts/qa_gate.py of the repository); --draft renders without the checks.
 A scene is rendered again only when its picture, the shared components, its place in the timeline or its cues changed
 (output/<ep>/chunks_<lang>/<scene>.key). --draft renders at half size.
 Out, under output/<ep>/: <ep>_<lang>.mp4 (H.264 1080p30, AAC, a soft subtitle track). The sound is brought to -16 LUFS.
@@ -11,10 +12,13 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT.parent.parent / "scripts"))
+import qa_gate  # noqa: E402
 VIDEO = ROOT / "video"
 LUFS = -16
 
@@ -38,6 +42,14 @@ def main() -> None:
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--concurrency", type=int, default=8)
     a = ap.parse_args()
+    unit = f"{ROOT.name}/{a.ep}"
+    if a.draft:
+        print("draft: the checks of this episode were not looked at")
+    else:
+        missing = qa_gate.gate(unit, "render", [a.lang])
+        if missing:
+            raise SystemExit(qa_gate.report(f"{unit}（{a.lang}）", missing) + "\n只要看草稿：加 --draft")
+        made_from = qa_gate.find(unit).snapshot(a.lang)  # taken now: what is edited during the render makes the film old
     out = ROOT / "output" / a.ep
     name = f"{a.ep}_{a.lang}" + ("_draft" if a.draft else "")
     chunks = out / f"chunks_{a.lang}{'_draft' if a.draft else ''}"
@@ -46,21 +58,11 @@ def main() -> None:
     if tl["estimated"]:
         raise SystemExit("the timeline is estimated: run build_audio.py first")
 
-    src = VIDEO / "src"
-
-    def sources(path: Path, seen: set[Path]) -> set[Path]:
-        """path and every file it imports, directly or not."""
-        if path not in seen:
-            seen.add(path)
-            if path.suffix in (".ts", ".tsx"):
-                for rel in re.findall(r'from "(\.[^"]+)"', path.read_text(encoding="utf-8")):
-                    base = (path.parent / rel).resolve()
-                    sources(next(f for f in (base, base.with_name(base.name + ".tsx"), base.with_name(base.name + ".ts")) if f.is_file()), seen)
-        return seen
+    work = qa_gate.find(unit)
 
     def key(sc) -> str:
         h = hashlib.sha256()
-        for f in sorted(sources(src / "scenes" / a.ep / f"{sc['id']}.tsx", set()) | sources(src / "components" / "VideoFrame.tsx", set())):
+        for f in sorted(work.scene_sources(sc["id"], a.lang)):  # the same files the picture review covers
             h.update(f.read_bytes())
         h.update(json.dumps([sc, tl["totalFrames"]], ensure_ascii=False).encode())
         return h.hexdigest()
@@ -95,12 +97,14 @@ def main() -> None:
     final = out / f"{name}.mp4"
     run("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", 0, "-i", listing, "-i", track, "-i", out / f"{a.ep}.{a.lang}.srt",
         "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:v", "copy", "-af", norm, "-ar", 48000, "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text",
-        "-metadata:s:a:0", f"language={iso}", "-metadata:s:s:0", f"language={iso}", "-movflags", "+faststart", final)
+        *(["-metadata", "title=DRAFT - quality checks not done"] if a.draft else []), "-metadata:s:a:0", f"language={iso}", "-metadata:s:s:0", f"language={iso}", "-movflags", "+faststart", final)
     want = tl["totalFrames"] / tl["fps"]
     v, s = float(probe(final, "stream=duration", "v:0")), float(probe(final, "stream=duration", "a:0"))
     if abs(v - want) > 0.1 or abs(s - want) > 0.1:
         raise SystemExit(f"length: video {v}, sound {s}, timeline {want}")
     print(f"{final.relative_to(ROOT)}: {want:.1f} s, {final.stat().st_size / 1e6:.0f} MB, sound {level['input_i']} -> {LUFS} LUFS")
+    if not a.draft:
+        subprocess.run([sys.executable, "-B", qa_gate.__file__, "media", unit, "--lang", a.lang, "--snapshot", made_from], check=True)
 
 
 if __name__ == "__main__":

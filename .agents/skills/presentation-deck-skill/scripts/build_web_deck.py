@@ -2204,6 +2204,10 @@ def main() -> int:
         return 1
 
     deck = json.loads(deck_path.read_text(encoding="utf-8"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+    import qa_gate
+
+    qa_gate.require_deck(deck_path, out_path, args.lang)  # stops when a check is missing
     build_html(deck, args.lang, out_path, args.peer_file, args.embed_assets, root)
     size_kb = out_path.stat().st_size / 1024
     print(f"Built HTML ({args.lang}): {out_path} ({size_kb:.1f} KB, {len(deck.get('slides', []))} slides)")

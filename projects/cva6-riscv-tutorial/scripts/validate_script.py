@@ -49,7 +49,7 @@ VALID_VISUAL_TYPES = {"ai_illustration", "diagram", "hybrid"}
 # Approximate natural speaking speeds for duration estimation
 ZH_CHARS_PER_SEC = 4.1
 EN_WORDS_PER_SEC = 2.4
-MINUTES = {"ZH": (14, 21), "EN": (14, 25)}  # the two languages are published as separate videos
+MINUTES = {"ZH": (14, 22), "EN": (14, 25)}  # the two languages are published as separate videos
 
 
 def count_zh_units(text: str) -> int:
@@ -294,7 +294,8 @@ def validate(ep: str) -> int:
             lines.append("---")
             lines.append("")
 
-    OUTPUT_DOC.write_text("\n".join(lines), encoding="utf-8")
+    if not OUTPUT_DOC.exists() or OUTPUT_DOC.read_text(encoding="utf-8") != "\n".join(lines):
+        OUTPUT_DOC.write_text("\n".join(lines), encoding="utf-8")
 
     print(f"=== {ep} ===")
     print(f"Sources  : {source_count} quotes checked")

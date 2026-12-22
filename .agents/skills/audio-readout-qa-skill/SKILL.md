@@ -12,7 +12,7 @@ description: >-
 
 ## 核心原則（De-Correlation Principles）
 
-1. **生成與審核去相關**：絕不由產出音檔或寫稿的同一個步驟「自己說過關」，必須交由**唯讀（`EnableWriteTools: false`）獨立 Subagent** 依原文與實聽查核。
+1. **生成與審核去相關**：絕不由產出音檔或寫稿的同一個步驟「自己說過關」，必須交由**獨立 Subagent（除了自己的審查表，不改任何檔案）** 依原文與實聽查核。
 2. **只改發音層，不污染字幕**：所有發音替換僅存在於獨立的覆寫字典（見 [zh_pronunciation.template.json](./templates/zh_pronunciation.template.json)），送進 TTS 前替換、寫入 `.srt` 前必須反向還原。
 3. **零碰撞與最小干預**：已由實聽確認念對的高頻詞不強行替換；新增替換字之前，必先檢查不會與原稿其他片段發生反向還原碰撞。
 4. **區分「業界連讀成詞縮寫（Word-like Acronyms）」與「逐字母拼讀縮寫（Initialisms）」**：嚴禁因為預設發音糊讀就把所有英文縮寫一律用連字號拆成逐字母拼讀（例如把 `SRAM` 拆成 `S-R-A-M`、`Boot ROM` 拆成 `Boot, R-O-M`、`Lint` 拆成 `L-I-N-T`、`RTOS` 拆成 `R-T-O-S`、`QEMU` 拆成 `Q-E-M-U`）。凡業界慣例連讀成詞的專有名詞，必須優先以音節切分、雙寫尾音或後置逗號等英語同音拼寫引導 TTS 念出自然單字讀音，並經實聽確認無糊音。
@@ -22,7 +22,7 @@ description: >-
 ## 四階段標準作業流程（SOP）
 
 ### Stage 1｜唯讀文本預審 Subagent（`zh-polyphone-reviewer`）
-1. 定義唯讀 Subagent（`EnableWriteTools: false`）全面掃描腳本中所有中文旁白欄位。
+1. 定義獨立 Subagent（不改任何檔案，只回報建議）全面掃描腳本中所有中文旁白欄位。
 2. 參考實戰地雷清單 [pronunciation-patterns.md](./references/pronunciation-patterns.md)，挑出高風險破音詞（如 `重開`、`重蓋`、`重工`、`重跑`、`一行`、`調效能`、`量測`、`得等`、`得在`、`行號`、`能為`）與易連讀縮寫。
 3. 將建議條目寫入專案字典（例如 `scripts/zh_pronunciation.json`），並執行碰撞驗證工具確認退出碼為 `0`：
    ```powershell
@@ -36,13 +36,15 @@ description: >-
 2. 為每幕保存單獨 `.mp3` 與 `.cues.json` 快取，並提供 `--skip-existing` 與 `--only-zh` 旗標，讓後續局部修音可在數秒內重組全片。
 
 ### Stage 3｜分章平行實聽 Audio QA Subagent（`zh-audio-qa-auditor`）
-1. 定義唯讀稽核員 Subagent（`EnableWriteTools: false`），按章節平行分派（每組約 2–5 幕），要求使用 `read_file` 直接讀取 `.mp3` 音檔並逐句對照腳本原文。
+1. 定義獨立稽核員 Subagent（除了自己的審查表，不改任何檔案），按章節平行分派（每組約 2–5 幕），能播放聲音的環境直接聽 `.mp3`，並逐句對照腳本原文；不能的環境見第 3 點。
 2. 查核重點：
    - 中文破音字實際聲調是否正確且自然；
    - 英文縮寫是否誤讀為英文單字或怪詞（例如 `HAL -> hell`、`Netlist -> Netflix`、`EDA -> ee-dah`、`SRAM -> shrem`、`RTL -> RTO`、`Boot ROM -> 布朗`、`M-Mode -> Ammo`、`AXI4 -> ax-ee 4`）；
    - **是否過度拆字母（Over-spelling）**：檢查業界慣例連讀成詞的專有名詞（如 `SRAM`、`Boot ROM`、`Lint`、`RTOS`、`QEMU`）是否被誤拆成逐字母拼讀（`S-R-A-M`、`R-O-M`、`L-I-N-T`、`R-T-O-S`、`Q-E-M-U`），確保聽感自然地道；
    - 中英混讀異常斷句（如連字號 `64-bit`、頓號接英文、`一 byte -> 一百`）。
-3. 嚴格要求輸出逐幕 `PASS` / `FAIL` 報告；任何 `FAIL` 需給出精準 1:1 替換建議。
+3. **不能播放聲音的環境（例如 Claude Code）**：改用 `projects/cva6-riscv-tutorial/scripts/check_speech.py` 轉成文字逐幕比對（它讀的是該專案的目錄結構，需要專案內的 `.venv` 和 `scripts/requirements.txt`；新的影片專案要一起複製過去，投影片的配音則要另外轉文字比對），審查表的 `note` 寫明「語音辨識比對，沒有人實聽」，並列出要請使用者試聽的時間點。語音辨識可能漏掉聲調錯誤，不可以寫成已經聽過。
+4. 用 `python3 scripts/qa_gate.py template <專案>/<單元> speech.<zh|en>` 產生審查表，由審稿員自己逐幕填寫；審稿員除了這份審查表，不改任何檔案。沒有這份紀錄，出片腳本會停下來（見根目錄 `README.md` 的「檢查沒做完就不能出片」）。
+5. 嚴格要求輸出逐幕 `PASS` / `FAIL` 報告；任何 `FAIL` 需給出精準 1:1 替換建議。
 
 ### Stage 4｜定向重產、複驗閉環與雙語同步重組
 1. 彙整所有 `FAIL` 項目補進 `zh_pronunciation.json`，再次執行 `check_overrides.py --mode collisions` 確認零碰撞。

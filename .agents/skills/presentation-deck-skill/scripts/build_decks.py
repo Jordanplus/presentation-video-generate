@@ -73,9 +73,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build bilingual HTML5 and 16:9 PDF presentation decks")
     parser.add_argument("--deck", default="scripts/slides.json", help="Input slides.json path")
     parser.add_argument("--output-dir", default="output/slides", help="Output directory")
-    parser.add_argument("--langs", nargs="+", choices=["zh", "en"], default=["zh", "en"])
+    parser.add_argument("--langs", nargs="+", choices=["zh", "en"], default=None, help="Default: the languages in qa.json, else both")
     parser.add_argument("--formats", nargs="+", choices=["html", "pdf", "pptx"], default=["html", "pdf"])
     parser.add_argument("--no-embed-assets", action="store_true", help="Reference images by path instead of embedding")
+    parser.add_argument("--draft", action="store_true", help="Build into <output-dir>/draft without the quality checks (scripts/qa_gate.py)")
     parser.add_argument("--verify", action="store_true", help="Run verify_deck.py after building")
     parser.add_argument(
         "--root",
@@ -89,6 +90,8 @@ def main() -> int:
     if not out_dir.is_absolute():
         out_dir = root / out_dir
     out_dir = out_dir.resolve()
+    if args.draft:
+        out_dir = out_dir / "draft"
     if _is_within(out_dir, REPO_ROOT) and not _is_within(out_dir, root):
         print(
             f"ERROR: --output-dir {out_dir} is inside the repository but outside the project root {root}. "
@@ -101,8 +104,15 @@ def main() -> int:
         print(f"ERROR: Deck file not found: {deck_path}", file=sys.stderr)
         return 1
 
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import qa_gate
+
+    work = qa_gate.deck_work(deck_path)
+    args.langs = args.langs or (work.langs if work else ["zh", "en"])
     deck = json.loads(deck_path.read_text(encoding="utf-8"))
-    slug = deck.get("meta", {}).get("slug", "presentation-deck")
+    slug = deck.get("meta", {}).get("slug", "presentation-deck") + ("_draft" if args.draft else "")
+    checked = {lang: qa_gate.require_deck(deck_path, out_dir, lang) for lang in args.langs}  # stops when a check is missing
+    made_from = {lang: work.snapshot(lang) for lang, work in checked.items() if work}
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for lang in args.langs:
@@ -186,8 +196,14 @@ def main() -> int:
             str(root),
         ]
         res = subprocess.run(v_cmd)
-        return res.returncode
+        if res.returncode != 0:
+            return res.returncode
 
+    for lang, snapshot in made_from.items():
+        res = subprocess.run([sys.executable, qa_gate.__file__, "media", checked[lang].name, "--lang", lang, "--snapshot", snapshot,
+                              "--files", *(f"{slug}_{lang}.{f}" for f in sorted({*args.formats} | ({"html"} if "pdf" in args.formats else set())))])
+        if res.returncode != 0:
+            return res.returncode
     return 0
 
 
