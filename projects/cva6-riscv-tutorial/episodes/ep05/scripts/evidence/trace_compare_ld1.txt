@@ -1,0 +1,13 @@
+{
+ "status": "match",
+ "compared": 1365,
+ "rtl_events": 1365,
+ "spike_events": 5000,
+ "boot_rom_skipped": 5,
+ "end_index": 1365,
+ "value_skips": 16,
+ "derived_skips": 0,
+ "failed_sc": 0,
+ "csr_writes_unchecked": 4,
+ "mismatch": null
+}

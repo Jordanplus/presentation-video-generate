@@ -1,0 +1,5 @@
+retired outside the boot ROM: 1365 traps: 0
+instructions in the ISA table: 192
+different instructions executed: 26
+never executed: max True sraw True lbu True div True
+[('c_addi', 304), ('bne', 262), ('c_ld', 256), ('c_add', 256), ('addi', 68), ('c_j', 52), ('bgeu', 47), ('sd', 47), ('csrrs', 16), ('auipc', 14), ('c_li', 8), ('jal', 6), ('c_jr', 5), ('c_sdsp', 4), ('c_mv', 4), ('c_ldsp', 4), ('csrrw', 2), ('csrrwi', 2), ('c_lui', 1), ('c_addi16sp', 1), ('lui', 1), ('c_lw', 1), ('andi', 1), ('c_beqz', 1), ('slli', 1), ('ori', 1)]

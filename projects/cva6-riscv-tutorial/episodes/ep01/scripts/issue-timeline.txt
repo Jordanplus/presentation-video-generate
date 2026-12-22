@@ -1,0 +1,120 @@
+Issue timeline of sum_a and sum_b, written by issue_timeline.py (what it does and how: its first lines).
+RTL simulation, configuration cv64a60ax_nofd, testbench DRAM with a fixed latency. Cycles are relative to the
+issue of the first ld of the window. issue: the instruction in the issue stage; 'waits (data)' is stall_raw = 1.
+EX: the unit that starts. write back: results on the write-back ports. commit: instructions that retire.
+
+== the loops: address, machine code, instruction
+sum_a: 100000700: 631c ld a5,0(a4)
+sum_a: 100000702: 953e add a0,a0,a5
+sum_a: 100000704: 0721 addi a4,a4,8
+sum_a: 100000706: feb71de3 bne a4,a1,100000700 <sum_a+0x40>
+sum_b: 100000740: 631c ld a5,0(a4)
+sum_b: 100000742: 0721 addi a4,a4,8
+sum_b: 100000744: 953e add a0,a0,a5
+sum_b: 100000746: feb71de3 bne a4,a1,100000740 <sum_b+0x34>
+
+== sum_a, pass 2, two iterations from iteration 41
+cycle  issue             EX           write back   commit
+    0  ld                BRANCH       bne          addi
+    1  add waits (data)  LSU                       bne
+    2  add                            ld
+    3  addi              ALU          add          ld
+    4  bne               ALU          addi         add
+    5  ld                BRANCH       bne          addi
+    6  add waits (data)  LSU                       bne
+    7  add                            ld
+    8  addi              ALU          add          ld
+    9  bne               ALU          addi         add
+   10  ld                BRANCH       bne          addi
+
+== sum_b, pass 2, two iterations from iteration 41
+cycle  issue             EX           write back   commit
+    0  ld                BRANCH       bne          add
+    1  addi              LSU                       bne
+    2  add               ALU          ld addi
+    3  bne               ALU          add          ld addi
+    4  ld                BRANCH       bne          add
+    5  addi              LSU                       bne
+    6  add               ALU          ld addi
+    7  bne               ALU          add          ld addi
+    8  ld                BRANCH       bne          add
+
+== sum_b, pass 1, iteration 1: the ld misses the D-cache
+cycle  issue             EX           write back   commit
+    0  ld                ALU          0x10000073c  0x100000738
+    1  addi              LSU                       0x10000073c
+    2  add waits (data)  ALU          addi
+    3  add waits (data)
+    4  add waits (data)
+    5  add waits (data)
+    6  add waits (data)
+    7  add waits (data)
+    8  add waits (data)
+    9  add waits (data)
+   10  add waits (data)
+   11  add waits (data)
+   12  add waits (data)
+   13  add waits (data)
+   14  add waits (data)
+   15  add waits (data)
+   16  add waits (data)
+   17  add                            ld
+   18  bne               ALU          add          ld addi
+   19  ld                BRANCH       bne          add
+
+== sum_b, pass 1, iteration 3: its bne is mispredicted
+cycle  issue             EX           write back   commit
+    0  ld                BRANCH       bne          add
+    1  addi              LSU                       bne
+    2  add               ALU          ld addi
+    3  bne               ALU          add          ld addi
+    4  (flushed)         BRANCH       bne          add
+    5                                              bne
+    6
+    7
+    8
+    9  ld
+   10  addi              LSU
+
+== the front end of the same window: what the instruction cache has just delivered (address), prediction
+   counters of its two slots (valid, taken), PC of the next fetch, a mispredict, an entry offered to decode
+    0  got -            bht 0000  next 0x1000007d8   to-decode
+    1  got 0x1000007d4  bht 0000  next 0x1000007dc   to-decode
+    2  got 0x1000007d8  bht 0000  next 0x1000007e0   to-decode
+    3  got 0x1000007dc  bht 0000  next 0x1000007e4   to-decode
+    4  got 0x1000007e0  bht 0000  next 0x1000007e8   mispredict  to-decode
+    5  got -            bht 0000  next 0x100000740 
+    6  got -            bht 0000  next 0x100000744 
+    7  got 0x100000740  bht 0000  next 0x100000748 
+    8  got 0x100000744  bht 1100  next 0x10000074c   to-decode
+    9  got 0x100000748  bht 0011  next 0x100000750   to-decode
+   10  got -            bht 0000  next 0x100000744   to-decode
+
+== sum_b, pass 1: when the frontend holds the second half of the bne (its prediction is made then), and
+   when the first bne resolves (the BHT is written at the end of that cycle)
+   -1  bne at the frontend, BHT entry valid=0 taken=0
+    3  bne at the frontend, BHT entry valid=0 taken=0
+   19  bne resolves
+   21  bne at the frontend, BHT entry valid=1 taken=0
+   24  bne resolves
+   28  bne resolves
+
+== the commit trace (trace_hart_0.dasm) of sum_b, pass 2, iterations 41 and 42
+1873 0x100000740 M (0x0000631c) DASM(0000631c)
+1873 0x100000742 M (0x00000721) DASM(00000721)
+1874 0x100000744 M (0x0000953e) DASM(0000953e)
+1875 0x100000746 M (0xfeb71de3) DASM(feb71de3)
+1877 0x100000740 M (0x0000631c) DASM(0000631c)
+1877 0x100000742 M (0x00000721) DASM(00000721)
+1878 0x100000744 M (0x0000953e) DASM(0000953e)
+1879 0x100000746 M (0xfeb71de3) DASM(feb71de3)
+
+== one commit port instead of two (NrCommitPorts), whole pass: first ld to last bne; period: iterations 41-48
+commit ports 2: sum_a pass 1: 428 cycles, period 20/5
+commit ports 2: sum_a pass 2: 318 cycles, period 5
+commit ports 2: sum_b pass 1: 372 cycles, period 19/4/5
+commit ports 2: sum_b pass 2: 254 cycles, period 4
+commit ports 1: sum_a pass 1: 428 cycles, period 20/5
+commit ports 1: sum_a pass 2: 318 cycles, period 5
+commit ports 1: sum_b pass 1: 373 cycles, period 19/4/5
+commit ports 1: sum_b pass 2: 255 cycles, period 4

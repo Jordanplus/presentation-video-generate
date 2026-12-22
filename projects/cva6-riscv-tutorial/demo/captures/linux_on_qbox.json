@@ -1,0 +1,175 @@
+{
+"command": "FW=build/sw/fw_payload.elf .tools/qbox/platforms-vp --gs_luafile vp/qbox/cva6_soc.lua",
+"date": "2026-12-22",
+"typed": [
+"uname -srm",
+"cat /proc/cpuinfo",
+"cat /proc/interrupts"
+],
+"events": [
+[
+0.0,
+"\r\n        SystemC 3.0.2-Accellera --- Nov 29 2026 19:38:34\r\n        Copyright (c) 1996-2025 by all Contributors,\r\n        ALL RIGHTS RESERVED\r\n"
+],
+[
+0.02,
+"\u001b[32m[I] [                0 s ]SystemC                       : SC_START\u001b[m\r\n"
+],
+[
+0.06,
+"\r\r\nOpenSBI v1.9\r\r\n   ____                    _____ ____ _____\r\r\n  / __ \\                  / ____|  _ \\_   _|\r\r\n | |  | |_ __   ___ _ __ | (___ | |_) || |\r\r\n | |  | | '_ \\ / _ \\ '_ \\ \\___ \\|  _ < | |\r\r\n | |__| | |_) |  __/ | | |____) | |_) || |_\r\r\n  \\____/| .__/ \\___|_| |_|_____/|____/_____|\r\r\n        | |\r\r\n        |_|\r\r\n\r\r\nPlatform Name               : CVA6 reference SoC (CV64A60AX without F/D)\r\r\nPlatform Features           : medeleg\r\r\nPlatform HART Count         : 1\r\r\nPlatform HART Protection    : pmp\r\r\nPlatform IPI Device         : aclint-mswi\r\r\nPlatform Timer Device       : aclint-mtimer @ 32768Hz\r\r\nPlatform Console Device     : uart8250\r\r\nPlatform HSM Device         : ---\r\r\nPlatform PMU Device         : ---\r\r\nPlatform Reboot Device      : ---\r\r\nPlatform Shutdown Device    : ---\r\r\nPlatform Suspend Device     : ---\r\r\nPlatform CPPC Device        : ---\r\r\nFirmware Base               : 0x100000000\r\r\nFirmware Size               : 321 KB\r\r\nFirmware RW Offset          : 0x40000\r\r\nFirmware RW Size            : 65 KB\r\r\nFirmware Heap Offset        : 0x47000\r\r\nFirmware Heap Size          : 37 KB (total), 0 KB (reserved), 11 KB (used), 24 KB (free)\r\r\nFirmware Scratch Size       : 4096 B (total), 1472 B (used), 2624 B (free)\r\r\nRuntime SBI Version         : 3.0\r\r\nStandard SBI Extensions     : time,rfnc,ipi,base,hsm,pmu,dbcn,fwft,legacy,sse\r\r\nExperimental SBI Extensions : none\r\r\n\r\r\nDomain0 Name                : root\r\r\nDomain0 Boot HART           : 0\r\r\nDomain0 HARTs               : 0x0*\r\r\nDomain0 Region00            : 0x0000000100040000-0x000000010005ffff M: (F,R,W) S/U: ()\r\r\nDomain0 Region01            : 0x0000000100000000-0x000000010003ffff M: (F,R,X) S/U: ()\r\r\nDomain0 Region02            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)\r\r\nDomain0 Region03            : 0x0000000002080000-0x00000000020bffff M: (I,R,W) S/U: ()\r\r\nDomain0 Region04            : 0x0000000002000000-0x000000000207ffff M: (I,R,W) S/U: ()\r\r\nDomain0 Region05            : 0x000000000c000000-0x000000000fffffff M: (I,R,W) S/U: (R,W)\r\r\nDomain0 Region06            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)\r\r\nDomain0 Next "
+],
+[
+0.08,
+"Address        : 0x0000000100200000\r\r\nDomain0 Next Arg1           : 0x0000000102200000\r\r\nDomain0 Next Mode           : S-mode\r\r\nDomain0 SysReset            : yes\r\r\nDomain0 SysSuspend          : yes\r\r\n\r\r\nBoot HART ID                : 0\r\r\nBoot HART Domain            : root\r\r\nBoot HART Priv Version      : v1.12\r\r\nBoot HART Base ISA          : rv64imacb\r\r\nBoot HART ISA Extensions    : zihpm,zicbom\r\r\nBoot HART PMP Count         : 8\r\r\nBoot HART PMP Granularity   : 3 bits\r\r\nBoot HART PMP Address Bits  : 54\r\r\nBoot HART MHPM Info         : 6 (0x000001f8)\r\r\nBoot HART Debug Triggers    : 0 triggers\r\r\nBoot HART MIDELEG           : 0x0000000000000222\r\r\nBoot HART MEDELEG           : 0x000000000004b109\r\r\n"
+],
+[
+0.1,
+"[    0.000000] Booting Linux on hartid 0\r\r\n[    0.000000] Linux version 6.18.63 (cva6@cva6-build) (riscv64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP Fri Nov 13 00:00:00 UTC 2026\r\r\n[    0.000000] Machine model: CVA6 reference SoC (CV64A60AX without F/D)\r\r\n[    0.000000] SBI specification v3.0 detected\r\r\n[    0.000000] SBI implementation ID=0x1 Version=0x10009\r\r\n[    0.000000] SBI TIME extension detected\r\r\n[    0.000000] SBI IPI extension detected\r\r\n[    0.000000] SBI RFENCE extension detected\r\r\n[    0.000000] SBI DBCN extension detected\r\r\n[    0.000000] SBI FWFT extension detected\r\r\n[    0.000000] efi: UEFI not found.\r\r\n[    0.000000] earlycon: ns16550a0 at MMIO32 0x0000000010000000 (options '115200n8')\r\r\n[    0.000000] printk: legacy bootconsole [ns16550a0] enabled\r\r\n[    0.000000] OF: reserved mem: 0x0000000100000000..0x000000010003ffff (256 KiB) nomap non-reusable mmode_resv1@1,0\r\r\n[    0.000000] OF: reserved mem: 0x0000000100040000..0x000000010005ffff (128 KiB) nomap non-reusable mmode_resv0@1,40000\r\r\n[    0.000000] Zone ranges:\r\r\n[    0.000000]   DMA32    empty\r\r\n[    0.000000]   Normal   [mem 0x0000000100000000-0x000000010fffffff]\r\r\n[    0.000000] Movable zone start for each node\r\r\n[    0.000000] Early memory node ranges\r\r\n[    0.000000]   node   0: [mem 0x0000000100000000-0x000000010005ffff]\r\r\n[    0.000000]   node   0: [mem 0x0000000100060000-0x000000010fffffff]\r\r\n[    0.000000] Initmem setup node 0 [mem 0x0000000100000000-0x000000010fffffff]\r\r\n"
+],
+[
+0.12,
+"[    0.000000] SBI HSM extension detected\r\r\n[    0.000000] Falling back to deprecated \"riscv,isa\"\r\r\n[    0.000000] riscv: base ISA extensions acim\r\r\n[    0.000000] riscv: ELF capabilities acim\r\r\n"
+],
+[
+0.18,
+"[    0.000000] Ticket spinlock: enabled\r\r\n[    0.000000] percpu: Embedded 28 pages/cpu s82952 r0 d31736 u114688\r\r\n[    0.000000] Kernel command line: console=ttyS0,115200 earlycon\r\r\n[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes\r\r\n[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)\r\r\n[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)\r\r\n[    0.000000] software IO TLB: area num 1.\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 67108864 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 33554432 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 16777216 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 8388608 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 4194304 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 2097152 bytes tlb structure\r\r\n[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 1048576 bytes tlb structure\r\r\n[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536\r\r\n[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off\r\r\n[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1\r\r\n"
+],
+[
+0.2,
+"[    0.000000] rcu: Hierarchical RCU implementation.\r\r\n[    0.000000] rcu: \tRCU event tracing is enabled.\r\r\n[    0.000000] rcu: \tRCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.\r\r\n[    0.000000] \tTracing variant of Tasks RCU enabled.\r\r\n[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.\r\r\n[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1\r\r\n[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.\r\r\n[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0\r\r\n[    0.000000] riscv-intc: 64 local interrupts mapped\r\r\n[    0.000000] riscv: providing IPIs using SBI IPI extension\r\r\n[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.\r\r\n[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns\r\r\n[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x1ef4687b1, max_idle_ns: 112843571739654 ns\r\r\n[    0.000091] sched_clock: 64 bits at 33kHz, resolution 30517ns, wraps every 70368744171142ns\r\r\n"
+],
+[
+0.22,
+"[    0.005584] Console: colour dummy device 80x25\r\r\n[    0.010284] Calibrating delay loop (skipped), value calculated using timer frequency.. 0.06 BogoMIPS (lpj=131)\r\r\n[    0.010620] pid_max: default: 32768 minimum: 301\r\r\n[    0.012115] LSM: initializing lsm=capability\r\r\n[    0.013549] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\r\r\n[    0.013763] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\r\r\n"
+],
+[
+0.24,
+"[    0.038421] riscv: ELF compat mode supported\r\r\n[    0.038726] ASID allocator using 16 bits (65536 entries)\r\r\n[    0.039794] rcu: Hierarchical SRCU implementation.\r\r\n[    0.039916] rcu: \tMax phase no-delay instances is 1000.\r\r\n[    0.041656] EFI services will not be available.\r\r\n[    0.042449] smp: Bringing up secondary CPUs ...\r\r\n[    0.042877] smp: Brought up 1 node, 1 CPU\r\r\n"
+],
+[
+0.26,
+"[    0.045104] Memory: 213976K/262144K available (8791K kernel code, 5540K rwdata, 4096K rodata, 4108K init, 350K bss, 45980K reserved, 0K cma-reserved)\r\r\n[    0.050964] devtmpfs: initialized\r\r\n[    0.058624] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)\r\r\n[    0.058929] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).\r\r\n[    0.060699] pinctrl core: initialized pinctrl subsystem\r\r\n[    0.064117] DMI not present or invalid.\r\r\n"
+],
+[
+0.28,
+"[    0.064941] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations\r\r\n[    0.065277] DMA: failed to allocate 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocation\r\r\n[    0.066650] thermal_sys: Registered thermal governor 'step_wise'\r\r\n[    0.067169] cpuidle: using governor menu\r\r\n[    0.068176] SBI misaligned access exception delegation ok\r\r\n"
+],
+[
+0.3,
+"[    0.091522] cpu0: rdtime lacks granularity needed to measure unaligned access speed\r\r\n"
+],
+[
+0.32,
+"[    0.106719] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages\r\r\n[    0.106933] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page\r\r\n"
+],
+[
+0.42,
+"[    0.205169] raid6: int64x8  gen()  4319 MB/s\r\r\n"
+],
+[
+0.48,
+"[    0.281768] raid6: int64x4  gen()  4679 MB/s\r\r\n"
+],
+[
+0.56,
+"[    0.359100] raid6: int64x2  gen()  3561 MB/s\r\r\n"
+],
+[
+0.64,
+"[    0.435729] raid6: int64x1  gen()  2706 MB/s\r\r\n[    0.435943] raid6: using algorithm int64x4 gen() 4679 MB/s\r\r\n"
+],
+[
+0.72,
+"[    0.513092] raid6: .... xor() 2162 MB/s, rmw enabled\r\r\n[    0.513549] raid6: using intx1 recovery algorithm\r\r\n[    0.515319] ACPI: Interpreter disabled.\r\r\n[    0.516265] iommu: Default domain type: Translated\r\r\n[    0.516571] iommu: DMA domain TLB invalidation policy: strict mode\r\r\n"
+],
+[
+0.86,
+"[    0.653686] SCSI subsystem initialized\r\r\n[    0.655914] mc: Linux media interface: v0.10\r\r\n[    0.656402] videodev: Linux video capture interface: v2.00\r\r\n[    0.662658] clocksource: Switched to clocksource riscv_clocksource\r\r\n"
+],
+[
+0.88,
+"[    0.668182] pnp: PnP ACPI: disabled\r\r\n"
+],
+[
+0.94,
+"[    0.731842] workingset: timestamp_bits=46 max_order=16 bucket_order=0\r\r\n"
+],
+[
+1.02,
+"[    0.814361] jitterentropy: Initialization failed with host not compliant with requirements: 2\r\r\n[    0.814666] xor: measuring software checksum speed\r\r\n[    0.815399]    8regs           :  5658 MB/sec\r\r\n[    0.817932]    8regs_prefetch  :  1493 MB/sec\r\r\n[    0.820159]    32regs          :  1791 MB/sec\r\r\n[    0.822601]    32regs_prefetch :  1581 MB/sec\r\r\n[    0.823059] xor: using function: 8regs (5658 MB/sec)\r\r\n[    0.823760] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)\r\r\n"
+],
+[
+1.04,
+"[    0.835723] io scheduler mq-deadline registered\r\r\n[    0.836120] io scheduler kyber registered\r\r\n[    0.836669] io scheduler bfq registered\r\r\n[    0.841583] riscv-plic: interrupt-controller@c000000: mapped 30 interrupts with 1 handlers for 2 contexts.\r\r\n"
+],
+[
+1.2,
+"[    0.984344] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled\r\r\n[    1.001892] printk: legacy console [ttyS0] disabled\r\r\n"
+],
+[
+1.22,
+"[    1.006988] 10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 12, base_baud = 3125000) is a 16550A\r\r\n[    1.009399] printk: legacy console [ttyS0] enabled\r\r\n[    1.009399] printk: legacy console [ttyS0] enabled\r\r\n[    1.010742] printk: legacy bootconsole [ns16550a0] disabled\r\r\n[    1.010742] printk: legacy bootconsole [ns16550a0] disabled\r\r\n"
+],
+[
+1.24,
+"[    1.039367] loop: module loaded\r\r\n[    1.043884] mousedev: PS/2 mouse device common for all mice\r\r\n"
+],
+[
+1.26,
+"[    1.045074] i2c_dev: i2c /dev entries driver\r\r\n[    1.047760] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev\r\r\n[    1.051361] riscv-pmu-sbi: SBI PMU extension is available\r\r\n[    1.052215] riscv-pmu-sbi: 16 firmware and 8 hardware counters\r\r\n[    1.052642] riscv-pmu-sbi: Perf sampling/filtering is not supported as sscof extension is not available\r\r\n"
+],
+[
+1.3,
+"[    1.095397] Btrfs loaded, zoned=no, fsverity=no\r\r\n[    1.101531] clk: Disabling unused clocks\r\r\n[    1.102172] PM: genpd: Disabling unused power domains\r\r\n"
+],
+[
+1.36,
+"[    1.154388] Freeing unused kernel image (initmem) memory: 4108K\r\r\n[    1.155792] Run /init as init process\r\r\n"
+],
+[
+1.64,
+"CVA6-ISA: rv64imac_zicbom_zicntr_zicond_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcb_zba_zbb_zbc_zbs\r\r\n"
+],
+[
+1.68,
+"CVA6-MMU: sv39\r\r\n"
+],
+[
+1.7,
+"CVA6-MEM-KB: 220272\r\r\n"
+],
+[
+1.72,
+"CVA6-KERNEL: 6.18.63\r\r\nCVA6-SOC-BOOT-OK\r\r\n"
+],
+[
+1.76,
+"~ # "
+],
+[
+1.96,
+"uname -srm\r\r\n"
+],
+[
+1.98,
+"Linux 6.18.63 riscv64\r\r\n~ # "
+],
+[
+2.2,
+"cat /proc/cpuinfo\r\r\n"
+],
+[
+2.22,
+"processor\t: 0\r\r\nhart\t\t: 0\r\r\nisa\t\t: rv64imac_zicbom_zicntr_zicond_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcb_zba_zbb_zbc_zbs\r\r\nmmu\t\t: sv39\r\r\nuarch\t\t: openhwgroup,cva6\r\r\nmvendorid\t: 0x602\r\r\nmarchid\t\t: 0x3\r\r\nmimpid\t\t: 0x0\r\r\nhart isa\t: rv64imac_zicbom_zicntr_zicond_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcb_zba_zbb_zbc_zbs\r\r\n\r\r\n~ # "
+],
+[
+2.42,
+"cat /proc/interrupts\r\r\n"
+],
+[
+2.44,
+"           CPU0       \r\r\n 10:        346 RISC-V INTC   5 Edge      riscv-timer\r\r\n 12:        204 SiFive PLIC   1 Edge      ttyS0\r\r\nIPI0:         0  Rescheduling interrupts\r\r\nIPI1:         0  Function call interrupts\r\r\nIPI2:         0  CPU stop interrupts\r\r\nIPI3:         0  CPU stop (for crash dump) interrupts\r\r\nIPI4:         0  IRQ work interrupts\r\r\nIPI5:         0  Timer broadcast interrupts\r\r\nIPI6:         0  CPU backtrace interrupts\r\r\nIPI7:         0  KGDB roundup interrupts\r\r\n~ # "
+]
+]
+}

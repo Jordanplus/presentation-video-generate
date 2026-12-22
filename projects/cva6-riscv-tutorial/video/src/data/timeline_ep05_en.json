@@ -1,0 +1,1952 @@
+{
+ "episode": "ep05",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 46395,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "The Question: Would One More Stage Make It Faster?",
+   "title": "From RTL to Gates: Would One More Stage Help?",
+   "bullets": [
+    "Episodes 1–4: RTL, a description of the hardware",
+    "Episode 5: turn it into gates and see how fast it runs",
+    "Question: add one register stage to the load path. Faster or slower?"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 13.1,
+     "text": "For four episodes we've been looking at RTL: how a load moves through the pipeline, looks up the cache, sends its request off the core, and how we verify it."
+    },
+    {
+     "start": 13.1,
+     "end": 16.85,
+     "text": "But RTL is only a description, not a circuit."
+    },
+    {
+     "start": 16.85,
+     "end": 23.517,
+     "text": "In this episode we turn it into logic gates and see how fast it can run."
+    },
+    {
+     "start": 23.517,
+     "end": 24.767,
+     "text": "First, a question."
+    },
+    {
+     "start": 24.767,
+     "end": 33.517,
+     "text": "Suppose an analysis tool says the path that returns a load's result is too long and is holding back the clock."
+    },
+    {
+     "start": 33.517,
+     "end": 40.183,
+     "text": "The obvious fix is to add a register in the middle and split it in two."
+    },
+    {
+     "start": 40.183,
+     "end": 43.1,
+     "text": "Does the program get faster, or slower?"
+    },
+    {
+     "start": 43.1,
+     "end": 44.35,
+     "text": "Pick an answer."
+    },
+    {
+     "start": 44.35,
+     "end": 46.433,
+     "text": "We'll check it against measurements."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "The Question: Would One More Stage Make It Faster?",
+   "title": "Execution Time = Cycles × Clock Period",
+   "bullets": [
+    "Swapped version, second pass (data in the D-cache): 254 cycles",
+    "At 1,383 ps per cycle: about 351 ns (calculated)",
+    "Episode 1 cut the cycles; this episode cuts the period"
+   ],
+   "startFrame": 1420,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.933,
+     "text": "Whether a program is fast comes down to execution time: the number of cycles times the length of one cycle."
+    },
+    {
+     "start": 8.933,
+     "end": 11.433,
+     "text": "Take the loop from Episode 1."
+    },
+    {
+     "start": 11.433,
+     "end": 20.183,
+     "text": "With all the data in the cache, the swapped version needs 254 cycles from its first load to its last branch."
+    },
+    {
+     "start": 20.183,
+     "end": 26.433,
+     "text": "If one cycle is 1,383 picoseconds, trillionths of a second, that's about 351 nanoseconds."
+    },
+    {
+     "start": 26.433,
+     "end": 31.85,
+     "text": "In Episode 1 we swapped two instructions and cut the number of cycles."
+    },
+    {
+     "start": 31.85,
+     "end": 35.6,
+     "text": "This time we want to shorten the cycle itself."
+    },
+    {
+     "start": 35.6,
+     "end": 39.35,
+     "text": "The catch is that the two affect each other."
+    },
+    {
+     "start": 39.35,
+     "end": 46.017,
+     "text": "The same change can shorten the period and add cycles, so we have to measure both."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "The Question: Would One More Stage Make It Faster?",
+   "title": "From RTL to Tape-Out, and Where This Project Stops",
+   "bullets": [
+    "Synthesis: RTL becomes a netlist of gates",
+    "Placement and routing: not done here, so all numbers are pre-layout",
+    "PPA = performance, power, area"
+   ],
+   "startFrame": 2828,
+   "durationInFrames": 1270,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Getting from RTL to a chip takes several steps."
+    },
+    {
+     "start": 4.35,
+     "end": 9.767,
+     "text": "First, synthesis turns the RTL into logic gates and the connections between them."
+    },
+    {
+     "start": 9.767,
+     "end": 12.267,
+     "text": "The result is called a netlist."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "Next, placement decides where every gate sits, and routing connects them with metal wires."
+    },
+    {
+     "start": 18.1,
+     "end": 22.267,
+     "text": "Once everything checks out, the design goes to the fab."
+    },
+    {
+     "start": 22.267,
+     "end": 24.35,
+     "text": "That handoff is called tape-out."
+    },
+    {
+     "start": 24.35,
+     "end": 32.683,
+     "text": "The project we follow in this series stops just before placement: it does synthesis, timing analysis, and a power estimate."
+    },
+    {
+     "start": 32.683,
+     "end": 36.017,
+     "text": "Numbers taken at this point are called pre-layout."
+    },
+    {
+     "start": 36.017,
+     "end": 41.433,
+     "text": "We'll look at three things: performance, power, and area, or PPA for short."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "Synthesis: Choosing Gates for the RTL",
+   "title": "What Synthesis Does: A Real 2-to-1 Mux",
+   "bullets": [
+    "RTL says what the output is, not which gates to use",
+    "Yosys picked 3 gates for this mux",
+    "The whole core complex: 357,847 cells"
+   ],
+   "startFrame": 4098,
+   "durationInFrames": 1333,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "So what does synthesis actually do?"
+    },
+    {
+     "start": 3.1,
+     "end": 4.767,
+     "text": "Here's a real example."
+    },
+    {
+     "start": 4.767,
+     "end": 7.683,
+     "text": "CVA6's cache subsystem has a two-to-one multiplexer."
+    },
+    {
+     "start": 7.683,
+     "end": 12.267,
+     "text": "When the select signal is 0, it outputs the first input;"
+    },
+    {
+     "start": 12.267,
+     "end": 14.35,
+     "text": "when it's 1, the second."
+    },
+    {
+     "start": 14.35,
+     "end": 18.933,
+     "text": "The RTL states only that behavior, not which gates to use."
+    },
+    {
+     "start": 18.933,
+     "end": 26.017,
+     "text": "The synthesis tool, Yosys, reads the RTL, simplifies the logic, and picks parts from a ready-made list."
+    },
+    {
+     "start": 26.017,
+     "end": 33.933,
+     "text": "Here it picked three: an inverter, a NAND gate, and one gate that combines OR, AND, and an inversion."
+    },
+    {
+     "start": 33.933,
+     "end": 43.517,
+     "text": "Do that for the entire core complex, the core plus its bus and peripherals, and you end up with about 358,000 cells."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "Synthesis: Choosing Gates for the RTL",
+   "title": "Standard Cells, the PDK, and ASAP7",
+   "bullets": [
+    "A standard cell: fixed function and area; delay and power looked up by load",
+    "PDK: the data package for designing in one process",
+    "ASAP7: an academic, predictive 7 nm PDK, not a foundry process"
+   ],
+   "startFrame": 5431,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "That list of parts is called a standard cell library."
+    },
+    {
+     "start": 4.767,
+     "end": 8.1,
+     "text": "Every cell has a fixed function and area."
+    },
+    {
+     "start": 8.1,
+     "end": 15.6,
+     "text": "Its delay and power come from tables worked out in advance, and depend on the load it drives."
+    },
+    {
+     "start": 15.6,
+     "end": 18.517,
+     "text": "The same function comes in several versions."
+    },
+    {
+     "start": 18.517,
+     "end": 21.433,
+     "text": "A stronger drive is faster but larger."
+    },
+    {
+     "start": 21.433,
+     "end": 28.933,
+     "text": "A lower threshold voltage, meaning transistors that turn on more easily, is also faster, but it leaks more."
+    },
+    {
+     "start": 28.933,
+     "end": 36.85,
+     "text": "The library comes with the process design kit, or PDK: everything you need to design for a given process."
+    },
+    {
+     "start": 36.85,
+     "end": 42.683,
+     "text": "This project uses ASAP7, an academic PDK that predicts how a 7-nanometer process behaves."
+    },
+    {
+     "start": 42.683,
+     "end": 44.767,
+     "text": "It isn't any foundry's process."
+    },
+    {
+     "start": 44.767,
+     "end": 50.6,
+     "text": "So none of the numbers in this episode are specs for a real chip."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "Synthesis: Choosing Gates for the RTL",
+   "title": "Cache SRAM: A Black Box with Estimated Timing",
+   "bullets": [
+    "Cache arrays use SRAM macros, not flip-flops",
+    "ASAP7 has no public memory compiler, so the project wrote fakeram",
+    "32 macros in the core; tt clock-to-data: 154.5 ps (estimated)"
+   ],
+   "startFrame": 6976,
+   "durationInFrames": 1433,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "One thing you don't build out of standard cells is a cache array."
+    },
+    {
+     "start": 6.017,
+     "end": 8.1,
+     "text": "CVA6 has two 32-kilobyte caches."
+    },
+    {
+     "start": 8.1,
+     "end": 14.35,
+     "text": "Storing every bit in a flip-flop would take far more area, so chips use SRAM."
+    },
+    {
+     "start": 14.35,
+     "end": 21.85,
+     "text": "In a real process, a tool called a memory compiler generates it, but ASAP7 has no public one."
+    },
+    {
+     "start": 21.85,
+     "end": 25.183,
+     "text": "So this project wrote a stand-in called fakeram."
+    },
+    {
+     "start": 25.183,
+     "end": 35.183,
+     "text": "To the synthesis tool it's a black box with only a size, pins, and timing, and the numbers are estimated from a PhD thesis."
+    },
+    {
+     "start": 35.183,
+     "end": 37.683,
+     "text": "The core uses 32 of them."
+    },
+    {
+     "start": 37.683,
+     "end": 46.85,
+     "text": "When our load reads the cache, timing analysis relies on that estimate: data comes out 154.5 picoseconds after the clock edge."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "Static Timing Analysis: How Fast Can It Go?",
+   "title": "Setup Time and Slack",
+   "bullets": [
+    "Data must arrive before the next clock edge",
+    "Setup time: data must be stable this long before the edge",
+    "Slack = latest allowed arrival − actual arrival"
+   ],
+   "startFrame": 8409,
+   "durationInFrames": 1395,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Now we have a circuit."
+    },
+    {
+     "start": 2.683,
+     "end": 4.767,
+     "text": "How fast can it run?"
+    },
+    {
+     "start": 4.767,
+     "end": 6.433,
+     "text": "Look between two flip-flops."
+    },
+    {
+     "start": 6.433,
+     "end": 16.017,
+     "text": "On a clock edge, data leaves the first one, passes through combinational logic, and has to reach the second before the next edge."
+    },
+    {
+     "start": 16.017,
+     "end": 19.35,
+     "text": "It can't arrive at the last instant, either."
+    },
+    {
+     "start": 19.35,
+     "end": 26.017,
+     "text": "It has to be stable for a short time before the edge, called the setup time."
+    },
+    {
+     "start": 26.017,
+     "end": 30.6,
+     "text": "Say the period is 1,000 picoseconds and setup is 30."
+    },
+    {
+     "start": 30.6,
+     "end": 33.517,
+     "text": "The data has to arrive by 970."
+    },
+    {
+     "start": 33.517,
+     "end": 38.933,
+     "text": "If it gets there at 900, the 70 to spare is called slack."
+    },
+    {
+     "start": 38.933,
+     "end": 45.6,
+     "text": "Negative slack means the data is late, and the second flip-flop may capture the wrong value."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "Static Timing Analysis: How Fast Can It Go?",
+   "title": "Reading a Real STA Report",
+   "bullets": [
+    "STA adds up the delay of every path; no program is run",
+    "Core at 1,364 ps: required 1,268.2, arrival 1,267.8",
+    "The slowest path, the critical path, sets the clock"
+   ],
+   "startFrame": 9804,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "This check is called static timing analysis, or STA."
+    },
+    {
+     "start": 4.35,
+     "end": 7.267,
+     "text": "Static means no program has to run."
+    },
+    {
+     "start": 7.267,
+     "end": 13.933,
+     "text": "The tool adds up the delays along every path and compares them with the clock period."
+    },
+    {
+     "start": 13.933,
+     "end": 23.1,
+     "text": "If even one path is late, the design can't run at that frequency, so the slowest one is called the critical path."
+    },
+    {
+     "start": 23.1,
+     "end": 28.1,
+     "text": "Here's a real report for the CVA6 core at 1,364 picoseconds."
+    },
+    {
+     "start": 28.1,
+     "end": 36.433,
+     "text": "Take off 5 percent for clock uncertainty, then the setup time, and data has to arrive by 1,268.2."
+    },
+    {
+     "start": 36.433,
+     "end": 41.85,
+     "text": "It arrives at 1,267.8, so the slack is under one picosecond."
+    },
+    {
+     "start": 41.85,
+     "end": 46.017,
+     "text": "Shorten the period by one more picosecond, and it fails."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "Static Timing Analysis: How Fast Can It Go?",
+   "title": "The Core's Slowest Path Is a Load Returning Its Result",
+   "bullets": [
+    "CSR → MMU → PMP → load unit ↔ D-cache → issue → scoreboard",
+    "The PMP check alone takes about 215 ps",
+    "88 gates in one clock cycle"
+   ],
+   "startFrame": 11212,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "What is this slowest path doing?"
+    },
+    {
+     "start": 3.1,
+     "end": 6.017,
+     "text": "It's a load handing back its result."
+    },
+    {
+     "start": 6.017,
+     "end": 16.017,
+     "text": "The signal starts at a CSR, goes through the MMU, which translates addresses, and then the PMP checks whether this address may be read."
+    },
+    {
+     "start": 16.017,
+     "end": 18.517,
+     "text": "That check alone takes 215 picoseconds."
+    },
+    {
+     "start": 18.517,
+     "end": 28.1,
+     "text": "Next, the load unit and the D-cache confirm the access, the result goes to the issue stage, and it's recorded in the scoreboard."
+    },
+    {
+     "start": 28.1,
+     "end": 33.517,
+     "text": "In Episode 2 we saw that a load has to pass several checks."
+    },
+    {
+     "start": 33.517,
+     "end": 43.1,
+     "text": "In timing terms, the last of them and the return of the result share a single cycle, through 88 gates in a row."
+    },
+    {
+     "start": 43.1,
+     "end": 46.433,
+     "text": "So cutting it in two sounds perfectly reasonable."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "chapterNum": 3,
+   "chapterTitle": "Static Timing Analysis: How Fast Can It Go?",
+   "title": "Corners: One Design, Several Speeds",
+   "bullets": [
+    "tt, 0.70 V, 25°C: 1,383 ps (723 MHz)",
+    "ss, 0.63 V, 100°C: 2,022 ps (495 MHz)",
+    "ff, 0.77 V, 0°C: 1,100 ps (909 MHz)",
+    "Core complex, pre-layout"
+   ],
+   "startFrame": 12632,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "Even with one design, every chip comes out slightly faster or slower, and voltage and temperature change too."
+    },
+    {
+     "start": 8.1,
+     "end": 13.1,
+     "text": "So STA runs under several sets of conditions, each called a corner."
+    },
+    {
+     "start": 13.1,
+     "end": 14.767,
+     "text": "tt means typical transistors."
+    },
+    {
+     "start": 14.767,
+     "end": 18.517,
+     "text": "ss means slow transistors, low voltage, and high temperature."
+    },
+    {
+     "start": 18.517,
+     "end": 22.267,
+     "text": "ff means fast transistors, higher voltage, and low temperature."
+    },
+    {
+     "start": 22.267,
+     "end": 29.35,
+     "text": "For the whole core complex, the minimum period at tt is 1,383 picoseconds, or 723 megahertz."
+    },
+    {
+     "start": 29.35,
+     "end": 34.35,
+     "text": "At ss it's only 495 megahertz, and at ff it reaches 909."
+    },
+    {
+     "start": 34.35,
+     "end": 38.1,
+     "text": "So whenever you see a frequency, ask which corner."
+    },
+    {
+     "start": 38.1,
+     "end": 41.85,
+     "text": "In this episode it's tt unless I say otherwise."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "Case 1: The CPU Was Not the Bottleneck",
+   "title": "The Slowest Path Was Outside the CPU",
+   "bullets": [
+    "Core alone: 1,323 ps; core complex: 1,581 ps (earlier RTL)",
+    "Worst path: the 128-to-64-bit width converter on the I/O side",
+    "One clock for everything, so everything waits for it"
+   ],
+   "startFrame": 13914,
+   "durationInFrames": 1808,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Now we can look for the bottleneck."
+    },
+    {
+     "start": 3.517,
+     "end": 12.267,
+     "text": "In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds."
+    },
+    {
+     "start": 12.267,
+     "end": 21.85,
+     "text": "The 1,364 in the report we just read is from a later version, and exactly why it grew hasn't been worked out."
+    },
+    {
+     "start": 21.85,
+     "end": 29.35,
+     "text": "In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581."
+    },
+    {
+     "start": 29.35,
+     "end": 32.683,
+     "text": "So the CPU wasn't what limited the frequency."
+    },
+    {
+     "start": 32.683,
+     "end": 46.017,
+     "text": "The slowest path was outside the core, in a circuit that converts data width: 128 bits on the core side, 64 bits on the side with I/O devices like the UART."
+    },
+    {
+     "start": 46.017,
+     "end": 51.85,
+     "text": "Our array is in main memory, so those loads never go through that converter."
+    },
+    {
+     "start": 51.85,
+     "end": 55.183,
+     "text": "But the whole core complex shares one clock."
+    },
+    {
+     "start": 55.183,
+     "end": 59.35,
+     "text": "If the converter is slow, everything runs slow with it."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "Case 1: The CPU Was Not the Bottleneck",
+   "title": "First Try: Registers Around It Made It Slower",
+   "bullets": [
+    "Registers before and after the converter: 1,581 → 1,983 ps",
+    "The long delay, over 1,200 ps, was inside the converter",
+    "A register helps only when it splits the long part"
+   ],
+   "startFrame": 15722,
+   "durationInFrames": 1458,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 7.267,
+     "text": "The obvious fix is to put a register before and after this circuit and isolate it."
+    },
+    {
+     "start": 7.267,
+     "end": 8.1,
+     "text": "The result?"
+    },
+    {
+     "start": 8.1,
+     "end": 12.267,
+     "text": "The period went from 1,581 picoseconds to 1,983."
+    },
+    {
+     "start": 12.267,
+     "end": 13.517,
+     "text": "It got slower."
+    },
+    {
+     "start": 13.517,
+     "end": 20.6,
+     "text": "The longest delay was hidden inside the converter, and that section alone took more than 1,200."
+    },
+    {
+     "start": 20.6,
+     "end": 26.85,
+     "text": "Registers on either side just moved the start of the path to its front door."
+    },
+    {
+     "start": 26.85,
+     "end": 28.517,
+     "text": "Nothing inside got shorter."
+    },
+    {
+     "start": 28.517,
+     "end": 37.683,
+     "text": "After synthesis, a tool normally repairs timing by swapping in faster cells, but this time it got stuck at that very spot."
+    },
+    {
+     "start": 37.683,
+     "end": 43.517,
+     "text": "So a register helps only if it cuts the long path in the middle."
+    },
+    {
+     "start": 43.517,
+     "end": 47.683,
+     "text": "Read the report first, and see where the delay is."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "Case 1: The CPU Was Not the Bottleneck",
+   "title": "Second Try: Is This Circuit Needed at All?",
+   "bullets": [
+    "Every I/O access is one beat of at most 8 bytes",
+    "8 bytes = 64 bits: nothing to split, just pick a half",
+    "Converter replaced by a multiplexer: 1,504 ps"
+   ],
+   "startFrame": 17180,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "The second idea was to ask whether this circuit is needed at all."
+    },
+    {
+     "start": 6.017,
+     "end": 14.35,
+     "text": "A general-purpose width converter has to split one wide transfer into several beats, so it has counters and queues inside."
+    },
+    {
+     "start": 14.35,
+     "end": 23.933,
+     "text": "But read the RTL, and every access the core complex sends to I/O is a single beat of at most 8 bytes."
+    },
+    {
+     "start": 23.933,
+     "end": 27.267,
+     "text": "That's 64 bits, so there's nothing to split."
+    },
+    {
+     "start": 27.267,
+     "end": 31.017,
+     "text": "You just pick the correct half of the 128."
+    },
+    {
+     "start": 31.017,
+     "end": 36.433,
+     "text": "So the converter came out, replaced by a multiplexer and one register stage."
+    },
+    {
+     "start": 36.433,
+     "end": 43.1,
+     "text": "If an access ever breaks that assumption, it gets an error response, not silently wrong data."
+    },
+    {
+     "start": 43.1,
+     "end": 46.017,
+     "text": "The period dropped to 1,504 picoseconds."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "Case 1: The CPU Was Not the Bottleneck",
+   "title": "Fix One Path and the Next One Shows Up",
+   "bullets": [
+    "Next worst: the atomics unit on the memory side; one register stage added",
+    "Final: 1,383 ps, 633 → 723 MHz (tt, pre-layout)",
+    "CoreMark cycles −0.04%; execution time 12.6% shorter"
+   ],
+   "startFrame": 18588,
+   "durationInFrames": 1583,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Fix the slowest path, and the second slowest takes its place."
+    },
+    {
+     "start": 5.183,
+     "end": 12.267,
+     "text": "Next was the memory-side circuit for atomic instructions, which read, modify, and write back without being interrupted."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "This time there was a good spot in the middle of the long path."
+    },
+    {
+     "start": 18.1,
+     "end": 25.183,
+     "text": "One register stage there, plus a second round of timing repair, brought it to 1,381 picoseconds."
+    },
+    {
+     "start": 25.183,
+     "end": 33.933,
+     "text": "After merging other fixes and rerunning every test, it was 1,383, and the frequency went from 633 to 723 megahertz."
+    },
+    {
+     "start": 33.933,
+     "end": 44.767,
+     "text": "That register adds a cycle each way to memory accesses that leave the core, but CoreMark, a common benchmark, takes almost the same number of cycles."
+    },
+    {
+     "start": 44.767,
+     "end": 51.85,
+     "text": "Its execution time works out 12.6 percent shorter, and neither timing fix touched the CPU's pipeline."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "Case 2: One More Stage for the Load",
+   "title": "The Experiment: One Parameter, from 0 to 1",
+   "bullets": [
+    "load_store_unit.sv already has a pipeline register, depth set by NrLoadPipeRegs",
+    "Depth 0: pass through. Depth 1: one cycle later",
+    "Same results: 1,365 instructions match the reference model"
+   ],
+   "startFrame": 20171,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "Back to our opening question: splitting the path that returns a load's result."
+    },
+    {
+     "start": 6.017,
+     "end": 9.35,
+     "text": "CVA6's RTL already has this option built in."
+    },
+    {
+     "start": 9.35,
+     "end": 17.683,
+     "text": "Before a load result leaves the load-store unit, it goes through a set of registers whose depth is a parameter."
+    },
+    {
+     "start": 17.683,
+     "end": 22.683,
+     "text": "This project sets it to 0, so the result passes straight through."
+    },
+    {
+     "start": 22.683,
+     "end": 28.933,
+     "text": "Set it to 1, and the result is held and sent out one cycle later."
+    },
+    {
+     "start": 28.933,
+     "end": 32.267,
+     "text": "That must not change what a program computes."
+    },
+    {
+     "start": 32.267,
+     "end": 39.35,
+     "text": "We checked with the method from Episode 4, and all 1,365 instructions matched the reference model."
+    },
+    {
+     "start": 39.35,
+     "end": 41.017,
+     "text": "That leaves two questions."
+    },
+    {
+     "start": 41.017,
+     "end": 46.85,
+     "text": "How many cycles does it add, and how much shorter does the period get?"
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "Case 2: One More Stage for the Load",
+   "title": "Cycles: One More per Iteration",
+   "bullets": [
+    "Original version (add right after ld): 5 → 6 cycles per iteration",
+    "Swapped version (addi in between): 4 → 5 cycles per iteration",
+    "Swapped version, whole second pass: 254 → 317 cycles"
+   ],
+   "startFrame": 21603,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.433,
+     "text": "Cycles first."
+    },
+    {
+     "start": 1.433,
+     "end": 9.35,
+     "text": "We took the same RTL, changed only this parameter to 1, and reran the two loops from Episode 1."
+    },
+    {
+     "start": 9.35,
+     "end": 14.35,
+     "text": "Look at the second pass, with all the data in the cache."
+    },
+    {
+     "start": 14.35,
+     "end": 22.683,
+     "text": "In the original version, the add comes right after the load, and each iteration went from 5 cycles to 6."
+    },
+    {
+     "start": 22.683,
+     "end": 29.767,
+     "text": "In the swapped version there's an addi in between, and it still went from 4 to 5."
+    },
+    {
+     "start": 29.767,
+     "end": 37.267,
+     "text": "The load's result comes back one cycle later, so the add that needs it waits one cycle longer."
+    },
+    {
+     "start": 37.267,
+     "end": 44.35,
+     "text": "Over the whole pass, the swapped version went from 254 cycles to 317, almost 25 percent more."
+    },
+    {
+     "start": 44.35,
+     "end": 50.183,
+     "text": "This loop does little but load and add, so a typical program loses less."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "Case 2: One More Stage for the Load",
+   "title": "Clock Period: Only 1.2% Shorter",
+   "bullets": [
+    "Core alone: 1,323 → 1,307 ps",
+    "At a 1,000 ps target, the 10 worst groups are within 10 ps of each other",
+    "Cut one path, and the others are still just as long"
+   ],
+   "startFrame": 23135,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "Now, how much shorter did the period get?"
+    },
+    {
+     "start": 3.933,
+     "end": 13.1,
+     "text": "This experiment used the RTL from before the Case 1 changes, when the core on its own was at 1,323 picoseconds."
+    },
+    {
+     "start": 13.1,
+     "end": 19.35,
+     "text": "With the extra load stage, it came to 1,307, just 1.2 percent shorter."
+    },
+    {
+     "start": 19.35,
+     "end": 20.6,
+     "text": "Why so little?"
+    },
+    {
+     "start": 20.6,
+     "end": 24.767,
+     "text": "Because the load is only one of many slow paths."
+    },
+    {
+     "start": 24.767,
+     "end": 35.6,
+     "text": "Set the target to 1,000 picoseconds, group the failing paths by circuit, and the ten worst groups have slacks within 10 picoseconds of each other."
+    },
+    {
+     "start": 35.6,
+     "end": 41.433,
+     "text": "Instruction fetch, the ALU, the divider, and the multiplier are all about equally long."
+    },
+    {
+     "start": 41.433,
+     "end": 48.517,
+     "text": "Shorten the load path, and the rest are as long as ever, so the period barely moves."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s04",
+   "chapterNum": 5,
+   "chapterTitle": "Case 2: One More Stage for the Load",
+   "title": "The Answer: Slower",
+   "bullets": [
+    "CoreMark cycles: 718,855 → 783,633 (+9.0%)",
+    "Clock period: 1,323 → 1,307 ps (−1.2%)",
+    "Execution time: 951 → 1,024 µs (+7.7%, calculated)"
+   ],
+   "startFrame": 24618,
+   "durationInFrames": 1308,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Now put the two together."
+    },
+    {
+     "start": 2.683,
+     "end": 5.183,
+     "text": "CoreMark originally took 718,855 cycles."
+    },
+    {
+     "start": 5.183,
+     "end": 10.6,
+     "text": "With the extra load stage it takes 783,633, or 9 percent more."
+    },
+    {
+     "start": 10.6,
+     "end": 17.267,
+     "text": "Multiply each by its own clock period: about 951 microseconds before, and about 1,024 after."
+    },
+    {
+     "start": 17.267,
+     "end": 19.767,
+     "text": "That's 7.7 percent more time."
+    },
+    {
+     "start": 19.767,
+     "end": 21.85,
+     "text": "So the answer is slower."
+    },
+    {
+     "start": 21.85,
+     "end": 28.1,
+     "text": "A clock that's 1.2 percent faster can't make up for 9 percent more cycles."
+    },
+    {
+     "start": 28.1,
+     "end": 31.85,
+     "text": "Neither frequency nor cycle count is enough by itself."
+    },
+    {
+     "start": 31.85,
+     "end": 33.933,
+     "text": "The product is what counts."
+    },
+    {
+     "start": 33.933,
+     "end": 39.767,
+     "text": "The project decided not to add the stage, and the parameter stays at 0."
+    },
+    {
+     "start": 39.767,
+     "end": 42.683,
+     "text": "You only find that out by measuring."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s05",
+   "chapterNum": 5,
+   "chapterTitle": "Case 2: One More Stage for the Load",
+   "title": "When Would a Deeper Pipeline Pay Off?",
+   "bullets": [
+    "All the long paths must be cut together: 4 costly places, plus a few cheap ones",
+    "Estimate: about 1,000 ps, with 12–21% more CoreMark cycles",
+    "Estimated net gain over the Case 1 design: 10–21%. Not built"
+   ],
+   "startFrame": 25926,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Does that mean a deeper pipeline never pays off?"
+    },
+    {
+     "start": 4.35,
+     "end": 9.767,
+     "text": "Not quite, but you'd have to cut all the similarly long paths together."
+    },
+    {
+     "start": 9.767,
+     "end": 20.183,
+     "text": "The project's study estimates that four places would each need another stage: the load, the multiplier, instruction fetch, and address calculation for loads and stores."
+    },
+    {
+     "start": 20.183,
+     "end": 27.267,
+     "text": "Add a few changes that cost no cycles, and the period might reach about 1,000 picoseconds."
+    },
+    {
+     "start": 27.267,
+     "end": 41.433,
+     "text": "CoreMark would need an estimated 12 to 21 percent more cycles, but the faster clock would more than make up for it: roughly 10 to 21 percent faster than the design after Case 1."
+    },
+    {
+     "start": 41.433,
+     "end": 42.683,
+     "text": "These are estimates;"
+    },
+    {
+     "start": 42.683,
+     "end": 44.35,
+     "text": "nobody has built it."
+    },
+    {
+     "start": 44.35,
+     "end": 50.6,
+     "text": "Every cut also means more RTL changes and verification, so the project is holding off."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "Area and Power, and How Far to Trust Them",
+   "title": "Area: Mostly About Getting the Data Ready",
+   "bullets": [
+    "Core complex after synthesis: 62,459 µm², about 0.25 mm on a side",
+    "The two caches: about 48%; SRAM alone: 36%",
+    "Execute units: about 5%"
+   ],
+   "startFrame": 27471,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.433,
+     "text": "Next, area."
+    },
+    {
+     "start": 1.433,
+     "end": 6.017,
+     "text": "After synthesis, the whole core complex takes 62,459 square microns."
+    },
+    {
+     "start": 6.017,
+     "end": 11.433,
+     "text": "As a square, that's about a quarter of a millimeter on a side."
+    },
+    {
+     "start": 11.433,
+     "end": 18.933,
+     "text": "The two caches with their control logic take up almost half, and the SRAM alone is 36 percent."
+    },
+    {
+     "start": 18.933,
+     "end": 24.35,
+     "text": "The execute units, which add, multiply, and divide, take only about 5 percent."
+    },
+    {
+     "start": 24.35,
+     "end": 31.85,
+     "text": "In other words, most of this CPU's area goes into getting instructions and data ready, not into computing."
+    },
+    {
+     "start": 31.85,
+     "end": 41.017,
+     "text": "After synthesis you still have to insert buffers, cells that drive long wires or many loads, and swap in some faster cells."
+    },
+    {
+     "start": 41.017,
+     "end": 46.433,
+     "text": "That adds roughly 10 percent, for a total of 68,415 square microns."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "Area and Power, and How Far to Trust Them",
+   "title": "Power: Compare Energy per Cycle",
+   "bullets": [
+    "22.8 mW at 723 MHz (tt), running Dhrystone",
+    "Before and after Case 1: 19.8 → 22.8 mW, but 31.3 → 31.5 pJ per cycle",
+    "SRAM is about half of the total"
+   ],
+   "startFrame": 28891,
+   "durationInFrames": 1458,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "How do you estimate power?"
+    },
+    {
+     "start": 2.683,
+     "end": 10.6,
+     "text": "You simulate a program on the netlist and record how often each wire switches, because every transition costs energy."
+    },
+    {
+     "start": 10.6,
+     "end": 13.1,
+     "text": "Then you convert that into power."
+    },
+    {
+     "start": 13.1,
+     "end": 17.267,
+     "text": "Running the Dhrystone benchmark, the result is 22.8 milliwatts."
+    },
+    {
+     "start": 17.267,
+     "end": 19.767,
+     "text": "Be careful when you compare, though."
+    },
+    {
+     "start": 19.767,
+     "end": 27.267,
+     "text": "Before the Case 1 changes it was 19.8, so the design seems to use more power now."
+    },
+    {
+     "start": 27.267,
+     "end": 32.683,
+     "text": "Most of that is just the faster clock doing more work every second."
+    },
+    {
+     "start": 32.683,
+     "end": 38.933,
+     "text": "Per cycle, it was 31.3 picojoules before and 31.5 after, practically the same."
+    },
+    {
+     "start": 38.933,
+     "end": 42.267,
+     "text": "SRAM accounts for about half of the total."
+    },
+    {
+     "start": 42.267,
+     "end": 47.683,
+     "text": "One reason is that the I-cache reads all 8 ways on every fetch."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "Area and Power, and How Far to Trust Them",
+   "title": "How Far Can You Trust Pre-Layout Numbers?",
+   "bullets": [
+    "Not included: wires, a real clock tree, real SRAM",
+    "After placement the period gets longer",
+    "Good for comparing two versions, not for a datasheet"
+   ],
+   "startFrame": 30349,
+   "durationInFrames": 1283,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "How far can you trust these numbers?"
+    },
+    {
+     "start": 3.517,
+     "end": 6.017,
+     "text": "Start with what they leave out."
+    },
+    {
+     "start": 6.017,
+     "end": 10.6,
+     "text": "There's no placement or routing, so wire length counts as zero."
+    },
+    {
+     "start": 10.6,
+     "end": 15.6,
+     "text": "The clock is assumed to reach every flip-flop at the same instant."
+    },
+    {
+     "start": 15.6,
+     "end": 22.683,
+     "text": "The SRAM figures are estimates, the process is academic, and with open-source tools this isn't production sign-off."
+    },
+    {
+     "start": 22.683,
+     "end": 27.683,
+     "text": "Once the gates are placed and wired, the period will get longer."
+    },
+    {
+     "start": 27.683,
+     "end": 28.933,
+     "text": "So why bother?"
+    },
+    {
+     "start": 28.933,
+     "end": 34.767,
+     "text": "Because comparing two versions under the same conditions shows which way a change goes."
+    },
+    {
+     "start": 34.767,
+     "end": 36.017,
+     "text": "Case 1 worked."
+    },
+    {
+     "start": 36.017,
+     "end": 37.267,
+     "text": "Case 2 didn't."
+    },
+    {
+     "start": 37.267,
+     "end": 41.85,
+     "text": "Just don't hold the absolute values up against another chip's datasheet."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "The Problem, and Digital Signatures",
+   "bullets": [
+    "Someone may replace the boot image",
+    "Private key signs, public key verifies; one changed byte breaks the signature",
+    "A demo SoC, not part of the delivered core complex"
+   ],
+   "startFrame": 31632,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "The chip is made, but one question remains."
+    },
+    {
+     "start": 3.933,
+     "end": 8.1,
+     "text": "Is the program it loads at boot really the vendor's?"
+    },
+    {
+     "start": 8.1,
+     "end": 15.6,
+     "text": "That file is called the boot image, and anyone who can get at the board might swap it."
+    },
+    {
+     "start": 15.6,
+     "end": 18.1,
+     "text": "The answer is a digital signature."
+    },
+    {
+     "start": 18.1,
+     "end": 25.6,
+     "text": "The vendor signs the image with a private key that stays secret, and a public key verifies it."
+    },
+    {
+     "start": 25.6,
+     "end": 29.767,
+     "text": "Change even one byte, and the signature no longer matches."
+    },
+    {
+     "start": 29.767,
+     "end": 33.933,
+     "text": "Without the private key, nobody can make a new one."
+    },
+    {
+     "start": 33.933,
+     "end": 38.1,
+     "text": "This project built a demo on CVA6, using Ed25519 signatures."
+    },
+    {
+     "start": 38.1,
+     "end": 46.85,
+     "text": "The demo SoC isn't part of the delivered core complex, but the protection it relies on is already in the core."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "What Cannot Be Changed: Boot ROM and OTP",
+   "bullets": [
+    "Boot ROM: contents fixed when the chip is made; the first instruction runs here",
+    "OTP: bits go from 0 to 1 only",
+    "It holds an enable bit and the hash of the public key"
+   ],
+   "startFrame": 33064,
+   "durationInFrames": 1583,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.6,
+     "text": "But what if someone swaps the checking code or the public key?"
+    },
+    {
+     "start": 5.6,
+     "end": 8.933,
+     "text": "You keep them where they can't be changed."
+    },
+    {
+     "start": 8.933,
+     "end": 12.267,
+     "text": "The checking code lives in the boot ROM."
+    },
+    {
+     "start": 12.267,
+     "end": 19.35,
+     "text": "It's fixed when the chip is made, and the CPU's first instruction after reset comes from there."
+    },
+    {
+     "start": 19.35,
+     "end": 26.433,
+     "text": "The key information goes into OTP, one-time programmable memory, where bits only go from 0 to 1."
+    },
+    {
+     "start": 26.433,
+     "end": 36.433,
+     "text": "In the demo's RTL model, a write ORs the new value into the old one, so a 1 can never go back to 0."
+    },
+    {
+     "start": 36.433,
+     "end": 43.933,
+     "text": "The OTP holds an enable bit, which turns the checking on, and a hash of the public key."
+    },
+    {
+     "start": 43.933,
+     "end": 48.517,
+     "text": "A hash turns data of any length into a fixed-length value."
+    },
+    {
+     "start": 48.517,
+     "end": 51.85,
+     "text": "Change the data slightly, and the hash changes."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "Three Checks, in Order",
+   "bullets": [
+    "1. Header format  2. Public key hash  3. Signature",
+    "Any failure: write an error code and stop in the ROM",
+    "About 1.5 million instructions, nearly all in the signature check"
+   ],
+   "startFrame": 34647,
+   "durationInFrames": 1295,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "After reset, the boot ROM performs three checks, in order."
+    },
+    {
+     "start": 4.767,
+     "end": 11.433,
+     "text": "First, the image starts with a header that records its size and where the program begins."
+    },
+    {
+     "start": 11.433,
+     "end": 12.683,
+     "text": "Is it valid?"
+    },
+    {
+     "start": 12.683,
+     "end": 15.6,
+     "text": "Second, the header includes a public key."
+    },
+    {
+     "start": 15.6,
+     "end": 20.183,
+     "text": "The ROM hashes it and compares the result with the OTP."
+    },
+    {
+     "start": 20.183,
+     "end": 23.933,
+     "text": "Only a match proves the key is the vendor's."
+    },
+    {
+     "start": 23.933,
+     "end": 29.767,
+     "text": "Third, it uses that key to verify the signature, to confirm nothing has changed."
+    },
+    {
+     "start": 29.767,
+     "end": 35.183,
+     "text": "If any check fails, the ROM stops there and never runs the image."
+    },
+    {
+     "start": 35.183,
+     "end": 42.267,
+     "text": "Passing all three takes about 1.5 million instructions, nearly all of them in the third check."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s04",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "Lock the Doors Before Leaving",
+   "bullets": [
+    "A locked PMP rule applies to M mode too, until reset",
+    "Boot ROM: read and execute only. OTP: no access",
+    "An OTP read is stopped by the 215 ps PMP check on the critical path"
+   ],
+   "startFrame": 35942,
+   "durationInFrames": 1258,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.933,
+     "text": "Once the checks pass, before jumping to the program, the ROM sets two locks, using the PMP from Episode 2."
+    },
+    {
+     "start": 8.933,
+     "end": 15.183,
+     "text": "Normally M mode has the highest privilege, and an unlocked PMP rule doesn't stop it."
+    },
+    {
+     "start": 15.183,
+     "end": 26.017,
+     "text": "But once a rule's L bit is set to 1, even M mode has to obey it, and it can't be changed until the next reset."
+    },
+    {
+     "start": 26.017,
+     "end": 32.683,
+     "text": "The ROM's own region can only be read and executed, and the OTP can't be touched."
+    },
+    {
+     "start": 32.683,
+     "end": 41.017,
+     "text": "From then on, what stops any load from reading the OTP is that 215-picosecond PMP check on the critical path."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s05",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "Demo: One Chip, Five Boots",
+   "bullets": [
+    "Boot 1, blank chip: the provisioning program burns the OTP",
+    "Boot 2, signed by the vendor: every check passes, then it runs",
+    "Even the verified program cannot read the OTP"
+   ],
+   "startFrame": 37200,
+   "durationInFrames": 1470,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "Now let's run it."
+    },
+    {
+     "start": 2.267,
+     "end": 8.933,
+     "text": "This chip is simulated from the RTL, and we'll boot it five times in a row."
+    },
+    {
+     "start": 8.933,
+     "end": 11.433,
+     "text": "What you see is real output."
+    },
+    {
+     "start": 11.433,
+     "end": 12.267,
+     "text": "First boot."
+    },
+    {
+     "start": 12.267,
+     "end": 13.933,
+     "text": "The chip is blank."
+    },
+    {
+     "start": 13.933,
+     "end": 21.433,
+     "text": "The OTP is all zeros, so checking is off, and the ROM goes straight to a provisioning program."
+    },
+    {
+     "start": 21.433,
+     "end": 26.433,
+     "text": "It burns the key hash and the enable bit into the OTP."
+    },
+    {
+     "start": 26.433,
+     "end": 29.767,
+     "text": "Second boot, with an image the vendor signed."
+    },
+    {
+     "start": 29.767,
+     "end": 31.433,
+     "text": "Now checking is on."
+    },
+    {
+     "start": 31.433,
+     "end": 36.85,
+     "text": "The header is valid, the key matches the OTP, and then, signature OK."
+    },
+    {
+     "start": 36.85,
+     "end": 41.85,
+     "text": "The ROM sets its locks, and only then does the program run."
+    },
+    {
+     "start": 41.85,
+     "end": 48.1,
+     "text": "In M mode, it tries to read the OTP and gets a load access fault."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s06",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "Demo: Three Images Refused",
+   "bullets": [
+    "One byte changed: stopped at the signature",
+    "Another key: stopped at the key hash. No header: stopped at the first check",
+    "Full test on Spike and the RTL: 42 of 42 checks pass",
+    "With the signature check removed, the checker reports FAIL"
+   ],
+   "startFrame": 38670,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "The next three should all be refused."
+    },
+    {
+     "start": 3.517,
+     "end": 8.1,
+     "text": "Third boot: the same image, with one byte changed after signing."
+    },
+    {
+     "start": 8.1,
+     "end": 16.017,
+     "text": "The key is still the vendor's, so it passes the first two checks, but the signature check stops it."
+    },
+    {
+     "start": 16.017,
+     "end": 20.183,
+     "text": "Fourth boot: the same program, signed with someone else's key."
+    },
+    {
+     "start": 20.183,
+     "end": 25.6,
+     "text": "The signature itself is fine, but the key's hash doesn't match the OTP."
+    },
+    {
+     "start": 25.6,
+     "end": 26.017,
+     "text": "Refused."
+    },
+    {
+     "start": 26.017,
+     "end": 27.683,
+     "text": "Fifth boot: no header."
+    },
+    {
+     "start": 27.683,
+     "end": 29.767,
+     "text": "Refused at the first check."
+    },
+    {
+     "start": 29.767,
+     "end": 33.1,
+     "text": "Not one instruction from those three images ran."
+    },
+    {
+     "start": 33.1,
+     "end": 36.85,
+     "text": "A checker decides that, not what the program prints."
+    },
+    {
+     "start": 36.85,
+     "end": 44.767,
+     "text": "It works out the expected result from the image and the OTP, then compares it with the run's record."
+    },
+    {
+     "start": 44.767,
+     "end": 50.6,
+     "text": "Take the signature check out of the ROM, and the checker reports a failure."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s07",
+   "chapterNum": 7,
+   "chapterTitle": "Secure Boot: Is the Loaded Program Really the Vendor's?",
+   "title": "What This Demo Does Not Protect Against",
+   "bullets": [
+    "Memory changed after the check: verified in place in DRAM, checked only once",
+    "An older signed image: no version number to compare",
+    "JTAG: no authentication",
+    "Read from the code and documents, not tested in this demo; not a complete list"
+   ],
+   "startFrame": 40215,
+   "durationInFrames": 1682,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "So what doesn't this demo protect against?"
+    },
+    {
+     "start": 3.517,
+     "end": 8.1,
+     "text": "At least three things, taken from the code and the documents;"
+    },
+    {
+     "start": 8.1,
+     "end": 10.183,
+     "text": "the demo doesn't test them."
+    },
+    {
+     "start": 10.183,
+     "end": 13.1,
+     "text": "First, memory that changes after the check."
+    },
+    {
+     "start": 13.1,
+     "end": 20.183,
+     "text": "The ROM verifies the image where it sits in DRAM, jumps to it, and never checks again."
+    },
+    {
+     "start": 20.183,
+     "end": 27.267,
+     "text": "If someone changes that memory before the program starts, or while it's running, the ROM won't know."
+    },
+    {
+     "start": 27.267,
+     "end": 28.933,
+     "text": "Second, an old version."
+    },
+    {
+     "start": 28.933,
+     "end": 33.933,
+     "text": "It may have a known bug, but its signature is still valid."
+    },
+    {
+     "start": 33.933,
+     "end": 43.517,
+     "text": "The OTP holds only an enable bit and a key hash, with no version number, so the ROM can't tell old from new."
+    },
+    {
+     "start": 43.517,
+     "end": 45.6,
+     "text": "Third, JTAG has no authentication."
+    },
+    {
+     "start": 45.6,
+     "end": 48.517,
+     "text": "Anyone who can connect controls the CPU."
+    },
+    {
+     "start": 48.517,
+     "end": 52.683,
+     "text": "So when someone calls a chip secure, ask: against what?"
+    },
+    {
+     "start": 52.683,
+     "end": 55.183,
+     "text": "Every security claim has a boundary."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "What Is Still Missing, and a Look Back",
+   "title": "What Still Stands Between This and Tape-Out",
+   "bullets": [
+    "Placement, routing, clock tree, real SRAM",
+    "DFT, and clock domain crossing (CDC) analysis",
+    "Netlist-vs-RTL equivalence check and commercial sign-off",
+    "No FPGA run yet"
+   ],
+   "startFrame": 41897,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "So how far is this from tape-out?"
+    },
+    {
+     "start": 3.517,
+     "end": 14.35,
+     "text": "By the project's own list, placement, routing, and the clock tree are out of scope, and the SRAM has to be replaced with the real thing."
+    },
+    {
+     "start": 14.35,
+     "end": 17.683,
+     "text": "Design for test, or DFT, hasn't been added."
+    },
+    {
+     "start": 17.683,
+     "end": 21.85,
+     "text": "That's the circuitry that lets the factory find manufacturing defects."
+    },
+    {
+     "start": 21.85,
+     "end": 25.6,
+     "text": "Clock domain crossing analysis, or CDC, hasn't been done."
+    },
+    {
+     "start": 25.6,
+     "end": 28.933,
+     "text": "JTAG and the system run on different clocks."
+    },
+    {
+     "start": 28.933,
+     "end": 34.767,
+     "text": "A signal crossing between them can go wrong, and today's simulations can't see it."
+    },
+    {
+     "start": 34.767,
+     "end": 38.933,
+     "text": "No tool has proven that the netlist matches the RTL."
+    },
+    {
+     "start": 38.933,
+     "end": 41.433,
+     "text": "Nothing has run on an FPGA."
+    },
+    {
+     "start": 41.433,
+     "end": 46.433,
+     "text": "And it still needs sign-off with commercial tools and a real process."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "What Is Still Missing, and a Look Back",
+   "title": "Five Episodes, One Load Instruction",
+   "bullets": [
+    "Ep1: swap two instructions, 5 → 4 cycles",
+    "Ep2 and Ep3: 15 extra cycles per new cache line, refilled in 4 beats",
+    "Ep4: 1,365 instructions match. Ep5: the core's slowest path"
+   ],
+   "startFrame": 43317,
+   "durationInFrames": 1620,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Let's look back at this one load."
+    },
+    {
+     "start": 3.517,
+     "end": 13.517,
+     "text": "In Episode 1 it went through six pipeline stages, and moving the add one slot later took each iteration from 5 cycles to 4."
+    },
+    {
+     "start": 13.517,
+     "end": 25.6,
+     "text": "In Episode 2, on the first pass through the array, a new cache line every 8 iterations cost 15 extra cycles, and we met the TLB and the PMP."
+    },
+    {
+     "start": 25.6,
+     "end": 32.683,
+     "text": "In Episode 3 the miss went out over AXI, and the line came back in 4 beats."
+    },
+    {
+     "start": 32.683,
+     "end": 39.767,
+     "text": "In Episode 4 we compared the run with the reference model, and all 1,365 instructions matched."
+    },
+    {
+     "start": 39.767,
+     "end": 48.517,
+     "text": "In this episode, its return path was the slowest in the core, and cutting it in two made the program slower."
+    },
+    {
+     "start": 48.517,
+     "end": 53.1,
+     "text": "We've followed one instruction from C code down to logic gates."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s03",
+   "chapterNum": 8,
+   "chapterTitle": "What Is Still Missing, and a Look Back",
+   "title": "Three Habits to Take with You",
+   "bullets": [
+    "Performance = cycles × period: measure both",
+    "A PASS counts only if the test can catch a bug",
+    "For any number, ask: which process, which corner, which program?",
+    "CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW"
+   ],
+   "startFrame": 44937,
+   "durationInFrames": 1458,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "That's all five episodes."
+    },
+    {
+     "start": 2.267,
+     "end": 3.517,
+     "text": "Remember three things."
+    },
+    {
+     "start": 3.517,
+     "end": 10.183,
+     "text": "First, performance is the number of cycles times the length of a cycle, so measure both."
+    },
+    {
+     "start": 10.183,
+     "end": 15.6,
+     "text": "Second, when a test passes, ask whether it could have caught a bug."
+    },
+    {
+     "start": 15.6,
+     "end": 22.267,
+     "text": "Third, when you see a number, ask about the conditions: which process, which corner, which program."
+    },
+    {
+     "start": 22.267,
+     "end": 23.933,
+     "text": "Now it's your turn."
+    },
+    {
+     "start": 23.933,
+     "end": 33.517,
+     "text": "The CVA6 source code is public, and the tools are open source too: Verilator for simulation, Yosys for synthesis, and OpenSTA for timing."
+    },
+    {
+     "start": 33.517,
+     "end": 38.1,
+     "text": "Start from that one load, pick a module, and keep reading."
+    },
+    {
+     "start": 38.1,
+     "end": 46.433,
+     "text": "CVA6 is a trademark of the Eclipse Foundation, and this series is not endorsed by the Eclipse Foundation or OpenHW."
+    },
+    {
+     "start": 46.433,
+     "end": 47.683,
+     "text": "Thanks for watching."
+    }
+   ]
+  }
+ ]
+}

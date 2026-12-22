@@ -1,0 +1,1296 @@
+{
+ "ch01_s01": [
+  {
+   "claim": "The path under discussion carries the load result back to the scoreboard",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "58",
+   "quote": "load 結果回 scoreboard"
+  },
+  {
+   "claim": "Adding one register stage to that path was tried and measured",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "16",
+   "quote": "只把 load 加一級（`NrLoadPipeRegs=1`）"
+  }
+ ],
+ "ch01_s02": [
+  {
+   "claim": "sum_b's second pass takes 254 cycles from the first ld to the last bne",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "23",
+   "quote": "第 1 遍 372、第 2 遍 254"
+  },
+  {
+   "claim": "The period used is the minimum tt clock period of the core complex",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "469",
+   "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
+  },
+  {
+   "claim": "Performance is cycles times clock period",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "123",
+   "quote": "效能（同一份程式的執行時間）＝週期數 × 時脈週期。"
+  }
+ ],
+ "ch01_s03": [
+  {
+   "claim": "The project does no placement or routing",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "240",
+   "quote": "全程不做 placement、不繞線：線長視為 0"
+  },
+  {
+   "claim": "The project's flow is synthesis, STA and power",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "238",
+   "quote": "| 8. 功耗 | Verilator、OpenSTA |"
+  },
+  {
+   "claim": "All numbers are pre-layout estimates",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "463",
+   "quote": "全部是 pre-layout：理想時脈、理想 `rst_ni`、線長 0、ASAP7、fakeram。"
+  },
+  {
+   "claim": "the project starts from the open-source CVA6, fixes bugs and verifies them with open-source tools",
+   "path": "docs/ip/zh/product-brief.md",
+   "lines": "3",
+   "quote": "附完整的錯誤修正紀錄與開源工具驗證證據。本 IP 以 OpenHW CVA6™ 為基礎"
+  }
+ ],
+ "ch02_s01": [
+  {
+   "claim": "The mux RTL: selects by index",
+   "path": "build/cva6/core/cache_subsystem/hpdcache/rtl/src/common/hpdcache_mux.sv",
+   "lines": "79",
+   "quote": "data_o |= (i == uint32'(sel_i)) ? data_i[i] : '0;"
+  },
+  {
+   "claim": "This instance is in the cache subsystem's AXI arbiter",
+   "path": "build/synth/cv64a60ax_nofd/netlist.v",
+   "lines": "767277",
+   "quote": "module \\hpdcache_mux$cva6.gen_cache_hpd.i_cache_subsystem.genblk1.i_axi_arbiter.i_mem_resp_read_demux.i_resp_ready_mux "
+  },
+  {
+   "claim": "Gate 1: an inverter on input 0",
+   "path": "build/synth/cv64a60ax_nofd/netlist.v",
+   "lines": "767286-767289",
+   "quote": "INVx1_ASAP7_75t_R _2_ ( .A(data_i[0]), .Y(_0_) );"
+  },
+  {
+   "claim": "Gate 2: a NAND of input 1 and the select",
+   "path": "build/synth/cv64a60ax_nofd/netlist.v",
+   "lines": "767290-767294",
+   "quote": "NAND2xp33_ASAP7_75t_R _3_ ( .A(data_i[1]), .B(sel_i), .Y(_1_) );"
+  },
+  {
+   "claim": "Gate 3: OR-AND-invert",
+   "path": "build/synth/cv64a60ax_nofd/netlist.v",
+   "lines": "767295-767300",
+   "quote": "OAI21xp33_ASAP7_75t_R _4_ ( .A1(_0_), .A2(sel_i), .B(_1_), .Y(data_o) );"
+  },
+  {
+   "claim": "Yosys does the synthesis",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "232",
+   "quote": "| 2. 合成 | Yosys 0.62＋yosys-slang |"
+  },
+  {
+   "claim": "Cell count of the nofd core complex",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "703",
+   "quote": "| cell 數 | 357,847 | 362,011 |"
+  }
+ ],
+ "ch02_s02": [
+  {
+   "claim": "ASAP7 is an academic predictive PDK, not a foundry library",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "732",
+   "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library"
+  },
+  {
+   "claim": "It models the 7 nm node",
+   "path": "synth/fakeram/gen_fakeram.py",
+   "lines": "17",
+   "quote": "Predictive Process Design Kits for the 7 nm and 5 nm Technology Nodes"
+  },
+  {
+   "claim": "Cells come in several threshold voltages",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "284",
+   "quote": "**multi-Vt**：Yosys 只映射到 RVT；三步 OpenROAD 讀 RVT、LVT、SLVT"
+  },
+  {
+   "claim": "A cell's delay is not fixed: the same buffer BUFx6f takes 13.0 ps here (load 4.4)",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "45",
+   "quote": "4.4 8.9 13.0 69.6 ^ ex_stage_i/lsu_i/gen_mmu.i_cva6_mmu/gain13877/Y (BUFx6f_ASAP7_75t_SL)"
+  },
+  {
+   "claim": "... and 17.8 ps here (load 6.1): the delay depends on the load and on the slope of the input",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "90",
+   "quote": "6.1 10.7 17.8 680.0 v ex_stage_i/lsu_i/i_load_unit/gain2064/Y (BUFx6f_ASAP7_75t_SL)"
+  }
+ ],
+ "ch02_s03": [
+  {
+   "claim": "I-cache is 32 KiB",
+   "path": "docs/ip/zh/product-brief.md",
+   "lines": "52",
+   "quote": "| I-cache | 32 KiB、8 way、64 byte line |"
+  },
+  {
+   "claim": "D-cache is 32 KiB",
+   "path": "docs/ip/zh/product-brief.md",
+   "lines": "53",
+   "quote": "| D-cache | HPDcache 32 KiB、8 way、64 byte line"
+  },
+  {
+   "claim": "Without the replacement the memories become flip-flop arrays",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "107",
+   "quote": "合成時要換掉，否則記憶體會被合成成 flip-flop 陣列"
+  },
+  {
+   "claim": "No public memory compiler; fakeram is written by the project",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "439",
+   "quote": "ASAP7 沒有公開的 memory compiler，fakeram 是本專案自行撰寫的產生器所產生的 black box 與估計時序模型"
+  },
+  {
+   "claim": "The numbers come from one thesis",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "440",
+   "quote": "Vashishtha 2019 博士論文"
+  },
+  {
+   "claim": "32 macros",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "396",
+   "quote": "每種 8 個，共 32 個"
+  },
+  {
+   "claim": "Clock to read data at tt",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "451",
+   "quote": "| tt | 154.5 ps | 11.5 ps |"
+  }
+ ],
+ "ch03_s01": [
+  {
+   "claim": "The STA report subtracts the library setup time from the period to get the required time",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "139",
+   "quote": "-27.6 1268.2 library setup time"
+  },
+  {
+   "claim": "Slack is required time minus arrival time",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "142-143",
+   "quote": "1268.2 data required time -1267.8 data arrival time"
+  }
+ ],
+ "ch03_s02": [
+  {
+   "claim": "5% of the period is reserved as setup uncertainty",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "163",
+   "quote": "| setup uncertainty | 週期的 5%（兩個時脈都是） |"
+  },
+  {
+   "claim": "Clock uncertainty 68.2 ps",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "18",
+   "quote": "-68.2 1295.8 clock uncertainty"
+  },
+  {
+   "claim": "Required time 1268.2 ps after setup",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "139",
+   "quote": "-27.6 1268.2 library setup time"
+  },
+  {
+   "claim": "Arrival 1267.8 ps, slack met",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "143",
+   "quote": "-1267.8 data arrival time"
+  },
+  {
+   "claim": "1,363 ps fails by 0.5 ps, 1,364 ps passes",
+   "path": "build/sta/cv64a60ax_nofd/tt/result.txt",
+   "lines": "1",
+   "quote": "1363:-0.5 1364:0.5"
+  },
+  {
+   "claim": "Minimum period of the core alone",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "471",
+   "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
+  }
+ ],
+ "ch03_s03": [
+  {
+   "claim": "Modules on the worst tt path of the nofd core and their delays",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "678",
+   "quote": "CSR → MMU → 資料端 PMP 約 215 ps → load unit → HPDcache 約 126 ps → load unit 約 149 ps → issue 讀運算元 → scoreboard"
+  },
+  {
+   "claim": "This path family is the load result returning to the scoreboard",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "58",
+   "quote": "| load 結果回 scoreboard | `i_scoreboard` |"
+  },
+  {
+   "claim": "PMP segment starts after 203.8 ps",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "55",
+   "quote": "203.8 v gain10115/Y"
+  },
+  {
+   "claim": "PMP segment ends at 418.6 ps",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "70",
+   "quote": "418.6 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
+  },
+  {
+   "claim": "The path ends in the scoreboard at 1267.8 ps (88 gate outputs between the two flip-flops, counted in this report)",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "131",
+   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_56470_/D"
+  }
+ ],
+ "ch03_s04": [
+  {
+   "claim": "Corner conditions",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "732",
+   "quote": "corner：tt 0.70 V／25°C、ss 0.63 V／100°C、ff 0.77 V／0°C"
+  },
+  {
+   "claim": "Minimum periods of the nofd core complex",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "469",
+   "quote": "| nofd core complex | 1,383 ps（723 MHz） | 2,022 ps（495 MHz） | 1,100 ps（909 MHz） |"
+  }
+ ],
+ "ch04_s01": [
+  {
+   "claim": "Core complex 1,581 ps vs core 1,323 ps in that version",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "10",
+   "quote": "交付頂層 `cva6_cc` 在 tt 是 1,581 ps，核心 `cva6` 單獨是 1,323 ps。"
+  },
+  {
+   "claim": "The limit is outside the core pipeline",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "9",
+   "quote": "目前限制頻率的不是核心的 pipeline，而是 core complex 裡核心以外的 AXI IP。"
+  },
+  {
+   "claim": "Worst group: the I/O width converter",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "35",
+   "quote": "| I/O 寬度轉換 `axi_dw_downsizer` | −212.2 ps |"
+  },
+  {
+   "claim": "The I/O branch goes from 128 to 64 bits",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "145",
+   "quote": "I/O 分支的 128 → 64 bit"
+  },
+  {
+   "claim": "Cacheable addresses go to the memory port, others to the I/O path",
+   "path": "docs/ip/zh/hardware-user-guide.md",
+   "lines": "463",
+   "quote": "位址落在配置的可快取規則內走 0，其他走 1"
+  },
+  {
+   "claim": "One system clock",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "745",
+   "quote": "`clk_i` 是唯一的系統時脈"
+  },
+  {
+   "claim": "the core alone went from 1,323 to 1,364 ps in the later RTL",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "677",
+   "quote": "核心：nofd tt 1,323 → 1,364"
+  },
+  {
+   "claim": "how much of the slowdown comes from which cause was not checked",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "681",
+   "quote": "變慢的部分有多少來自這些 patch、多少來自時序修復在不同 netlist 上的結果不同，沒有查"
+  }
+ ],
+ "ch04_s02": [
+  {
+   "claim": "Experiment e2: cuts before and after the downsizer give 1,983 ps",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "617",
+   "quote": "| e2 | e1，加上 downsizer 前後各一個 `axi_cut` | 1,983 ps：起點移進 downsizer 內部，那段本身就超過 1,200 ps；不採用 |"
+  },
+  {
+   "claim": "The repair tool stopped at one endpoint inside the converter",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "180",
+   "quote": "repair_timing 在 downsizer 內的同一個終點停住"
+  },
+  {
+   "claim": "Timing repair works through cell sizes, VT and buffers",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "240",
+   "quote": "時序修復只靠 cell 尺寸、VT 與 buffer"
+  }
+ ],
+ "ch04_s03": [
+  {
+   "claim": "The converter connects a wide master to a narrower slave",
+   "path": "build/cva6/vendor/pulp-platform/axi/src/axi_dw_downsizer.sv",
+   "lines": "16",
+   "quote": "Connects a wide master to a narrower slave."
+  },
+  {
+   "claim": "It contains a read ID queue",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "35",
+   "quote": "downsizer 的讀取 ID 佇列"
+  },
+  {
+   "claim": "It contains a beat counter",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "267",
+   "quote": "beat 計數器被變成 OR3 鏈"
+  },
+  {
+   "claim": "Every I/O access is one beat of at most 8 bytes, so only a lane selection is needed",
+   "path": "rtl/cc/cva6_cc.sv",
+   "lines": "752",
+   "quote": "every access of the I/O branch is one beat of at most 8 bytes"
+  },
+  {
+   "claim": "The lane selection RTL",
+   "path": "rtl/cc/cva6_cc.sv",
+   "lines": "765",
+   "quote": "if (|io_low_req.w.strb[l*IoLaneBytes+:IoLaneBytes]) io_w_lane = ($bits(io_w_lane))'(l);"
+  },
+  {
+   "claim": "A register slice follows the lane selection",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "609",
+   "quote": "lane 選擇與 I/O crossbar 之間 64 bit 的 `axi_cut`"
+  },
+  {
+   "claim": "Bursts and wider accesses get an error response",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "608",
+   "quote": "改由 `i_io_high_err` 回 DECERR"
+  },
+  {
+   "claim": "Experiment e3: 1,504 ps",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "618",
+   "quote": "| e3 | 以 lane 選擇與 `i_io_cut` 取代 `axi_dw_converter`；atomics 同 e1 | 1,504 ps"
+  }
+ ],
+ "ch04_s04": [
+  {
+   "claim": "The next worst path went through the atomics",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "531",
+   "quote": "成為 core complex 最差的路徑，於是採用 `N_AXI_CUT 1`"
+  },
+  {
+   "claim": "Experiment e4: 1,381 ps",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "619",
+   "quote": "| e4（採用） | e3，加上 `N_AXI_CUT 1`，時序修復跑兩次 | 1,381 ps |"
+  },
+  {
+   "claim": "Each memory access takes one more cycle each way",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "610",
+   "quote": "`axi_riscv_amos` 與 `axi_riscv_lrsc` 之間一級 register slice（`rtl/cc/cva6_cc.sv:585-605`）：每次記憶體存取去、回各多 1 個週期。"
+  },
+  {
+   "claim": "Full regression result",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "669",
+   "quote": "nofd core complex tt 1,581 → 1,383 ps（−12.5%）"
+  },
+  {
+   "claim": "Original frequency",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "28",
+   "quote": "| core complex `cva6_cc`（交付） | 1,581 ps（633 MHz） |"
+  },
+  {
+   "claim": "CoreMark cycles after the full regression",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "631",
+   "quote": "| 718,572（−0.039%） | 27,153（+0.396%） |"
+  },
+  {
+   "claim": "CoreMark cycles before",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "628",
+   "quote": "| rc3 | 718,855 | 27,046 |"
+  },
+  {
+   "claim": "Execution time 12.6% shorter",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "633",
+   "quote": "執行時間短 12.6%、12.2%"
+  },
+  {
+   "claim": "The change needs no change of the core pipeline",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "12",
+   "quote": "**這是最划算的一步，不需要改核心的 pipeline。**"
+  }
+ ],
+ "ch05_s01": [
+  {
+   "claim": "The load return path has a register whose depth is a parameter",
+   "path": "build/cva6/core/load_store_unit.sv",
+   "lines": "654",
+   "quote": ".Depth(CVA6Cfg.NrLoadPipeRegs)"
+  },
+  {
+   "claim": "It delays the load result",
+   "path": "build/cva6/core/load_store_unit.sv",
+   "lines": "658",
+   "quote": ".d_i({ld_valid, ld_trans_id, ld_result, ld_ex}),"
+  },
+  {
+   "claim": "The project's configuration uses 0",
+   "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+   "lines": "139",
+   "quote": "NrLoadPipeRegs: int'(0),"
+  },
+  {
+   "claim": "With the value 1 the demo's 1,365 instructions match Spike (run for this episode, 2026-12-22)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/trace_compare_ld1.txt",
+   "lines": "2-3",
+   "quote": "\"status\": \"match\", \"compared\": 1365,"
+  }
+ ],
+ "ch05_s02": [
+  {
+   "claim": "sum_a second pass with one stage: 6 cycles per iteration",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_ld1.txt",
+   "lines": "70",
+   "quote": "iter 2 12 13 14 15 period 6"
+  },
+  {
+   "claim": "sum_a second pass takes 381 cycles",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_ld1.txt",
+   "lines": "67",
+   "quote": "-- pass 2: 381 cycles from the first load to the last branch"
+  },
+  {
+   "claim": "sum_b second pass with one stage: 5 cycles per iteration",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_ld1.txt",
+   "lines": "201",
+   "quote": "iter 2 10 10 11 12 period 5"
+  },
+  {
+   "claim": "sum_b second pass takes 317 cycles",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_ld1.txt",
+   "lines": "198",
+   "quote": "-- pass 2: 317 cycles from the first load to the last branch"
+  },
+  {
+   "claim": "sum_a without the stage: 5 cycles per iteration",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "22",
+   "quote": "| sum_a | 5 | 20（多 15） | 10（多 5） |"
+  },
+  {
+   "claim": "sum_b without the stage: 4 cycles per iteration",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "23",
+   "quote": "| sum_b | 4 | 19（多 15） | 9（多 5） |"
+  },
+  {
+   "claim": "sum_b without the stage: 254 cycles",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "198",
+   "quote": "-- pass 2: 254 cycles from the first load to the last branch"
+  },
+  {
+   "claim": "One more load stage makes load-use one cycle longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "58",
+   "quote": "load-use 多 1 拍（實測 §4）"
+  }
+ ],
+ "ch05_s03": [
+  {
+   "claim": "1,323 → 1,307 ps, only 1.2% faster",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "16",
+   "quote": "核心由 1,323 ps 變成 1,307 ps，只快 1.2%"
+  },
+  {
+   "claim": "The experiment was run on rc3",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "5",
+   "quote": "本評估使用 rc3 的 RTL（`v1.0.0-rc3`，patch 0001–0059）"
+  },
+  {
+   "claim": "The top 10 groups differ by less than 10 ps",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "15",
+   "quote": "前 10 組分屬不同的路徑族，最差 slack 彼此相差不到 10 ps"
+  },
+  {
+   "claim": "Why the frequency barely changed",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "114",
+   "quote": "頻率幾乎沒變，是因為 frontend、ALU、乘法器、效能計數器、除法器 flush 這幾組都還在原來的長度。"
+  },
+  {
+   "claim": "Part of the closeness comes from timing repair",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "68",
+   "quote": "有一部分是 repair_timing 造成的：它會把所有違規路徑都修到同一個目標"
+  }
+ ],
+ "ch05_s04": [
+  {
+   "claim": "CoreMark cycles 718,855 → 783,633, +9.01%",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "107",
+   "quote": "| CoreMark 週期 | 718,855 | 783,633 | +9.01% |"
+  },
+  {
+   "claim": "Core periods",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "110",
+   "quote": "| 核心 tt／ss／ff 最短週期 | 1,323／1,942／1,062 ps | 1,307／1,916／1,039 ps |"
+  },
+  {
+   "claim": "Execution time is 7.7% longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "112",
+   "quote": "| CoreMark 執行時間（週期數 × tt 週期） | 1 | 1.077 | **慢 7.7%** |"
+  },
+  {
+   "claim": "Rerun on the current RTL for this episode: 783,405 cycles with the extra stage",
+   "path": "tutorial:episodes/ep05/scripts/evidence/coremark_sim.txt",
+   "lines": "9",
+   "quote": "SIM-END cycles=783405"
+  },
+  {
+   "claim": "Current RTL without it: 718,572 cycles",
+   "path": "docs/ip/zh/hardware-user-guide.md",
+   "lines": "781",
+   "quote": "| CoreMark | 718,572 cycle、570,395 條指令、IPC 0.794 |"
+  },
+  {
+   "claim": "The recommendation is not to deepen the core pipeline for now",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "156",
+   "quote": "核心加深 pipeline（B）先不做。只做其中一兩處沒有效果，§4 已經實測"
+  }
+ ],
+ "ch05_s05": [
+  {
+   "claim": "Four places that add cycles, plus others that do not",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "18",
+   "quote": "會增加週期數的 4 處：load、乘法器、frontend、LSU 位址與 DTLB。"
+  },
+  {
+   "claim": "The limit is about 1,000 ps, set by the ALU bypass loop",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "19",
+   "quote": "估計以約 1,000 ps 為上限（ALU 的 bypass 迴圈約 980 ps，不改成兩週期就切不掉）。"
+  },
+  {
+   "claim": "Estimated cycles and performance",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "20",
+   "quote": "CoreMark 週期估計多 12–21%。相對於做完第 1 點之後的狀態，效能再 +10–21%"
+  },
+  {
+   "claim": "Each change needs a new patch and full re-verification",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "21",
+   "quote": "每一處都要新的 patch 和完整的重新驗證"
+  },
+  {
+   "claim": "Decision: not now",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "22",
+   "quote": "核心加深 pipeline 先不做；等客戶明確提出超過約 750 MHz（tt）的需求，再評估。"
+  }
+ ],
+ "ch06_s01": [
+  {
+   "claim": "Mapped area of the core complex",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "700",
+   "quote": "| Yosys 映射後（RVT tt cell 面積＋fakeram，µm²） | 62,459 | 62,878 |"
+  },
+  {
+   "claim": "SRAM is 36% of the mapped area",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "457",
+   "quote": "SRAM 占 core complex 映射後面積的 36%（22,534／62,459 µm²，2026-12-12，§7.1）"
+  },
+  {
+   "claim": "D-cache area (first of the two caches; together 29,983 of 62,459 = 48%)",
+   "path": "flow/status/p6_synth.json",
+   "lines": "110",
+   "quote": "\"area_um2\": 16881.2,"
+  },
+  {
+   "claim": "I-cache area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "114",
+   "quote": "\"area_um2\": 13101.4,"
+  },
+  {
+   "claim": "Execute area (5.4%)",
+   "path": "flow/status/p6_synth.json",
+   "lines": "130",
+   "quote": "\"area_um2\": 3357.7,"
+  },
+  {
+   "claim": "Area after buffering and timing repair",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "704",
+   "quote": "| OpenROAD 三步之後（µm²） | 68,415（+9.5%） |"
+  }
+ ],
+ "ch06_s02": [
+  {
+   "claim": "Power from the switching activity of a gate-level simulation of Dhrystone",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "714",
+   "quote": "netlist 換進 SoC testbench 做 zero-delay gate-level 模擬，跑 Dhrystone"
+  },
+  {
+   "claim": "22.8 mW and 31.5 pJ per cycle",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "719",
+   "quote": "| nofd core complex | 22.8 mW | 15.8 mW | 32.7 mW | 31.5 pJ |"
+  },
+  {
+   "claim": "Before and after",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "688",
+   "quote": "nofd core complex 19.8 → 22.8 mW（每週期 31.3 → 31.5 pJ）"
+  },
+  {
+   "claim": "The increase comes mainly from the frequency",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "689",
+   "quote": "core complex 的功耗主要隨頻率提高而增加，每週期的能量只多約 1%"
+  },
+  {
+   "claim": "Composition for the core complex",
+   "path": "docs/ip/zh/hardware-user-guide.md",
+   "lines": "773",
+   "quote": "nofd core complex 50.8%、30.5%、18.8%"
+  },
+  {
+   "claim": "The I-cache reads 8 ways per fetch",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "725",
+   "quote": "I-cache 每次取指讀 8 個 way"
+  }
+ ],
+ "ch06_s03": [
+  {
+   "claim": "No placement or routing, ideal clock and reset; the period gets longer after placement",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "733",
+   "quote": "沒有 placement、繞線；時脈與 `rst_ni` 是理想網路，placement 後週期會變長。"
+  },
+  {
+   "claim": "SRAM numbers are derived estimates",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "734",
+   "quote": "SRAM 的時序、面積與能量是推算值"
+  },
+  {
+   "claim": "Open-source pre-layout estimate, not sign-off",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "20",
+   "quote": "開源工具的 pre-layout 估計，不是 sign-off"
+  }
+ ],
+ "ch07_s01": [
+  {
+   "claim": "The demo exercises the core's protection mechanisms",
+   "path": "demo/secure_boot/README.md",
+   "lines": "4",
+   "quote": "參考流程，加上驗證核心提供的安全機制：PMP 的 L 位元、重置向量、特權模式。"
+  },
+  {
+   "claim": "Ed25519 signatures",
+   "path": "demo/secure_boot/README.md",
+   "lines": "6",
+   "quote": "簽章：Ed25519，函式庫用 Monocypher"
+  },
+  {
+   "claim": "OTP and secure boot ROM are not part of the delivered IP",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "697",
+   "quote": "OTP 與 secure boot ROM 屬於客戶 SoC，不在交付的 core complex 內"
+  },
+  {
+   "claim": "One changed byte after signing is refused",
+   "path": "demo/secure_boot/README.md",
+   "lines": "91",
+   "quote": "| tampered | 已燒錄 | 簽章後改了訊息字串中的 1 byte | 拒絕"
+  }
+ ],
+ "ch07_s02": [
+  {
+   "claim": "The boot ROM is fixed, like a mask ROM",
+   "path": "demo/secure_boot/README.md",
+   "lines": "46",
+   "quote": "在建模型時就固定，和光罩 ROM 一樣"
+  },
+  {
+   "claim": "Execution starts in the boot ROM after reset, in M mode",
+   "path": "demo/secure_boot/README.md",
+   "lines": "54",
+   "quote": "從 boot ROM 起始位址 `0x0` 開始，在 M 模式執行"
+  },
+  {
+   "claim": "Programming ORs the data in",
+   "path": "demo/secure_boot/soc/cva6_otp.sv",
+   "lines": "66",
+   "quote": "if (prog_ok) otp_q[prog_idx] <= otp_q[prog_idx] | pwdata_i;"
+  },
+  {
+   "claim": "OTP holds only the key hash and the enable bit",
+   "path": "demo/secure_boot/README.md",
+   "lines": "7",
+   "quote": "OTP 欄位：只有「公鑰雜湊」與「secure boot 啟用」兩項。位元只能由 0 寫成 1。"
+  },
+  {
+   "claim": "OTP contents in the demo",
+   "path": "flow/status/demo_secure_boot.json",
+   "lines": "54-55",
+   "quote": "\"00000001\", \"7cd7dfe7\","
+  },
+  {
+   "claim": "The array is a model; a product uses an OTP macro",
+   "path": "demo/secure_boot/README.md",
+   "lines": "44",
+   "quote": "產品要換成真正的 OTP macro"
+  }
+ ],
+ "ch07_s03": [
+  {
+   "claim": "Header check first",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "73",
+   "quote": "if (!header_ok(h)) refuse(ROM_ERR_HEADER, \"no valid image header\");"
+  },
+  {
+   "claim": "Then the key hash against the OTP",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "84",
+   "quote": "if (crypto_verify32(pk_hash, otp_hash) != 0) refuse(ROM_ERR_KEY, \"public key hash differs from the OTP\");"
+  },
+  {
+   "claim": "Then the signature",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "86",
+   "quote": "if (!signature_ok(h)) refuse(ROM_ERR_SIG, \"signature does not verify\");"
+  },
+  {
+   "claim": "A failure stops in the ROM",
+   "path": "demo/secure_boot/README.md",
+   "lines": "56",
+   "quote": "任一項不通過，就把錯誤碼寫進 `tohost`，停在 ROM 裡，不跳到 payload。"
+  },
+  {
+   "claim": "The signature covers the header fields and the payload",
+   "path": "demo/secure_boot/README.md",
+   "lines": "59",
+   "quote": "簽的內容是 header[0x00, 0x40) 加 payload"
+  },
+  {
+   "claim": "Instructions executed with a bad signature",
+   "path": "flow/status/demo_secure_boot.json",
+   "lines": "369",
+   "quote": "TANDEM-MATCH events 1518831"
+  },
+  {
+   "claim": "Instructions executed with a wrong key",
+   "path": "flow/status/demo_secure_boot.json",
+   "lines": "483",
+   "quote": "TANDEM-MATCH events 11678"
+  }
+ ],
+ "ch07_s04": [
+  {
+   "claim": "With L set, M mode must obey, and nothing changes until reset",
+   "path": "demo/secure_boot/README.md",
+   "lines": "62",
+   "quote": "設了 L 之後，M 模式也必須遵守，而且到重置前都改不了。"
+  },
+  {
+   "claim": "Entry 0 covers the ROM (R, X), entry 1 the OTP (no permissions)",
+   "path": "demo/secure_boot/README.md",
+   "lines": "62",
+   "quote": "entry 0 涵蓋 boot ROM，只給 R、X；entry 1 涵蓋 OTP，不給任何權限"
+  },
+  {
+   "claim": "An unlocked entry lets an M-mode access through",
+   "path": "build/cva6/core/pmp/src/pmp.sv",
+   "lines": "61",
+   "quote": "if (priv_lvl_i == riscv::PRIV_LVL_M && !conf_i[i].locked) allow_o = 1'b1;"
+  },
+  {
+   "claim": "The data-side PMP takes about 215 ps on the core's worst path",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "678",
+   "quote": "CSR → MMU → 資料端 PMP 約 215 ps"
+  }
+ ],
+ "ch07_s05": [
+  {
+   "claim": "The RTL run is compared with Spike instruction by instruction, from reset on",
+   "path": "demo/secure_boot/README.md",
+   "lines": "85",
+   "quote": "每條指令都和 Spike 比對，從重置開始，boot ROM 也比對"
+  },
+  {
+   "claim": "The five boots share one chip: each starts from the OTP the previous one left",
+   "path": "demo/secure_boot/README.md",
+   "lines": "139",
+   "quote": "開機時以這顆晶片目前的 OTP 為起點，結束後保留這次燒錄的結果。"
+  },
+  {
+   "claim": "Boot 1, a blank chip: SB_EN = 0, no check",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "480",
+   "quote": "rom: secure boot disabled (OTP SB_EN = 0), jump to the image unchecked"
+  },
+  {
+   "claim": "The unchecked path in the ROM",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "65",
+   "quote": "if (!(config & OTP_SB_EN)) {"
+  },
+  {
+   "claim": "Blank chip: provisioning",
+   "path": "demo/secure_boot/README.md",
+   "lines": "89",
+   "quote": "| provision | 空白 | 未簽章的燒錄程式：寫入公鑰雜湊與 `SB_EN`"
+  },
+  {
+   "claim": "Boot 1: start line of the program",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "484",
+   "quote": "provision: programming the OTP"
+  },
+  {
+   "claim": "Boot 1: key hash burned",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "488",
+   "quote": "provision: PASS 1 PK_HASH programmed"
+  },
+  {
+   "claim": "Boot 1: enable bit burned",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "492",
+   "quote": "provision: PASS 2 SB_EN programmed"
+  },
+  {
+   "claim": "Boot 1: end of the program",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "504",
+   "quote": "provision: done, all checks passed"
+  },
+  {
+   "claim": "OTP after boot 1: enable bit and first hash word",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "568-569",
+   "quote": "\"00000001\", \"7cd7dfe7\""
+  },
+  {
+   "claim": "Correct signature runs",
+   "path": "demo/secure_boot/README.md",
+   "lines": "90",
+   "quote": "| good | 已燒錄 | 用 vendor 金鑰簽章的測試 payload | 放行"
+  },
+  {
+   "claim": "Boot 2: checking on",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1078",
+   "quote": "rom: secure boot enabled"
+  },
+  {
+   "claim": "Boot 2: hash of the key",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1082",
+   "quote": "rom: public key hash e7dfd77cc7883f2b894ebcda86321105d4b78b9d5d76e0fb7ec13c752743fbe2"
+  },
+  {
+   "claim": "The hash words in the OTP are little endian",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "24",
+   "quote": "SHA-512(public key)[0..31], little endian"
+  },
+  {
+   "claim": "The ROM reaches the hash only after the header check",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "73",
+   "quote": "if (!header_ok(h)) refuse(ROM_ERR_HEADER, \"no valid image header\");"
+  },
+  {
+   "claim": "Boot 2: key matches",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1086",
+   "quote": "rom: public key matches the OTP, verifying the signature"
+  },
+  {
+   "claim": "Boot 2: signature valid",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1090",
+   "quote": "rom: signature OK"
+  },
+  {
+   "claim": "Boot 2: locks, then the jump",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1094",
+   "quote": "rom: OTP and PMP locked, jump to the payload"
+  },
+  {
+   "claim": "Boot 2: the program runs",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1098",
+   "quote": "payload: running in M mode after secure boot"
+  },
+  {
+   "claim": "Boot 2: the verified program's OTP read faults in M mode",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1102",
+   "quote": "payload: PASS 1 M-mode OTP read: load access fault"
+  },
+  {
+   "claim": "Why it faults",
+   "path": "demo/secure_boot/README.md",
+   "lines": "96",
+   "quote": "`t_otp`：讀 OTP，應發生 load access fault（PMP entry 1 設了 L，M 模式也要遵守）。"
+  }
+ ],
+ "ch07_s06": [
+  {
+   "claim": "Boot 3 uses the image of boot 2 with one byte changed",
+   "path": "demo/secure_boot/build.py",
+   "lines": "185",
+   "quote": "img = image.tamper(img, tamper_offset(bins[\"payload\"]))"
+  },
+  {
+   "claim": "One byte changed: refused, no payload instruction",
+   "path": "demo/secure_boot/README.md",
+   "lines": "91",
+   "quote": "拒絕，錯誤碼 0x12；payload 範圍內 0 條指令"
+  },
+  {
+   "claim": "Boot 3: the key check passes",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1704",
+   "quote": "rom: public key matches the OTP, verifying the signature"
+  },
+  {
+   "claim": "Boot 3: refused at the signature",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1708",
+   "quote": "rom: boot refused: signature does not verify"
+  },
+  {
+   "claim": "Another key: refused by the hash",
+   "path": "demo/secure_boot/README.md",
+   "lines": "92",
+   "quote": "| wrong_key | 已燒錄 | 用另一把金鑰正確簽章 | 拒絕，錯誤碼 0x11 |"
+  },
+  {
+   "claim": "Boot 4: hash of the other key",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "2286",
+   "quote": "rom: public key hash 16cd74edb72f0cc306e64298c55ce474d7e2e7908c8c372dfd12d11c8f74cc72"
+  },
+  {
+   "claim": "Boot 4: refused at the key hash",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "2290",
+   "quote": "rom: boot refused: public key hash differs from the OTP"
+  },
+  {
+   "claim": "No header: refused",
+   "path": "demo/secure_boot/README.md",
+   "lines": "93",
+   "quote": "| unsigned | 已燒錄 | 沒有 header | 拒絕，錯誤碼 0x10 |"
+  },
+  {
+   "claim": "Boot 5: refused at the first check",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "2868",
+   "quote": "rom: boot refused: no valid image header"
+  },
+  {
+   "claim": "The OTP lock lasts until the reset",
+   "path": "demo/secure_boot/README.md",
+   "lines": "41",
+   "quote": "寫 1 之後，到重置前都不能燒錄"
+  },
+  {
+   "claim": "A refusal must have no payload instruction",
+   "path": "demo/secure_boot/README.md",
+   "lines": "109",
+   "quote": "拒絕時，Spike 的紀錄裡 payload 範圍內不能有任何一條指令完成。"
+  },
+  {
+   "claim": "The checker does not use what the programs print",
+   "path": "demo/secure_boot/README.md",
+   "lines": "104",
+   "quote": "判定依據不採用程式自己印出的訊息"
+  },
+  {
+   "claim": "The checker derives the expected result from the image and the OTP",
+   "path": "demo/secure_boot/README.md",
+   "lines": "107",
+   "quote": "由映像與這次開機的起始 OTP 檔推導。"
+  },
+  {
+   "claim": "5 scenarios on 2 platforms, 42/42",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "708",
+   "quote": "5 個情境 × 2 個平台，`make secure-boot` 42/42 PASS"
+  },
+  {
+   "claim": "Bug injection n1: ROM without the signature check must FAIL",
+   "path": "demo/secure_boot/README.md",
+   "lines": "123",
+   "quote": "| n1 | ROM 不驗簽章 | tampered 兩平台的 outcome、Spike 的 traps |"
+  },
+  {
+   "claim": "All 10 negative tests behave as required",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "709",
+   "quote": "`neg-secure-boot` 10/10：ROM 不驗簽章"
+  },
+  {
+   "claim": "Boots 3 to 5 also recorded on Spike, where the outcome item includes that no instruction of a refused image retired",
+   "path": "tutorial:demo/captures/secure_boot_spike.json",
+   "lines": "1831-1832",
+   "quote": "\"id\": \"tampered/spike/outcome\",\n     \"status\": \"PASS\""
+  },
+  {
+   "claim": "The rule in the checker",
+   "path": "demo/secure_boot/judge.py",
+   "lines": "147",
+   "quote": "if platform == \"spike\" and not exp[\"accept\"] and commits.get(\"payload_retired\", 1):"
+  },
+  {
+   "claim": "The RTL boot matched Spike instruction by instruction",
+   "path": "tutorial:demo/captures/secure_boot_rtl.json",
+   "lines": "1767-1768",
+   "quote": "\"id\": \"tampered/rtl/tandem\",\n     \"status\": \"PASS\""
+  }
+ ],
+ "ch07_s07": [
+  {
+   "claim": "Not tested: the demo has these five scenarios only, none changes memory after the check, uses an older image or JTAG",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "705",
+   "quote": "provision（空白晶片，燒錄程式寫入公鑰雜湊與啟用位元，鎖定後再燒錄被拒絕）、good（正確簽章）、tampered（簽章後改 1 byte，錯誤碼 0x12）、wrong_key（另一把金鑰，0x11）、unsigned（沒有 header，0x10）"
+  },
+  {
+   "claim": "The image is in DRAM, where the ROM reads it",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "28",
+   "quote": "#define IMG_HEADER     DRAM_BASE"
+  },
+  {
+   "claim": "The signature is computed over the payload in place, without a copy",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "46",
+   "quote": "crypto_sha512_update(&ctx, (const uint8_t *)(uintptr_t)IMG_PAYLOAD, h->size);"
+  },
+  {
+   "claim": "After the signature check: lock, then return the entry in that same DRAM; no second check",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "86-91",
+   "quote": "uart_puts(\"rom: signature OK\\n\"); lock(); uart_puts(\"rom: OTP and PMP locked, jump to the payload\\n\"); uart_flush(); return h->entry;"
+  },
+  {
+   "claim": "start.S jumps to the returned entry",
+   "path": "demo/secure_boot/rom/start.S",
+   "lines": "12-16",
+   "quote": "call  rom_main                 // returns the payload's entry, after the PMP is locked"
+  },
+  {
+   "claim": "The ROM locks PMP rules for the ROM and the OTP only; the DRAM has none",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "54-56",
+   "quote": "asm volatile(\"csrw pmpaddr0, %0\" ::\"r\"((uint64_t)PMP_ROM_ADDR)); asm volatile(\"csrw pmpaddr1, %0\" ::\"r\"((uint64_t)PMP_OTP_ADDR));"
+  },
+  {
+   "claim": "The other PMP entries are left to the payload",
+   "path": "demo/secure_boot/README.md",
+   "lines": "63",
+   "quote": "其餘 entry 留給 payload 自己設定。"
+  },
+  {
+   "claim": "The OTP holds only the key hash and the enable bit: no version number",
+   "path": "demo/secure_boot/README.md",
+   "lines": "7",
+   "quote": "OTP 欄位：只有「公鑰雜湊」與「secure boot 啟用」兩項。"
+  },
+  {
+   "claim": "The image header has no version field either",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "42-49",
+   "quote": "char magic[8]; uint64_t size; // payload bytes from IMG_PAYLOAD uint64_t entry; // absolute; in [IMG_PAYLOAD, IMG_PAYLOAD + size) uint64_t reserved; // 0 uint8_t public_key[32]; uint8_t signature[64];"
+  },
+  {
+   "claim": "The header check compares no version",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "33",
+   "quote": "return h->size > 0 && h->size <= IMG_MAX_SIZE && h->reserved == 0 && h->entry >= IMG_PAYLOAD"
+  },
+  {
+   "claim": "JTAG has no authentication; the demo does not cover it",
+   "path": "docs/ip/zh/integration-guide.md",
+   "lines": "449",
+   "quote": "沒有 debug 認證：接上 JTAG 就能完整控制 hart 與匯流排"
+  },
+  {
+   "claim": "The demo SoC is the reference SoC plus an OTP controller and another boot ROM: nothing in it restricts JTAG",
+   "path": "demo/secure_boot/README.md",
+   "lines": "28",
+   "quote": "只做兩項改動：加上 OTP 區域；boot ROM 內容換成 secure boot ROM"
+  }
+ ],
+ "ch08_s01": [
+  {
+   "claim": "Physical design is out of scope",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "870",
+   "quote": "| placement、繞線、時脈樹、重置樹 | 不在本專案範圍 |"
+  },
+  {
+   "claim": "DFT not started",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "876",
+   "quote": "| DFT（scan、test mode、MBIST） | 未開始 |"
+  },
+  {
+   "claim": "CDC not started; the simulation cannot show metastability",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "944",
+   "quote": "功能模擬是 cycle-based，看不到 metastability"
+  },
+  {
+   "claim": "JTAG and the system clock are different domains",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "174",
+   "quote": "`core_clk`（`clk_i`）與 `jtag_clk`（`jtag_tck_i`）兩個時脈"
+  },
+  {
+   "claim": "LEC not started",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "873",
+   "quote": "| LEC（RTL 對 netlist） | 未開始；只有 patch 層級的 EQY |"
+  },
+  {
+   "claim": "No sign-off",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "874",
+   "quote": "| sign-off（OCV、SI、繞線負載、foundry library） | 沒有 |"
+  },
+  {
+   "claim": "FPGA not started",
+   "path": "docs/ip/zh/verification-report.md",
+   "lines": "950",
+   "quote": "| FPGA（Genesys 2） | 未開始 |"
+  }
+ ],
+ "ch08_s02": [
+  {
+   "claim": "6-stage pipeline",
+   "path": "docs/ip/zh/product-brief.md",
+   "lines": "49",
+   "quote": "| Pipeline | 6 級、single-issue"
+  },
+  {
+   "claim": "5 cycles vs 4 cycles per iteration",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "22",
+   "quote": "| sum_a | 5 | 20（多 15） | 10（多 5） |"
+  },
+  {
+   "claim": "sum_b: 4 cycles",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "23",
+   "quote": "| sum_b | 4 | 19（多 15） | 9（多 5） |"
+  },
+  {
+   "claim": "15 more cycles for a new line, 8 elements per line",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "28",
+   "quote": "**第 8、16…圈多 15 週期**：下一圈的 `ld` 要讀新的 cache line。64 byte ÷ 8 byte = 每條 line 8 個元素"
+  },
+  {
+   "claim": "Refill in 4 beats",
+   "path": "docs/ip/zh/hardware-user-guide.md",
+   "lines": "349",
+   "quote": "| refill | 4 beat 的 AXI 讀取 |"
+  },
+  {
+   "claim": "1,365 instructions match",
+   "path": "tutorial:research/demo-results.md",
+   "lines": "47",
+   "quote": "1,365 條指令全部一致"
+  },
+  {
+   "claim": "The slowest path is the load result path",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "58",
+   "quote": "| load 結果回 scoreboard | `i_scoreboard` |"
+  }
+ ],
+ "ch08_s03": [
+  {
+   "claim": "CVA6 source is public on GitHub",
+   "path": "docs/ip/zh/license-inventory.md",
+   "lines": "52",
+   "quote": "| CVA6 | https://github.com/openhwfoundation/cva6"
+  },
+  {
+   "claim": "Trademark and no endorsement",
+   "path": "docs/ip/zh/product-brief.md",
+   "lines": "3",
+   "quote": "CVA6 是 Eclipse Foundation AISBL 的商標，本產品未經 Eclipse Foundation 或 OpenHW 背書。"
+  },
+  {
+   "claim": "Tools of the flow",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "19",
+   "quote": "Yosys 0.62＋yosys-slang、OpenROAD 2026-02-17（內建 OpenSTA）"
+  },
+  {
+   "claim": "Verilator is used for the RTL simulations",
+   "path": "docs/ip/zh/acceptance-procedure.md",
+   "lines": "115",
+   "quote": "lint 與所有 RTL 模擬"
+  }
+ ]
+}

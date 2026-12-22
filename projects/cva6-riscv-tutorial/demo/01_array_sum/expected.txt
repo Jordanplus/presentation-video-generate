@@ -1,0 +1,9 @@
+re:RESULT a_pass1_cycles \d+
+re:RESULT a_pass1_events \d+
+re:RESULT b_pass1_cycles \d+
+re:RESULT b_pass1_events \d+
+re:RESULT a_pass2_cycles \d+
+re:RESULT a_pass2_events \d+
+re:RESULT b_pass2_cycles \d+
+re:RESULT b_pass2_events \d+
+PASS

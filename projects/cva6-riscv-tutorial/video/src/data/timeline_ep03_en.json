@@ -1,0 +1,1980 @@
+{
+ "episode": "ep03",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 44999,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "The Load Leaves the Core",
+   "title": "What Does It Take to Boot Linux?",
+   "bullets": [
+    "This Linux shell runs on simulated CVA6 RTL",
+    "A core alone cannot boot an operating system",
+    "To add: a path to memory, an address map, timer and interrupts, a serial port, boot code"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1270,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "This is a Linux command prompt."
+    },
+    {
+     "start": 3.1,
+     "end": 5.6,
+     "text": "It isn't running on a chip."
+    },
+    {
+     "start": 5.6,
+     "end": 9.35,
+     "text": "It's running on the CVA6 RTL, inside a simulator."
+    },
+    {
+     "start": 9.35,
+     "end": 16.017,
+     "text": "So far we've covered the core itself: the pipeline, the caches, virtual memory, and privilege modes."
+    },
+    {
+     "start": 16.017,
+     "end": 18.933,
+     "text": "But a core alone can't boot Linux."
+    },
+    {
+     "start": 18.933,
+     "end": 21.433,
+     "text": "Programs need a place to live."
+    },
+    {
+     "start": 21.433,
+     "end": 28.517,
+     "text": "Something has to keep time, something has to report incoming data, and text needs a way out."
+    },
+    {
+     "start": 28.517,
+     "end": 36.017,
+     "text": "So here's our question: what do you have to add to a CPU before it can boot Linux?"
+    },
+    {
+     "start": 36.017,
+     "end": 41.433,
+     "text": "We'll add the pieces one by one, then come back to this prompt."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "The Load Leaves the Core",
+   "title": "Recap: One Load Takes 15 Extra Cycles",
+   "bullets": [
+    "Loop: ld, add, addi, bne - 5 cycles per iteration",
+    "One 64-byte line = eight 8-byte integers",
+    "Integer 9 is not in the D-cache: 20 cycles instead of 5"
+   ],
+   "startFrame": 1270,
+   "durationInFrames": 1170,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Let's pick up where we left off."
+    },
+    {
+     "start": 3.517,
+     "end": 7.683,
+     "text": "Our loop adds up 64 integers, four instructions per iteration."
+    },
+    {
+     "start": 7.683,
+     "end": 12.683,
+     "text": "In the original version, before the swap, that normally takes 5 cycles."
+    },
+    {
+     "start": 12.683,
+     "end": 16.433,
+     "text": "One cache line is 64 bytes, exactly eight integers."
+    },
+    {
+     "start": 16.433,
+     "end": 19.35,
+     "text": "Integer number 9 isn't in the D-cache."
+    },
+    {
+     "start": 19.35,
+     "end": 26.85,
+     "text": "That's a cache miss, and that load commits 20 cycles after the previous one, 15 more than usual."
+    },
+    {
+     "start": 26.85,
+     "end": 31.017,
+     "text": "Last time, we looked at what happens inside the core."
+    },
+    {
+     "start": 31.017,
+     "end": 38.1,
+     "text": "This time, we follow the request out to memory, and watch it bring the whole line back."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "The Load Leaves the Core",
+   "title": "The Core Complex: Core Plus Its Helpers",
+   "bullets": [
+    "Inside: core, I-cache, D-cache, CLINT, PLIC, Debug Module",
+    "Outside: two bus ports - one for memory, one for devices",
+    "Add memory, boot ROM and a UART: a complete SoC"
+   ],
+   "startFrame": 2440,
+   "durationInFrames": 1732,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "Around the core there's another layer, called the core complex."
+    },
+    {
+     "start": 4.767,
+     "end": 14.35,
+     "text": "The project we follow in this series adds bug fixes and verification to the open-source CVA6, and this is the unit it delivers."
+    },
+    {
+     "start": 14.35,
+     "end": 18.933,
+     "text": "It holds the core and its two caches, plus three helpers."
+    },
+    {
+     "start": 18.933,
+     "end": 25.183,
+     "text": "The CLINT keeps time, the PLIC manages interrupts, and the Debug Module serves the debugger."
+    },
+    {
+     "start": 25.183,
+     "end": 28.933,
+     "text": "We'll explain each one as we get to it."
+    },
+    {
+     "start": 28.933,
+     "end": 34.767,
+     "text": "The core complex has two bus ports: one for memory, one for other devices."
+    },
+    {
+     "start": 34.767,
+     "end": 40.183,
+     "text": "A bus is a set of wires that move data by agreed rules."
+    },
+    {
+     "start": 40.183,
+     "end": 50.183,
+     "text": "Add memory, a boot ROM, and a UART, the serial port that sends and receives text, and you have a complete system: an SoC."
+    },
+    {
+     "start": 50.183,
+     "end": 56.85,
+     "text": "The project includes a working example, the reference SoC, and we use it from here on."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "AXI4: How the Request Travels",
+   "title": "Valid and Ready: When Is It Really Sent?",
+   "bullets": [
+    "AXI4: the bus protocol on both ports, defined by Arm",
+    "Transfer happens when valid = 1 and ready = 1 at a rising clock edge",
+    "Once valid is high, it and its data must hold until the transfer"
+   ],
+   "startFrame": 4172,
+   "durationInFrames": 1370,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 10.183,
+     "text": "The core side and the memory side are busy at different times, so they have to agree: when does a transfer really count?"
+    },
+    {
+     "start": 10.183,
+     "end": 14.35,
+     "text": "Both ports use a protocol called AXI4, defined by Arm."
+    },
+    {
+     "start": 14.35,
+     "end": 16.85,
+     "text": "The basic rule involves two wires."
+    },
+    {
+     "start": 16.85,
+     "end": 21.017,
+     "text": "When the sender has something to send, it raises valid."
+    },
+    {
+     "start": 21.017,
+     "end": 24.767,
+     "text": "When the receiver can take it, it raises ready."
+    },
+    {
+     "start": 24.767,
+     "end": 30.183,
+     "text": "If both are high at a rising clock edge, the transfer is done."
+    },
+    {
+     "start": 30.183,
+     "end": 31.433,
+     "text": "That's a handshake."
+    },
+    {
+     "start": 31.433,
+     "end": 36.85,
+     "text": "Say valid goes high in cycle 2, but ready only in cycle 4."
+    },
+    {
+     "start": 36.85,
+     "end": 39.35,
+     "text": "The transfer happens in cycle 4."
+    },
+    {
+     "start": 39.35,
+     "end": 44.767,
+     "text": "While it waits, the sender can't change the data or take valid back."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "AXI4: How the Request Travels",
+   "title": "Five Channels: Address and Data Travel Apart",
+   "bullets": [
+    "Read: AR (address) -> R (data)",
+    "Write: AW (address), W (data) -> B (result)",
+    "Each channel has its own valid and ready",
+    "CVA6: up to 8 memory reads in flight"
+   ],
+   "startFrame": 5542,
+   "durationInFrames": 1270,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "AXI4 splits memory access across five channels."
+    },
+    {
+     "start": 3.517,
+     "end": 8.933,
+     "text": "Each channel is a group of signals with its own valid and ready."
+    },
+    {
+     "start": 8.933,
+     "end": 14.767,
+     "text": "A read uses two: AR sends the address, and R brings the data back."
+    },
+    {
+     "start": 14.767,
+     "end": 22.683,
+     "text": "A write uses three: AW sends the address, W sends the data, and B reports whether the write succeeded."
+    },
+    {
+     "start": 22.683,
+     "end": 24.35,
+     "text": "Why split them up?"
+    },
+    {
+     "start": 24.35,
+     "end": 28.1,
+     "text": "Because the data takes a while to come back."
+    },
+    {
+     "start": 28.1,
+     "end": 35.6,
+     "text": "With separate channels, the next address can go out while the previous data is still on its way."
+    },
+    {
+     "start": 35.6,
+     "end": 41.433,
+     "text": "This core complex can have up to 8 memory reads in flight at once."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "AXI4: How the Request Travels",
+   "title": "One Address, Four Beats",
+   "bullets": [
+    "Memory port: 128 bits = 16 bytes per beat",
+    "One cache line: 64 bytes = 4 beats, sent as one burst",
+    "len = 3 means 4 beats: the field holds beats minus 1"
+   ],
+   "startFrame": 6812,
+   "durationInFrames": 1308,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 7.267,
+     "text": "Our load only needs 8 bytes, but the cache brings back the whole line: 64 bytes."
+    },
+    {
+     "start": 7.267,
+     "end": 13.517,
+     "text": "The memory port is 128 bits wide, so it moves 16 bytes at a time."
+    },
+    {
+     "start": 13.517,
+     "end": 18.933,
+     "text": "Each transfer is called a beat, so a full line takes 4 beats."
+    },
+    {
+     "start": 18.933,
+     "end": 21.85,
+     "text": "You don't send the address four times."
+    },
+    {
+     "start": 21.85,
+     "end": 31.017,
+     "text": "The request gives the starting address, how many beats, and how big each one is, and memory sends them back in order."
+    },
+    {
+     "start": 31.017,
+     "end": 32.683,
+     "text": "That's called a burst."
+    },
+    {
+     "start": 32.683,
+     "end": 35.183,
+     "text": "Watch out for one field, though."
+    },
+    {
+     "start": 35.183,
+     "end": 42.683,
+     "text": "The length is the number of beats minus one, so the 3 on the screen means 4 beats."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s04",
+   "chapterNum": 2,
+   "chapterTitle": "AXI4: How the Request Travels",
+   "title": "Measured: Where the 15 Cycles Go",
+   "bullets": [
+    "Cycle 6: request leaves the caches; cycle 9: at the memory port",
+    "Cycles 10-13: four beats, two integers each",
+    "Cycles 14-17: data back at the core; cycle 20: load commits",
+    "Simulation memory answers the next cycle - not real DRAM"
+   ],
+   "startFrame": 8120,
+   "durationInFrames": 1895,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "Now the measurement."
+    },
+    {
+     "start": 1.85,
+     "end": 11.017,
+     "text": "We attached a small probe at the edge of the core complex that only prints every handshake, and ran the same loop."
+    },
+    {
+     "start": 11.017,
+     "end": 14.767,
+     "text": "Call the commit of load number 8 cycle 0."
+    },
+    {
+     "start": 14.767,
+     "end": 24.767,
+     "text": "Last episode we counted from the moment load number 9 sent its request, so the same event is 3 cycles later on this scale."
+    },
+    {
+     "start": 24.767,
+     "end": 28.517,
+     "text": "In cycle 6, the read request leaves the cache."
+    },
+    {
+     "start": 28.517,
+     "end": 32.683,
+     "text": "In cycle 9, it shows up at the memory port."
+    },
+    {
+     "start": 32.683,
+     "end": 38.1,
+     "text": "In cycles 10 through 13, four beats come back, two integers in each."
+    },
+    {
+     "start": 38.1,
+     "end": 42.683,
+     "text": "In cycles 14 through 17, the data reaches the core side."
+    },
+    {
+     "start": 42.683,
+     "end": 45.6,
+     "text": "In cycle 20, the next load commits."
+    },
+    {
+     "start": 45.6,
+     "end": 48.1,
+     "text": "Normally that would be cycle 5."
+    },
+    {
+     "start": 48.1,
+     "end": 52.683,
+     "text": "The 15 extra cycles are the wait for this round trip."
+    },
+    {
+     "start": 52.683,
+     "end": 59.767,
+     "text": "Keep in mind that this memory is a simulation model that answers in the very next cycle."
+    },
+    {
+     "start": 59.767,
+     "end": 62.267,
+     "text": "It's not a real DRAM number."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "The Address Map: Every Address Has Rules",
+   "title": "Devices Live at Addresses Too",
+   "bullets": [
+    "Loads and stores reach memory and devices alike",
+    "The address decides who answers",
+    "Memory-mapped I/O: device registers appear as addresses",
+    "Nobody there: error response, then an access fault"
+   ],
+   "startFrame": 10015,
+   "durationInFrames": 1433,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "Memory is connected."
+    },
+    {
+     "start": 1.85,
+     "end": 3.933,
+     "text": "What about the other devices?"
+    },
+    {
+     "start": 3.933,
+     "end": 8.517,
+     "text": "The core talks to them with the same loads and stores."
+    },
+    {
+     "start": 8.517,
+     "end": 10.6,
+     "text": "Only the address is different."
+    },
+    {
+     "start": 10.6,
+     "end": 19.767,
+     "text": "The SoC lays out an address map: this range is DRAM, this one is the boot ROM, this one is the UART."
+    },
+    {
+     "start": 19.767,
+     "end": 24.767,
+     "text": "Store a character to a DRAM address, and it's kept in memory."
+    },
+    {
+     "start": 24.767,
+     "end": 30.6,
+     "text": "Store it to a particular UART address, and it goes out the serial port."
+    },
+    {
+     "start": 30.6,
+     "end": 36.433,
+     "text": "That's memory-mapped I/O: device registers get a place in the address map too."
+    },
+    {
+     "start": 36.433,
+     "end": 46.85,
+     "text": "Load from an address with no device, and the bus returns an error, so the core raises an access fault, as we saw last time."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "The Address Map: Every Address Has Rules",
+   "title": "Three Attributes for Every Region",
+   "bullets": [
+    "Executable: may instructions be fetched here?",
+    "Cacheable: may the data be kept in the cache?",
+    "Idempotent: is reading it free of side effects?",
+    "Cacheable also picks the port, so the two always agree"
+   ],
+   "startFrame": 11448,
+   "durationInFrames": 1507,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Different addresses come with different rules."
+    },
+    {
+     "start": 3.1,
+     "end": 10.6,
+     "text": "CVA6 has a set of parameters called its configuration, and it gives each range of addresses its attributes."
+    },
+    {
+     "start": 10.6,
+     "end": 13.517,
+     "text": "RISC-V calls these PMAs: physical memory attributes."
+    },
+    {
+     "start": 13.517,
+     "end": 14.767,
+     "text": "Here are three."
+    },
+    {
+     "start": 14.767,
+     "end": 16.433,
+     "text": "First, is it executable?"
+    },
+    {
+     "start": 16.433,
+     "end": 21.85,
+     "text": "Fetching instructions from the UART is always a mistake, so it gets blocked."
+    },
+    {
+     "start": 21.85,
+     "end": 23.517,
+     "text": "Second, is it cacheable?"
+    },
+    {
+     "start": 23.517,
+     "end": 25.6,
+     "text": "The UART's status keeps changing."
+    },
+    {
+     "start": 25.6,
+     "end": 30.6,
+     "text": "Put it in the cache, and you'd keep reading the old status."
+    },
+    {
+     "start": 30.6,
+     "end": 33.517,
+     "text": "Third, does reading it have side effects?"
+    },
+    {
+     "start": 33.517,
+     "end": 35.183,
+     "text": "That's the next scene."
+    },
+    {
+     "start": 35.183,
+     "end": 39.35,
+     "text": "The core complex also uses the second attribute for routing."
+    },
+    {
+     "start": 39.35,
+     "end": 45.6,
+     "text": "Cacheable addresses go to the memory port, and the rest go to the device side."
+    },
+    {
+     "start": 45.6,
+     "end": 49.35,
+     "text": "One set of rules, so the two can't disagree."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "The Address Map: Every Address Has Rules",
+   "title": "When Reading Changes the Device",
+   "bullets": [
+    "Memory: read it 100 times, same answer",
+    "PLIC claim register: reading it takes the interrupt",
+    "A load sent early, then cancelled: the interrupt is lost"
+   ],
+   "startFrame": 12955,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "What does it mean for a read to have side effects?"
+    },
+    {
+     "start": 5.183,
+     "end": 11.017,
+     "text": "Ordinary memory gives you the same answer if you read it a hundred times."
+    },
+    {
+     "start": 11.017,
+     "end": 14.767,
+     "text": "Some device registers change the moment you read them."
+    },
+    {
+     "start": 14.767,
+     "end": 18.933,
+     "text": "The PLIC, which manages interrupts, has a register called claim."
+    },
+    {
+     "start": 18.933,
+     "end": 23.1,
+     "text": "Reading it means: hand me the most important pending interrupt."
+    },
+    {
+     "start": 23.1,
+     "end": 30.183,
+     "text": "After that, the interrupt is taken, and if nothing else is waiting, the next read returns 0."
+    },
+    {
+     "start": 30.183,
+     "end": 36.433,
+     "text": "That's a problem for a pipeline, because any instruction can be cancelled before it commits."
+    },
+    {
+     "start": 36.433,
+     "end": 41.85,
+     "text": "If an ordinary load goes out early and gets cancelled, no harm done."
+    },
+    {
+     "start": 41.85,
+     "end": 46.017,
+     "text": "If a load from claim does, the interrupt is gone."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "chapterNum": 3,
+   "chapterTitle": "The Address Map: Every Address Has Rules",
+   "title": "The Rule in RTL: Wait Until You Are the Oldest",
+   "bullets": [
+    "Region with side effects: hold the load until it is the oldest",
+    "Oldest = everything before it has committed; nothing can cancel it",
+    "Earlier stores must have finished too",
+    "Cost: slower, no overlap with earlier instructions"
+   ],
+   "startFrame": 14363,
+   "durationInFrames": 1232,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 9.35,
+     "text": "So CVA6 has a rule for these addresses: a load can't go out until it's the oldest instruction in the machine."
+    },
+    {
+     "start": 9.35,
+     "end": 16.017,
+     "text": "Oldest means everything before it has committed, so nothing ahead of it can get it cancelled."
+    },
+    {
+     "start": 16.017,
+     "end": 17.683,
+     "text": "Look at the RTL."
+    },
+    {
+     "start": 17.683,
+     "end": 23.1,
+     "text": "The first line asks: is it not yet this load's turn to commit?"
+    },
+    {
+     "start": 23.1,
+     "end": 27.683,
+     "text": "The second asks: are earlier stores still on their way out?"
+    },
+    {
+     "start": 27.683,
+     "end": 36.017,
+     "text": "If either answer is yes, and the address has side effects, the stall signal goes high and the load waits."
+    },
+    {
+     "start": 36.017,
+     "end": 40.183,
+     "text": "The cost is speed: it can't overlap with earlier instructions."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "Interrupts: How Devices Get Attention",
+   "title": "Keep Asking, or Be Told?",
+   "bullets": [
+    "Polling: the program keeps reading the status register",
+    "Interrupt: the device raises a wire, the core stops and handles it",
+    "Timer interrupt: gives control back to the operating system"
+   ],
+   "startFrame": 15595,
+   "durationInFrames": 1433,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "How does a device get the core's attention?"
+    },
+    {
+     "start": 3.933,
+     "end": 8.1,
+     "text": "The simplest way is for the core to keep asking."
+    },
+    {
+     "start": 8.1,
+     "end": 8.933,
+     "text": "That's polling."
+    },
+    {
+     "start": 8.933,
+     "end": 18.1,
+     "text": "Our demo program prints text this way: it reads the UART's status over and over until the UART can take another character."
+    },
+    {
+     "start": 18.1,
+     "end": 21.017,
+     "text": "Meanwhile, the core gets nothing useful done."
+    },
+    {
+     "start": 21.017,
+     "end": 23.517,
+     "text": "The other way turns it around."
+    },
+    {
+     "start": 23.517,
+     "end": 30.183,
+     "text": "The core does its own work, and when a device needs something, it raises a wire."
+    },
+    {
+     "start": 30.183,
+     "end": 31.433,
+     "text": "That's an interrupt."
+    },
+    {
+     "start": 31.433,
+     "end": 37.267,
+     "text": "The core pauses the program, handles it, and picks up where it left off."
+    },
+    {
+     "start": 37.267,
+     "end": 40.6,
+     "text": "An operating system especially needs the timer interrupt."
+    },
+    {
+     "start": 40.6,
+     "end": 46.85,
+     "text": "If some program hogs the core, the timer gives control back to the operating system."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "Interrupts: How Devices Get Attention",
+   "title": "CLINT: A Counter and a Comparator",
+   "bullets": [
+    "mtime: counts up, 32,768 times per second in the reference SoC",
+    "mtimecmp: the time of the next interrupt",
+    "Interrupt line = 1 while mtime >= mtimecmp",
+    "To clear it, write a later time to mtimecmp"
+   ],
+   "startFrame": 17028,
+   "durationInFrames": 1307,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.6,
+     "text": "The timer lives in the CLINT, and it uses two 64-bit registers."
+    },
+    {
+     "start": 5.6,
+     "end": 12.267,
+     "text": "The first, mtime, just keeps counting up, 32,768 times per second in this reference SoC."
+    },
+    {
+     "start": 12.267,
+     "end": 18.517,
+     "text": "The second, mtimecmp, is written by software and holds the time of the next interrupt."
+    },
+    {
+     "start": 18.517,
+     "end": 24.35,
+     "text": "Whenever mtime is greater than or equal to mtimecmp, the interrupt line is 1."
+    },
+    {
+     "start": 24.35,
+     "end": 28.517,
+     "text": "Look at the RTL: it really is just a comparator."
+    },
+    {
+     "start": 28.517,
+     "end": 32.267,
+     "text": "Say the count is 100, and software writes 104."
+    },
+    {
+     "start": 32.267,
+     "end": 35.183,
+     "text": "Four ticks later, the line goes high."
+    },
+    {
+     "start": 35.183,
+     "end": 42.683,
+     "text": "It stays at 1 as long as the condition holds, until software writes a later time, say 108."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "Interrupts: How Devices Get Attention",
+   "title": "Hardware's Half: Four Steps of a Trap",
+   "bullets": [
+    "mepc: save the address to come back to",
+    "mcause: record the reason (timer = 7)",
+    "Turn interrupts off, then jump to the address in mtvec",
+    "General registers such as a0 and a5 are not saved"
+   ],
+   "startFrame": 18335,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "An interrupt arrives."
+    },
+    {
+     "start": 1.85,
+     "end": 3.933,
+     "text": "What does the hardware do?"
+    },
+    {
+     "start": 3.933,
+     "end": 12.267,
+     "text": "Say the loop has committed the load and the add, and it's addi's turn when the timer interrupt comes in."
+    },
+    {
+     "start": 12.267,
+     "end": 14.35,
+     "text": "The addi doesn't execute yet."
+    },
+    {
+     "start": 14.35,
+     "end": 16.433,
+     "text": "The hardware does four things."
+    },
+    {
+     "start": 16.433,
+     "end": 23.933,
+     "text": "One: it saves the address of the addi in mepc, so we know where to come back to."
+    },
+    {
+     "start": 23.933,
+     "end": 26.85,
+     "text": "Two: it records the reason in mcause."
+    },
+    {
+     "start": 26.85,
+     "end": 28.933,
+     "text": "The timer is number 7."
+    },
+    {
+     "start": 28.933,
+     "end": 33.933,
+     "text": "Three: it turns interrupts off, so the handler isn't interrupted right away."
+    },
+    {
+     "start": 33.933,
+     "end": 39.767,
+     "text": "Four: it jumps to the address in mtvec, where software has placed its handler."
+    },
+    {
+     "start": 39.767,
+     "end": 44.767,
+     "text": "This is called a trap, the same mechanism as last episode's exceptions."
+    },
+    {
+     "start": 44.767,
+     "end": 47.683,
+     "text": "But general registers like a0 and a5?"
+    },
+    {
+     "start": 47.683,
+     "end": 50.6,
+     "text": "The hardware doesn't save a single one."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "Interrupts: How Devices Get Attention",
+   "title": "Software's Half: Save, Handle, Return",
+   "bullets": [
+    "Save 31 integer registers to memory",
+    "Read mcause, then set the next mtimecmp",
+    "Restore the registers; mret jumps back to mepc",
+    "The loop never knows it was interrupted"
+   ],
+   "startFrame": 19880,
+   "durationInFrames": 1507,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "The rest is up to software."
+    },
+    {
+     "start": 3.1,
+     "end": 7.683,
+     "text": "The handler starts by saving all 31 integer registers to memory."
+    },
+    {
+     "start": 7.683,
+     "end": 16.85,
+     "text": "Then it reads mcause, sees that it was the timer, and writes the next time to mtimecmp, so the interrupt line drops."
+    },
+    {
+     "start": 16.85,
+     "end": 21.85,
+     "text": "It restores the registers, and finally executes a special instruction called mret."
+    },
+    {
+     "start": 21.85,
+     "end": 31.85,
+     "text": "Here, mret does two things: it jumps back to the address in mepc, and it puts the interrupt switch back the way it was."
+    },
+    {
+     "start": 31.85,
+     "end": 39.767,
+     "text": "So the addi runs next, the sum comes out the same, and the loop never knows it was interrupted."
+    },
+    {
+     "start": 39.767,
+     "end": 45.183,
+     "text": "The project has an example program that handles three timer interrupts this way."
+    },
+    {
+     "start": 45.183,
+     "end": 49.35,
+     "text": "It runs on the RTL, and its output is checked."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s05",
+   "chapterNum": 4,
+   "chapterTitle": "Interrupts: How Devices Get Attention",
+   "title": "PLIC: Many Devices, One Line",
+   "bullets": [
+    "30 interrupt sources, each with a priority",
+    "Reference SoC: the UART is source 1",
+    "Claim: read the number of the most important interrupt",
+    "Complete: write the number back when done"
+   ],
+   "startFrame": 21387,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "There's only one timer, but there can be many outside devices, so someone has to line them up."
+    },
+    {
+     "start": 8.1,
+     "end": 9.35,
+     "text": "That's the PLIC."
+    },
+    {
+     "start": 9.35,
+     "end": 13.517,
+     "text": "It has 30 interrupt sources, each with its own priority."
+    },
+    {
+     "start": 13.517,
+     "end": 17.683,
+     "text": "In the reference SoC, the UART is source number 1."
+    },
+    {
+     "start": 17.683,
+     "end": 20.183,
+     "text": "Suppose the UART receives a character."
+    },
+    {
+     "start": 20.183,
+     "end": 23.1,
+     "text": "First, the UART raises its interrupt line."
+    },
+    {
+     "start": 23.1,
+     "end": 28.517,
+     "text": "Second, the PLIC picks the highest-priority source that's waiting, and notifies the core."
+    },
+    {
+     "start": 28.517,
+     "end": 34.35,
+     "text": "Third, the handler reads claim, gets the number 1, and knows it's the UART."
+    },
+    {
+     "start": 34.35,
+     "end": 38.1,
+     "text": "Fourth, when it's done, it writes the 1 back."
+    },
+    {
+     "start": 38.1,
+     "end": 43.1,
+     "text": "That's called complete, and it tells the PLIC this one is finished."
+    },
+    {
+     "start": 43.1,
+     "end": 48.933,
+     "text": "And claim is the register we just met, the one with a side effect."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "Debug: Looking Inside a Stuck Core",
+   "title": "JTAG and the Debug Module",
+   "bullets": [
+    "JTAG: a serial interface with a few pins",
+    "Debug Module: halt, resume, read and write registers",
+    "It also has its own path to the bus",
+    "No authentication here: a product must restrict JTAG itself"
+   ],
+   "startFrame": 22882,
+   "durationInFrames": 1482,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "Suppose your program hangs without printing a thing."
+    },
+    {
+     "start": 3.933,
+     "end": 7.267,
+     "text": "How do you find out what's in a0?"
+    },
+    {
+     "start": 7.267,
+     "end": 10.183,
+     "text": "That's what the debug hardware is for."
+    },
+    {
+     "start": 10.183,
+     "end": 20.183,
+     "text": "A debugger on the outside connects through JTAG, a serial interface that uses just a few pins and moves one bit at a time."
+    },
+    {
+     "start": 20.183,
+     "end": 29.35,
+     "text": "Inside the chip, it leads to the Debug Module, which takes commands: stop the core, resume it, read or write its registers."
+    },
+    {
+     "start": 29.35,
+     "end": 36.85,
+     "text": "It also has its own path to the bus, so it can access memory without stopping the core."
+    },
+    {
+     "start": 36.85,
+     "end": 39.767,
+     "text": "But there's no authentication in this design."
+    },
+    {
+     "start": 39.767,
+     "end": 43.1,
+     "text": "Anyone on JTAG can control the whole core."
+    },
+    {
+     "start": 43.1,
+     "end": 48.517,
+     "text": "So in a real product, the SoC has to disable or restrict it."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "Debug: Looking Inside a Stuck Core",
+   "title": "Halt: The Core Runs a Different Program",
+   "bullets": [
+    "dpc keeps the address of the next instruction",
+    "The core jumps to a small ROM in the Debug Module",
+    "There it loops, asking: any command for me?",
+    "Resume: jump back to dpc"
+   ],
+   "startFrame": 24364,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Stopping the core is called a halt."
+    },
+    {
+     "start": 3.517,
+     "end": 8.1,
+     "text": "But the clock keeps running, so how do you halt it?"
+    },
+    {
+     "start": 8.1,
+     "end": 11.433,
+     "text": "CVA6 has the core run a different program."
+    },
+    {
+     "start": 11.433,
+     "end": 19.767,
+     "text": "When a halt request comes in, the core saves the address of the next instruction in a register called dpc."
+    },
+    {
+     "start": 19.767,
+     "end": 26.017,
+     "text": "Then it enters Debug Mode and jumps to a small ROM inside the Debug Module."
+    },
+    {
+     "start": 26.017,
+     "end": 31.85,
+     "text": "The code there just loops, asking: does the debugger have a command for me?"
+    },
+    {
+     "start": 31.85,
+     "end": 42.683,
+     "text": "To show you a0, the Debug Module prepares a few instructions for the core to execute, and they store a0 where the debugger can read it."
+    },
+    {
+     "start": 42.683,
+     "end": 48.517,
+     "text": "To resume, the core jumps back to dpc, and the original program carries on."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "Debug: Looking Inside a Stuck Core",
+   "title": "Single Step: One Instruction at a Time",
+   "bullets": [
+    "Set the step bit in dcsr, then resume",
+    "The core commits one instruction and halts again",
+    "Real test: dpc moves by 4, or by 2 for a compressed instruction",
+    "51 JTAG tests pass; OpenOCD/GDB not verified yet"
+   ],
+   "startFrame": 25847,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Once you have halt, single-stepping is easy."
+    },
+    {
+     "start": 3.517,
+     "end": 7.267,
+     "text": "A register called dcsr has a bit called step."
+    },
+    {
+     "start": 7.267,
+     "end": 11.85,
+     "text": "The debugger sets that bit to 1 and resumes the core."
+    },
+    {
+     "start": 11.85,
+     "end": 16.85,
+     "text": "The core leaves Debug Mode, commits exactly one instruction, and halts again."
+    },
+    {
+     "start": 16.85,
+     "end": 21.433,
+     "text": "On the screen is one of the project's real test scripts."
+    },
+    {
+     "start": 21.433,
+     "end": 28.1,
+     "text": "After one step, dpc must have moved by exactly 4 bytes, the length of one instruction."
+    },
+    {
+     "start": 28.1,
+     "end": 31.85,
+     "text": "For a compressed instruction, it moves by only 2."
+    },
+    {
+     "start": 31.85,
+     "end": 37.683,
+     "text": "There are 51 tests like this that run through JTAG, and they all pass."
+    },
+    {
+     "start": 37.683,
+     "end": 41.017,
+     "text": "But they use the project's own JTAG driver."
+    },
+    {
+     "start": 41.017,
+     "end": 46.433,
+     "text": "GDB, the debugger most engineers use, hasn't been verified on this design yet."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "The Boot Chain: From Reset to a Shell",
+   "title": "The First Instruction After Reset",
+   "bullets": [
+    "After reset: M mode, interrupts off",
+    "The SoC wires the first fetch address to the boot ROM",
+    "Five instructions: set a0 and a1, jump to DRAM",
+    "Seen on the bus: first memory request = start of DRAM"
+   ],
+   "startFrame": 27267,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "We have all the parts, so let's boot."
+    },
+    {
+     "start": 3.933,
+     "end": 9.35,
+     "text": "When reset is released, the core is in M mode with interrupts off."
+    },
+    {
+     "start": 9.35,
+     "end": 21.017,
+     "text": "The address of its first instruction is fixed by how the SoC is wired, and it points to the boot ROM, a small program built into the chip."
+    },
+    {
+     "start": 21.017,
+     "end": 24.35,
+     "text": "In the reference SoC, that's only five instructions."
+    },
+    {
+     "start": 24.35,
+     "end": 28.517,
+     "text": "They read the core's ID into a0 and clear a1."
+    },
+    {
+     "start": 28.517,
+     "end": 33.933,
+     "text": "Then the last three load the starting address of DRAM and jump there."
+    },
+    {
+     "start": 33.933,
+     "end": 43.1,
+     "text": "You can see that moment in our measurement: the very first request on the memory port is for the start of DRAM."
+    },
+    {
+     "start": 43.1,
+     "end": 47.267,
+     "text": "A product's boot ROM can also check a signature first."
+    },
+    {
+     "start": 47.267,
+     "end": 48.933,
+     "text": "That's in episode 5."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "The Boot Chain: From Reset to a Shell",
+   "title": "OpenSBI: Firmware Below the Kernel",
+   "bullets": [
+    "Runs in M mode and stays there after boot",
+    "Linux runs in S mode and asks for services with ecall",
+    "It fills hardware gaps: CVA6 has no time register",
+    "rdtime traps; OpenSBI reads mtime and returns the value"
+   ],
+   "startFrame": 28762,
+   "durationInFrames": 1445,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 10.183,
+     "text": "At the start of DRAM sits OpenSBI, open-source firmware that runs in M mode, the highest privilege level, and stays there after boot."
+    },
+    {
+     "start": 10.183,
+     "end": 17.683,
+     "text": "The main program of Linux is called the kernel, and it runs one level down, in S mode."
+    },
+    {
+     "start": 17.683,
+     "end": 26.433,
+     "text": "Some things the kernel isn't allowed to do, like setting the timer, so it uses the ecall instruction to ask OpenSBI."
+    },
+    {
+     "start": 26.433,
+     "end": 29.35,
+     "text": "The agreement between them is called SBI."
+    },
+    {
+     "start": 29.35,
+     "end": 32.267,
+     "text": "OpenSBI also fills in for missing hardware."
+    },
+    {
+     "start": 32.267,
+     "end": 35.6,
+     "text": "Take rdtime, the instruction that reads the time."
+    },
+    {
+     "start": 35.6,
+     "end": 39.35,
+     "text": "CVA6 doesn't implement it, so it causes an exception."
+    },
+    {
+     "start": 39.35,
+     "end": 47.267,
+     "text": "OpenSBI catches that, reads mtime from the CLINT, puts the result in the register, and lets the kernel continue."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "The Boot Chain: From Reset to a Shell",
+   "title": "Device Tree: Telling Linux What Is There",
+   "bullets": [
+    "A text file that describes the hardware",
+    "Each device: type, address, interrupt number",
+    "Compiled to a DTB and packed into the firmware image",
+    "A script checks it against the definition that generates the RTL's address map"
+   ],
+   "startFrame": 30207,
+   "durationInFrames": 1595,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "The same version of Linux can run on many different boards."
+    },
+    {
+     "start": 5.183,
+     "end": 9.35,
+     "text": "So how does it know where this board's UART is?"
+    },
+    {
+     "start": 9.35,
+     "end": 14.767,
+     "text": "The answer is the device tree, a text file that describes the hardware."
+    },
+    {
+     "start": 14.767,
+     "end": 16.85,
+     "text": "Look at the UART's entry."
+    },
+    {
+     "start": 16.85,
+     "end": 22.683,
+     "text": "First, which model it's compatible with, so the kernel knows which driver to use."
+    },
+    {
+     "start": 22.683,
+     "end": 24.767,
+     "text": "Second, where its registers start."
+    },
+    {
+     "start": 24.767,
+     "end": 27.267,
+     "text": "Third, which PLIC interrupt it uses."
+    },
+    {
+     "start": 27.267,
+     "end": 36.017,
+     "text": "The file is compiled into a binary called a DTB, packed into the firmware image, and handed to OpenSBI and Linux."
+    },
+    {
+     "start": 36.017,
+     "end": 41.433,
+     "text": "If even one address is wrong, Linux will poke at the wrong place."
+    },
+    {
+     "start": 41.433,
+     "end": 44.767,
+     "text": "So the project keeps a single address definition."
+    },
+    {
+     "start": 44.767,
+     "end": 52.267,
+     "text": "The RTL's address map is generated from it, and a script automatically checks the device tree against it."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s04",
+   "chapterNum": 6,
+   "chapterTitle": "The Boot Chain: From Reset to a Shell",
+   "title": "A Timer Interrupt Under Linux",
+   "bullets": [
+    "CLINT's timer interrupt always goes to M mode first",
+    "OpenSBI sets the STIP bit: timer interrupt for S mode",
+    "The UART's interrupt can go straight to S mode",
+    "Reset to shell on RTL: 5,825 interrupts taken"
+   ],
+   "startFrame": 31802,
+   "durationInFrames": 1358,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Under Linux, the timer interrupt takes one extra hop."
+    },
+    {
+     "start": 4.35,
+     "end": 10.6,
+     "text": "The CLINT's timer interrupt can only go to M mode, so OpenSBI gets it first."
+    },
+    {
+     "start": 10.6,
+     "end": 13.933,
+     "text": "But Linux is the one that needs it."
+    },
+    {
+     "start": 13.933,
+     "end": 20.6,
+     "text": "So OpenSBI sets a bit called STIP, which means: there's a timer interrupt for S mode."
+    },
+    {
+     "start": 20.6,
+     "end": 30.6,
+     "text": "Back in S mode, the kernel receives it, decides which program runs next, and uses ecall to ask OpenSBI to schedule the next one."
+    },
+    {
+     "start": 30.6,
+     "end": 33.1,
+     "text": "The UART's interrupt is more direct."
+    },
+    {
+     "start": 33.1,
+     "end": 38.517,
+     "text": "The PLIC has a separate line for S mode, so it skips OpenSBI."
+    },
+    {
+     "start": 38.517,
+     "end": 44.35,
+     "text": "From reset to the command prompt, the RTL took 5,825 interrupts in all."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s05",
+   "chapterNum": 6,
+   "chapterTitle": "The Boot Chain: From Reset to a Shell",
+   "title": "Linux Comes Up",
+   "bullets": [
+    "Kernel finds the machine, the PLIC and the UART",
+    "Kernel time 10.78 s: runs init, the first user program",
+    "BusyBox provides the shell",
+    "All of it is the real log of the RTL run"
+   ],
+   "startFrame": 33160,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Now it's the Linux kernel's turn."
+    },
+    {
+     "start": 3.1,
+     "end": 7.683,
+     "text": "On the screen is the actual log from the RTL simulation."
+    },
+    {
+     "start": 7.683,
+     "end": 12.683,
+     "text": "The machine name on the first line comes from the device tree."
+    },
+    {
+     "start": 12.683,
+     "end": 16.85,
+     "text": "Next, the kernel finds the PLIC and registers 30 interrupts."
+    },
+    {
+     "start": 16.85,
+     "end": 21.017,
+     "text": "Then it finds the UART and makes it the console."
+    },
+    {
+     "start": 21.017,
+     "end": 26.433,
+     "text": "Once the kernel is ready, it runs the first user program, called init."
+    },
+    {
+     "start": 26.433,
+     "end": 35.183,
+     "text": "Here, that's a shell script run by BusyBox, a small program that packs the common commands and a shell into one."
+    },
+    {
+     "start": 35.183,
+     "end": 43.1,
+     "text": "Init prints a few lines that our automated check looks for, then starts a shell, and the prompt appears."
+    },
+    {
+     "start": 43.1,
+     "end": 46.85,
+     "text": "And that's the screen you saw at the beginning."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "One Image, Three Platforms",
+   "title": "Spike, QBox, RTL: What Each One Is For",
+   "bullets": [
+    "Spike: executes the instruction set, no pipeline - the reference",
+    "QBox: an independent virtual platform for cross-checking",
+    "RTL: the actual design, simulated cycle by cycle",
+    "Seconds, seconds, and 1.9 hours"
+   ],
+   "startFrame": 34592,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "The project has booted the same image on three platforms."
+    },
+    {
+     "start": 4.767,
+     "end": 8.517,
+     "text": "The first is Spike, the RISC-V instruction set simulator."
+    },
+    {
+     "start": 8.517,
+     "end": 15.183,
+     "text": "It executes instructions one at a time, following the spec, without modeling the pipeline or caches."
+    },
+    {
+     "start": 15.183,
+     "end": 18.517,
+     "text": "That makes it fast, and a good reference."
+    },
+    {
+     "start": 18.517,
+     "end": 24.767,
+     "text": "The second is QBox, a virtual platform whose CPU comes from QEMU, another open-source simulator."
+    },
+    {
+     "start": 24.767,
+     "end": 31.017,
+     "text": "It's independent of Spike, so comparing the two helps catch a mistake in either one."
+    },
+    {
+     "start": 31.017,
+     "end": 36.85,
+     "text": "Only the third is the CVA6 RTL, the design that would become a circuit."
+    },
+    {
+     "start": 36.85,
+     "end": 40.183,
+     "text": "The first two reach the prompt in seconds."
+    },
+    {
+     "start": 40.183,
+     "end": 42.683,
+     "text": "The RTL takes 1.9 hours."
+    },
+    {
+     "start": 42.683,
+     "end": 50.183,
+     "text": "So you check the software on the fast platforms first, and then spend the time on the RTL."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "One Image, Three Platforms",
+   "title": "Demo: Linux Boots on QBox",
+   "bullets": [
+    "Same image: OpenSBI, then the kernel, then a shell",
+    "Linux reports RV64IMAC and Sv39",
+    "Timer: the core's own controller; UART: the PLIC",
+    "CPU here is QEMU, not the CVA6 RTL: no cycles, no cache"
+   ],
+   "startFrame": 36124,
+   "durationInFrames": 2457,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "Let's watch it boot."
+    },
+    {
+     "start": 2.267,
+     "end": 9.35,
+     "text": "This is real output from QBox, running the same image we walked through in the last chapter."
+    },
+    {
+     "start": 9.35,
+     "end": 16.017,
+     "text": "First comes the OpenSBI banner, and it reports that the next stage runs in S mode."
+    },
+    {
+     "start": 16.017,
+     "end": 22.267,
+     "text": "Then the Linux kernel takes over, runs init, and there's the prompt, all within seconds."
+    },
+    {
+     "start": 22.267,
+     "end": 27.267,
+     "text": "Now let's type some commands: first the Linux version, then the processor."
+    },
+    {
+     "start": 27.267,
+     "end": 37.267,
+     "text": "The instruction set is RV64IMAC: 64-bit, with multiply and divide, atomic operations that read and update memory in one unbroken step, and compressed instructions."
+    },
+    {
+     "start": 37.267,
+     "end": 41.85,
+     "text": "Virtual memory is Sv39, the three-level page table from Episode 2."
+    },
+    {
+     "start": 41.85,
+     "end": 43.1,
+     "text": "Next, the interrupts."
+    },
+    {
+     "start": 43.1,
+     "end": 48.517,
+     "text": "The timer comes in through the core's own interrupt controller as number 5."
+    },
+    {
+     "start": 48.517,
+     "end": 53.1,
+     "text": "That's S mode's timer interrupt, the STIP bit that OpenSBI sets."
+    },
+    {
+     "start": 53.1,
+     "end": 57.683,
+     "text": "The UART comes in through the PLIC, as source number 1."
+    },
+    {
+     "start": 57.683,
+     "end": 61.433,
+     "text": "Those are exactly the two paths we traced earlier."
+    },
+    {
+     "start": 61.433,
+     "end": 63.1,
+     "text": "The counts don't matter;"
+    },
+    {
+     "start": 63.1,
+     "end": 65.6,
+     "text": "they change from run to run."
+    },
+    {
+     "start": 65.6,
+     "end": 66.433,
+     "text": "One caution."
+    },
+    {
+     "start": 66.433,
+     "end": 71.433,
+     "text": "The processor inside QBox is QEMU, set up to look like CVA6."
+    },
+    {
+     "start": 71.433,
+     "end": 73.517,
+     "text": "It isn't the CVA6 RTL."
+    },
+    {
+     "start": 73.517,
+     "end": 81.017,
+     "text": "It runs the same instructions, but it can't tell you anything about cycles, the pipeline, or the cache."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "One Image, Three Platforms",
+   "title": "What Happened in the RTL's 1.9 Hours",
+   "bullets": [
+    "671 million cycles, 472 million instructions",
+    "At 50 MHz, the same cycles would take about 13 seconds",
+    "Every instruction, trap and interrupt compared with Spike: all match",
+    "This is simulation; no FPGA boot yet"
+   ],
+   "startFrame": 38581,
+   "durationInFrames": 1458,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "Back to the RTL."
+    },
+    {
+     "start": 2.267,
+     "end": 5.183,
+     "text": "What happened in those 1.9 hours?"
+    },
+    {
+     "start": 5.183,
+     "end": 10.6,
+     "text": "The simulation ran about 671 million cycles and committed about 472 million instructions."
+    },
+    {
+     "start": 10.6,
+     "end": 13.933,
+     "text": "The reference SoC is specified at 50 megahertz."
+    },
+    {
+     "start": 13.933,
+     "end": 23.1,
+     "text": "At that speed, the same number of cycles would take about 13 seconds, so the simulation is roughly five hundred times slower."
+    },
+    {
+     "start": 23.1,
+     "end": 25.183,
+     "text": "But it buys us something."
+    },
+    {
+     "start": 25.183,
+     "end": 35.6,
+     "text": "Every committed instruction, every exception, and every interrupt was compared with Spike on the spot, from reset to the prompt, and all of them matched."
+    },
+    {
+     "start": 35.6,
+     "end": 41.433,
+     "text": "What gets compared, and what can't be, is the topic of the next episode."
+    },
+    {
+     "start": 41.433,
+     "end": 43.933,
+     "text": "Just remember that this is simulation."
+    },
+    {
+     "start": 43.933,
+     "end": 47.683,
+     "text": "The design hasn't been booted on an FPGA yet."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "Two Real Integration Bugs",
+   "title": "Bug 1: The Interrupt That Disappeared",
+   "bullets": [
+    "The rule was in the RTL, but no region was declared",
+    "Length 0: no address ever had to wait",
+    "Claim was read early, then the older load trapped",
+    "Fix: fill in the device region - no RTL change"
+   ],
+   "startFrame": 40039,
+   "durationInFrames": 1782,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Let's finish with two bugs that really came up during integration."
+    },
+    {
+     "start": 5.183,
+     "end": 7.683,
+     "text": "Bug one: the interrupt that disappeared."
+    },
+    {
+     "start": 7.683,
+     "end": 13.933,
+     "text": "Earlier, we said a load from claim has to wait until it's the oldest instruction."
+    },
+    {
+     "start": 13.933,
+     "end": 17.683,
+     "text": "The circuit for that was already in the RTL."
+    },
+    {
+     "start": 17.683,
+     "end": 19.767,
+     "text": "The problem was the configuration."
+    },
+    {
+     "start": 19.767,
+     "end": 26.85,
+     "text": "The region with side effects had a length of zero, so no address ever had to wait."
+    },
+    {
+     "start": 26.85,
+     "end": 38.1,
+     "text": "In the test, an 8-byte load from an address that isn't a multiple of 8 raises an exception, and right behind it is a load from claim."
+    },
+    {
+     "start": 38.1,
+     "end": 44.767,
+     "text": "Before the exception was handled, the claim read had already gone out and taken the interrupt."
+    },
+    {
+     "start": 44.767,
+     "end": 48.517,
+     "text": "Afterward, the program read claim again and got 0."
+    },
+    {
+     "start": 48.517,
+     "end": 52.683,
+     "text": "The right answer was 2, the number of that interrupt."
+    },
+    {
+     "start": 52.683,
+     "end": 55.183,
+     "text": "The fix didn't touch the RTL."
+    },
+    {
+     "start": 55.183,
+     "end": 58.517,
+     "text": "It just filled in the devices' address range."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "Two Real Integration Bugs",
+   "title": "Bug 2: The Address That Lost Its Top Bits",
+   "bullets": [
+    "Physical address: 56 bits; AXI address in the configuration: 39",
+    "The upper 17 bits were dropped, with no error",
+    "A load from an empty address read the boot ROM instead",
+    "Fix: carry 64 bits, check the range, return an error"
+   ],
+   "startFrame": 41821,
+   "durationInFrames": 1708,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Bug two: reading the wrong device."
+    },
+    {
+     "start": 3.1,
+     "end": 12.683,
+     "text": "The core computes a 56-bit physical address, but in the configuration, the AXI address coming out of it was only 39 bits wide."
+    },
+    {
+     "start": 12.683,
+     "end": 15.183,
+     "text": "The upper bits were simply dropped."
+    },
+    {
+     "start": 15.183,
+     "end": 16.85,
+     "text": "Think of smaller numbers."
+    },
+    {
+     "start": 16.85,
+     "end": 23.517,
+     "text": "You send binary 1000, but only three wires are connected, so the other side receives 000."
+    },
+    {
+     "start": 23.517,
+     "end": 31.017,
+     "text": "So when a program read a high address with no device behind it, it didn't get an error."
+    },
+    {
+     "start": 31.017,
+     "end": 34.35,
+     "text": "It got the contents of the boot ROM."
+    },
+    {
+     "start": 34.35,
+     "end": 39.35,
+     "text": "A store was even worse: it would write to the wrong place."
+    },
+    {
+     "start": 39.35,
+     "end": 48.517,
+     "text": "The fix widens the core's side to 64 bits, checks the range, and returns an error if the address is too high."
+    },
+    {
+     "start": 48.517,
+     "end": 52.683,
+     "text": "In both bugs, each module made sense on its own."
+    },
+    {
+     "start": 52.683,
+     "end": 56.017,
+     "text": "What didn't match was the agreement between them."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s03",
+   "chapterNum": 8,
+   "chapterTitle": "Two Real Integration Bugs",
+   "title": "The Answer - and the Next Question",
+   "bullets": [
+    "Memory bus, address map, timer and interrupts, serial port, boot code",
+    "A debug path to look inside when something hangs",
+    "Next: Linux boots and the answers are right - is the CPU correct?",
+    "CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW"
+   ],
+   "startFrame": 43529,
+   "durationInFrames": 1470,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "Back to our question: what do you have to add to a CPU before it can boot Linux?"
+    },
+    {
+     "start": 8.1,
+     "end": 9.767,
+     "text": "A bus to memory."
+    },
+    {
+     "start": 9.767,
+     "end": 12.267,
+     "text": "An address map with clear rules."
+    },
+    {
+     "start": 12.267,
+     "end": 14.767,
+     "text": "A timer and an interrupt controller."
+    },
+    {
+     "start": 14.767,
+     "end": 16.017,
+     "text": "A serial port."
+    },
+    {
+     "start": 16.017,
+     "end": 22.267,
+     "text": "And a chain of boot code, from the boot ROM to OpenSBI to the kernel."
+    },
+    {
+     "start": 22.267,
+     "end": 28.1,
+     "text": "You also want a debug path, so you can look inside when something hangs."
+    },
+    {
+     "start": 28.1,
+     "end": 32.267,
+     "text": "And the agreements between all these pieces have to match."
+    },
+    {
+     "start": 32.267,
+     "end": 36.85,
+     "text": "Next time: Linux boots, and the program gets the right answer."
+    },
+    {
+     "start": 36.85,
+     "end": 39.767,
+     "text": "Does that mean the CPU is correct?"
+    },
+    {
+     "start": 39.767,
+     "end": 48.1,
+     "text": "CVA6 is a trademark of the Eclipse Foundation, and this video is not endorsed by OpenHW or the Eclipse Foundation."
+    }
+   ]
+  }
+ ]
+}

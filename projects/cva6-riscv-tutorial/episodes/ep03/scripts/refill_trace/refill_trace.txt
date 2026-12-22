@@ -1,0 +1,18 @@
+sum_a pass 1: from the commit of load 8 (cycle 0) to the commit of load 9
+cycle  0  commit pc=0000000100000700
+cycle  1  commit pc=0000000100000702
+cycle  2  commit pc=0000000100000704
+cycle  3  commit pc=0000000100000706
+cycle  6  core AR addr=0000000100001040
+cycle  9  mem AR id=00 addr=0100001040 len=3 size=4 burst=1 cache=f
+cycle 10  mem R id=00 data=000000000000000a0000000000000009 resp=0 last=0
+cycle 11  mem R id=00 data=000000000000000c000000000000000b resp=0 last=0
+cycle 12  mem R id=00 data=000000000000000e000000000000000d resp=0 last=0
+cycle 13  mem R id=00 data=0000000000000010000000000000000f resp=0 last=1
+cycle 14  core R last=0
+cycle 15  core R last=0
+cycle 16  core R last=0
+cycle 17  core R last=1
+cycle 20  commit pc=0000000100000700
+loads whose next load misses and shows the same cycle pattern: [8, 16, 24, 32, 40, 48, 56]
+first request on the memory port after reset: mem AR id=08 addr=0100000000 len=3 size=4 burst=1 cache=f

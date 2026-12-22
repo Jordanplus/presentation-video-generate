@@ -1,0 +1,93 @@
+Measurements for the script of episode 2, written by measure.sh (what it does: its first lines).
+RTL simulation, configuration cv64a60ax_nofd, on the prebuilt model and on a copy of the same RTL with $display lines
+added (add_prints.py); measure.sh checks that both models give the same commit trace. The memory is the testbench's
+DRAM model: it offers the first beat in the cycle after it takes the request.
+LU: load unit. MH: miss handler of the D-cache. PTW: page table walker. DRAM: the SoC's memory port.
+
+== A. The ld of sum_a, pass 1 (demo/01_array_sum without printing). Cycle 0: the D-cache takes the ld's request
+number 8 (element 7): hit
+  cycle  0  LU req+gnt va=0000000100001038
+  cycle  1  LU tag paddr=00000100001038 kill=0
+  cycle  1  LU result va=0000000100001038 ex=0
+  cycle  2  COMMIT pc=0000000100000700
+number 9 (element 8): miss, a new line
+  cycle  0  LU req+gnt va=0000000100001040
+  cycle  1  LU tag paddr=00000100001040 kill=0
+  cycle  2  MH mshr_alloc nline=0000004000041
+  cycle  3  MH mem_req addr=0000000100001040 len=3
+  cycle  6  DRAM AR addr=0100001040 len=3
+  cycle  7  DRAM R last=0
+  cycle  8  DRAM R last=0
+  cycle  9  DRAM R last=0
+  cycle 10  DRAM R last=1
+  cycle 11  MH beat last=0
+  cycle 12  MH beat last=0
+  cycle 13  MH beat last=0
+  cycle 14  MH beat last=1
+  cycle 16  LU result va=0000000100001040 ex=0
+  cycle 16  MH refill_write word=0 dir=0
+  cycle 17  COMMIT pc=0000000100000700
+  cycle 17  MH refill_write word=2 dir=0
+  cycle 18  COMMIT pc=0000000100000702
+  cycle 18  MH refill_write word=4 dir=0
+  cycle 19  COMMIT pc=0000000100000704
+  cycle 19  MH refill_write word=6 dir=1
+the ld has its data in cycle 1 on the hit, in cycle 16 on the miss: 15 cycles more
+
+== B. The same program with a slower memory: +dram_r_delay=<n> makes every beat wait n more cycles
+n= 0: iteration 8 takes 20 cycles, 15 more than a normal one (5); sum_a pass 1 428, pass 2 318
+n= 1: iteration 8 takes 24 cycles, 19 more than a normal one (5); sum_a pass 1 456, pass 2 318
+n= 5: iteration 8 takes 40 cycles, 35 more than a normal one (5); sum_a pass 1 568, pass 2 318
+n=10: iteration 8 takes 60 cycles, 55 more than a normal one (5); sum_a pass 1 708, pass 2 318
+n=20: iteration 8 takes 100 cycles, 95 more than a normal one (5); sum_a pass 1 988, pass 2 318
+
+== C. Eight loads of eight lines that are not in the cache (overlap.c). Commit cycles from the first ld on
+chain (each ld followed by its add): 0 1 20 21 40 41 60 61 80 81 100 101 120 121 140 141; 141 cycles
+batch (eight ld, then eight add): 0 5 10 15 20 40 45 50 50 51 51 52 52 53 53 54; 54 cycles
+
+== D. sum_a in S-mode with Sv39, the array in one 4 KiB page at virtual address 0x4000_0000 (sv39_loop.c)
+page table walks for the array's page in 2 passes (128 loads): 1
+the first ld (TLB miss)
+  cycle  0  LU req+gnt va=0000000040000000
+  cycle  1  LU tag paddr=00000000000000 kill=1
+  cycle  1  PTW start va=0000000040000000 instr=0
+  cycle  2  PTW read lvl=0 addr=00000100007008
+  cycle  4  PTW pte lvl=0 pte=0000000040001801
+  cycle  5  PTW read lvl=1 addr=00000100006000
+  cycle 22  PTW pte lvl=1 pte=0000000040001401
+  cycle 25  PTW read lvl=2 addr=00000100005000
+  cycle 42  PTW pte lvl=2 pte=00000000400004c7
+  cycle 42  PTW update
+  cycle 45  LU req+gnt va=0000000040000000
+  cycle 46  LU tag paddr=00000100001000 kill=0
+  cycle 61  LU result va=0000000040000000 ex=0
+the next ld (TLB hit, D-cache hit)
+  cycle  0  LU req+gnt va=0000000040000008
+  cycle  1  LU tag paddr=00000100001008 kill=0
+  cycle  1  LU result va=0000000040000008 ex=0
+printed by the program: pass1 dtlb_misses 0 dcache_misses 10; pass2 dtlb_misses 0 dcache_misses 0
+
+== E. sw/examples/06_sv39 of the CVA6 repo, unchanged: the first two walks for data
+tables: root 0x100008000, l1 0x100007000, l0 0x100006000, page_a 0x100005000
+walk for virtual address 0x40000000
+  cycle  0  PTW start va=0000000040000000 instr=0
+  cycle  1  PTW read lvl=0 addr=00000100008008
+  cycle  3  PTW pte lvl=0 pte=0000000040001c01
+  cycle  4  PTW read lvl=1 addr=00000100007000
+  cycle 21  PTW pte lvl=1 pte=0000000040001801
+  cycle 24  PTW read lvl=2 addr=00000100006000
+  cycle 41  PTW pte lvl=2 pte=00000000400014c7
+  cycle 41  PTW update
+walk for virtual address 0x40001000
+  cycle  0  PTW start va=0000000040001000 instr=0
+  cycle  1  PTW read lvl=0 addr=00000100008008
+  cycle  3  PTW pte lvl=0 pte=0000000040001c01
+  cycle  4  PTW read lvl=1 addr=00000100007000
+  cycle  6  PTW pte lvl=1 pte=0000000040001801
+  cycle  7  PTW read lvl=2 addr=00000100006008
+  cycle  9  PTW pte lvl=2 pte=0000000040001007
+  cycle 10  LU result va=0000000040001000 ex=1
+
+== F. Addresses of the two arrays of demo/01_array_sum
+array_a 0x100001000
+array_b 0x100002000

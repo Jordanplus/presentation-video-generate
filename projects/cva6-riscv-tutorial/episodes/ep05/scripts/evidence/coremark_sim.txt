@@ -1,0 +1,9 @@
+
+TOHOST 1
+- ~/claude_prjs/open-riscv-cva6/rtl/tb/cva6_soc_tb.sv:1408: Verilog $finish
+RAND-INIT probe=0000000000000000
+HPDCACHE-REQ waits=3441 dropped=0 changed=0 phantom=0
+PMA-BUS fetch=236 cached=36158 uncached=7 uncached_in_cached=0
+CVXIF-COMMIT committed=0 retired=0 killed=0 left=0 kills=0
+
+SIM-END cycles=783405 reason=finish

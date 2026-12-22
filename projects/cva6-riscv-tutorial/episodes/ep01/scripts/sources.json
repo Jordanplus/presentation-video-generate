@@ -1,0 +1,890 @@
+{
+  "ch01_s01": [
+    {
+      "claim": "four instructions, only the middle two are exchanged",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "14",
+      "quote": "兩個版本的指令完全相同，只對調中間兩條。"
+    },
+    {
+      "claim": "5 cycles against 4 in a normal iteration",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "22",
+      "quote": "| sum_a | 5 | 20（多 15） | 10（多 5） |"
+    },
+    {
+      "claim": "4 cycles",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "23",
+      "quote": "| sum_b | 4 | 19（多 15） | 9（多 5） |"
+    },
+    {
+      "claim": "both versions give the same sum",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "67-68",
+      "quote": "s = run(sum_b, array_b, &c, &m);\n    CHECK(s == 2080);"
+    }
+  ],
+  "ch01_s02": [
+    {
+      "claim": "64-bit, in-order RISC-V application core that can run Linux",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "78",
+      "quote": "是一顆單核、64 位元、in-order 的 RISC-V 應用處理器 core complex，可以跑 Linux"
+    },
+    {
+      "claim": "6-stage, single-issue, open source on GitHub",
+      "path": "build/cva6/README.md",
+      "lines": "6",
+      "quote": "CVA6 is a 6-stage, single-issue, in-order CPU which implements the 64-bit RISC-V instruction set."
+    },
+    {
+      "claim": "open-source licence of the RTL",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "2",
+      "quote": "// Copyright and related rights are licensed under the Solderpad Hardware"
+    },
+    {
+      "claim": "this version booted Linux to a shell in RTL simulation",
+      "path": "flow/status/p5_rtl_linux.json",
+      "lines": "78-79",
+      "quote": "\"id\": \"m4_shell\",\n      \"status\": \"PASS\","
+    },
+    {
+      "claim": "the numbers come from RTL simulation with a fixed-latency DRAM model",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "5",
+      "quote": "testbench 的 DRAM 是固定延遲的模型，不是真實 DRAM"
+    },
+    {
+      "claim": "trademark statement",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "5",
+      "quote": "CVA6 是 Eclipse Foundation AISBL 的商標，本產品未經 Eclipse Foundation 或 OpenHW 背書"
+    },
+    {
+      "claim": "no FPU in this configuration",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "312",
+      "quote": "| F、D（FPU） | `RVF` = `RVD` = 0"
+    },
+    {
+      "claim": "at most one instruction issued per cycle is a setting of this configuration (superscalar issue is off)",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "39",
+      "quote": "SuperscalarEn: bit'(0)"
+    },
+    {
+      "claim": "the project starts from the open-source CVA6, fixes bugs and verifies them with open-source tools",
+      "path": "docs/ip/zh/product-brief.md",
+      "lines": "3",
+      "quote": "附完整的錯誤修正紀錄與開源工具驗證證據。本 IP 以 OpenHW CVA6™ 為基礎"
+    },
+    {
+      "claim": "the project also runs synthesis",
+      "path": "docs/ip/zh/implementation-guide.md",
+      "lines": "3-4",
+      "quote": "本專案的開源合成流程怎麼一步步跑"
+    }
+  ],
+  "ch01_s03": [
+    {
+      "claim": "series outline",
+      "path": "tutorial:docs/project-plan.md",
+      "lines": "8",
+      "quote": "每集都回到那條 `ld a5,0(a4)`，看它在這一集的主題裡遇到什麼。"
+    }
+  ],
+  "ch02_s01": [
+    {
+      "claim": "32 registers (5 address bits)",
+      "path": "build/cva6/core/ariane_regfile_ff.sv",
+      "lines": "45-46",
+      "quote": "localparam ADDR_WIDTH = 5;\n  localparam NUM_WORDS = 2 ** ADDR_WIDTH;"
+    },
+    {
+      "claim": "register 0 is always 0",
+      "path": "build/cva6/core/ariane_regfile_ff.sv",
+      "lines": "72-73",
+      "quote": "if (ZERO_REG_ZERO) begin\n          mem[0] <= '0;"
+    },
+    {
+      "claim": "64-bit registers",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "85",
+      "quote": "| XLEN／VLEN | 64／64 |"
+    },
+    {
+      "claim": "roles of the registers: pointer, sum, loaded value, end",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "24",
+      "quote": ": \"+r\"(p), \"+r\"(sum), \"=&r\"(x) : \"r\"(end) : \"memory\");"
+    },
+    {
+      "claim": "registers assigned by the compiler",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "7-8",
+      "quote": "sum_a: 100000700: 631c ld a5,0(a4)\nsum_a: 100000702: 953e add a0,a0,a5"
+    }
+  ],
+  "ch02_s02": [
+    {
+      "claim": "the four instructions of sum_a",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "11",
+      "quote": "| `sum_a` | `ld a5,0(a4)` → `add a0,a0,a5` → `addi a4,a4,8` → `bne a4,a1` |"
+    },
+    {
+      "claim": "64 eight-byte integers",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "1",
+      "quote": "The running example of the tutorial: add up 64 eight-byte integers"
+    },
+    {
+      "claim": "bne: taken when the operands differ",
+      "path": "build/cva6/core/alu.sv",
+      "lines": "131",
+      "quote": "NE:       alu_branch_res_o = ~adder_z_flag;"
+    }
+  ],
+  "ch02_s03": [
+    {
+      "claim": "ld, add, addi are 2-byte compressed instructions",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "14",
+      "quote": "`ld`、`add`、`addi` 都是 2 byte 的壓縮指令。"
+    },
+    {
+      "claim": "machine code of the loop; bne has 4 bytes",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "9-10",
+      "quote": "sum_a: 100000704: 0721 addi a4,a4,8\nsum_a: 100000706: feb71de3 bne a4,a1,100000700"
+    },
+    {
+      "claim": "expanded before the decoder",
+      "path": "build/cva6/core/id_stage.sv",
+      "lines": "170",
+      "quote": "// 1. Check if they are compressed and expand in case they are"
+    },
+    {
+      "claim": "ID stage: compressed instructions are expanded first",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "241",
+      "quote": "解碼，壓縮指令先展開"
+    }
+  ],
+  "ch03_s01": [
+    {
+      "claim": "six stages, at least 6 cycles for one instruction (4 x 6 = 24; 6 + 3 = 9 is arithmetic)",
+      "path": "build/cva6/docs/design/design-manual/source/subsystem.adoc",
+      "lines": "28",
+      "quote": "Commit stage. At least 6 cycles are needed to execute one instruction."
+    }
+  ],
+  "ch03_s02": [
+    {
+      "claim": "the six stages",
+      "path": "build/cva6/docs/design/design-manual/source/subsystem.adoc",
+      "lines": "26-28",
+      "quote": "The CVA6 implements a 6-stage pipeline composed of PC Generation,\nInstruction Fetch, Instruction Decode, Issue stage, Execute stage and\nCommit stage."
+    },
+    {
+      "claim": "issue waits until the operands are there",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "23",
+      "quote": "It waits until all requirements are met."
+    },
+    {
+      "claim": "commit writes the register file",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_commit_stage.adoc",
+      "lines": "22",
+      "quote": "registers, committing stores and writing back data to the register file."
+    }
+  ],
+  "ch03_s03": [
+    {
+      "claim": "PC Gen and fetch are both in frontend",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "234",
+      "quote": "PC 產生與取指兩級都在 `frontend` 這個 module 內"
+    },
+    {
+      "claim": "frontend instance",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "709-710",
+      "quote": "frontend #(\n      .CVA6Cfg(CVA6Cfg),"
+    },
+    {
+      "claim": "id_stage instance",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "743-744",
+      "quote": "id_stage #(\n      .CVA6Cfg(CVA6Cfg),"
+    },
+    {
+      "claim": "issue_stage instance",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "884-885",
+      "quote": "issue_stage #(\n      .CVA6Cfg(CVA6Cfg),"
+    },
+    {
+      "claim": "ex_stage instance",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "990-991",
+      "quote": "ex_stage #(\n      .CVA6Cfg   (CVA6Cfg),"
+    },
+    {
+      "claim": "commit_stage instance",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "1157-1158",
+      "quote": "commit_stage #(\n      .CVA6Cfg(CVA6Cfg),"
+    },
+    {
+      "claim": "register between ID and issue",
+      "path": "build/cva6/core/id_stage.sv",
+      "lines": "475-477",
+      "quote": "issue_q <= '0;\n    end else begin\n      issue_q <= issue_n;"
+    }
+  ],
+  "ch03_s04": [
+    {
+      "claim": "single issue: at most one instruction per cycle",
+      "path": "build/cva6/docs/design/design-manual/source/subsystem.adoc",
+      "lines": "22-24",
+      "quote": "The processor is Single issue, that\nmeans that at maximum one instruction per cycle can be issued to the\nEXECUTE stage."
+    },
+    {
+      "claim": "issue width 1 in this configuration",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "252",
+      "quote": "| issue 寬度 | 1（`SuperscalarEn` = 0） |"
+    },
+    {
+      "claim": "swapped loop: an instruction issues in every cycle, next ld in cycle 4",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "32-36",
+      "quote": "    0  ld                BRANCH       bne          add\n    1  addi              LSU                       bne\n    2  add               ALU          ld addi\n    3  bne               ALU          add          ld addi\n    4  ld "
+    }
+  ],
+  "ch04_s01": [
+    {
+      "claim": "fetch width 32 bits, at most two compressed instructions",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "250",
+      "quote": "| 取指寬度 | 32 bit（每次最多 2 條壓縮指令） |"
+    },
+    {
+      "claim": "bne starts 2 bytes before a 4-byte boundary (address ...706)",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "10",
+      "quote": "sum_a: 100000706: feb71de3 bne a4,a1,100000700"
+    },
+    {
+      "claim": "re-aligner in the front end",
+      "path": "build/cva6/core/frontend/frontend.sv",
+      "lines": "175-176",
+      "quote": "// Re-align instructions\n  instr_realign #("
+    },
+    {
+      "claim": "queue between front end and back end",
+      "path": "build/cva6/core/frontend/instr_queue.sv",
+      "lines": "14",
+      "quote": "Instruction Queue, separates instruction front-end from processor"
+    },
+    {
+      "claim": "queue depth 4",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "251",
+      "quote": "| 指令佇列深度 | 4 |"
+    }
+  ],
+  "ch04_s02": [
+    {
+      "claim": "a branch is resolved in EX: compare result against the prediction",
+      "path": "build/cva6/core/branch_unit.sv",
+      "lines": "99",
+      "quote": "// If the ALU comparison does not agree with the BHT prediction set the resolution as mispredicted."
+    },
+    {
+      "claim": "right guess: the ld issues in the cycle after the bne",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "35-36",
+      "quote": "    3  bne               ALU          add          ld addi\n    4  ld                BRANCH       bne          add"
+    },
+    {
+      "claim": "wrong guess: instructions not yet issued are flushed",
+      "path": "build/cva6/core/controller.sv",
+      "lines": "115",
+      "quote": "// flush only un-issued instructions"
+    },
+    {
+      "claim": "BHT 64 entries",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "279",
+      "quote": "| BHT（branch history table） | 64 entry，每 entry 2 bit 飽和計數器"
+    },
+    {
+      "claim": "BTB 16 entries",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "280",
+      "quote": "| BTB（branch target buffer） | 16 entry |"
+    },
+    {
+      "claim": "RAS depth 2",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "281",
+      "quote": "| RAS（return address stack） | 深度 2 |"
+    },
+    {
+      "claim": "BTB is for jumps to a register",
+      "path": "build/cva6/core/frontend/frontend.sv",
+      "lines": "257",
+      "quote": "// unconditional jump to register, we need the BTB to resolve this"
+    }
+  ],
+  "ch04_s03": [
+    {
+      "claim": "64 entries, 2-bit saturating counters",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "279",
+      "quote": "| BHT（branch history table） | 64 entry，每 entry 2 bit 飽和計數器"
+    },
+    {
+      "claim": "prediction = upper bit of the counter",
+      "path": "build/cva6/core/frontend/bht.sv",
+      "lines": "78",
+      "quote": "assign bht_prediction_o[i].taken = bht_q[index][i].saturation_counter[1] == 1'b1;"
+    },
+    {
+      "claim": "index from the address",
+      "path": "build/cva6/core/frontend/bht.sv",
+      "lines": "64",
+      "quote": "assign index     = vpc_i[PREDICTION_BITS-1:ROW_ADDR_BITS+OFFSET];"
+    },
+    {
+      "claim": "up when taken, down when not",
+      "path": "build/cva6/core/frontend/bht.sv",
+      "lines": "98-100",
+      "quote": "if (bht_update_i.taken)\n            bht_d[update_pc][update_row_index].saturation_counter = saturation_counter + 1;\n          else bht_d[update_pc][update_row_index].saturation_counter = saturation_counter - 1;"
+    }
+  ],
+  "ch04_s04": [
+    {
+      "claim": "empty entry: static rule, backward means taken",
+      "path": "build/cva6/core/frontend/frontend.sv",
+      "lines": "295-296",
+      "quote": "// set if immediate is negative - static prediction\n            taken_rvi_cf[i] = rvi_branch[i] & rvi_imm[i][CVA6Cfg.VLEN-1];"
+    },
+    {
+      "claim": "valid entry: the table decides",
+      "path": "build/cva6/core/frontend/frontend.sv",
+      "lines": "289-290",
+      "quote": "// if we have a valid dynamic prediction use it\n          if (bht_prediction_shifted[i].valid) begin"
+    },
+    {
+      "claim": "iterations 1 and 2 predicted with an empty entry, before the first bne resolves; iteration 3 with valid=1, taken=0",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "95-98",
+      "quote": "   -1  bne at the frontend, BHT entry valid=0 taken=0\n    3  bne at the frontend, BHT entry valid=0 taken=0\n   19  bne resolves\n   21  bne at the frontend, BHT entry valid=1 taken=0"
+    },
+    {
+      "claim": "counters are 0 after reset",
+      "path": "build/cva6/core/frontend/bht.sv",
+      "lines": "109",
+      "quote": "bht_q[i][j] <= '0;"
+    },
+    {
+      "claim": "two mispredictions in the first pass, the other one at the loop's end",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "30",
+      "quote": "硬體計數器量到第 1 遍共 2 次預測錯誤，另一次是迴圈結束時"
+    }
+  ],
+  "ch04_s05": [
+    {
+      "claim": "iteration 3 of sum_b: 9 cycles",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "23",
+      "quote": "| sum_b | 4 | 19（多 15） | 9（多 5） |"
+    },
+    {
+      "claim": "bne resolves in cycle 4, the next ld issues in cycle 9",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "71-76",
+      "quote": "    4  (flushed)         BRANCH       bne          add\n    5                                              bne\n    6\n    7\n    8\n    9  ld"
+    },
+    {
+      "claim": "steps in the front end: new PC, cache, front end, decode",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "85-89",
+      "quote": "    4  got 0x1000007e0  bht 0000  next 0x1000007e8   mispredict  to-decode\n    5  got -            bht 0000  next 0x100000740 \n    6  got -            bht 0000  next 0x100000744 \n    7  got 0x100000740  bht 0000  next 0x100000748 \n    8  got 0x100000744  bht 1100  next 0x10000074c   to-decode"
+    },
+    {
+      "claim": "5.00 cycles per misprediction",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "787",
+      "quote": "| 分支預測錯誤的懲罰 | 5.00 週期 |"
+    },
+    {
+      "claim": "one more front-end stage costs one more cycle per misprediction",
+      "path": "docs/reports/2026-12-10-pipeline-depth.md",
+      "lines": "57",
+      "quote": "分支預測錯誤的 penalty +1"
+    }
+  ],
+  "ch05_s01": [
+    {
+      "claim": "operands of the four instructions",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "7-10",
+      "quote": "sum_a: 100000700: 631c ld a5,0(a4)\nsum_a: 100000702: 953e add a0,a0,a5\nsum_a: 100000704: 0721 addi a4,a4,8\nsum_a: 100000706: feb71de3 bne a4,a1"
+    },
+    {
+      "claim": "the swapped order",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "12",
+      "quote": "| `sum_b` | `ld a5,0(a4)` → `addi a4,a4,8` → `add a0,a0,a5` → `bne a4,a1` |"
+    },
+    {
+      "claim": "a source register equal to the rd of an issued instruction is a dependence",
+      "path": "build/cva6/core/raw_checker.sv",
+      "lines": "32",
+      "quote": "// Index in the scoreboard of the most recent RAW dependency - SCOREBOARD"
+    }
+  ],
+  "ch05_s02": [
+    {
+      "claim": "8 entries",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "254",
+      "quote": "| scoreboard entry 數 | 8（`NrScoreboardEntries`；transaction ID 3 bit） |"
+    },
+    {
+      "claim": "an entry per issued instruction, removed at commit",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "79-81",
+      "quote": "Scoreboard contains a FIFO which contains an entry for each issued instruction.\nEach entry is removed once the instruction is committed.\nInstruction results are inserted into Scoreboard when they are ready."
+    },
+    {
+      "claim": "comparison with every entry",
+      "path": "build/cva6/core/raw_checker.sv",
+      "lines": "49",
+      "quote": "assign same_rd_as_rs[i] = (rs_fpr_i == rd_fpr_i[i]) && (rs_i == rd_i[i]) && still_issued_i[i];"
+    },
+    {
+      "claim": "full: do not issue",
+      "path": "build/cva6/core/scoreboard.sv",
+      "lines": "125",
+      "quote": "// the issue queue is full don't issue any new instructions"
+    }
+  ],
+  "ch05_s03": [
+    {
+      "claim": "ld issues in cycle 0, addi in 1 with its result in 2",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "44-46",
+      "quote": "    0  ld                ALU          0x10000073c  0x100000738\n    1  addi              LSU                       0x10000073c\n    2  add waits (data)  ALU          addi"
+    },
+    {
+      "claim": "the ld's result in cycle 17, add issues then",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "60-62",
+      "quote": "   16  add waits (data)\n   17  add                            ld\n   18  bne               ALU          add          ld addi"
+    },
+    {
+      "claim": "the first ld of the pass is a D-cache miss",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "28",
+      "quote": "第 1 遍 8 次 D-cache miss（第 1 個 `ld` 也是一次）"
+    },
+    {
+      "claim": "in-order issue, out-of-order results",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "60",
+      "quote": "Instructions are issued in-order: an instruction cannot be issued unless all its predecessors are issued."
+    },
+    {
+      "claim": "in-order issue, execution and write back may be out of order",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "233",
+      "quote": "依序發出，執行與寫回可以亂序，依序提交"
+    }
+  ],
+  "ch05_s04": [
+    {
+      "claim": "forwarding from the write-back ports",
+      "path": "build/cva6/core/issue_read_operands.sv",
+      "lines": "537-540",
+      "quote": "for (int unsigned i = 0; i < CVA6Cfg.NrWbPorts; i++) begin\n      if (fwd_i.wb[i].valid && !fwd_i.wb[i].ex_valid) begin\n        fwd_res[fwd_i.wb[i].trans_id] = fwd_i.wb[i].data;\n        fwd_res_valid[fwd_i.wb[i].trans_id] = 1'b1;"
+    },
+    {
+      "claim": "the register file is written at commit",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "67",
+      "quote": "When COMMIT_STAGE acknowledges a commit, the committed instruction is removed from Scoreboard and the register file in Issue_read_operands is updated with the instruction result."
+    },
+    {
+      "claim": "bne issues in the cycle in which addi's result is written back",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "21-22",
+      "quote": "    3  addi              ALU          add          ld\n    4  bne               ALU          addi         add"
+    }
+  ],
+  "ch05_s05": [
+    {
+      "claim": "stall when a dependent operand is not available",
+      "path": "build/cva6/core/issue_read_operands.sv",
+      "lines": "595-600",
+      "quote": "if (rs2_has_raw[i]) begin\n        if (rs2_valid[i]) begin\n          forward_rs2[i] = 1'b1;\n        end else begin  // the operand is not available -> stall\n          stall_raw[i] = 1'b1;\n          stall_rs2[i] = 1'b1;"
+    },
+    {
+      "claim": "sum_a: add waits in cycle 1, the ld's result and add's issue in cycle 2",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "18-20",
+      "quote": "    0  ld                BRANCH       bne          addi\n    1  add waits (data)  LSU                       bne\n    2  add                            ld"
+    },
+    {
+      "claim": "address computed in the LSU",
+      "path": "build/cva6/core/load_store_unit.sv",
+      "lines": "205",
+      "quote": "assign vaddr_xlen = $unsigned($signed(fu_data_i.imm) + $signed(fu_data_i.operand_a));"
+    },
+    {
+      "claim": "request to the cache first, the rest of the access in the next cycle",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "310-311",
+      "quote": "// we got a grant and a hit on the DTLB so we can send the tag in the next cycle\n                        state_d  = SEND_TAG;"
+    },
+    {
+      "claim": "no extra pipeline register on the load result",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "139",
+      "quote": "NrLoadPipeRegs: int'(0),"
+    },
+    {
+      "claim": "measured with a chain of dependent loads: 2.13 cycles",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "785",
+      "quote": "| load-to-use（命中 D-cache） | 2.13 週期 |"
+    }
+  ],
+  "ch06_s01": [
+    {
+      "claim": "ALU is combinational",
+      "path": "build/cva6/core/ex_stage.sv",
+      "lines": "329",
+      "quote": "// 1. ALU(s) (combinatorial)"
+    },
+    {
+      "claim": "branch unit is combinational",
+      "path": "build/cva6/core/ex_stage.sv",
+      "lines": "354",
+      "quote": "// 2. Branch Unit (combinatorial)"
+    },
+    {
+      "claim": "mispredict: ALU comparison against the prediction",
+      "path": "build/cva6/core/branch_unit.sv",
+      "lines": "100",
+      "quote": "resolved_branch_o.is_mispredict  = branch_comp_res_i != (branch_predict_i.cf == ariane_pkg::Branch);"
+    },
+    {
+      "claim": "one ALU",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "263",
+      "quote": "| ALU | 1 個（`NrALUs`）"
+    },
+    {
+      "claim": "add: executes and is written back in the same cycle",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "35",
+      "quote": "    3  bne               ALU          add          ld addi"
+    }
+  ],
+  "ch06_s02": [
+    {
+      "claim": "multiplier with one pipeline register",
+      "path": "build/cva6/core/multiplier.sv",
+      "lines": "13",
+      "quote": "// Description: Multiplication Unit with one pipeline register"
+    },
+    {
+      "claim": "mul 2.24 cycles",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "784",
+      "quote": "| 相依的 `mul` | 2.24 週期（含迴圈開銷） |"
+    },
+    {
+      "claim": "div + ori, 62-bit dividend: 1378 - 1313 = 65 cycles between the commits of the first two divu (the second one divides the 62-bit value)",
+      "path": "build/sw_examples/run/cv64a60ax_nofd/08_perf/trace_hart_0.dasm",
+      "lines": "796-798",
+      "quote": "1313 0x10000070c M (0x02d75733) DASM(02d75733)\n                1315 0x100000710 M (0x70076713) DASM(70076713)\n                1378 0x100000714 M (0x02d75733) DASM(02d75733)"
+    },
+    {
+      "claim": "div + ori, 11-bit dividend: 2725 - 2711 = 14 cycles",
+      "path": "build/sw_examples/run/cv64a60ax_nofd/08_perf/trace_hart_0.dasm",
+      "lines": "878-880",
+      "quote": "2711 0x100000744 M (0x02d75733) DASM(02d75733)\n                2713 0x100000748 M (0x70076713) DASM(70076713)\n                2725 0x10000074c M (0x02d75733) DASM(02d75733)"
+    },
+    {
+      "claim": "the dividend starts at 63 bits; every division by 3 shortens it, and ori 0x700 only keeps it at 11 bits or more",
+      "path": "sw/examples/08_perf/main.c",
+      "lines": "31-33",
+      "quote": "uint64_t x = 0x7fffffffffffffffull, d = 3"
+    },
+    {
+      "claim": "serial divider",
+      "path": "build/cva6/core/serdiv.sv",
+      "lines": "15",
+      "quote": "// Description: simple 64bit serial divider"
+    },
+    {
+      "claim": "one bit of the result per step",
+      "path": "build/cva6/core/serdiv.sv",
+      "lines": "245",
+      "quote": "assign res_d = (load_en) ? '0 : (res_reg_en) ? {res_q[$high(res_q)-1:0], ab_comp} : res_q;"
+    },
+    {
+      "claim": "divider not ready: ALU, branch, CSR and multiply are blocked",
+      "path": "build/cva6/core/issue_read_operands.sv",
+      "lines": "331-336",
+      "quote": "if (!flu_ready_i) begin\n      fus_busy[0].alu = 1'b1;\n      fus_busy[0].aes = 1'b1;\n      fus_busy[0].ctrl_flow = 1'b1;\n      fus_busy[0].csr = 1'b1;\n      fus_busy[0].mult = 1'b1;"
+    },
+    {
+      "claim": "mult_ready comes from the divider",
+      "path": "build/cva6/core/mult.sv",
+      "lines": "136",
+      "quote": ".in_rdy_o (mult_ready_o),"
+    },
+    {
+      "claim": "the overhead is that of the measuring loop",
+      "path": "docs/ip/zh/software-user-guide.md",
+      "lines": "164",
+      "quote": "量測含迴圈本身的開銷，數字是近似值"
+    }
+  ],
+  "ch06_s03": [
+    {
+      "claim": "one load per cycle, load buffer for loads in flight",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "115",
+      "quote": "// to support a throughput of one load per cycle, if the number of entries"
+    },
+    {
+      "claim": "load buffer 8, store buffer 4 speculative and 4 committed",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "268",
+      "quote": "load unit（load buffer 8 entry）、store unit（store buffer：推測 4、已提交 4）"
+    },
+    {
+      "claim": "stores go to memory only when no longer speculative",
+      "path": "build/cva6/core/store_buffer.sv",
+      "lines": "13-14",
+      "quote": "Store queue persists store requests and pushes them to memory\n//              if they are no longer speculative"
+    },
+    {
+      "claim": "the store is released at commit",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "198",
+      "quote": "// check whether the instruction we retire was a store"
+    }
+  ],
+  "ch07_s01": [
+    {
+      "claim": "exceptions are precise, considered only at commit",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_commit_stage.adoc",
+      "lines": "29-30",
+      "quote": "Exceptions are precise: they are considered during\nthe commit only and associated with the related instruction."
+    },
+    {
+      "claim": "an instruction with an exception is not committed",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "174-175",
+      "quote": "// we will not commit the instruction if we took an exception\n      if (commit_instr_i[0].ex.valid"
+    },
+    {
+      "claim": "a flush clears every scoreboard entry",
+      "path": "build/cva6/core/scoreboard.sv",
+      "lines": "256",
+      "quote": "// set all valid flags for all entries to zero"
+    },
+    {
+      "claim": "an exception flushes the pipeline",
+      "path": "build/cva6/core/controller.sv",
+      "lines": "237",
+      "quote": "if (ex_valid_i || eret_i || (CVA6Cfg.DebugEn && set_debug_pc_i)) begin"
+    },
+    {
+      "claim": "in-order commit",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "30-31",
+      "quote": "(3) ISSUE_STAGE sends completed instructions in-order to COMMIT_STAGE.\nThis is where architectural state is modified."
+    }
+  ],
+  "ch07_s02": [
+    {
+      "claim": "at most 2 commits per cycle",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "253",
+      "quote": "| 每週期最多提交 | 2（`NrCommitPorts`） |"
+    },
+    {
+      "claim": "condition of the second port: the first commits, the second is valid",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "334",
+      "quote": "if (commit_ack_o[0] && commit_instr_i[1].valid"
+    },
+    {
+      "claim": "no exception, and only certain units",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "344",
+      "quote": "if (!commit_instr_i[1].ex.valid && (commit_instr_i[1].fu inside {ALU, LOAD, CTRL_FLOW, MULT, FPU, FPU_VEC})) begin"
+    },
+    {
+      "claim": "sum_b: results of ld and addi in cycle 2, both commit in cycle 3",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "34-35",
+      "quote": "    2  add               ALU          ld addi\n    3  bne               ALU          add          ld addi"
+    },
+    {
+      "claim": "sum_b: ld and addi commit together",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "26",
+      "quote": "`ld` 0、`addi` 0（同一週期提交兩條）、`add` 1、`bne` 2，下一圈的 `ld` 4"
+    }
+  ],
+  "ch07_s03": [
+    {
+      "claim": "original: empty in cycle 1, next ld in cycle 5",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "18-23",
+      "quote": "    0  ld                BRANCH       bne          addi\n    1  add waits (data)  LSU                       bne\n    2  add                            ld\n    3  addi              ALU          add          ld\n    4  bne               ALU          addi         add\n    5  ld "
+    },
+    {
+      "claim": "swapped: next ld in cycle 4",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "32-36",
+      "quote": "    0  ld                BRANCH       bne          add\n    1  addi              LSU                       bne\n    2  add               ALU          ld addi\n    3  bne               ALU          add          ld addi\n    4  ld "
+    }
+  ],
+  "ch07_s04": [
+    {
+      "claim": "two commit ports: sum_a 318, sum_b 254 cycles in pass 2",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "114",
+      "quote": "commit ports 2: sum_a pass 2: 318 cycles, period 5"
+    },
+    {
+      "claim": "sum_b with two ports",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "116",
+      "quote": "commit ports 2: sum_b pass 2: 254 cycles, period 4"
+    },
+    {
+      "claim": "one commit port: sum_a unchanged",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "118",
+      "quote": "commit ports 1: sum_a pass 2: 318 cycles, period 5"
+    },
+    {
+      "claim": "one commit port: sum_b 255 cycles, still 4 per iteration",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "120",
+      "quote": "commit ports 1: sum_b pass 2: 255 cycles, period 4"
+    },
+    {
+      "claim": "the parameter that was changed",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "41",
+      "quote": "NrCommitPorts: unsigned'(2),"
+    },
+    {
+      "claim": "issue width 1",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "252",
+      "quote": "| issue 寬度 | 1（`SuperscalarEn` = 0） |"
+    }
+  ],
+  "ch08_s01": [
+    {
+      "claim": "the tracer writes trace_hart_0.dasm",
+      "path": "usermanual.md",
+      "lines": "105",
+      "quote": "CVA6 的 Verilator tracer 一定會在工作目錄寫 `trace_hart_0.dasm`"
+    },
+    {
+      "claim": "the lines on the screen",
+      "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
+      "lines": "103-107",
+      "quote": "1873 0x100000740 M (0x0000631c) DASM(0000631c)\n1873 0x100000742 M (0x00000721) DASM(00000721)\n1874 0x100000744 M (0x0000953e) DASM(0000953e)\n1875 0x100000746 M (0xfeb71de3) DASM(feb71de3)\n1877 0x100000740 M (0x0000631c) DASM(0000631c)"
+    },
+    {
+      "claim": "columns: commit cycle, pc, privilege, instruction",
+      "path": "tutorial:demo/loop_cycles.py",
+      "lines": "5",
+      "quote": "trace line: <commit cycle> 0x<pc> <priv> (0x<insn>) ..."
+    }
+  ],
+  "ch08_s02": [
+    {
+      "claim": "stall_raw is set when an operand is not available",
+      "path": "build/cva6/core/issue_read_operands.sv",
+      "lines": "589-590",
+      "quote": "end else begin  // the operand is not available -> stall\n          stall_raw[i] = 1'b1;"
+    },
+    {
+      "claim": "the scoreboard file ends at line 356",
+      "path": "build/cva6/core/scoreboard.sv",
+      "lines": "355-356",
+      "quote": "//pragma translate_on\nendmodule"
+    },
+    {
+      "claim": "second commit port",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "330",
+      "quote": "// Commit Port 2"
+    },
+    {
+      "claim": "the load unit is a state machine with several waiting states",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "302-304",
+      "quote": "// we got no data grant so wait for the grant before sending the tag\n                  if (!req_port_i.data_gnt) begin\n                    state_d = WAIT_GNT;"
+    },
+    {
+      "claim": "submodules of the issue stage",
+      "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
+      "lines": "34",
+      "quote": "Issue_read_operands module contains all the issue logic and the register file."
+    }
+  ],
+  "ch08_s03": [
+    {
+      "claim": "15 extra cycles in iterations 8, 16, 24 ... 56 of the first pass",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "20",
+      "quote": "| | 一般的一圈 | 第 8、16、24…56 圈（第 1 遍） |"
+    },
+    {
+      "claim": "sum_a 20 cycles in those iterations",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "22",
+      "quote": "| sum_a | 5 | 20（多 15） | 10（多 5） |"
+    },
+    {
+      "claim": "second pass: 5 cycles per iteration throughout, no misses",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "28",
+      "quote": "第 1 遍 8 次 D-cache miss（第 1 個 `ld` 也是一次）、第 2 遍 0 次"
+    },
+    {
+      "claim": "in-order issue, out-of-order execution, in-order commit",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "233",
+      "quote": "依序發出，執行與寫回可以亂序，依序提交"
+    },
+    {
+      "claim": "trademark statement",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "5",
+      "quote": "CVA6 是 Eclipse Foundation AISBL 的商標，本產品未經 Eclipse Foundation 或 OpenHW 背書"
+    }
+  ]
+}

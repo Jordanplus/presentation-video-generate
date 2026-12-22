@@ -1,0 +1,1795 @@
+{
+ "episode": "ep01",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 40527,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "Opening: Swap Two Instructions",
+   "title": "Same Four Instructions, Swap Two: 5 Cycles Become 4",
+   "bullets": [
+    "Same instructions, same answer, different order",
+    "One loop iteration: 5 cycles -> 4 cycles",
+    "Not one instruction removed. Where did the time go?"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1357,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Let's start with an experiment."
+    },
+    {
+     "start": 2.683,
+     "end": 5.183,
+     "text": "This loop adds up an array."
+    },
+    {
+     "start": 5.183,
+     "end": 19.35,
+     "text": "Each iteration, or trip around the loop, takes just four instructions: read a number from memory, add it to the total, move the address to the next element, and decide whether to go again."
+    },
+    {
+     "start": 19.35,
+     "end": 23.517,
+     "text": "Now make one change: swap the two in the middle."
+    },
+    {
+     "start": 23.517,
+     "end": 32.267,
+     "text": "The answer is identical, but on a processor called CVA6, each iteration drops from five cycles to four, a fifth less."
+    },
+    {
+     "start": 32.267,
+     "end": 37.683,
+     "text": "A cycle is the time from one rising clock edge to the next."
+    },
+    {
+     "start": 37.683,
+     "end": 43.1,
+     "text": "We didn't remove a single instruction, so where did that time come from?"
+    },
+    {
+     "start": 43.1,
+     "end": 44.35,
+     "text": "That's today's question."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "Opening: Swap Two Instructions",
+   "title": "Meet CVA6: An Open-Source 64-bit RISC-V Core",
+   "bullets": [
+    "RISC-V: an open instruction set, not a circuit",
+    "CVA6: 64-bit, 6-stage pipeline, at most 1 instruction issued per cycle",
+    "Boots Linux in RTL simulation",
+    "All cycle counts here: RTL simulation, fixed-latency DRAM model"
+   ],
+   "startFrame": 1357,
+   "durationInFrames": 1520,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Meet the star of the series."
+    },
+    {
+     "start": 3.1,
+     "end": 7.267,
+     "text": "CVA6 is an open-source, 64-bit processor core written in SystemVerilog."
+    },
+    {
+     "start": 7.267,
+     "end": 9.767,
+     "text": "It runs the RISC-V instruction set."
+    },
+    {
+     "start": 9.767,
+     "end": 16.017,
+     "text": "RISC-V is an open specification: it says which instructions exist and what each one does."
+    },
+    {
+     "start": 16.017,
+     "end": 20.183,
+     "text": "How to build the circuit is up to the designer."
+    },
+    {
+     "start": 20.183,
+     "end": 30.183,
+     "text": "This series follows a real project that starts from the open-source CVA6, fixes some bugs, verifies the result, and turns it into logic gates."
+    },
+    {
+     "start": 30.183,
+     "end": 41.017,
+     "text": "The configuration we use issues at most one instruction per cycle, which keeps it fairly simple, yet it's complete: it has booted Linux in RTL simulation."
+    },
+    {
+     "start": 41.017,
+     "end": 49.767,
+     "text": "One caveat: every cycle count in this episode comes from RTL simulation, not real silicon, and memory is a fixed-latency model."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "Opening: Swap Two Instructions",
+   "title": "Five Episodes, One Instruction",
+   "bullets": [
+    "Ep.1 Pipeline: the journey inside the core",
+    "Ep.2 Caches & virtual memory / Ep.3 SoC, up to Linux",
+    "Ep.4 Verification / Ep.5 From RTL to gates",
+    "You need: flip-flops, combinational logic, a little Verilog"
+   ],
+   "startFrame": 2877,
+   "durationInFrames": 1320,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 11.017,
+     "text": "The series has five episodes, and each one follows the same instruction: the first one in our loop, the load, which reads data from memory."
+    },
+    {
+     "start": 11.017,
+     "end": 15.183,
+     "text": "This episode takes it through each stop inside the processor."
+    },
+    {
+     "start": 15.183,
+     "end": 19.767,
+     "text": "Episode two asks where the data lives: caches and virtual memory."
+    },
+    {
+     "start": 19.767,
+     "end": 26.017,
+     "text": "Episode three leaves the core for buses and interrupts, all the way to booting Linux."
+    },
+    {
+     "start": 26.017,
+     "end": 30.183,
+     "text": "Episode four asks how we know the processor is right."
+    },
+    {
+     "start": 30.183,
+     "end": 35.6,
+     "text": "Episode five turns RTL into gates and looks at speed, area, and power."
+    },
+    {
+     "start": 35.6,
+     "end": 41.433,
+     "text": "All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog."
+    },
+    {
+     "start": 41.433,
+     "end": 43.1,
+     "text": "We'll explain the rest."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "Just Enough RISC-V",
+   "title": "Registers and Memory: Load, Compute, Store",
+   "bullets": [
+    "32 integer registers, 64 bits each in this core; x0 is always 0",
+    "Arithmetic works on registers only: load first, store after",
+    "a0 total / a4 address / a5 number just read / a1 end address"
+   ],
+   "startFrame": 4197,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.85,
+     "text": "Before a processor can compute on data, the data has to be in a register."
+    },
+    {
+     "start": 6.85,
+     "end": 8.933,
+     "text": "RISC-V has thirty-two integer registers."
+    },
+    {
+     "start": 8.933,
+     "end": 14.767,
+     "text": "In this core each holds sixty-four bits, and register zero always reads as zero."
+    },
+    {
+     "start": 14.767,
+     "end": 21.433,
+     "text": "Memory is far bigger but slower, and you can't add numbers while they sit in it."
+    },
+    {
+     "start": 21.433,
+     "end": 26.017,
+     "text": "You load them into registers, compute, then store the result back."
+    },
+    {
+     "start": 26.017,
+     "end": 28.1,
+     "text": "Our loop uses four registers."
+    },
+    {
+     "start": 28.1,
+     "end": 30.183,
+     "text": "a0 holds the running total."
+    },
+    {
+     "start": 30.183,
+     "end": 33.517,
+     "text": "a4 holds the address of the next element."
+    },
+    {
+     "start": 33.517,
+     "end": 36.433,
+     "text": "a5 holds the number we just read."
+    },
+    {
+     "start": 36.433,
+     "end": 39.767,
+     "text": "a1 holds the address where the array ends."
+    },
+    {
+     "start": 39.767,
+     "end": 41.85,
+     "text": "Keep those roles in mind."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "Just Enough RISC-V",
+   "title": "The Four Instructions, One by One",
+   "bullets": [
+    "ld a5,0(a4): read 8 bytes at address a4 into a5",
+    "add a0,a0,a5: a0 = a0 + a5",
+    "addi a4,a4,8: step to the next 8-byte element",
+    "bne a4,a1,loop: not at the end yet? Go again"
+   ],
+   "startFrame": 5479,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Let's read them one at a time."
+    },
+    {
+     "start": 3.517,
+     "end": 11.433,
+     "text": "First, ld, load doubleword: use a4 as an address, read eight bytes from memory, and put them in a5."
+    },
+    {
+     "start": 11.433,
+     "end": 15.183,
+     "text": "Second, add: add a5 to the total in a0."
+    },
+    {
+     "start": 15.183,
+     "end": 17.683,
+     "text": "Third, addi: add eight to a4."
+    },
+    {
+     "start": 17.683,
+     "end": 22.683,
+     "text": "Each element takes eight bytes, so that points at the next one."
+    },
+    {
+     "start": 22.683,
+     "end": 31.017,
+     "text": "Fourth, bne, branch if not equal: while a4 differs from a1, jump back to the first instruction for another iteration."
+    },
+    {
+     "start": 31.017,
+     "end": 34.767,
+     "text": "Once they match, fall through and leave the loop."
+    },
+    {
+     "start": 34.767,
+     "end": 37.683,
+     "text": "Together, that's a for loop in C."
+    },
+    {
+     "start": 37.683,
+     "end": 41.85,
+     "text": "The array has sixty-four elements, so it runs sixty-four times."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "Just Enough RISC-V",
+   "title": "Compressed Instructions: The Same Work in 2 Bytes",
+   "bullets": [
+    "Regular instruction: 4 bytes / compressed: 2 bytes",
+    "Our loop: 2 + 2 + 2 + 4 = 10 bytes, not 16",
+    "CVA6 expands them during decode"
+   ],
+   "startFrame": 6761,
+   "durationInFrames": 1270,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "The processor doesn't see this text."
+    },
+    {
+     "start": 3.1,
+     "end": 6.017,
+     "text": "It sees machine code: zeros and ones."
+    },
+    {
+     "start": 6.017,
+     "end": 9.35,
+     "text": "A regular RISC-V instruction is four bytes long."
+    },
+    {
+     "start": 9.35,
+     "end": 15.183,
+     "text": "There's also a set of compressed instructions that squeeze common operations into two bytes."
+    },
+    {
+     "start": 15.183,
+     "end": 18.933,
+     "text": "They do the same work in a smaller program."
+    },
+    {
+     "start": 18.933,
+     "end": 29.767,
+     "text": "In our loop, ld, add, and addi take two bytes each, and only bne takes four, so an iteration fits in ten bytes instead of sixteen."
+    },
+    {
+     "start": 29.767,
+     "end": 37.267,
+     "text": "During decode, CVA6 expands each compressed instruction into its four-byte equivalent, so it needs no separate arithmetic hardware."
+    },
+    {
+     "start": 37.267,
+     "end": 41.433,
+     "text": "Mixing sizes does complicate fetching, though, as we'll see shortly."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "Why a Pipeline, and CVA6's Six Stages",
+   "title": "Why Pipeline: Overlap the Work",
+   "bullets": [
+    "One at a time: 4 instructions x 6 stages = 24 cycles",
+    "Overlapped, ideal case: 9 cycles",
+    "Each instruction still takes 6 stages; more finish per unit of time"
+   ],
+   "startFrame": 8031,
+   "durationInFrames": 1345,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 9.767,
+     "text": "One instruction involves several jobs: fetch it, work out what it is, get its data ready, compute, and write the result back."
+    },
+    {
+     "start": 9.767,
+     "end": 18.1,
+     "text": "The simplest approach is to finish one instruction before starting the next, but then most of the hardware sits idle."
+    },
+    {
+     "start": 18.1,
+     "end": 27.683,
+     "text": "A pipeline cuts the work into stages, puts a row of flip-flops between them, and moves every instruction forward one stage per cycle."
+    },
+    {
+     "start": 27.683,
+     "end": 32.683,
+     "text": "With six stages, four instructions one at a time take twenty-four cycles."
+    },
+    {
+     "start": 32.683,
+     "end": 34.35,
+     "text": "Overlapped, ideally, just nine."
+    },
+    {
+     "start": 34.35,
+     "end": 38.1,
+     "text": "Notice that each instruction still goes through six stages."
+    },
+    {
+     "start": 38.1,
+     "end": 39.767,
+     "text": "It didn't get faster."
+    },
+    {
+     "start": 39.767,
+     "end": 43.933,
+     "text": "More of them finish in the same amount of time."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "Why a Pipeline, and CVA6's Six Stages",
+   "title": "CVA6's Six Stages",
+   "bullets": [
+    "PC Gen -> Fetch -> Decode -> Issue -> Execute -> Commit",
+    "Issue: go only when the operands are ready",
+    "Commit: the result becomes official"
+   ],
+   "startFrame": 9376,
+   "durationInFrames": 1208,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "CVA6's pipeline has six stages."
+    },
+    {
+     "start": 2.683,
+     "end": 6.85,
+     "text": "One, PC Generation, picks the address to fetch from next."
+    },
+    {
+     "start": 6.85,
+     "end": 10.6,
+     "text": "PC stands for program counter, which holds that address."
+    },
+    {
+     "start": 10.6,
+     "end": 18.1,
+     "text": "Two, Fetch, brings the instruction in from the instruction cache, a small memory right next to the core."
+    },
+    {
+     "start": 18.1,
+     "end": 23.517,
+     "text": "Three, Decode, works out what the instruction is and which registers it uses."
+    },
+    {
+     "start": 23.517,
+     "end": 29.35,
+     "text": "Four, Issue, checks that its data is ready, and only then sends it on."
+    },
+    {
+     "start": 29.35,
+     "end": 31.85,
+     "text": "Five, Execute, computes or accesses memory."
+    },
+    {
+     "start": 31.85,
+     "end": 36.017,
+     "text": "Six, Commit, makes the result official by writing the register."
+    },
+    {
+     "start": 36.017,
+     "end": 39.35,
+     "text": "Today's answer is hiding in stage four: Issue."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "Why a Pipeline, and CVA6's Six Stages",
+   "title": "Find the Stages in the RTL",
+   "bullets": [
+    "PC Gen + Fetch: frontend",
+    "Then id_stage, issue_stage, ex_stage, commit_stage",
+    "A pipeline register is just a row of flip-flops"
+   ],
+   "startFrame": 10584,
+   "durationInFrames": 1108,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Open CVA6's top-level file and you can find these stages directly."
+    },
+    {
+     "start": 5.183,
+     "end": 8.517,
+     "text": "The first two share one module, called frontend."
+    },
+    {
+     "start": 8.517,
+     "end": 12.683,
+     "text": "Then come id_stage, issue_stage, ex_stage, and commit_stage, one per stage."
+    },
+    {
+     "start": 12.683,
+     "end": 16.017,
+     "text": "You can also see the flip-flops between them."
+    },
+    {
+     "start": 16.017,
+     "end": 28.933,
+     "text": "This RTL sits at the end of decode: on every rising clock edge, it saves the decoded instruction into issue_q, and in the next cycle the issue stage works from it."
+    },
+    {
+     "start": 28.933,
+     "end": 36.017,
+     "text": "It's the pattern you learned in class: combinational logic computes the next value, and flip-flops store it."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "chapterNum": 3,
+   "chapterTitle": "Why a Pipeline, and CVA6's Six Stages",
+   "title": "A Sharper Question: Where Is the Wasted Cycle?",
+   "bullets": [
+    "Single-issue: at most 1 instruction per cycle",
+    "4 instructions -> at least 4 cycles; the swapped loop is at the limit",
+    "An empty slot is called a bubble",
+    "Three causes: no instruction / no data / unit busy"
+   ],
+   "startFrame": 11692,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Now we can ask a sharper question."
+    },
+    {
+     "start": 3.517,
+     "end": 8.517,
+     "text": "CVA6 issues at most one instruction per cycle, a design called single-issue."
+    },
+    {
+     "start": 8.517,
+     "end": 17.683,
+     "text": "The iterations overlap too, one right after another, but each has four instructions to issue, so it needs at least four cycles."
+    },
+    {
+     "start": 17.683,
+     "end": 22.683,
+     "text": "The swapped version takes exactly four, so it's already at the limit."
+    },
+    {
+     "start": 22.683,
+     "end": 28.933,
+     "text": "So the real story is that the original loop wastes one cycle on every iteration."
+    },
+    {
+     "start": 28.933,
+     "end": 32.683,
+     "text": "An empty slot like that is called a bubble."
+    },
+    {
+     "start": 32.683,
+     "end": 43.1,
+     "text": "Bubbles commonly have three causes: the next instruction hasn't been fetched yet, the data it needs isn't ready, or the unit it needs is busy."
+    },
+    {
+     "start": 43.1,
+     "end": 46.017,
+     "text": "Let's take them one at a time."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "The Front End: Fetching and Guessing",
+   "title": "Fetch: 4 Bytes at a Time, Sometimes Half an Instruction",
+   "bullets": [
+    "The front end fetches 4 bytes at a time",
+    "Our bne straddles two fetches; realign joins the halves",
+    "A small queue decouples fetch from the later stages"
+   ],
+   "startFrame": 13100,
+   "durationInFrames": 1258,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "The first cause: the instruction isn't here yet."
+    },
+    {
+     "start": 3.933,
+     "end": 9.35,
+     "text": "CVA6's front end fetches four bytes at a time from the instruction cache."
+    },
+    {
+     "start": 9.35,
+     "end": 13.517,
+     "text": "That could be one regular instruction or two compressed ones."
+    },
+    {
+     "start": 13.517,
+     "end": 18.933,
+     "text": "The catch is that instructions don't always line up with those four-byte boundaries."
+    },
+    {
+     "start": 18.933,
+     "end": 27.267,
+     "text": "Our bne is a real example: its first half arrives in one fetch and its second half in the next."
+    },
+    {
+     "start": 27.267,
+     "end": 31.017,
+     "text": "A circuit called realign joins the halves back together."
+    },
+    {
+     "start": 31.017,
+     "end": 34.35,
+     "text": "Finished instructions line up in a small queue."
+    },
+    {
+     "start": 34.35,
+     "end": 41.017,
+     "text": "With that buffer, the front end can keep fetching ahead even when the later stages pause."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "The Front End: Fetching and Guessing",
+   "title": "A Branch Forces the Front End to Guess",
+   "bullets": [
+    "The answer comes in Execute; the next fetch cannot wait that long",
+    "Right guess: no cycle lost in our loop. Wrong guess: discard and refetch",
+    "BHT: taken or not? / BTB: jump to where? / RAS: return to where?"
+   ],
+   "startFrame": 14358,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "When bne shows up, the front end has a problem."
+    },
+    {
+     "start": 4.767,
+     "end": 15.6,
+     "text": "Whether it jumps back isn't known until stage five compares a4 with a1, but the front end has to pick the next fetch address right away."
+    },
+    {
+     "start": 15.6,
+     "end": 18.933,
+     "text": "Waiting would add several bubbles to every iteration."
+    },
+    {
+     "start": 18.933,
+     "end": 21.433,
+     "text": "So it guesses and keeps fetching."
+    },
+    {
+     "start": 21.433,
+     "end": 22.683,
+     "text": "That's branch prediction."
+    },
+    {
+     "start": 22.683,
+     "end": 26.85,
+     "text": "In our loop, guess right and no cycle is lost."
+    },
+    {
+     "start": 26.85,
+     "end": 31.017,
+     "text": "Guess wrong, and the wrongly fetched instructions are thrown away."
+    },
+    {
+     "start": 31.017,
+     "end": 32.683,
+     "text": "Three small tables help."
+    },
+    {
+     "start": 32.683,
+     "end": 36.85,
+     "text": "The BHT records whether a branch tends to be taken."
+    },
+    {
+     "start": 36.85,
+     "end": 39.767,
+     "text": "The BTB remembers where certain jumps go."
+    },
+    {
+     "start": 39.767,
+     "end": 43.517,
+     "text": "The RAS remembers where to return after a function."
+    },
+    {
+     "start": 43.517,
+     "end": 46.017,
+     "text": "Our loop relies on the BHT."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "The Front End: Fetching and Guessing",
+   "title": "BHT: A 2-Bit Counter per Entry",
+   "bullets": [
+    "64 entries, selected by the branch's address",
+    "Taken: +1, not taken: -1, stops at 0 and 3",
+    "2 or 3: predict taken / 0 or 1: predict not taken"
+   ],
+   "startFrame": 15766,
+   "durationInFrames": 1408,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.85,
+     "text": "The BHT, or branch history table, has sixty-four entries, and the branch's address selects one."
+    },
+    {
+     "start": 6.85,
+     "end": 11.017,
+     "text": "Each entry holds a two-bit counter, from zero to three."
+    },
+    {
+     "start": 11.017,
+     "end": 14.35,
+     "text": "Each time the branch is taken, add one."
+    },
+    {
+     "start": 14.35,
+     "end": 16.85,
+     "text": "Each time it isn't, subtract one."
+    },
+    {
+     "start": 16.85,
+     "end": 18.933,
+     "text": "It stops at either end."
+    },
+    {
+     "start": 18.933,
+     "end": 21.433,
+     "text": "Two or three means predict taken;"
+    },
+    {
+     "start": 21.433,
+     "end": 24.35,
+     "text": "zero or one means predict not taken."
+    },
+    {
+     "start": 24.35,
+     "end": 26.433,
+     "text": "Why not a single bit?"
+    },
+    {
+     "start": 26.433,
+     "end": 30.6,
+     "text": "Because the last iteration of a loop never jumps back."
+    },
+    {
+     "start": 30.6,
+     "end": 38.1,
+     "text": "A single bit would change its mind right then and guess wrong the next time the loop starts."
+    },
+    {
+     "start": 38.1,
+     "end": 46.017,
+     "text": "With two bits, once the counter reaches three, it takes two not-takens in a row to flip the prediction."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "The Front End: Fetching and Guessing",
+   "title": "Seen in Simulation: Iteration 3 Is Mispredicted",
+   "bullets": [
+    "Empty entry: fall back to 'backward branch = taken' (iterations 1, 2: right)",
+    "First update: counter 0 -> 1, now the table says 'not taken' (iteration 3: wrong)",
+    "Second update: 2 -> right until the loop ends"
+   ],
+   "startFrame": 17174,
+   "durationInFrames": 1508,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "In our measurements, this table really does get one wrong."
+    },
+    {
+     "start": 4.767,
+     "end": 16.85,
+     "text": "The first time the loop runs, the entry for this bne is empty, so the front end falls back on a fixed rule: a backward branch is assumed taken."
+    },
+    {
+     "start": 16.85,
+     "end": 20.6,
+     "text": "Loops jump backward, so iteration one is guessed correctly."
+    },
+    {
+     "start": 20.6,
+     "end": 26.85,
+     "text": "So is iteration two, because its bne is fetched before the entry gets any update."
+    },
+    {
+     "start": 26.85,
+     "end": 31.85,
+     "text": "When the first bne resolves, the entry goes from zero to one."
+    },
+    {
+     "start": 31.85,
+     "end": 39.35,
+     "text": "Now the front end trusts the table, and one means not taken, so iteration three is guessed wrong."
+    },
+    {
+     "start": 39.35,
+     "end": 45.6,
+     "text": "One more update makes it two, and every guess is right until the loop ends."
+    },
+    {
+     "start": 45.6,
+     "end": 47.267,
+     "text": "The circuit isn't broken."
+    },
+    {
+     "start": 47.267,
+     "end": 49.35,
+     "text": "It's still building up history."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s05",
+   "chapterNum": 4,
+   "chapterTitle": "The Front End: Fetching and Guessing",
+   "title": "The Price of a Wrong Guess: 5 Cycles",
+   "bullets": [
+    "Iteration 3: 9 cycles instead of 4",
+    "The front half of the pipeline has to refill",
+    "Repository benchmark: 5.00 cycles per misprediction"
+   ],
+   "startFrame": 18682,
+   "durationInFrames": 1308,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "What does a wrong guess cost?"
+    },
+    {
+     "start": 3.1,
+     "end": 8.517,
+     "text": "In the swapped version, iteration three takes nine cycles, five more than usual."
+    },
+    {
+     "start": 8.517,
+     "end": 11.85,
+     "text": "The waveform shows where those bubbles come from."
+    },
+    {
+     "start": 11.85,
+     "end": 18.517,
+     "text": "One: bne finishes in execute, the guess was wrong, and everything fetched after it is discarded."
+    },
+    {
+     "start": 18.517,
+     "end": 22.267,
+     "text": "Two: the front end switches to the correct address."
+    },
+    {
+     "start": 22.267,
+     "end": 25.183,
+     "text": "Three: the instruction cache delivers the data."
+    },
+    {
+     "start": 25.183,
+     "end": 29.767,
+     "text": "Four: the front end lines up the instruction and queues it."
+    },
+    {
+     "start": 29.767,
+     "end": 30.6,
+     "text": "Five: decode."
+    },
+    {
+     "start": 30.6,
+     "end": 34.767,
+     "text": "Only in the next cycle can the correct ld issue."
+    },
+    {
+     "start": 34.767,
+     "end": 42.683,
+     "text": "The front half of the pipeline has to refill, so more stages up front make a wrong guess costlier."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "Issue: Is the Data Ready?",
+   "title": "Data Dependence: Who Has to Wait for Whom",
+   "bullets": [
+    "ld writes a5, add reads a5: add must wait",
+    "addi needs neither a5 nor a0: it may move ahead of add",
+    "bne needs the new a4: it must stay behind addi"
+   ],
+   "startFrame": 19990,
+   "durationInFrames": 1395,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "The second cause, and today's main topic: data that isn't ready."
+    },
+    {
+     "start": 5.183,
+     "end": 11.017,
+     "text": "ld puts a number into a5, and the very next instruction, add, needs a5."
+    },
+    {
+     "start": 11.017,
+     "end": 20.183,
+     "text": "When one instruction writes a register and a later one reads it, that's a data dependence, and the later one must wait."
+    },
+    {
+     "start": 20.183,
+     "end": 21.85,
+     "text": "Now look at addi."
+    },
+    {
+     "start": 21.85,
+     "end": 30.6,
+     "text": "It only touches a4, not a5 or a0, and the ld ahead of it uses a4 before the eight is added."
+    },
+    {
+     "start": 30.6,
+     "end": 35.183,
+     "text": "So addi can move ahead of add without changing the answer."
+    },
+    {
+     "start": 35.183,
+     "end": 39.35,
+     "text": "bne needs the updated a4, so it stays behind addi."
+    },
+    {
+     "start": 39.35,
+     "end": 45.6,
+     "text": "The swap changes just one thing: an unrelated instruction now sits between ld and add."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "Issue: Is the Data Ready?",
+   "title": "The Scoreboard: 8 Slots for Unfinished Business",
+   "bullets": [
+    "One entry per issued instruction, 8 in total",
+    "Records: destination register, result, finished or not",
+    "Issue compares its source registers with every entry"
+   ],
+   "startFrame": 21385,
+   "durationInFrames": 1420,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "To know whether data is ready, the processor tracks every unfinished instruction in a table called the scoreboard."
+    },
+    {
+     "start": 8.1,
+     "end": 12.267,
+     "text": "It has eight entries, used in order, round and round."
+    },
+    {
+     "start": 12.267,
+     "end": 18.517,
+     "text": "When an instruction issues, it takes an entry, which records the register it will write."
+    },
+    {
+     "start": 18.517,
+     "end": 23.933,
+     "text": "When its result is computed, that goes into the same entry, marked done."
+    },
+    {
+     "start": 23.933,
+     "end": 27.683,
+     "text": "The entry is freed only when the instruction commits."
+    },
+    {
+     "start": 27.683,
+     "end": 33.933,
+     "text": "Before a new instruction issues, the issue stage compares its source registers with every entry."
+    },
+    {
+     "start": 33.933,
+     "end": 41.433,
+     "text": "That tells it whether the data is in the register file, in this table, or not ready yet."
+    },
+    {
+     "start": 41.433,
+     "end": 46.433,
+     "text": "If all eight entries are full, nothing new can issue for now."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "Issue: Is the Data Ready?",
+   "title": "Issue in Order, Finish out of Order",
+   "bullets": [
+    "First pass: the ld waits 17 cycles for its data",
+    "addi, issued after it, finishes 15 cycles earlier",
+    "add needs a5: it waits, and so does everything behind it"
+   ],
+   "startFrame": 22805,
+   "durationInFrames": 1332,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "Instructions always issue in program order, but they don't always finish in order."
+    },
+    {
+     "start": 6.017,
+     "end": 17.267,
+     "text": "For example, the first time the swapped version reads the array, the data isn't in the cache, and ld gets its result seventeen cycles after it issues."
+    },
+    {
+     "start": 17.267,
+     "end": 20.6,
+     "text": "The addi behind it doesn't need that data."
+    },
+    {
+     "start": 20.6,
+     "end": 27.683,
+     "text": "It issues one cycle later and finishes one cycle after that, fifteen cycles ahead of the ld."
+    },
+    {
+     "start": 27.683,
+     "end": 32.683,
+     "text": "Whichever result comes back first goes into its own scoreboard entry first."
+    },
+    {
+     "start": 32.683,
+     "end": 33.933,
+     "text": "That's out-of-order write-back."
+    },
+    {
+     "start": 33.933,
+     "end": 38.933,
+     "text": "The add, though, needs a5, so it waits in the issue stage."
+    },
+    {
+     "start": 38.933,
+     "end": 43.517,
+     "text": "And since issue is in order, everything behind it waits too."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s04",
+   "chapterNum": 5,
+   "chapterTitle": "Issue: Is the Data Ready?",
+   "title": "Forwarding: Don't Wait for the Register File",
+   "bullets": [
+    "The register is written only at commit",
+    "Forwarding: take the result straight from the write-back port",
+    "ALU result -> dependent instruction: no bubble"
+   ],
+   "startFrame": 24137,
+   "durationInFrames": 1358,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "Putting a result in the scoreboard isn't the same as writing the register."
+    },
+    {
+     "start": 6.017,
+     "end": 8.1,
+     "text": "That happens only at commit."
+    },
+    {
+     "start": 8.1,
+     "end": 11.017,
+     "text": "Always waiting for that would be slow."
+    },
+    {
+     "start": 11.017,
+     "end": 12.683,
+     "text": "So CVA6 uses forwarding."
+    },
+    {
+     "start": 12.683,
+     "end": 16.85,
+     "text": "Each unit sends its results out through a write-back port."
+    },
+    {
+     "start": 16.85,
+     "end": 26.017,
+     "text": "As soon as one appears, the issue stage picks it up in the same cycle as an input for the next instruction."
+    },
+    {
+     "start": 26.017,
+     "end": 35.6,
+     "text": "This RTL does exactly that: it checks every write-back port, and if a result is there, records the value and marks it available."
+    },
+    {
+     "start": 35.6,
+     "end": 44.35,
+     "text": "For example, while addi computes the new a4, bne can issue in that very same cycle, with no bubble in between."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s05",
+   "chapterNum": 5,
+   "chapterTitle": "Issue: Is the Data Ready?",
+   "title": "When Can a Load's Result Be Used?",
+   "bullets": [
+    "Cycle 1: compute the address, ask the D-cache",
+    "Cycle 2: the data comes back; only now can add issue",
+    "An ALU result is ready in cycle 1, one cycle earlier",
+    "The empty slot has a name: load-use delay"
+   ],
+   "startFrame": 25495,
+   "durationInFrames": 1470,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "What about a load?"
+    },
+    {
+     "start": 2.267,
+     "end": 5.6,
+     "text": "Call the cycle when ld issues cycle zero."
+    },
+    {
+     "start": 5.6,
+     "end": 14.767,
+     "text": "In cycle one, the LSU, the unit that handles memory access, computes the address and sends a request to the data cache."
+    },
+    {
+     "start": 14.767,
+     "end": 17.683,
+     "text": "In cycle two, the data comes back."
+    },
+    {
+     "start": 17.683,
+     "end": 22.683,
+     "text": "The ALU, which does our additions, has its result in cycle one."
+    },
+    {
+     "start": 22.683,
+     "end": 25.183,
+     "text": "A load is one cycle later."
+    },
+    {
+     "start": 25.183,
+     "end": 34.767,
+     "text": "So when the add right behind it checks for a5 in cycle one, it isn't ready, and add has to wait a cycle."
+    },
+    {
+     "start": 34.767,
+     "end": 40.183,
+     "text": "This RTL decides: if there's a dependence and no result yet, assert stall."
+    },
+    {
+     "start": 40.183,
+     "end": 43.1,
+     "text": "That bubble is called the load-use delay."
+    },
+    {
+     "start": 43.1,
+     "end": 48.1,
+     "text": "And that's the best case, with the data already in the cache."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "Functional Units: How Long Does Each One Take?",
+   "title": "ALU and Branch Unit: One Cycle",
+   "bullets": [
+    "One ALU: add, shift, logic, compare; purely combinational",
+    "Branch unit: compares the outcome with the guess",
+    "add, addi and bne finish in the cycle they execute"
+   ],
+   "startFrame": 26965,
+   "durationInFrames": 1295,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "The third cause is a busy unit."
+    },
+    {
+     "start": 3.517,
+     "end": 6.85,
+     "text": "Let's start with the fastest one, the ALU."
+    },
+    {
+     "start": 6.85,
+     "end": 10.183,
+     "text": "It handles addition, subtraction, shifts, logic, and comparisons."
+    },
+    {
+     "start": 10.183,
+     "end": 21.017,
+     "text": "It's purely combinational: inputs go in, and the result comes out in the same cycle, so a dependent instruction right behind it doesn't have to wait."
+    },
+    {
+     "start": 21.017,
+     "end": 23.933,
+     "text": "The branch unit also takes one cycle."
+    },
+    {
+     "start": 23.933,
+     "end": 31.433,
+     "text": "It checks the ALU's comparison against the front end's guess, and if they disagree, it signals a misprediction."
+    },
+    {
+     "start": 31.433,
+     "end": 36.85,
+     "text": "In our loop, add and addi use the ALU, and bne uses both."
+    },
+    {
+     "start": 36.85,
+     "end": 42.267,
+     "text": "There's only one ALU, but at one instruction per cycle, one is enough."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "Functional Units: How Long Does Each One Take?",
+   "title": "Multiply Takes 2 Cycles, Divide Many More",
+   "bullets": [
+    "Multiplier: one pipeline register inside; measured 2.24 cycles",
+    "Divider: one bit per step; measured 65 cycles for a 62-bit number, 14 for an 11-bit one",
+    "While dividing, no new ALU, branch or multiply can issue"
+   ],
+   "startFrame": 28260,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.933,
+     "text": "Multiplication needs a bigger circuit, so the multiplier has a row of flip-flops in the middle and takes two cycles."
+    },
+    {
+     "start": 8.933,
+     "end": 14.767,
+     "text": "Measured with a long chain of dependent multiplies, it averages 2.24 cycles each;"
+    },
+    {
+     "start": 14.767,
+     "end": 17.267,
+     "text": "the extra fraction is test-program overhead."
+    },
+    {
+     "start": 17.267,
+     "end": 18.517,
+     "text": "Division is slower."
+    },
+    {
+     "start": 18.517,
+     "end": 29.35,
+     "text": "The divider reuses the same circuit over and over, producing one bit of the answer per step, and the number of steps depends on the operands."
+    },
+    {
+     "start": 29.35,
+     "end": 40.183,
+     "text": "Dividing by three, plus one helper instruction, takes 65 cycles when the number is 62 bits long, but only 14 when it is 11 bits long."
+    },
+    {
+     "start": 40.183,
+     "end": 46.85,
+     "text": "And until it finishes, no ALU, branch, or multiply instruction can issue, even if it's unrelated."
+    },
+    {
+     "start": 46.85,
+     "end": 50.183,
+     "text": "That's a bubble caused by a busy unit."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "Functional Units: How Long Does Each One Take?",
+   "title": "LSU: Loads Read Early, Stores Write Late",
+   "bullets": [
+    "Load: up to one new load per cycle, several may be in flight",
+    "Store: address and data wait in the store buffer",
+    "Memory changes only after the store commits"
+   ],
+   "startFrame": 29792,
+   "durationInFrames": 1220,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Last comes the LSU, the load-store unit."
+    },
+    {
+     "start": 3.517,
+     "end": 10.6,
+     "text": "It can handle loads back to back, without waiting for one load's data before starting the next."
+    },
+    {
+     "start": 10.6,
+     "end": 16.017,
+     "text": "Stores are different, because once memory has changed, it's hard to take back."
+    },
+    {
+     "start": 16.017,
+     "end": 24.35,
+     "text": "So when a store executes, it only puts its address and data in a small queue called the store buffer."
+    },
+    {
+     "start": 24.35,
+     "end": 28.517,
+     "text": "It may write to the cache only after it commits."
+    },
+    {
+     "start": 28.517,
+     "end": 29.767,
+     "text": "Why two steps?"
+    },
+    {
+     "start": 29.767,
+     "end": 36.433,
+     "text": "Because an instruction ahead of it might still fail, and then this store should never happen."
+    },
+    {
+     "start": 36.433,
+     "end": 39.767,
+     "text": "That brings us to the last stage: commit."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "Commit, and the Answer",
+   "title": "Commit in Order, So Exceptions Are Precise",
+   "bullets": [
+    "Commit starts from the oldest instruction",
+    "ld fails: younger results are still in the scoreboard, simply discard them",
+    "The registers look as if execution stopped right before the ld"
+   ],
+   "startFrame": 31012,
+   "durationInFrames": 1357,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.6,
+     "text": "Instructions can finish out of order, but they always commit in order."
+    },
+    {
+     "start": 5.6,
+     "end": 10.183,
+     "text": "The commit stage starts from the oldest instruction in the scoreboard."
+    },
+    {
+     "start": 10.183,
+     "end": 17.267,
+     "text": "Only when that one is done, with no error, is its result written to the register file."
+    },
+    {
+     "start": 17.267,
+     "end": 17.683,
+     "text": "Why?"
+    },
+    {
+     "start": 17.683,
+     "end": 19.35,
+     "text": "Because things go wrong."
+    },
+    {
+     "start": 19.35,
+     "end": 21.85,
+     "text": "Suppose ld uses an illegal address."
+    },
+    {
+     "start": 21.85,
+     "end": 29.35,
+     "text": "That raises an exception: the processor stops the program and jumps to a handler in the operating system."
+    },
+    {
+     "start": 29.35,
+     "end": 38.517,
+     "text": "The addi behind it may have finished long ago, but it hasn't committed, so clearing the scoreboard gets rid of its result."
+    },
+    {
+     "start": 38.517,
+     "end": 42.683,
+     "text": "The registers look exactly as they did before the ld."
+    },
+    {
+     "start": 42.683,
+     "end": 44.35,
+     "text": "That's a precise exception."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "Commit, and the Answer",
+   "title": "Up to Two Commits per Cycle",
+   "bullets": [
+    "Two commit ports; the second goes only together with the first",
+    "Swapped loop: ld and addi commit in the same cycle",
+    "Is that why it is faster? Don't conclude yet"
+   ],
+   "startFrame": 32369,
+   "durationInFrames": 1270,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 7.683,
+     "text": "CVA6 has two commit ports, like two exits, so at most two instructions can commit per cycle."
+    },
+    {
+     "start": 7.683,
+     "end": 20.183,
+     "text": "The second has conditions: the first must commit in the same cycle, and the second must be finished, have no exception, and not need special handling, as a store does."
+    },
+    {
+     "start": 20.183,
+     "end": 23.517,
+     "text": "The swapped loop uses this on every iteration."
+    },
+    {
+     "start": 23.517,
+     "end": 32.267,
+     "text": "The ld's data and the addi's result come back in the same cycle, and one cycle later the two commit together."
+    },
+    {
+     "start": 32.267,
+     "end": 36.433,
+     "text": "So is committing two at once what saves the cycle?"
+    },
+    {
+     "start": 36.433,
+     "end": 38.517,
+     "text": "Let's not jump to conclusions."
+    },
+    {
+     "start": 38.517,
+     "end": 41.433,
+     "text": "Let's lay it out cycle by cycle."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "Commit, and the Answer",
+   "title": "The Answer: The Empty Slot Got Filled",
+   "bullets": [
+    "Original: ld, (empty), add, addi, bne = 5 cycles",
+    "Swapped: ld, addi, add, bne = 4 cycles",
+    "The load is not faster; its wait is now used for work"
+   ],
+   "startFrame": 33639,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Now we can answer the opening question."
+    },
+    {
+     "start": 3.517,
+     "end": 6.85,
+     "text": "In both versions, ld issues in cycle zero."
+    },
+    {
+     "start": 6.85,
+     "end": 16.017,
+     "text": "In the original order, add is up in cycle one, but a5 doesn't arrive until cycle two, so cycle one stays empty."
+    },
+    {
+     "start": 16.017,
+     "end": 23.1,
+     "text": "add goes in cycle two, addi in three, bne in four, and the next ld in five."
+    },
+    {
+     "start": 23.1,
+     "end": 26.85,
+     "text": "After the swap, addi is up in cycle one."
+    },
+    {
+     "start": 26.85,
+     "end": 30.6,
+     "text": "It doesn't need a5, so it issues right away."
+    },
+    {
+     "start": 30.6,
+     "end": 35.183,
+     "text": "In cycle two it's add's turn, and a5 has just arrived."
+    },
+    {
+     "start": 35.183,
+     "end": 39.35,
+     "text": "bne goes in three, and the next ld in four."
+    },
+    {
+     "start": 39.35,
+     "end": 41.433,
+     "text": "The load didn't get faster."
+    },
+    {
+     "start": 41.433,
+     "end": 46.433,
+     "text": "The wait is still there, but now that cycle does useful work."
+    },
+    {
+     "start": 46.433,
+     "end": 48.517,
+     "text": "That's how five becomes four."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s04",
+   "chapterNum": 7,
+   "chapterTitle": "Commit, and the Answer",
+   "title": "Check It: What If There Were Only One Commit Port?",
+   "bullets": [
+    "Same RTL and program, only NrCommitPorts changed from 2 to 1",
+    "Swapped: still 4 cycles per iteration (254 -> 255 for all 64)",
+    "Original: 318 -> 318",
+    "The bottleneck is issue, not commit"
+   ],
+   "startFrame": 35122,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "So did those two commit ports help at all?"
+    },
+    {
+     "start": 4.35,
+     "end": 6.017,
+     "text": "We can test it."
+    },
+    {
+     "start": 6.017,
+     "end": 14.35,
+     "text": "We copied the configuration, changed only the number of commit ports from two to one, and ran the same program."
+    },
+    {
+     "start": 14.35,
+     "end": 18.1,
+     "text": "The swapped version still takes four cycles per iteration."
+    },
+    {
+     "start": 18.1,
+     "end": 21.85,
+     "text": "All sixty-four iterations go from 254 cycles to 255."
+    },
+    {
+     "start": 21.85,
+     "end": 25.183,
+     "text": "The original doesn't change at all: still 318."
+    },
+    {
+     "start": 25.183,
+     "end": 33.1,
+     "text": "If at most one instruction issues per cycle, then over time, no more than one per cycle can commit."
+    },
+    {
+     "start": 33.1,
+     "end": 37.683,
+     "text": "The second port only helps clear instructions that have piled up."
+    },
+    {
+     "start": 37.683,
+     "end": 41.85,
+     "text": "So in this loop, issue sets the pace, not commit."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "Try It Yourself",
+   "title": "Read a Commit Trace",
+   "bullets": [
+    "One line per committed instruction: cycle, address, privilege mode, machine code",
+    "Next ld minus this ld = one iteration: 1877 - 1873 = 4",
+    "It tells you when, not why; for why, look at the issue stage's waveform"
+   ],
+   "startFrame": 36404,
+   "durationInFrames": 1370,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "You can check these numbers yourself."
+    },
+    {
+     "start": 3.1,
+     "end": 12.683,
+     "text": "When CVA6 runs in Verilator, an open-source simulator, it leaves behind a text file with one line per committed instruction: the commit trace."
+    },
+    {
+     "start": 12.683,
+     "end": 21.433,
+     "text": "Each line starts with the commit cycle, the address, the privilege mode, which we'll cover next episode, and the machine code."
+    },
+    {
+     "start": 21.433,
+     "end": 28.933,
+     "text": "Find the first instruction of the loop, subtract the cycles of two neighboring appearances, and that's one iteration."
+    },
+    {
+     "start": 28.933,
+     "end": 32.267,
+     "text": "Here, in the swapped version, it's exactly four."
+    },
+    {
+     "start": 32.267,
+     "end": 37.683,
+     "text": "The first two lines share a cycle: that's ld and addi committing together."
+    },
+    {
+     "start": 37.683,
+     "end": 40.183,
+     "text": "The trace only says when, though."
+    },
+    {
+     "start": 40.183,
+     "end": 44.767,
+     "text": "To see why something stalled, look at the issue stage's waveform."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "Try It Yourself",
+   "title": "Where to Start Reading the RTL",
+   "bullets": [
+    "scoreboard.sv: what one entry stores",
+    "issue_read_operands.sv: when does stall_raw go high?",
+    "commit_stage.sv: the two commit ports",
+    "load_unit.sv: what if the cache can't answer right away?"
+   ],
+   "startFrame": 37774,
+   "durationInFrames": 1370,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "If you'd like to read the RTL, here's a good order."
+    },
+    {
+     "start": 5.183,
+     "end": 11.85,
+     "text": "Start with the scoreboard, only about three hundred fifty lines, and learn what one entry stores."
+    },
+    {
+     "start": 11.85,
+     "end": 12.683,
+     "text": "Next, issue_read_operands."
+    },
+    {
+     "start": 12.683,
+     "end": 18.517,
+     "text": "It's longer, so follow just one signal, stall_raw, and see when it goes high."
+    },
+    {
+     "start": 18.517,
+     "end": 21.017,
+     "text": "That's the source of today's bubble."
+    },
+    {
+     "start": 21.017,
+     "end": 23.933,
+     "text": "Then the two commit ports in commit_stage."
+    },
+    {
+     "start": 23.933,
+     "end": 30.6,
+     "text": "Finally, load_unit, a state machine for all the cases where the cache can't answer right away."
+    },
+    {
+     "start": 30.6,
+     "end": 33.1,
+     "text": "Don't read from top to bottom."
+    },
+    {
+     "start": 33.1,
+     "end": 37.267,
+     "text": "Bring a question, then find the signal that answers it."
+    },
+    {
+     "start": 37.267,
+     "end": 44.767,
+     "text": "And try this: put another unrelated instruction between ld and add, predict the cycles per iteration, then simulate."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s03",
+   "chapterNum": 8,
+   "chapterTitle": "Try It Yourself",
+   "title": "Recap, and a Question for Next Time",
+   "bullets": [
+    "A pipeline overlaps instructions; CVA6 issues at most 1 per cycle",
+    "A load's result comes 1 cycle later than an ALU's: use it at once and a slot stays empty",
+    "Issue in order, finish out of order, commit in order",
+    "Next: every 8th iteration takes 15 extra cycles. Why?"
+   ],
+   "startFrame": 39144,
+   "durationInFrames": 1383,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.433,
+     "text": "Let's recap."
+    },
+    {
+     "start": 1.433,
+     "end": 6.85,
+     "text": "First, a pipeline overlaps instructions, and CVA6 issues at most one per cycle."
+    },
+    {
+     "start": 6.85,
+     "end": 11.433,
+     "text": "Second, a load's result arrives one cycle later than an ALU's."
+    },
+    {
+     "start": 11.433,
+     "end": 14.767,
+     "text": "Use it immediately and you get a bubble;"
+    },
+    {
+     "start": 14.767,
+     "end": 19.35,
+     "text": "move an unrelated instruction into that slot and you fill it."
+    },
+    {
+     "start": 19.35,
+     "end": 27.683,
+     "text": "Third, instructions issue in order, may finish out of order, and commit in order, with the scoreboard tracking each one."
+    },
+    {
+     "start": 27.683,
+     "end": 30.6,
+     "text": "Now, a question to leave you with."
+    },
+    {
+     "start": 30.6,
+     "end": 36.017,
+     "text": "The first time through this array, every eighth iteration takes fifteen extra cycles."
+    },
+    {
+     "start": 36.017,
+     "end": 38.517,
+     "text": "The second time, that never happens."
+    },
+    {
+     "start": 38.517,
+     "end": 40.6,
+     "text": "What is ld waiting for?"
+    },
+    {
+     "start": 40.6,
+     "end": 45.183,
+     "text": "Next episode, we'll follow it into the caches and virtual memory."
+    }
+   ]
+  }
+ ]
+}

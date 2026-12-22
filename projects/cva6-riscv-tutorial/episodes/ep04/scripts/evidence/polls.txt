@@ -1,0 +1,2 @@
+RTL:   176 characters, 1410 polls, first ten per character [1, 1, 8, 9, 9, 8, 9, 8, 9, 8]
+Spike: 176 characters, 176 polls, first ten per character [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]

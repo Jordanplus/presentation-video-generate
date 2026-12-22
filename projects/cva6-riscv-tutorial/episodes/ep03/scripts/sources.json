@@ -1,0 +1,1178 @@
+{
+  "ch01_s01": [
+    {
+      "claim": "RTL simulation boots Linux to a shell",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "99",
+      "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
+    },
+    {
+      "claim": "Console lines shown on screen",
+      "path": "build/rtl_linux/console.log",
+      "lines": "306",
+      "quote": "CVA6-SOC-BOOT-OK"
+    },
+    {
+      "claim": "The core has M/S/U modes and an Sv39 MMU and can run Linux",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "78",
+      "quote": "可以跑 Linux（M／S／U 三種特權模式、"
+    },
+    {
+      "claim": "Memory, boot ROM and UART are not part of the core complex",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "97",
+      "quote": "記憶體（SRAM、DRAM 控制器）、boot ROM、UART 等周邊"
+    }
+  ],
+  "ch01_s02": [
+    {
+      "claim": "5 cycles per iteration, 20 at iteration 8, 15 more",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "22",
+      "quote": "| sum_a | 5 | 20（多 15） | 10（多 5） |"
+    },
+    {
+      "claim": "64 integers of 8 bytes, 512 bytes, 8 lines",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "3",
+      "quote": "把 64 個 8 byte 整數加總（512 byte，剛好 8 條 64 byte 的 cache line）"
+    },
+    {
+      "claim": "The next load reads a new line; 8 elements per line",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "28",
+      "quote": "64 byte ÷ 8 byte = 每條 line 8 個元素"
+    }
+  ],
+  "ch01_s03": [
+    {
+      "claim": "What the core complex contains and its two ports",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "79",
+      "quote": "加上 CLINT、PLIC、Debug Module 與 JTAG，對外只有兩個 AXI4"
+    },
+    {
+      "claim": "The core complex is the deliverable unit",
+      "path": "rtl/cc/cva6_cc.sv",
+      "lines": "3",
+      "quote": "CVA6 core complex (the deliverable unit. One CVA6 hart with its caches"
+    },
+    {
+      "claim": "Two ports: memory and other I/O",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "80",
+      "quote": "manager port：一個接記憶體，一個接其他 I/O"
+    },
+    {
+      "claim": "Reference SoC: SRAM and DRAM on the memory port, boot ROM and UART on the MMIO port",
+      "path": "rtl/soc/cva6_soc.sv",
+      "lines": "7",
+      "quote": "core complex cva6_cc --- memory port (128-bit AXI4) --- main crossbar -+-- SRAM: axi2mem -> tc_sram"
+    },
+    {
+      "claim": "Cache sizes",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "96",
+      "quote": "| I-cache 32 KiB、D-cache（HPDcache）32 KiB |"
+    },
+    {
+      "claim": "the project starts from the open-source CVA6, fixes bugs and verifies them with open-source tools",
+      "path": "docs/ip/zh/product-brief.md",
+      "lines": "3",
+      "quote": "附完整的錯誤修正紀錄與開源工具驗證證據。本 IP 以 OpenHW CVA6™ 為基礎"
+    },
+    {
+      "claim": "the reference SoC is a complete wiring example that comes with the project",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "97",
+      "quote": "| 完整的接法範例（§10） |"
+    }
+  ],
+  "ch02_s01": [
+    {
+      "claim": "Handshake rule",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "289",
+      "quote": "valid／ready 依 AXI4 規則：valid 與 ready 同時為 1 的上升緣完成一次傳輸"
+    },
+    {
+      "claim": "VALID and payload hold until the handshake; AMBA AXI is an Arm specification",
+      "path": "rtl/tb/axi_protocol_checker.sv",
+      "lines": "7-8",
+      "quote": "once AWVALID, WVALID or ARVALID is high, it stays high with the same payload until\n//           the handshake (A3.2.1)"
+    },
+    {
+      "claim": "Arm specification",
+      "path": "rtl/tb/axi_protocol_checker.sv",
+      "lines": "6",
+      "quote": "Specification (ARM IHI 0022, A3"
+    },
+    {
+      "claim": "Both ports are AXI4",
+      "path": "usermanual.md",
+      "lines": "367",
+      "quote": "兩個 port 都是 AXI4，位址 39 bit"
+    }
+  ],
+  "ch02_s02": [
+    {
+      "claim": "Channels and fields",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "215",
+      "quote": "| AR | `id` 5、`addr` 39、`len` 8、`size` 3、`burst` 2"
+    },
+    {
+      "claim": "B carries the response",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "214",
+      "quote": "| B | `id` 5、`resp` 2、`user` 12 |"
+    },
+    {
+      "claim": "Each channel has a valid and a ready",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "207",
+      "quote": "`aw`、`aw_valid`、`w`、`w_valid`、`b_ready`、`ar`、`ar_valid`、`r_ready`"
+    },
+    {
+      "claim": "Up to 8 reads outstanding",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "250",
+      "quote": "| 讀取 outstanding 上限 | 8 筆（同一 ID 也可以 8 筆）"
+    }
+  ],
+  "ch02_s03": [
+    {
+      "claim": "Refill: len 3, size 4",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "296",
+      "quote": "`ar` 的內容為位址 A、`len`=3、`size`=4"
+    },
+    {
+      "claim": "Cache line 4 beats of 16 bytes",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "228",
+      "quote": "讀：cache line 4 beat × 16 byte，其他 1 beat；寫：每筆 1 beat"
+    },
+    {
+      "claim": "The real AR of the 9th load",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "7",
+      "quote": "mem AR id=00 addr=0100001040 len=3 size=4 burst=1"
+    },
+    {
+      "claim": "INCR bursts",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "227",
+      "quote": "| `burst` | 一律 INCR |"
+    },
+    {
+      "claim": "Data width 128 bits",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "421",
+      "quote": "| 資料 | 128 bit | 128 bit | 64 bit |"
+    }
+  ],
+  "ch02_s04": [
+    {
+      "claim": "AR leaves the core at cycle 6",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "6",
+      "quote": "cycle  6  core AR addr=0000000100001040"
+    },
+    {
+      "claim": "AR at the memory port at cycle 9",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "7",
+      "quote": "cycle  9  mem AR id=00 addr=0100001040"
+    },
+    {
+      "claim": "First beat at 10 with integers 9 and 10; last beat at 13",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "8",
+      "quote": "cycle 10  mem R id=00 data=000000000000000a0000000000000009"
+    },
+    {
+      "claim": "Last beat back at the core at 17, load commits at 20",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "15-16",
+      "quote": "cycle 17  core R last=1\ncycle 20  commit pc=0000000100000700"
+    },
+    {
+      "claim": "Same pattern at every line crossing of the pass",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "17",
+      "quote": "same cycle pattern: [8, 16, 24, 32, 40, 48, 56]"
+    },
+    {
+      "claim": "Three register stages between the core and the memory port",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "519",
+      "quote": "記憶體存取 3 個（主 crossbar、atomics 轉接、記憶體 port）"
+    },
+    {
+      "claim": "The probe is a print-only bind",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/axi_log.sv",
+      "lines": "1",
+      "quote": "Print every AXI handshake at the core complex's memory port"
+    },
+    {
+      "claim": "Normal iteration 5 cycles; the memory is a fixed-latency model",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "5",
+      "quote": "testbench 的 DRAM 是固定延遲的模型，不是真實 DRAM"
+    },
+    {
+      "claim": "on the scale of episode 2 (cycle 0 = the load sends its request) the same request leaves the D-cache in cycle 3, here in cycle 6: 3 more",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "17",
+      "quote": "cycle  3  MH mem_req addr=0000000100001040 len=3"
+    }
+  ],
+  "ch03_s01": [
+    {
+      "claim": "Address map: boot ROM, UART",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "481",
+      "quote": "| UART（SoC） | `0x1000_0000` 起 4 KiB | MMIO port |"
+    },
+    {
+      "claim": "DRAM region",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "158",
+      "quote": "| DRAM（SoC） | `0x1_0000_0000` 起 256 MiB（規則涵蓋 8 GiB）"
+    },
+    {
+      "claim": "Writing a character to the UART is a store",
+      "path": "sw/examples/bsp/bsp.c",
+      "lines": "19",
+      "quote": "REG32(UART_THR) = (uint8_t)c;"
+    },
+    {
+      "claim": "No device: DECERR, access fault",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "490",
+      "quote": "沒有裝置回應的位址，SoC 必須回 DECERR"
+    },
+    {
+      "claim": "The core turns it into an access fault",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "491",
+      "quote": "核心會轉成 access fault（`rtl/cc/cva6_cc.sv:21-24`）"
+    }
+  ],
+  "ch03_s02": [
+    {
+      "claim": "Attributes of the UART",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "481",
+      "quote": "| UART（SoC） | `0x1000_0000` 起 4 KiB | MMIO port | 否 | 否 | 否 |"
+    },
+    {
+      "claim": "Attributes of DRAM",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "484",
+      "quote": "| DRAM（SoC） | `0x1_0000_0000` 起，規則涵蓋 8 GiB | 記憶體 port | 是 | 是 | 是 |"
+    },
+    {
+      "claim": "Fetch outside the executable rules faults",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "490",
+      "quote": "可執行規則外的取指得到 instruction access fault"
+    },
+    {
+      "claim": "Same rules for cacheability and routing",
+      "path": "rtl/cc/cva6_cc.sv",
+      "lines": "16",
+      "quote": "rules the core's PMA uses, so routing and cacheability cannot disagree"
+    },
+    {
+      "claim": "Cached regions in the configuration",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "98",
+      "quote": "CachedRegionAddrBase: 1024'({64'h1_0000_0000, 64'h8000_0000})"
+    }
+  ],
+  "ch03_s03": [
+    {
+      "claim": "Claim register semantics",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "923",
+      "quote": "讀：領走最高優先權的 pending ID（沒有時 0）；寫：完成該 ID"
+    },
+    {
+      "claim": "A speculative read of claim loses the interrupt",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "196",
+      "quote": "推測送出的讀取把 PLIC 的中斷 claim 走，軟體再讀 claim 只拿到 0"
+    },
+    {
+      "claim": "The read is off the correct path but its side effect has happened",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "201",
+      "quote": "這筆讀取不在正確的執行路徑上，卻已經在匯流排上發生，讀取的副作用也已經發生"
+    }
+  ],
+  "ch03_s04": [
+    {
+      "claim": "stall_ni logic",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "250",
+      "quote": "assign stall_ni = (inflight_stores || not_commit_time) && (paddr_ni && CVA6Cfg.NonIdemPotenceEn) || sdtrig_load_stall_i;"
+    },
+    {
+      "claim": "not_commit_time and inflight_stores",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "248-249",
+      "quote": "assign not_commit_time = commit_tran_id_i != lsu_ctrl_i.trans_id;\n  assign inflight_stores = (!dcache_wbuffer_not_ni_i || !store_buffer_empty_i);"
+    },
+    {
+      "claim": "Load waits until it is the oldest",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "201",
+      "quote": "CVA6 對 non-idempotent 區的 load 會等到它成為最老的指令才送出"
+    },
+    {
+      "claim": "Cost",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "207",
+      "quote": "代價：這個範圍的 load 不會和前面的指令重疊執行"
+    }
+  ],
+  "ch04_s01": [
+    {
+      "claim": "The example's console driver polls the UART",
+      "path": "sw/examples/bsp/bsp.c",
+      "lines": "17",
+      "quote": "while (!(REG32(UART_LSR) & UART_LSR_THRE))"
+    },
+    {
+      "claim": "The demo program polls the UART",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "48",
+      "quote": "程式在輪詢 UART 是否送完"
+    },
+    {
+      "claim": "Interrupt inputs of the core",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "544",
+      "quote": "核心有 5 條中斷與 debug 請求輸入，全部在 core complex 內接好"
+    }
+  ],
+  "ch04_s02": [
+    {
+      "claim": "The comparator",
+      "path": "build/cva6/corev_apu/clint/clint.sv",
+      "lines": "202-203",
+      "quote": "if (mtime_q >= mtimecmp_q[i]) begin\n                timer_irq_o[i] = 1'b1;"
+    },
+    {
+      "claim": "mtime counts rtc_i edges, 32768 Hz",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "906",
+      "quote": "每個上升緣加 1；參考 SoC 是 32768 Hz"
+    },
+    {
+      "claim": "mtimecmp 64 bit, MTIP while mtime >= mtimecmp",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "905",
+      "quote": "| `0x4000` | `mtimecmp` | 64 bit | `mtime >= mtimecmp` 時 MTIP 成立"
+    },
+    {
+      "claim": "The line stays high until a later time is written",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "878",
+      "quote": "| 7 | MTI | CLINT `mtime >= mtimecmp` | 寫更大的 `mtimecmp` |"
+    }
+  ],
+  "ch04_s03": [
+    {
+      "claim": "mstatus, mcause and mepc on a trap to M mode",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2256-2257",
+      "quote": "mstatus_d.mie = 1'b0;\n        mstatus_d.mpie = mstatus_q.mie;"
+    },
+    {
+      "claim": "mepc gets the pc, mcause the cause",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2262",
+      "quote": "sdtrig_etrigger_context_mepc : {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{pc_i[CVA6Cfg.VLEN-1]}}, pc_i};"
+    },
+    {
+      "claim": "Timer cause 7",
+      "path": "build/cva6/core/include/riscv_pkg.sv",
+      "lines": "364",
+      "quote": "localparam int unsigned IRQ_M_TIMER = 7;"
+    },
+    {
+      "claim": "The jump goes to mtvec",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2762",
+      "quote": "trap_vector_base_o = {mtvec_q[CVA6Cfg.VLEN-1:2], 2'b0};"
+    },
+    {
+      "claim": "The interrupt is attached to an instruction as an exception",
+      "path": "build/cva6/core/decoder.sv",
+      "lines": "2048",
+      "quote": "instruction_o.ex.cause = highest_interrupt(irq_to_m);"
+    },
+    {
+      "claim": "Software saves the integer registers",
+      "path": "docs/ip/zh/software-user-guide.md",
+      "lines": "61",
+      "quote": "M 模式的 trap 入口：把 31 個整數暫存器與 `mepc`、`mcause`、`mtval`、`mstatus` 存成"
+    }
+  ],
+  "ch04_s04": [
+    {
+      "claim": "Trap entry saves 31 registers and returns with mret",
+      "path": "sw/examples/bsp/trap.S",
+      "lines": "1",
+      "quote": "Saves the 31 integer registers and mepc, mcause, mtval into a struct"
+    },
+    {
+      "claim": "The handler sets the next deadline",
+      "path": "sw/examples/03_timer/main.c",
+      "lines": "17",
+      "quote": "REG64(CLINT_MTIMECMP) = REG64(CLINT_MTIME) + TICKS;"
+    },
+    {
+      "claim": "mret restores the interrupt enable",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2467",
+      "quote": "mstatus_d.mie = mstatus_q.mpie;"
+    },
+    {
+      "claim": "mret returns to mepc",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2791",
+      "quote": "epc_o = mepc_q[CVA6Cfg.VLEN-1:0];"
+    },
+    {
+      "claim": "Expected output",
+      "path": "sw/examples/03_timer/expected.txt",
+      "lines": "1",
+      "quote": "timer: 3 interrupts"
+    },
+    {
+      "claim": "Runs on the RTL and passes",
+      "path": "flow/status/sw_examples.json",
+      "lines": "97-98",
+      "quote": "\"id\": \"cv64a60ax_nofd/03_timer\",\n      \"status\": \"PASS\""
+    },
+    {
+      "claim": "mret also restores the privilege mode; the example interrupts M mode, so it does not change",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2469",
+      "quote": "priv_lvl_d    = mstatus_q.mpp;"
+    }
+  ],
+  "ch04_s05": [
+    {
+      "claim": "30 sources, priorities, 2 targets",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "913",
+      "quote": "30 個 source（ID 1–30）、2 個 target、優先權 1–7（0 表示不中斷）"
+    },
+    {
+      "claim": "UART is source 1",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "928",
+      "quote": "參考 SoC 的 UART 是 source 1"
+    },
+    {
+      "claim": "Claim and complete",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "923",
+      "quote": "讀：領走最高優先權的 pending ID（沒有時 0）；寫：完成該 ID"
+    },
+    {
+      "claim": "Handler reads claim and writes the ID back",
+      "path": "sw/examples/04_bus_error/main.c",
+      "lines": "23",
+      "quote": "REG32(PLIC_CLAIM(0)) = id;                     /* complete */"
+    },
+    {
+      "claim": "PLIC sources are level triggered: the UART's wire must drop before complete",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "913",
+      "quote": "全部 level 觸發"
+    }
+  ],
+  "ch05_s01": [
+    {
+      "claim": "Debug Module functions",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "176",
+      "quote": "Debug Module：halt／resume、abstract command、program buffer、SBA"
+    },
+    {
+      "claim": "SBA reaches memory, MMIO and internal peripherals",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "607",
+      "quote": "可存取記憶體 port、MMIO port 與內部周邊"
+    },
+    {
+      "claim": "SBA works while the hart runs",
+      "path": "dv/debug/README.md",
+      "lines": "37",
+      "quote": "hart 執行中做 SBA：單筆與 auto-increment 讀寫"
+    },
+    {
+      "claim": "No authentication",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "449",
+      "quote": "沒有 debug 認證：接上 JTAG 就能完整控制 hart 與匯流排；量產晶片要用 SoC 的機制（例如 fuse）關閉或限制 JTAG"
+    },
+    {
+      "claim": "JTAG pins",
+      "path": "rtl/cc/cva6_cc.sv",
+      "lines": "115",
+      "quote": "input  logic                     jtag_tck_i,"
+    }
+  ],
+  "ch05_s02": [
+    {
+      "claim": "Entering Debug Mode saves dpc and jumps",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2357-2360",
+      "quote": "// enter debug mode\n        debug_mode_d = 1'b1;\n        // jump to the base address\n        set_debug_pc_o = 1'b1;"
+    },
+    {
+      "claim": "dpc is saved",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2355-2356",
+      "quote": "// save the PC\n        dpc_d = "
+    },
+    {
+      "claim": "Entry address",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "603",
+      "quote": "進入 debug mode 跳到 `DmBaseAddress + 0x800`"
+    },
+    {
+      "claim": "The ROM loops, checking for commands",
+      "path": "build/cva6/corev_apu/riscv-dbg/debug_rom/debug_rom.S",
+      "lines": "49-50",
+      "quote": "We keep checking both whether there is something the debugger wants\n        // us to do, or whether we should resume."
+    },
+    {
+      "claim": "Abstract commands are instructions the core fetches",
+      "path": "build/cva6/corev_apu/riscv-dbg/src/dm_mem.sv",
+      "lines": "298",
+      "quote": "// this is a legit abstract cmd -> execute it"
+    },
+    {
+      "claim": "Resume goes to dpc",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2801",
+      "quote": "epc_o = dpc_q[CVA6Cfg.VLEN-1:0];"
+    }
+  ],
+  "ch05_s03": [
+    {
+      "claim": "The step test script",
+      "path": "dv/debug/tests/dbg_step.jtag",
+      "lines": "8-11",
+      "quote": "reg_write dcsr 0x40000007            # step, prv 3\nreg_write dpc @step_seq\nresume_to_halt\nreg_read dpc @step_seq+4"
+    },
+    {
+      "claim": "Compressed instruction: +2",
+      "path": "dv/debug/tests/dbg_step.jtag",
+      "lines": "17",
+      "quote": "reg_read dpc @step_tgt+2             # after the 16-bit c.addi"
+    },
+    {
+      "claim": "Step logic in RTL",
+      "path": "build/cva6/core/csr_regfile.sv",
+      "lines": "2365",
+      "quote": "// single step enable and we just retired an instruction"
+    },
+    {
+      "claim": "51 JTAG tests pass",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "264",
+      "quote": "51 支 JTAG 測試 × 兩種配置，106/106（2026-12-13）"
+    },
+    {
+      "claim": "Own driver, no OpenOCD/GDB",
+      "path": "dv/debug/README.md",
+      "lines": "3",
+      "quote": "自寫 C++ JTAG／DMI 驅動，不用 OpenOCD／GDB"
+    },
+    {
+      "claim": "OpenOCD/GDB not verified",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "452",
+      "quote": "經 OpenOCD／GDB 連線尚未驗證"
+    }
+  ],
+  "ch06_s01": [
+    {
+      "claim": "Reset state",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "1090",
+      "quote": "| 特權模式 | M | `core/csr_regfile.sv:2919` |"
+    },
+    {
+      "claim": "Interrupts off after reset",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "1092",
+      "quote": "（MIE = 0，中斷關閉；"
+    },
+    {
+      "claim": "First fetch at boot_addr_i",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "1089",
+      "quote": "| 第一個取指位址 | `boot_addr_i`"
+    },
+    {
+      "claim": "Boot ROM listing",
+      "path": "rtl/soc/cva6_soc_pkg.sv",
+      "lines": "52-53",
+      "quote": "//   0x0000: 0xf1402573  csrr a0, mhartid\n  //   0x0004: 0x00000593  li a1, 0"
+    },
+    {
+      "claim": "Jump to the DRAM base",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "1106",
+      "quote": "設 `a0 = mhartid`、`a1 = 0`，跳到 DRAM base `0x1_0000_0000`"
+    },
+    {
+      "claim": "First request on the memory port",
+      "path": "tutorial:episodes/ep03/scripts/refill_trace/refill_trace.txt",
+      "lines": "18",
+      "quote": "first request on the memory port after reset: mem AR id=08 addr=0100000000"
+    },
+    {
+      "claim": "Own boot ROM may add secure boot",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "732",
+      "quote": "自己的 boot ROM（例如加上 secure boot）放在 `boot_addr_i`"
+    }
+  ],
+  "ch06_s02": [
+    {
+      "claim": "OpenSBI at the DRAM base starts Linux",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "1107",
+      "quote": "之後由 OpenSBI（generic 平台，`FW_TEXT_START` = DRAM base）啟動 Linux"
+    },
+    {
+      "claim": "Version and platform",
+      "path": "docs/ip/zh/software-user-guide.md",
+      "lines": "169",
+      "quote": "參考 SoC 以 OpenSBI v1.9（generic 平台）啟動 Linux 6.18.63，在 RTL 上開到 shell"
+    },
+    {
+      "claim": "rdtime is emulated",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "736",
+      "quote": "CVA6 沒有 `time` CSR，`rdtime` 產生非法指令例外，由 OpenSBI 讀 CLINT 的 `mtime` 模擬"
+    },
+    {
+      "claim": "The CLINT is not accessible from S mode in this boot",
+      "path": "build/rtl_linux/console.log",
+      "lines": "151",
+      "quote": "Domain0 Region04            : 0x0000000002000000-0x000000000207ffff M: (I,R,W) S/U: ()"
+    },
+    {
+      "claim": "ecall from S mode is not delegated: it goes to M mode",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "313",
+      "quote": "cause 9（S 模式 `ecall`）與 11 不可委派"
+    },
+    {
+      "claim": "Next stage runs in S mode",
+      "path": "build/rtl_linux/console.log",
+      "lines": "156",
+      "quote": "Domain0 Next Mode           : S-mode"
+    },
+    {
+      "claim": "Linux uses the SBI timer service",
+      "path": "build/rtl_linux/console.log",
+      "lines": "177",
+      "quote": "SBI TIME extension detected"
+    }
+  ],
+  "ch06_s03": [
+    {
+      "claim": "UART node",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "89-91",
+      "quote": "UART0: serial@10000000 {\n      compatible = \"ns16550a\";\n      reg = <0x0 0x10000000 0x0 0x1000>;"
+    },
+    {
+      "claim": "UART interrupt",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "95-96",
+      "quote": "interrupts = <1>;\n      reg-shift = <2>;"
+    },
+    {
+      "claim": "The DTB is packed into the image and reaches OpenSBI and Linux",
+      "path": "sw/build_image.sh",
+      "lines": "7",
+      "quote": "and checks, and it reaches OpenSBI and Linux whatever the platform passes in a1."
+    },
+    {
+      "claim": "Checked against the memory map",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "3",
+      "quote": "Every address, size and ISA value here must match soc/memory_map.json;"
+    },
+    {
+      "claim": "The RTL address package is generated from the same memory map",
+      "path": "rtl/soc/cva6_soc_pkg.sv",
+      "lines": "3",
+      "quote": "GENERATED by rtl/soc/gen_soc_pkg.py from soc/memory_map.json"
+    }
+  ],
+  "ch06_s04": [
+    {
+      "claim": "Machine timer interrupt cannot be delegated",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "314",
+      "quote": "可委派 SSI、STI、SEI（值 `0x222`）；M 模式的中斷不可委派"
+    },
+    {
+      "claim": "STI is set by OpenSBI through mip.STIP",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "877",
+      "quote": "| 5 | STI | 軟體（通常是 OpenSBI）寫 `mip.STIP`；沒有 Sstc | 軟體清 STIP |"
+    },
+    {
+      "claim": "PLIC target 1 is the S-mode external interrupt",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "568",
+      "quote": "target 1 → S 模式外部中斷（SEIP）"
+    },
+    {
+      "claim": "Delegation used in the boot",
+      "path": "build/rtl_linux/console.log",
+      "lines": "170",
+      "quote": "Boot HART MIDELEG           : 0x0000000000000222"
+    },
+    {
+      "claim": "5,825 interrupts",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "276",
+      "quote": "retire 的指令 471,517,122、trap 40,446、中斷 5,825"
+    }
+  ],
+  "ch06_s05": [
+    {
+      "claim": "Machine model line",
+      "path": "build/rtl_linux/console.log",
+      "lines": "174",
+      "quote": "[    0.000000] Machine model: CVA6 reference SoC (CV64A60AX without F/D)"
+    },
+    {
+      "claim": "PLIC line",
+      "path": "build/rtl_linux/console.log",
+      "lines": "282",
+      "quote": "riscv-plic: interrupt-controller@c000000: mapped 30 interrupts with 1 handlers for 2 contexts."
+    },
+    {
+      "claim": "UART line",
+      "path": "build/rtl_linux/console.log",
+      "lines": "285",
+      "quote": "[   10.021392] 10000000.serial: ttyS0 at MMIO 0x10000000"
+    },
+    {
+      "claim": "init line",
+      "path": "build/rtl_linux/console.log",
+      "lines": "301",
+      "quote": "[   10.782318] Run /init as init process"
+    },
+    {
+      "claim": "init prints the checker's lines and starts a shell",
+      "path": "sw/init",
+      "lines": "22-24",
+      "quote": "echo \"CVA6-SOC-BOOT-OK\"\n\nexec setsid cttyhack /bin/sh"
+    },
+    {
+      "claim": "/bin/sh is BusyBox",
+      "path": "sw/vm/build.sh",
+      "lines": "114",
+      "quote": "slink /bin/sh busybox 777 0 0"
+    },
+    {
+      "claim": "Kernel and BusyBox versions, shell on RTL",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "737",
+      "quote": "Linux 6.18.63、BusyBox 1.36.1，RTL 開到 shell，與 Spike 逐條比對"
+    }
+  ],
+  "ch07_s01": [
+    {
+      "claim": "Same image on three platforms",
+      "path": "usermanual.md",
+      "lines": "110-111",
+      "quote": "同一份映像（OpenSBI `fw_payload`，內含 Linux、BusyBox initramfs 與 `soc/dts/cva6_soc.dts` 編出的 DTB）\n在三個平台上開機"
+    },
+    {
+      "claim": "All three booted from the rc3 image and passed",
+      "path": "docs/phase_exit/release_audit_rc3.md",
+      "lines": "173",
+      "quote": "本稽核的 Spike 開機、QBox 開機、RTL 開 Linux 用的都是從 rc3 原始碼建的映像，三項都 PASS"
+    },
+    {
+      "claim": "Two builds differ in one comment line",
+      "path": "docs/phase_exit/release_audit_rc3.md",
+      "lines": "172",
+      "quote": "兩份只差 `/init` 的一行註解"
+    },
+    {
+      "claim": "Spike and QBox are independent platforms",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "168",
+      "quote": "Spike 與 QBox 是兩個獨立的 virtual platform"
+    },
+    {
+      "claim": "Spike does not model pipeline or cache",
+      "path": "tutorial:research/demo-results.md",
+      "lines": "43",
+      "quote": "Spike 不模擬 pipeline 與 cache"
+    },
+    {
+      "claim": "QBox's CPU is QEMU",
+      "path": "docs/phase_exit/p3.md",
+      "lines": "51",
+      "quote": "QBox 的 `cpu_riscv64` 用的是 QEMU 通用的 `rv64` 型號"
+    },
+    {
+      "claim": "Spike 5.1 s",
+      "path": "flow/status/p2_boot_spike.json",
+      "lines": "76",
+      "quote": "\"marker_at_s\": 5.1"
+    },
+    {
+      "claim": "QBox 1.4 s",
+      "path": "flow/status/p3_boot_qbox.json",
+      "lines": "81",
+      "quote": "\"marker_at_s\": 1.4"
+    },
+    {
+      "claim": "RTL 6,874 s to the marker (1.9 hours)",
+      "path": "build/rtl_linux/run.json",
+      "lines": "37",
+      "quote": "\"marker_at_s\": 6874.4"
+    },
+    {
+      "claim": "Check on Spike before the RTL",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "739",
+      "quote": "在 Spike 上先確認 `make boot-spike`，再在 RTL 上 `make rtl-linux`"
+    },
+    {
+      "claim": "The RTL run compares with Spike while it simulates",
+      "path": "build/rtl_linux/run.json",
+      "lines": "9",
+      "quote": "+tandem=tandem.cfg"
+    }
+  ],
+  "ch07_s02": [
+    {
+      "claim": "QBox run recorded with the image build/sw/fw_payload.elf (its sha256 on 2026-12-22 is the one in the next entry)",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "2",
+      "quote": "FW=build/sw/fw_payload.elf .tools/qbox/platforms-vp"
+    },
+    {
+      "claim": "The RTL boot log of chapter 6 comes from the same image, sha256 equal",
+      "path": "build/rtl_linux/run.json",
+      "lines": "14",
+      "quote": "ce1e1d2025123c1eeb1bad0f2185c525d9ae601a760f84be46417909b335c886"
+    },
+    {
+      "claim": "OpenSBI banner",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "20",
+      "quote": "OpenSBI v1.9"
+    },
+    {
+      "claim": "The next stage runs in S mode",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "24",
+      "quote": "Domain0 Next Mode           : S-mode"
+    },
+    {
+      "claim": "Kernel starts, machine model",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "28",
+      "quote": "[    0.000000] Machine model: CVA6 reference SoC (CV64A60AX without F/D)"
+    },
+    {
+      "claim": "Kernel finds the PLIC",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "104",
+      "quote": "riscv-plic: interrupt-controller@c000000: mapped 30 interrupts"
+    },
+    {
+      "claim": "Kernel finds the UART",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "112",
+      "quote": "10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 12"
+    },
+    {
+      "claim": "Kernel runs init",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "128",
+      "quote": "Run /init as init process"
+    },
+    {
+      "claim": "Boot marker, just before the prompt (events at 1.72 s and 1.76 s after the start)",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "144",
+      "quote": "CVA6-KERNEL: 6.18.63\\r\\r\\nCVA6-SOC-BOOT-OK"
+    },
+    {
+      "claim": "uname answer",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "156",
+      "quote": "Linux 6.18.63 riscv64"
+    },
+    {
+      "claim": "Instruction set in /proc/cpuinfo",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "164",
+      "quote": "isa\\t\\t: rv64imac_zicbom_zicntr_zicond"
+    },
+    {
+      "claim": "Sv39 in /proc/cpuinfo",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "164",
+      "quote": "mmu\\t\\t: sv39"
+    },
+    {
+      "claim": "The ISA string is in the device tree",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "42",
+      "quote": "riscv,isa = \"rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs\";"
+    },
+    {
+      "claim": "Linux takes the ISA from the riscv,isa property of the device tree",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "32",
+      "quote": "Falling back to deprecated \\\"riscv,isa\\\""
+    },
+    {
+      "claim": "Timer interrupt: the core's interrupt controller, number 5",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "172",
+      "quote": "RISC-V INTC   5 Edge      riscv-timer"
+    },
+    {
+      "claim": "Number 5 is the S-mode timer interrupt, set by OpenSBI through STIP",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "877",
+      "quote": "| 5 | STI | 軟體（通常是 OpenSBI）寫 `mip.STIP`；沒有 Sstc | 軟體清 STIP |"
+    },
+    {
+      "claim": "QEMU's Sstc is off, so the timer takes the same path through OpenSBI",
+      "path": "vp/qbox/cva6_soc.lua",
+      "lines": "40",
+      "quote": "\"sstc=false\", \"svvptc=false\""
+    },
+    {
+      "claim": "UART interrupt: PLIC source 1",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "172",
+      "quote": "SiFive PLIC   1 Edge      ttyS0"
+    },
+    {
+      "claim": "UART is PLIC source 1 in the device tree",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "94-95",
+      "quote": "interrupt-parent = <&PLIC0>;\n      interrupts = <1>;"
+    },
+    {
+      "claim": "The CPU in QBox is QEMU's generic rv64 model",
+      "path": "docs/phase_exit/p3.md",
+      "lines": "51",
+      "quote": "QBox 的 `cpu_riscv64` 用的是 QEMU 通用的 `rv64` 型號"
+    },
+    {
+      "claim": "QEMU properties make it look like CVA6",
+      "path": "vp/qbox/cva6_soc.lua",
+      "lines": "31",
+      "quote": "that turn it into CV64A60AX without F/D"
+    },
+    {
+      "claim": "QBox contains no RTL",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "162",
+      "quote": "Linux 開機的 console | 不含 RTL |"
+    },
+    {
+      "claim": "QBox starts at the DRAM base, not in the boot ROM",
+      "path": "vp/qbox/cva6_soc.lua",
+      "lines": "7-8",
+      "quote": "The hart starts at the\n-- DRAM base, where fw_payload.elf is loaded and enters"
+    },
+    {
+      "claim": "The PLIC inputs are level-triggered",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "913",
+      "quote": "優先權 1–7（0 表示不中斷）、全部 level 觸發"
+    },
+    {
+      "claim": "The device tree gives no trigger type (one interrupt cell), so Linux v6.18 prints Edge (its kernel/irq/proc.c line 508 prints Edge for every interrupt not marked as level)",
+      "path": "soc/dts/cva6_soc.dts",
+      "lines": "80",
+      "quote": "#interrupt-cells = <1>;"
+    }
+  ],
+  "ch07_s03": [
+    {
+      "claim": "Cycles",
+      "path": "flow/status/p5_rtl_linux.json",
+      "lines": "124",
+      "quote": "\"cycles\": 671239117"
+    },
+    {
+      "claim": "Instructions and events",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "276",
+      "quote": "471,563,393 個事件與 Spike 一致：retire 的指令 471,517,122"
+    },
+    {
+      "claim": "Time",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "277",
+      "quote": "| 時間 | 6,932 秒 |"
+    },
+    {
+      "claim": "50 MHz (671,239,117 / 50 MHz = 13.4 s; 6,932 / 13.4 = 516, computed)",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "625",
+      "quote": "參考 SoC 的設計頻率記為 50 MHz"
+    },
+    {
+      "claim": "What Spike gets from the RTL",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "160",
+      "quote": "的讀值、計數器、`mip`／`sip` 的讀值由 RTL 提供給 Spike"
+    },
+    {
+      "claim": "FPGA not started",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "280",
+      "quote": "FPGA 上的開機與 72 小時壓力測試未開始"
+    }
+  ],
+  "ch08_s01": [
+    {
+      "claim": "Cause: both rules had length 0",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "201",
+      "quote": "的兩條 non-idempotent 規則長度都是 0，沒有宣告任何區域"
+    },
+    {
+      "claim": "Trigger: a load behind an instruction that traps at commit",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "203",
+      "quote": "的 load，緊跟在一條會在 commit 時 trap 的指令後面，例如未對齊的 `ld`"
+    },
+    {
+      "claim": "Without the fix claim reads 0, reference 2",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "209",
+      "quote": "test 2 的 claim 讀到 0、Spike 讀到 2，FAIL"
+    },
+    {
+      "claim": "Fix is configuration only",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "199",
+      "quote": "配置參數，產生 `rtl/config/cv64a60ax_nofd_config_pkg.sv` 與 `rtl/config/cv64a60ax_nofd_xif_config_pkg.sv`；不改 CVA6 RTL"
+    },
+    {
+      "claim": "Upstream value",
+      "path": "build/cva6/core/include/cv64a60ax_config_pkg.sv",
+      "lines": "89",
+      "quote": "NonIdempotentLength: 1024'({64'b0, 64'b0})"
+    },
+    {
+      "claim": "Fixed value",
+      "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+      "lines": "93",
+      "quote": "NonIdempotentLength: 1024'({64'b0, 64'h7E00_0000})"
+    },
+    {
+      "claim": "Misaligned accesses always trap",
+      "path": "docs/ip/zh/architecture-reference.md",
+      "lines": "100",
+      "quote": "一律產生 address misaligned 例外（cause 4 或 6）"
+    },
+    {
+      "claim": "Test code",
+      "path": "dv/riscv_tests/custom/speculative_claim.S",
+      "lines": "65-66",
+      "quote": "ld t6, 1(t0)\n  lw t4, 0(s1)"
+    },
+    {
+      "claim": "the claimed interrupt is PLIC source 2, so the right answer is 2",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "209",
+      "quote": "讓 PLIC 來源 2 pending，test 2 在未對齊的 `ld` 之後讀 claim，應讀到 2"
+    }
+  ],
+  "ch08_s02": [
+    {
+      "claim": "39-bit AXI address, 56-bit physical address, bits 55..39 dropped",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "505",
+      "quote": "是 39，而核心的實體位址是 56 bit（PLEN）。HPDcache 與 I-cache 的 AXI 轉接把 56 bit 位址直接指定給 39 bit 的 AXI 位址，bit 55..39 被丟掉"
+    },
+    {
+      "claim": "Load reads the boot ROM, store writes",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "505",
+      "quote": "例如 load `0x80_0000_0000` 讀到 boot ROM（`0x0`）的內容，store 寫進 boot ROM 的位址"
+    },
+    {
+      "claim": "No fault is raised",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "500",
+      "quote": "load 讀到、store 寫到另一個裝置，沒有 fault"
+    },
+    {
+      "claim": "Fix",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "511",
+      "quote": "核心端的 AXI 位址改成 64 bit（`CVA6ConfigAxiAddrWidth` 64，與上游其他配置相同）"
+    },
+    {
+      "claim": "High addresses get DECERR",
+      "path": "docs/ip/zh/errata.md",
+      "lines": "511",
+      "quote": "bit 63..39 不為 0 的存取由 `i_io_high_demux` 送到 `i_io_high_err` 回 DECERR"
+    },
+    {
+      "claim": "Upstream value 39",
+      "path": "build/cva6/core/include/cv64a60ax_config_pkg.sv",
+      "lines": "24",
+      "quote": "localparam CVA6ConfigAxiAddrWidth = 39;"
+    }
+  ],
+  "ch08_s03": [
+    {
+      "claim": "Trademark statement",
+      "path": "docs/ip/zh/product-brief.md",
+      "lines": "3",
+      "quote": "CVA6 是 Eclipse Foundation AISBL 的商標，本產品未經 Eclipse Foundation 或 OpenHW 背書"
+    },
+    {
+      "claim": "Boot chain",
+      "path": "docs/ip/zh/integration-guide.md",
+      "lines": "728",
+      "quote": "### 10.5 軟體 bring-up：boot ROM → OpenSBI → Linux"
+    },
+    {
+      "claim": "Linux to a shell on RTL",
+      "path": "docs/ip/zh/verification-report.md",
+      "lines": "99",
+      "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
+    }
+  ]
+}

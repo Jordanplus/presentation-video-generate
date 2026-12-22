@@ -1,0 +1,3100 @@
+{
+ "platform": "spike",
+ "date": "2026-12-22",
+ "boots": [
+  {
+   "image": "provision",
+   "otp_before": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "lines": [
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.058,
+     "### Using bool val = true"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.058,
+     "### Using bool val = true"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 4000000"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 5000"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 1526"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/provision/spike/otp.hex'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/provision/spike/otp.hex'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 6"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "### Using bool val = false"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 1538"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 3"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 509"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 1"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 4611686018427387903"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 33554432"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 2113929216"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.059,
+     "### Using unsigned long uintval = 18446744073709527039"
+    ],
+    [
+     0.059,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.059,
+     "[spike.cc:main()] Value of '/top/core/0/misa_we' = UNDEFINED"
+    ],
+    [
+     0.06,
+     "[SPIKE] Proc 0 | ISA: rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs_zicntr_zihpm PRIV: MSU"
+    ],
+    [
+     0.06,
+     "[SPIKE]     Non standard interrupts 0"
+    ],
+    [
+     0.06,
+     "[SPIKE]                 PMP Regions 40"
+    ],
+    [
+     0.06,
+     "[SPIKE]                 PMP Granularity 8"
+    ],
+    [
+     0.065,
+     "rom: CVA6 secure boot ROM"
+    ],
+    [
+     0.065,
+     "rom: secure boot disabled (OTP SB_EN = 0), jump to the image unchecked"
+    ],
+    [
+     0.07,
+     "provision: programming the OTP"
+    ],
+    [
+     0.073,
+     "provision: PASS 1 PK_HASH programmed"
+    ],
+    [
+     0.073,
+     "provision: PASS 2 SB_EN programmed"
+    ],
+    [
+     0.074,
+     "provision: PASS 3 programming 0 clears no bit"
+    ],
+    [
+     0.075,
+     "provision: PASS 4 locked: programming refused"
+    ],
+    [
+     0.075,
+     "provision: done, all checks passed"
+    ]
+   ],
+   "expected": {
+    "tohost_code": 0,
+    "why": "SB_EN = 0: the boot ROM runs the image unchecked; the provisioning program programs SB_EN and the vendor key's hash",
+    "accept": true,
+    "checked": false
+   },
+   "items": [
+    {
+     "id": "provision/spike/outcome",
+     "status": "PASS"
+    },
+    {
+     "id": "provision/spike/otp",
+     "status": "PASS"
+    },
+    {
+     "id": "provision/spike/reset",
+     "status": "PASS"
+    },
+    {
+     "id": "provision/spike/traps",
+     "status": "PASS"
+    }
+   ],
+   "otp_after": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "image": "good",
+   "otp_before": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "lines": [
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.046,
+     "### Using bool val = true"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.046,
+     "### Using bool val = true"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 4000000"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 5000"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 1526"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/good/spike/otp.hex'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/good/spike/otp.hex'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 6"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 1538"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 3"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 509"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 1"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 4611686018427387903"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 33554432"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 2113929216"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709527039"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.046,
+     "[spike.cc:main()] Value of '/top/core/0/misa_we' = UNDEFINED"
+    ],
+    [
+     0.047,
+     "[SPIKE] Proc 0 | ISA: rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs_zicntr_zihpm PRIV: MSU"
+    ],
+    [
+     0.047,
+     "[SPIKE]     Non standard interrupts 0"
+    ],
+    [
+     0.047,
+     "[SPIKE]                 PMP Regions 40"
+    ],
+    [
+     0.047,
+     "[SPIKE]                 PMP Granularity 8"
+    ],
+    [
+     0.052,
+     "rom: CVA6 secure boot ROM"
+    ],
+    [
+     0.052,
+     "rom: secure boot enabled"
+    ],
+    [
+     0.061,
+     "rom: public key hash e7dfd77cc7883f2b894ebcda86321105d4b78b9d5d76e0fb7ec13c752743fbe2"
+    ],
+    [
+     0.062,
+     "rom: public key matches the OTP, verifying the signature"
+    ],
+    [
+     2.106,
+     "rom: signature OK"
+    ],
+    [
+     2.106,
+     "rom: OTP and PMP locked, jump to the payload"
+    ],
+    [
+     2.112,
+     "payload: running in M mode after secure boot"
+    ],
+    [
+     2.113,
+     "payload: PASS 1 M-mode OTP read: load access fault"
+    ],
+    [
+     2.113,
+     "payload: PASS 2 M-mode boot ROM write: store access fault"
+    ],
+    [
+     2.114,
+     "payload: PASS 3 pmpcfg0 entries 0, 1 locked"
+    ],
+    [
+     2.114,
+     "payload: PASS 4 pmpaddr0, pmpaddr1 locked"
+    ],
+    [
+     2.117,
+     "payload: PASS 5 U mode: CSR illegal, SRAM and OTP access faults, ecall"
+    ],
+    [
+     2.117,
+     "payload: done, all checks passed"
+    ]
+   ],
+   "expected": {
+    "tohost_code": 0,
+    "why": "the key matches the OTP and the signature verifies: the boot ROM locks the OTP and the PMP and runs the payload, whose six exceptions and PMP reads must be README §4's",
+    "accept": true,
+    "checked": true
+   },
+   "items": [
+    {
+     "id": "good/spike/outcome",
+     "status": "PASS"
+    },
+    {
+     "id": "good/spike/otp",
+     "status": "PASS"
+    },
+    {
+     "id": "good/spike/reset",
+     "status": "PASS"
+    },
+    {
+     "id": "good/spike/traps",
+     "status": "PASS"
+    }
+   ],
+   "otp_after": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "seconds": 4.9
+  },
+  {
+   "image": "tampered",
+   "otp_before": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "lines": [
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.045,
+     "### Using bool val = true"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.045,
+     "### Using bool val = true"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.045,
+     "### Using unsigned long uintval = 4000000"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "### Using bool val = false"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "### Using bool val = false"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.045,
+     "### Using unsigned long uintval = 5000"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.045,
+     "### Using unsigned long uintval = 1526"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.045,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "### Using bool val = false"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/tampered/spike/otp.hex'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/tampered/spike/otp.hex'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.045,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.045,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 6"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "### Using bool val = false"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 1538"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 3"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 509"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 1"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 4611686018427387903"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 33554432"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 2113929216"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.046,
+     "### Using unsigned long uintval = 18446744073709527039"
+    ],
+    [
+     0.046,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.046,
+     "[spike.cc:main()] Value of '/top/core/0/misa_we' = UNDEFINED"
+    ],
+    [
+     0.048,
+     "[SPIKE] Proc 0 | ISA: rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs_zicntr_zihpm PRIV: MSU"
+    ],
+    [
+     0.048,
+     "[SPIKE]     Non standard interrupts 0"
+    ],
+    [
+     0.048,
+     "[SPIKE]                 PMP Regions 40"
+    ],
+    [
+     0.048,
+     "[SPIKE]                 PMP Granularity 8"
+    ],
+    [
+     0.051,
+     "rom: CVA6 secure boot ROM"
+    ],
+    [
+     0.052,
+     "rom: secure boot enabled"
+    ],
+    [
+     0.064,
+     "rom: public key hash e7dfd77cc7883f2b894ebcda86321105d4b78b9d5d76e0fb7ec13c752743fbe2"
+    ],
+    [
+     0.065,
+     "rom: public key matches the OTP, verifying the signature"
+    ],
+    [
+     1.987,
+     "rom: boot refused: signature does not verify"
+    ],
+    [
+     1.988,
+     "*** FAILED *** (tohost = 18)"
+    ]
+   ],
+   "expected": {
+    "tohost_code": 18,
+    "why": "the Ed25519 signature does not verify (RFC 8032)",
+    "accept": false,
+    "checked": true
+   },
+   "items": [
+    {
+     "id": "tampered/spike/outcome",
+     "status": "PASS"
+    },
+    {
+     "id": "tampered/spike/otp",
+     "status": "PASS"
+    },
+    {
+     "id": "tampered/spike/reset",
+     "status": "PASS"
+    },
+    {
+     "id": "tampered/spike/traps",
+     "status": "PASS"
+    }
+   ],
+   "otp_after": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "image": "wrong_key",
+   "otp_before": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "lines": [
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.055,
+     "### Using bool val = true"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.055,
+     "### Using bool val = true"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.055,
+     "### Using unsigned long uintval = 4000000"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.055,
+     "### Using bool val = false"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.055,
+     "### Using bool val = false"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.055,
+     "### Using unsigned long uintval = 5000"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.055,
+     "### Using unsigned long uintval = 1526"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.055,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.055,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/wrong_key/spike/otp.hex'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/wrong_key/spike/otp.hex'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 6"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "### Using bool val = false"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 1538"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 3"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.056,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.056,
+     "### Using unsigned long uintval = 509"
+    ],
+    [
+     0.057,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.057,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 1"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 4611686018427387903"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 33554432"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 2113929216"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.058,
+     "### Using unsigned long uintval = 18446744073709527039"
+    ],
+    [
+     0.058,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.058,
+     "[spike.cc:main()] Value of '/top/core/0/misa_we' = UNDEFINED"
+    ],
+    [
+     0.058,
+     "[SPIKE] Proc 0 | ISA: rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs_zicntr_zihpm PRIV: MSU"
+    ],
+    [
+     0.058,
+     "[SPIKE]     Non standard interrupts 0"
+    ],
+    [
+     0.058,
+     "[SPIKE]                 PMP Regions 40"
+    ],
+    [
+     0.058,
+     "[SPIKE]                 PMP Granularity 8"
+    ],
+    [
+     0.063,
+     "rom: CVA6 secure boot ROM"
+    ],
+    [
+     0.063,
+     "rom: secure boot enabled"
+    ],
+    [
+     0.075,
+     "rom: public key hash 16cd74edb72f0cc306e64298c55ce474d7e2e7908c8c372dfd12d11c8f74cc72"
+    ],
+    [
+     0.078,
+     "rom: boot refused: public key hash differs from the OTP"
+    ],
+    [
+     0.078,
+     "*** FAILED *** (tohost = 17)"
+    ]
+   ],
+   "expected": {
+    "tohost_code": 17,
+    "why": "SHA-512 of the header's public key differs from the OTP's PK_HASH",
+    "accept": false,
+    "checked": true
+   },
+   "items": [
+    {
+     "id": "wrong_key/spike/outcome",
+     "status": "PASS"
+    },
+    {
+     "id": "wrong_key/spike/otp",
+     "status": "PASS"
+    },
+    {
+     "id": "wrong_key/spike/reset",
+     "status": "PASS"
+    },
+    {
+     "id": "wrong_key/spike/traps",
+     "status": "PASS"
+    }
+   ],
+   "otp_after": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "image": "unsigned",
+   "otp_before": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "lines": [
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.038,
+     "### Using bool val = true"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/log_commits' of type 'bool' to value 'true'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.038,
+     "### Using bool val = true"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps_enabled' of type 'bool' to value 'true'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 4000000"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/max_steps' of type 'uint64_t' to value '4000000'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/dram_enable' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/bootrom' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 5000"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_switch' of type 'uint64_t' to value '5000'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 1526"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/insns_per_rtc_tick' of type 'uint64_t' to value '1526'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/boot_addr' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/interrupts_injection' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/unsigned/spike/otp.hex'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/otp_file' of type 'string' to value '/var/folders/3k/1gpj353j55vfsvl5qf_hfl2r0000gn/T/tmp7bdjjjhe/secure_boot/gui/run/unsigned/spike/otp.hex'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_max' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmpregions_writable' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 8"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pmp_granularity' of type 'uint64_t' to value '8'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 6"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mhpmcounters_writable' of type 'uint64_t' to value '6'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/trigger_count' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tselect_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata1_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata2_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tdata3_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/tinfo_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "### Using bool val = false"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/scontext_accessible' of type 'bool' to value 'false'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 1538"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mvendorid_override_value' of type 'uint64_t' to value '1538'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 3"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/marchid_override_value' of type 'uint64_t' to value '3'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 0"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/misa_write_mask' of type 'uint64_t' to value '0'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 18446744073709551615"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_mask' of type 'uint64_t' to value '18446744073709551615'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 64"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mtvec_override_value' of type 'uint64_t' to value '64'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 509"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mcountinhibit_mask' of type 'uint64_t' to value '509'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 1"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_icache_csr_mask' of type 'uint64_t' to value '1'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 4611686018427387903"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/cva6_dcache_csr_mask' of type 'uint64_t' to value '4611686018427387903'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 33554432"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_base' of type 'uint64_t' to value '33554432'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 2113929216"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/pt_read_none_size' of type 'uint64_t' to value '2113929216'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/exec_regions' of type 'string' to value '0x0:0x10000,0x3000000:0x1000,0x20000000:0x20000000,0x80000000:0x10000,0x100000000:0x10000000,0x400000000:0x3ffffffff,0x800000000:0x7ffffffff'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/menvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_mask' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 112"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/senvcfg_override_value' of type 'uint64_t' to value '112'"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): setting parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.038,
+     "### Using unsigned long uintval = 18446744073709527039"
+    ],
+    [
+     0.038,
+     "Params::setFromCmdLine(): managed to set parameter '/top/core/0/mstatus_write_mask' of type 'uint64_t' to value '18446744073709527039'"
+    ],
+    [
+     0.038,
+     "[spike.cc:main()] Value of '/top/core/0/misa_we' = UNDEFINED"
+    ],
+    [
+     0.04,
+     "[SPIKE] Proc 0 | ISA: rv64imac_zicbom_zicond_zicsr_zifencei_zcb_zba_zbb_zbc_zbs_zicntr_zihpm PRIV: MSU"
+    ],
+    [
+     0.04,
+     "[SPIKE]     Non standard interrupts 0"
+    ],
+    [
+     0.04,
+     "[SPIKE]                 PMP Regions 40"
+    ],
+    [
+     0.04,
+     "[SPIKE]                 PMP Granularity 8"
+    ],
+    [
+     0.042,
+     "rom: CVA6 secure boot ROM"
+    ],
+    [
+     0.042,
+     "rom: secure boot enabled"
+    ],
+    [
+     0.042,
+     "rom: boot refused: no valid image header"
+    ],
+    [
+     0.042,
+     "*** FAILED *** (tohost = 16)"
+    ]
+   ],
+   "expected": {
+    "tohost_code": 16,
+    "why": "SB_EN = 1 and the image has no valid header",
+    "accept": false,
+    "checked": true
+   },
+   "items": [
+    {
+     "id": "unsigned/spike/outcome",
+     "status": "PASS"
+    },
+    {
+     "id": "unsigned/spike/otp",
+     "status": "PASS"
+    },
+    {
+     "id": "unsigned/spike/reset",
+     "status": "PASS"
+    },
+    {
+     "id": "unsigned/spike/traps",
+     "status": "PASS"
+    }
+   ],
+   "otp_after": [
+    "00000001",
+    "7cd7dfe7",
+    "2b3f88c7",
+    "dabc4e89",
+    "05113286",
+    "9d8bb7d4",
+    "fbe0765d",
+    "753cc17e",
+    "e2fb4327",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "seconds": 0.0
+  }
+ ]
+}
