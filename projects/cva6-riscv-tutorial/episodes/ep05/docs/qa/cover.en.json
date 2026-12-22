@@ -1,0 +1,12 @@
+{
+ "review": "cover.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "8fb7d3d331007d60553d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 1280×720 原圖和 320×180 縮圖：標題 Add a stage: faster? 與 Cover.tsx 相同，load 被橘色暫存器切開、儀表指在中間，縮小後仍讀得清楚，右下角片長標籤的位置是空的。"
+  }
+ }
+}

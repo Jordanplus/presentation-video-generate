@@ -1,0 +1,186 @@
+{
+ "review": "speech.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "9307689df20aea341741",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；「開不了」「開得了」讀 liǎo，CVA6、RTL 逐字母，沒有漏字或多餘停頓。"
+  },
+  "ch01_s02": {
+   "fingerprint": "fba8ea93c392ae8b286f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字都對，「對調」正確；ld 的 L 和 D 聽得出來；「cache line」常被寫成 cast line，換寫法也一樣，前後文聽得懂，列入試聽。"
+  },
+  "ch01_s03": {
+   "fingerprint": "fc33b5fd1d067ece917f",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch02_s01": {
+   "fingerprint": "4de90fbcb06e8890ba1e",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；AXI4、valid、ready 正確，「傳到」的音高走勢是二聲 chuán。"
+  },
+  "ch02_s02": {
+   "fingerprint": "4b635241df9c50a236b3",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；五個 channel 的代號 AR、R、AW、W、B 都對；「這顆 core complex」的 core 弱一點，單獨剪出來辨識正確。"
+  },
+  "ch02_s03": {
+   "fingerprint": "cd1cf4ad1fc274b4f66b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字都對，「長度」「傳法」都是二聲；前三個 beat 剪出來辨識正確，「beat 的數目」的 t 很弱，同一幕剛定義過，聽得懂，列入試聽。"
+  },
+  "ch02_s04": {
+   "fingerprint": "e061116c15b30a4c9d2a",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s01": {
+   "fingerprint": "b6b3c634c7c70719ca50",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s02": {
+   "fingerprint": "af1f5b42a92aeabea68d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s03": {
+   "fingerprint": "bde2ee552f6c73d1ad44",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s04": {
+   "fingerprint": "1b2c3f0d03d9335ae06d",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；「這幾行」和同音字「航」比對是 háng，「重疊」是 chóng，「再害它」是四聲；stall、store 正確。"
+  },
+  "ch04_s01": {
+   "fingerprint": "ca7f57a052b60d4b22ba",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s02": {
+   "fingerprint": "41cc1d5f31c552935012",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「數到」「再數」「往上數」音高都是三聲 shǔ，「更晚」是四聲；mtime、mtimecmp 和 32,768 等數字正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "cb46f0ee5b31fb6a27a6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；mepc、mcause、addi 都對；mtvec 聽成 MTVAC，三段音都在，前後文聽得懂，列入試聽；「暫存器」是台灣讀音。"
+  },
+  "ch04_s04": {
+   "fingerprint": "bb1365a2b0891e53bda1",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；mcause、mtimecmp、mret、mepc 都對，「還原」讀 huán，數字 31、3 正確。"
+  },
+  "ch04_s05": {
+   "fingerprint": "0b8fec223bbbcb0f2eb9",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s01": {
+   "fingerprint": "b7ce9303b0a337e6a5f9",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；JTAG、Debug Module 正確，「串列」是四聲。"
+  },
+  "ch05_s02": {
+   "fingerprint": "08b746244f39599faec1",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；halt、dpc、Debug Mode、ROM 都對；「時脈」「繞圈」讀音正確；ROM 後面沒有多餘停頓。"
+  },
+  "ch05_s03": {
+   "fingerprint": "e312b289e54e2a65862c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；dcsr、step、dpc、JTAG、GDB 都對，數字 4、2、51 正確。"
+  },
+  "ch06_s01": {
+   "fingerprint": "c7932721ea2b4ac40ef8",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「重置」讀 chóng，「清成」是一聲，三處 boot ROM 正確，停頓在 0.35 秒以內。"
+  },
+  "ch06_s02": {
+   "fingerprint": "98b09a5bdc1b7db28f97",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「用 ecall 這條指令」聽成「用 equal 這條指令」，意思變了；建議旁白改成「用一條叫 ecall 的指令」，拼成 E, call,（已試，聽成 e-call）。「低一級」是一聲，但辨識寫成「第一集」，列入試聽。"
+  },
+  "ch06_s03": {
+   "fingerprint": "6a43b3076b3b4d9c947c",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s04": {
+   "fingerprint": "41736e77970cd14ad811",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s05": {
+   "fingerprint": "556cdc109716aeec45c6",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s01": {
+   "fingerprint": "10eedf5a721be8a740ed",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；Spike、QBox、QEMU、1.9 小時都對，「適合當」是一聲；RISC-V 只是寫法不同。"
+  },
+  "ch07_s02": {
+   "fingerprint": "4a05ade53f104df9b580",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s03": {
+   "fingerprint": "949732fe4d722e1c8117",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；6 億 7 千萬、4 億 7 千萬、50 MHz、13 秒都對，「當場」是一聲。"
+  },
+  "ch08_s01": {
+   "fingerprint": "4f7e0c93491e22309c8a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；claim、load、ld 都聽得出來，0、8、2 正確；「claim 的 load」的「的」很輕，被寫成 the，音是對的。"
+  },
+  "ch08_s02": {
+   "fingerprint": "029aab68d7cc89d42aac",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；56、39、64 個位元和「一零零零」「000」都對，AXI、boot ROM 正確。"
+  },
+  "ch08_s03": {
+   "fingerprint": "b47c0126f417cc828cf5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；OpenSBI、kernel、Eclipse Foundation、OpenHW 正確，「背書」是四聲。"
+  }
+ }
+}

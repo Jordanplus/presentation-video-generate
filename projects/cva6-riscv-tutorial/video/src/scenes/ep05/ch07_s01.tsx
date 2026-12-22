@@ -25,6 +25,14 @@ export const KeyIcon: React.FC<{ x: number; y: number; scale?: number; filled?: 
   </g>
 );
 
+/** A signature: a pen and what it has written, 72 wide, centred on x and y. Not a key: the private key never leaves the vendor. */
+export const SignIcon: React.FC<{ x: number; y: number; scale?: number; color?: string }> = ({ x, y, scale = 1, color = KEY }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`} stroke={color} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
+    <path d="M-36,22 C-28,2 -18,2 -20,18 C-21,30 -10,28 -6,20 C-2,12 4,14 4,22 C5,30 14,26 18,22 H36" fill="none" />
+    <path transform="translate(-4 8) rotate(42)" d="M0,0 L-8,-15 V-52 H8 V-15 Z" fill={color} />
+  </g>
+);
+
 /** The padlock of the demo scenes, 24 wide and 30 high at scale 1; x and y are its top left corner. */
 export const Padlock: React.FC<{ x: number; y: number; scale?: number; color?: string }> = ({ x, y, scale = 1, color = THEME.amber }) => (
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -54,7 +62,7 @@ export const Bytes: React.FC<{ x: number; y: number; n: number; size: number; ba
 export const SignaturePlate: React.FC<{ x: number; y: number; w: number; h?: number; label: string; size?: number }> = ({ x, y, w, h = 56, label, size = 26 }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} rx={8} fill={KEY} fillOpacity={0.2} stroke={KEY} strokeWidth={2.5} />
-    <KeyIcon x={x + 38} y={y + h / 2} scale={0.6} filled />
+    <SignIcon x={x + 38} y={y + h / 2 + 2} scale={0.6} />
     <T x={x + (w + 64) / 2} y={y + h / 2} size={size} weight={700} color={KEY} anchor="middle">
       {label}
     </T>
@@ -209,7 +217,7 @@ export const Ch07S01: React.FC<SceneProps> = ({ scene, lang }) => {
           <SignaturePlate x={FX + 26} y={FY + 220} w={288} label={zh ? "簽章" : "signature"} />
         </Appear>
         <Appear at={t.ed}>
-          <SignaturePlate x={FX + 26} y={FY + 220} w={288} label={zh ? "Ed25519 簽章" : "Ed25519 signature"} size={zh ? 26 : 23} />
+          <SignaturePlate x={FX + 26} y={FY + 220} w={288} label={zh ? "Ed25519 簽章" : "Ed25519 signature"} size={zh ? 26 : 22} />
         </Appear>
       </Appear>
 

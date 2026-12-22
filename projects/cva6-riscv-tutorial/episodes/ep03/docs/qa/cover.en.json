@@ -1,0 +1,12 @@
+{
+ "review": "cover.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "62a298088d73e99ad0f5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看過 1280×720 原圖與 320×180 縮圖：標題「What does Linux need?」與 Cover.tsx 現在的文字相同，CPU、五個問號、終端機在小圖仍清楚，右下角片長標籤的位置沒有放字。"
+  }
+ }
+}

@@ -7,8 +7,10 @@ import { REG } from "../ep01/ch02_s01";
 import { Lines } from "../ep01/ch06_s01";
 
 /* Outside the chip on the left, the core complex on the right. */
-const LW = 360;
+const LW = 344;
 const PC = { y: 262, h: 306 };
+/* the four wires, with room for the frame around them on both sides */
+const JTAG = { x: 370, w: 254 };
 const CHIP = { x: 640, w: 940, h: 570 };
 const DM = { x: 680, y: 64, w: 250, h: 466 };
 const CORE = { x: 1270, y: 64, w: 270, h: 246 };
@@ -120,7 +122,7 @@ export const Ch05S01: React.FC<SceneProps> = ({ scene, lang }) => {
         </T>
       </Appear>
       <Appear at={jtag}>
-        <T x={(LW + CHIP.x) / 2} y={250} size={38} weight={700} color={DEBUGGER} anchor="middle">
+        <T x={JTAG.x + JTAG.w / 2} y={250} size={38} weight={700} color={DEBUGGER} anchor="middle">
           JTAG
         </T>
         {["TCK", "TMS", "TDI", "TDO"].map((name, i) => {
@@ -129,7 +131,7 @@ export const Ch05S01: React.FC<SceneProps> = ({ scene, lang }) => {
           return (
             <g key={name}>
               <Arrow points={i === 3 ? [b, a] : [a, b]} color={THEME.textSecondary} width={3} />
-              <T x={LW + 20} y={wireY(i) - 6} size={24} weight={600} mono color={THEME.textSecondary}>
+              <T x={JTAG.x + 12} y={wireY(i) - 6} size={24} weight={600} mono color={THEME.textSecondary}>
                 {name}
               </T>
             </g>
@@ -141,7 +143,7 @@ export const Ch05S01: React.FC<SceneProps> = ({ scene, lang }) => {
         {[2, 3].map((i) => {
           const n = Math.max(0, t - bits) / 1.2;
           const p = n % 1;
-          const x = LW + 96 + (i === 3 ? 1 - p : p) * 160;
+          const x = JTAG.x + 88 + (i === 3 ? 1 - p : p) * 144;
           return (
             <g key={i} opacity={Math.min(1, p * 8, (1 - p) * 8)}>
               <rect x={x - 15} y={wireY(i) + 1} width={30} height={30} rx={5} fill={THEME.bgDeep} stroke={DEBUGGER} strokeWidth={3} />
@@ -185,7 +187,7 @@ export const Ch05S01: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={150} y={LOCK + 34} size={34} weight={700} color={THEME.amber}>
           {zh ? "這個設計沒有身分驗證" : "no authentication in this design"}
         </T>
-        <Box x={LW + 6} y={218} w={CHIP.x - LW - 12} h={PC.y + PC.h - 218} color={THEME.amber} fill="none" strokeWidth={4} />
+        <Box x={JTAG.x} y={218} w={JTAG.w} h={PC.y + PC.h - 218} color={THEME.amber} fill="none" strokeWidth={4} />
       </Appear>
       <Appear at={whole}>
         <T x={150} y={LOCK + 84} size={28} weight={600}>

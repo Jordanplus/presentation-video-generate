@@ -191,7 +191,7 @@ export const Ch06S04: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={CX + 100} y={BY + 404} size={28} weight={700} color={THEME.emerald}>{zh ? "已證明" : "proved"}</T>
       </Appear>
       <Appear at={perf}>
-        <Source>{zh ? "修改 0058。小塊的數量是示意；對應的訊號：generic_counter_d" : "Change 0058. The number of pieces is illustrative; the signal: generic_counter_d"}</Source>
+        <Source>{zh ? "第 0058 號修改。小塊的數量是示意；對應的訊號：generic_counter_d" : "Change 0058. The number of pieces is illustrative; the signal: generic_counter_d"}</Source>
       </Appear>
     </Stage>
   );

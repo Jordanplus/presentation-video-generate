@@ -1,0 +1,186 @@
+{
+ "review": "speech.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "f82a3c5ae2f6390775c7",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；CVA6、RTL 逐字母，a place to live 念 liv，句首 It isn't、It's 都有念出，停頓正常。"
+  },
+  "ch01_s02": {
+   "fingerprint": "086072a487b18dd7148c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；four 被寫成 for 是同音，eight、D-cache 是寫法差異；D-cache 是字母 D，64、20、15 正確。"
+  },
+  "ch01_s03": {
+   "fingerprint": "c8fc49e22db76284b240",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PLIC 被寫成 plick 是照音拼；UART 念 you-art、SoC 逐字母、CLINT 念成單字，we use it 念動詞，停頓正常。"
+  },
+  "ch02_s01": {
+   "fingerprint": "72a3d1ddf3cf63e42313",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；AXI4 念 A-X-I four，use 念動詞，valid、ready 與各週期數正確。"
+  },
+  "ch02_s02": {
+   "fingerprint": "4cf3c91bfc7e6a9a4671",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；AR、R、AW、W、B 都念字母，A read uses、A write uses 的 read 念 reed、uses 念動詞，separate 念形容詞；開頭 AXI4 的 A 較短，列入試聽。"
+  },
+  "ch02_s03": {
+   "fingerprint": "1245b4cbfb6e39b90ac2",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；8、64、128、16 與 minus one 正確，four times 清楚，停頓正常。"
+  },
+  "ch02_s04": {
+   "fingerprint": "21a2abfffafc6f26acf0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；real DRAM 的 real 音素是 reel，read request 念 reed，各週期數正確；four beats 的 four 較短但母音仍在，列入試聽。"
+  },
+  "ch03_s01": {
+   "fingerprint": "457afa17f26ec42585ee",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；DRAM 念 D-RAM，UART、SoC、memory-mapped I/O 正確，停頓正常。"
+  },
+  "ch03_s02": {
+   "fingerprint": "af1f02863d846f43d25a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；UART's 後接 status，s 音相連，辨識器少寫 s；PMAs 的 M 有念出（查過母音），attributes 念名詞，uses 念動詞，keep reading 正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "9aa06d5fc1dec751cdd1",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PLIC 與 0 是寫法差異；a read、read it、you read them、next read 都念 reed（現在式或名詞），claim 正確，沒有漏字。"
+  },
+  "ch03_s04": {
+   "fingerprint": "804f28699381b92891d0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；waits 被寫成 weights 是同音；CVA6、RTL 逐字母，it can't overlap 的 it 有念出，停頓正常。"
+  },
+  "ch04_s01": {
+   "fingerprint": "e30b7b5c1883e790c1f2",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；UART's 後接 status，s 音相連，辨識器少寫 s；it reads 念 reeds，useful 正確，沒有漏字。"
+  },
+  "ch04_s02": {
+   "fingerprint": "fecb7f6c896d3b9d754d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s03": {
+   "fingerprint": "73179654d3bccae3d930",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；addi 被寫成 Adai、mcause 被寫成 MCOS 是辨識器的寫法，音素是 add-eye、M-cause；mepc、mtvec 正確，records 念動詞，a0、a5 是字母 A，One 到 Four 都有念出。"
+  },
+  "ch04_s04": {
+   "fingerprint": "da20e9ca58ccb9aee102",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異是 mcause、mtimecmp、addi 的寫法；mret 兩處、mepc 正確，it reads 念 reeds，three timer interrupts 沒有多餘停頓。"
+  },
+  "ch04_s05": {
+   "fingerprint": "21eba4afa87236088684",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有 PLIC 與數字寫法；UART、SoC、claim、complete 正確，handler reads 念 reeds，First 到 Fourth 停頓正常。"
+  },
+  "ch05_s01": {
+   "fingerprint": "09eca904288872c2e481",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；in a0 被寫成 a zero，母音共振峰是字母 A，不是冠詞，列入試聽；real product 的 real 音素是 reel，read or write 念 reed，uses 念動詞，JTAG 正確。"
+  },
+  "ch05_s02": {
+   "fingerprint": "e60f903bebf7aeed0e5b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；store a0 被寫成 a zero，兩處 a0 的母音共振峰都是字母 A，列入試聽；dpc 逐字母，can read it 念 reed，沒有漏字。"
+  },
+  "ch05_s03": {
+   "fingerprint": "510f47b78617368689bc",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；dcsr、dpc、GDB 逐字母，real test scripts 的 real 念 reel，they use、engineers use 念動詞，51 正確。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5852536da2fbcac5a8ba",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s02": {
+   "fingerprint": "a6c81bc33624a4b2f5f6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；ecall、rdtime、mtime 是寫法差異，音素是 E-call、R-D-time、M-time；OpenSBI、SBI 逐字母，reads 念 reeds，uses 念動詞。"
+  },
+  "ch06_s03": {
+   "fingerprint": "7096be4bb882b31740e4",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PLIC 被寫成 click 是辨識器的問題，音素是 plick；DTB 逐字母，driver to use、it uses 念動詞，UART's、RTL's 正確。"
+  },
+  "ch06_s04": {
+   "fingerprint": "a70a4401bfbc906168a8",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；STIP 逐字母，uses ecall 念動詞，separate 念形容詞，5,825 正確，停頓正常。"
+  },
+  "ch06_s05": {
+   "fingerprint": "e06384b67ccfab105cea",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；Init 被寫成 In it、PLIC 被寫成 plick 都是照音拼；console 念名詞，BusyBox、UART 正確，沒有漏字。"
+  },
+  "ch07_s01": {
+   "fingerprint": "0b6023cbb6fee5b120bf",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；RISC-V 念 RISC-five，QEMU 念 Q-emu，QBox、1.9 hours 正確，It's independent 有念出。"
+  },
+  "ch07_s02": {
+   "fingerprint": "a0e8847b1dd0aaf52036",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有寫法；RV64IMAC 念 R-V-64-I-mac，Sv39 念 S-V-thirty-nine，real output 的 real 念 reel，read and update 念 reed，It isn't 有念出。"
+  },
+  "ch07_s03": {
+   "fingerprint": "c6f832ece5ec5efadbf3",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；five hundred 是數字寫法；671 million、472 million、50 megahertz、13 seconds 正確，FPGA 逐字母，停頓正常。"
+  },
+  "ch08_s01": {
+   "fingerprint": "d93b1c02559568948f36",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；claim read had 念 reed，the program read claim 念 red（過去式），really 正確，Bug one 後停頓正常。"
+  },
+  "ch08_s02": {
+   "fingerprint": "b29b329460c6c32a671f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；core's 後接 side，s 音相連，辨識器少寫 s；1000、000 逐位念，a program read 念 red，AXI 逐字母，contents 念名詞，56、39、64 正確。"
+  },
+  "ch08_s03": {
+   "fingerprint": "15e11a75fb4f50bc695b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；CPU、CVA6 逐字母，OpenSBI、OpenHW、Eclipse Foundation 正確，單句列舉停頓正常。"
+  }
+ }
+}

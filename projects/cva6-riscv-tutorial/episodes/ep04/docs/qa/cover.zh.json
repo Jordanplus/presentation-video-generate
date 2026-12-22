@@ -1,0 +1,12 @@
+{
+ "review": "cover.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "6919e65809ed98ddfead",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "原尺寸與 320 × 180 都看過：問題、PASS 標籤和露出一半的蟲在小圖仍看得清楚，右下角片長位置留空；用目前的 Cover.tsx 重新產生一張比對，文字與畫面一致。"
+  }
+ }
+}

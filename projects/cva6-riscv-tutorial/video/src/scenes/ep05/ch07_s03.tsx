@@ -5,7 +5,7 @@ import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
 import { Mark } from "../ep01/ch04_s02";
 import { Lines } from "../ep01/ch06_s01";
-import { KEY, KeyIcon, SignaturePlate } from "./ch07_s01";
+import { KEY, KeyIcon, SignaturePlate, SignIcon } from "./ch07_s01";
 
 /* The image: a header with five fields, then the program. */
 const IY = 44;
@@ -72,7 +72,7 @@ export const Ch07S03: React.FC<SceneProps> = ({ scene, lang }) => {
       <g key={id}>
         <rect x={x} y={IY} width={w} height={IH} rx={8} fill={THEME.bgCardSolid} stroke={THEME.textMuted} strokeWidth={2} />
         <rect x={x} y={IY} width={w} height={IH} rx={8} fill={icon ? KEY : THEME.cobalt} fillOpacity={0.28} stroke={c} strokeWidth={3} opacity={lit[id]} />
-        {icon ? <g opacity={0.45 + 0.55 * lit[id]}><KeyIcon x={x + 42} y={IY + IH / 2} scale={0.64} filled={id === "sig"} /></g> : null}
+        {icon ? <g opacity={0.45 + 0.55 * lit[id]}>{id === "key" ? <KeyIcon x={x + 42} y={IY + IH / 2} scale={0.64} /> : <SignIcon x={x + 46} y={IY + IH / 2} scale={0.8} />}</g> : null}
         <T x={x + w / 2 + (icon ? 36 : 0)} y={IY + IH / 2} size={icon ? 28 : 30} weight={700} color={lit[id] > 0.5 ? c : THEME.textMuted} anchor="middle">
           {names[id]}
         </T>
@@ -224,7 +224,7 @@ export const Ch07S03: React.FC<SceneProps> = ({ scene, lang }) => {
         </T>
         {[
           { label: zh ? "公鑰錯：停在第 2 項" : "wrong key: stops at check 2", n: KEY_RUN, k: 1 },
-          { label: zh ? "簽章錯：停在第 3 項" : "bad signature: stops at 3", n: SIG_RUN, k: grow },
+          { label: zh ? "簽章錯：停在第 3 項" : "bad signature: stops at check 3", n: SIG_RUN, k: grow },
         ].map((b, i) => (
           <Appear key={i} at={i ? t.most : -1}>
             <T x={0} y={656 + i * 52} size={28}>

@@ -1,0 +1,186 @@
+{
+ "review": "picture.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "dc256f5bda2a96eebce2",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "ld 走過四個方塊、2,080 與 PASS、問題框、RTL design 到 Fabrication 的流程都依旁白出現；更正後的標籤「the question for this episode」正確，結尾沒有重疊。"
+  },
+  "ch01_s02": {
+   "fingerprint": "1ad9386e8aa98085e231",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "16×12 共 192 格，亮起 26 格，max 紅格連到錯誤說明框，1,365／26／166 與 max(-1, 1) 的正確值 1、錯誤值 -1 都與稿一致；結尾其餘格子標上問號，文字清楚。"
+  },
+  "ch01_s03": {
+   "fingerprint": "8b0b33cd30f22cd58745",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "三個問題依旁白逐一出現，右側對應第 2 到第 7 章的方法，章號與方法名稱正確，結尾排列整齊。"
+  },
+  "ch02_s01": {
+   "fingerprint": "97e18446a55cf005e96e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "規格分成 Spike 與 CVA6 RTL 兩邊，Spike 標出沒有 pipeline 與 cache，同一支程式送進兩邊再比對，箭頭方向正確，沒有殘留或重疊。"
+  },
+  "ch02_s02": {
+   "fingerprint": "73814ce3fd47cb38c406",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第二圈的 add 標出多寫一個暫存器，答案仍是 2,080、逐條比對才出現不等號；圖示不再蓋住指令名稱，兩行 log 與五個欄位的值都與來源一致。"
+  },
+  "ch02_s03": {
+   "fingerprint": "891621f163b11132f3bb",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "工具輸出四行與右側說明逐一對應，1,365、16、8＋8 次讀取、882／490、8／0、4 次控制暫存器寫入都與來源一致，結尾兩個問句清楚。"
+  },
+  "ch02_s04": {
+   "fingerprint": "390090aabf874d4ed6be",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "事件 0 到 545 的格子、424 與 428 的 log、行首多出的 R、刪除線與改指到 428 的紅箭頭都正確，三個結論分得清楚，等寬字可讀。"
+  },
+  "ch02_s05": {
+   "fingerprint": "649ebbd9637317c25614",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "551、0x20 與 0x60、三行 C 程式碼、每個字元讀 9 次（8 次未就緒加 1 次就緒）、1,410 與 176 都正確；第二條「still sending」現在跟著下方的讀取一起出現。"
+  },
+  "ch02_s06": {
+   "fingerprint": "1511c0c6a0283224acdf",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "四種原因依序填入四個框，13 個模型錯誤分成 10 個已修、3 個避開，另外 13 個以灰格表示，下方由規格連到四框再到找出原因，內容正確。"
+  },
+  "ch03_s01": {
+   "fingerprint": "6c29b6f46c2d627803c1",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "tdat、x14、x7、bne 的流程與 256 支都正確；x9 被多寫的例子標明是假設，兩行說明分開排列、沒有重疊，PASS 與 FAIL 的判斷合理。"
+  },
+  "ch03_s02": {
+   "fingerprint": "e020f1e31536bfeab895",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "測試程式框內的文字上移後位置平均；signature 逐格填入、Sail 與 RTL 逐格相等，177 × 2 = 354 與兩種配置的圖都正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "63440a95460c071eceda",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "有測試與沒有測試的功能分得清楚，三種補足的來源依序出現；右側 ld miss、add 等待與中斷在時間軸上重疊，內容正確。"
+  },
+  "ch04_s01": {
+   "fingerprint": "78eca7b0ca203388e9f1",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "產生器、隨機程式、RTL 與 Spike、比對的流程正確；0、全 1、最大、最小的 64-bit 值，以及 ld 到 add 的 a5 箭頭都正確，文字可讀。"
+  },
+  "ch04_s02": {
+   "fingerprint": "5cbeb49e1d43fed07ba5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "同一個 seed 得到同一支程式，34,214,401 與 123,829,493 的長條比例正確，0 個與 1 個新 RTL 錯誤分開標示，與旁白一致。"
+  },
+  "ch04_s03": {
+   "fingerprint": "275f031b6affe2f84bef",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "真實的 FAIL 行標出 131、92613、pc differs；seed 1 執行三次得到三支不同程式，gen.py 的修改前後兩行與說明正確。"
+  },
+  "ch04_s04": {
+   "fingerprint": "41eedda051bf6f9dd5b4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "兩條 csrw 之間進中斷，RTL 與 Spike 分別到位址 A、B，規格都允許；更正後的「Design: not at fault」兩行排在框內，清楚易讀。"
+  },
+  "ch05_s01": {
+   "fingerprint": "8cefb42dd9ac6f6c6896",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "123,829,493、add 只走到部分單元、alu.sv 第 203 到 208 行（與原始碼相同）、bit A 與 bit B 的波形都正確，結尾橫幅清楚。"
+  },
+  "ch05_s02": {
+   "fingerprint": "0dd7f78d77e2457557ac",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "97.1% 與 82.22% 和目標線的位置正確，9,894 ÷ 10,190 = 97.1%，四段排除的數量加總正好是 16,699，waiver 箭頭指到 1,129。"
+  },
+  "ch05_s03": {
+   "fingerprint": "6cd91c16b4ce947e86f5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "兩個迴圈的 a5 箭頭分別指到「下一條」與「隔一條」的 bin，2,298、2,281、17 與格子圖一致，文字清楚。"
+  },
+  "ch05_s04": {
+   "fingerprint": "fac690b9a3543cfdc95f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "有比對與關掉比對的兩邊 line 都是 97.1%，並標明是假想的實驗；沒人想到就沒有 bin、只量到指令層、coverage 高低的結論都正確。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5b82d42b0ff6e49ff43f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "欄名改成「configuration: 8 bits」，與標題、表格都有間距；8 × (8 + 54) = 496、56 bit 位址、模擬與 formal 的對照都正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "b057ccc869d2761b5ea6",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "CVA6 的 PMP 與照規格寫的版本接到相等比較，assert 程式碼的兩個標籤對準訊號，decoder 約 43 億種，12 個區塊的綠點共 27 個，全部可讀。"
+  },
+  "ch06_s03": {
+   "fingerprint": "e312b3ae87e8af8966b4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "假設的界線移動讓真的錯誤先被忽略、後來被找到，#3757 的說明正確；標題已改為「Contradictory assumptions」，cover 的圖意清楚。"
+  },
+  "ch06_s04": {
+   "fingerprint": "7c742a4cadc7175aeaee",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "77 格分成 71 與 6，修正前 +1、修正後 +2，只有「next counter value」標成不同，並註明小塊數量是示意，文字沒有重疊。"
+  },
+  "ch07_s01": {
+   "fingerprint": "a99eea7c104f087fc98f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "正確的檢查與壞掉的檢查，兩種設計下的 PASS 與 FAIL 都正確；74 格中 38 格亮起，下方「拿掉修正」的流程清楚。"
+  },
+  "ch07_s02": {
+   "fingerprint": "96191af0a642b419977b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "拿掉 MAX 那一行、max(-1, 1) 的有號與無號結果正確；九個單元的方塊共 27 個，只改註解的對照組說明清楚。"
+  },
+  "ch07_s03": {
+   "fingerprint": "af660fa587e58794d07f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "27 個次數與 p5_bug_injection.json 相同，7 個只靠一支測試；拿掉 max-01 後 max 變成 0，範圍與正確、錯誤的說法都清楚。"
+  },
+  "ch08_s01": {
+   "fingerprint": "3b38dd97bebcb11b2728",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "RTL 與 Spike 一步一步比對，周邊讀取值由 RTL 交給 Spike，471,563,393 與指令、例外、中斷三個數字、6,932 秒都與來源一致。"
+  },
+  "ch08_s02": {
+   "fingerprint": "ca919d6cc72ee7a5d5aa",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "四項未完成的工作依旁白出現；「Can we say it is all correct?」放得進框內，之後換成 E1 到 E10，2、5、3 的分組與來源一致。"
+  },
+  "ch08_s03": {
+   "fingerprint": "cb496c926e1376fccafb",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "回到開頭的問題並回答 No，192 格中亮 26 格，三個問題各有答案；更正後的「the load path」標籤正確，商標聲明可讀。"
+  }
+ }
+}

@@ -49,8 +49,8 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
   };
   const starts = [t.fpga, t.cross - 0.3, t.two - (zh ? 1.6 : 1.4), t.open - 0.3];
   const done: string[] = zh
-    ? ["官方測試：354 份 signature 相同", "隨機測試：123,829,493 條一致", "Formal：證明 27 個 property", "植入錯誤：27 個全部抓到", "開 Linux：471,563,393 個事件一致"]
-    : ["official tests: 354 signatures identical", "random tests: 123,829,493 match", "formal: 27 properties proved", "injected bugs: 27 of 27 caught", "Linux boot: 471,563,393 events match"];
+    ? ["riscv-arch-test：354 份 signature 相同", "隨機測試：123,829,493 條一致", "Formal：證明 27 個 property", "植入錯誤：27 個全部抓到", "開 Linux：471,563,393 個事件一致"]
+    : ["riscv-arch-test: 354 signatures identical", "random tests: 123,829,493 match", "formal: 27 properties proved", "injected bugs: 27 of 27 caught", "Linux boot: 471,563,393 events match"];
   const names: Array<{ name: string; sub: string; subAt: number }> = [
     { name: "FPGA", sub: zh ? "長時間、接近真實速度的執行" : "long runs at close to real speed", subAt: t.long },
     { name: "CDC", sub: zh ? "用工具檢查跨時脈的訊號" : "tool check of clock crossings", subAt: t.noTool },
@@ -146,7 +146,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
       ))}
       <Appear at={t.ask} until={t.ten}>
         <Box x={RX} y={390} w={RW} h={210} color={TODO} strokeWidth={3} />
-        <T x={RX + RW / 2} y={456} size={44} weight={700} anchor="middle">{zh ? "全對了嗎？" : "Is it all correct?"}</T>
+        <T x={RX + RW / 2} y={456} size={zh ? 44 : 38} weight={700} anchor="middle">{zh ? "全對了嗎？" : "Can we say it is all correct?"}</T>
         <Appear at={t.no}><T x={RX + RW / 2} y={534} size={44} weight={700} color={TODO} anchor="middle">{zh ? "還不能這樣說" : "Not yet"}</T></Appear>
       </Appear>
 

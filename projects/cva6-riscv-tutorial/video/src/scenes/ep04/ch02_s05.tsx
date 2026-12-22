@@ -121,14 +121,13 @@ export const Ch02S05: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={0} y={RTL_Y + LH / 2} size={32} weight={700} color={THEME.cyan}>CVA6 RTL</T>
         {drawLane(RTL, RTL_Y, rtl + 0.6)}
       </Appear>
-      <Appear at={takes}>
-        {[0, 1].map((k) => (
-          <g key={k}>
-            <rect x={gapX(k) + 3} y={RTL_Y - 42} width={8 * RD - 6} height={34} rx={6} fill={THEME.cobalt} fillOpacity={0.28} stroke={THEME.cobalt} strokeWidth={2} />
-            <T x={gapX(k) + 4 * RD} y={RTL_Y - 25} size={24} weight={600} anchor="middle">{zh ? "還在送前面的字元" : "still sending earlier characters"}</T>
-          </g>
-        ))}
-      </Appear>
+      {/* the first bar comes with the sentence, the second with the reads under it: the eleventh cell of the lane */}
+      {[0, 1].map((k) => (
+        <Appear key={k} at={k ? poll + 11 * 0.11 : takes}>
+          <rect x={gapX(k) + 3} y={RTL_Y - 42} width={8 * RD - 6} height={34} rx={6} fill={THEME.cobalt} fillOpacity={0.28} stroke={THEME.cobalt} strokeWidth={2} />
+          <T x={gapX(k) + 4 * RD} y={RTL_Y - 25} size={24} weight={600} anchor="middle">{zh ? "還在送前面的字元" : "still sending earlier characters"}</T>
+        </Appear>
+      ))}
       <Appear at={spike}>
         <T x={0} y={SPIKE_Y + LH / 2} size={32} weight={700}>Spike</T>
         {drawLane(SPIKE, SPIKE_Y, spike + 0.3)}

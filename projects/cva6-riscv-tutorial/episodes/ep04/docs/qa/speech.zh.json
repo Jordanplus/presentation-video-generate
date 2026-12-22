@@ -1,0 +1,186 @@
+{
+ "review": "speech.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "6e19b5c1822e4c420654",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；「重做」的音高走勢與同音字「崇」一致，讀 chóng；verification、PASS、CPU 都辨識正確。"
+  },
+  "ch01_s02": {
+   "fingerprint": "98d00539d4d4d2719879",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；max、2,080、1,365 正確，「負 1」短片段被聽成「負義」，音節正確，不影響理解。"
+  },
+  "ch01_s03": {
+   "fingerprint": "8d540df762e1af5f5a39",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；「量得出來」「量出」的音高走勢是二聲 liáng；整幕辨識聽到 formal。"
+  },
+  "ch02_s01": {
+   "fingerprint": "9829e7d4b1388dbc37ca",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；RISC-V、CVA6、Spike 都聽得出來，結尾多出的字是辨識軟體在靜音處自己加的，不是配音。"
+  },
+  "ch02_s02": {
+   "fingerprint": "344d02d67995b52d1a58",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「記下一行」讀 háng，ld、testbench、暫存器單獨剪出來都辨識正確；「1」被聽成 E 是辨識誤差。"
+  },
+  "ch02_s03": {
+   "fingerprint": "93c189cf032297f5c59c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「數的是」「數不出來」都是三聲 shǔ；cache 被寫成同音的 cash，「不印字」的「印」被寫成「硬」，都不是念錯。"
+  },
+  "ch02_s04": {
+   "fingerprint": "113f539e19b9439e5d38",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三處「行」都讀 háng，「黏」、UART、字母 R、FAIL 都辨識正確，沒有漏字。"
+  },
+  "ch02_s05": {
+   "fingerprint": "2dd4a352f73e7082fdac",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字 551、176、1,410 和 UART、Spike 都正確；全文沒有漏字或重複。"
+  },
+  "ch02_s06": {
+   "fingerprint": "b61a6cdee145e4d1239e",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；第一個 FAIL 念得短，聽起來接近 fill，前後文仍聽得懂，已列入試聽。"
+  },
+  "ch03_s01": {
+   "fingerprint": "4130b79b9beb3923f3d5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 ld、riscv-tests、「為例」都正確；fail 聽起來接近 fill，後面接「這叫自我檢查」仍聽得懂，已列入試聽。"
+  },
+  "ch03_s02": {
+   "fingerprint": "4c8efa8ad9a00313bc6e",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；Sail 兩次都念錯，開頭的 s 念成 sh，整幕和剪短片段都聽成 show 或「秀」，換過六種拼法仍有一處以上念錯；建議旁白改說「RISC-V 官方的參考模型」，名稱留在畫面上。"
+  },
+  "ch03_s03": {
+   "fingerprint": "ff6693b6e2ecff31cd61",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PMP、Sv39、page table、「正等著」、「中斷」都正確；ld 與 cache miss 聽得出來。"
+  },
+  "ch04_s01": {
+   "fingerprint": "7c8cf5688da1a3570b4b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；ld 後面接 add、「挑」、「穿插」、「中斷」都正確；整幕把 Spike 聽成 Spyc，單獨剪出來是 Spike。"
+  },
+  "ch04_s02": {
+   "fingerprint": "1c81fb3c9ba6880cd112",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；seed 四次都念成接近 sheet，s 的頻率落在中文 ㄕ 的範圍；「200 個 sheet」會被當成另一個字，建議只介紹一次英文，之後都說「種子」。「重跑」「長跑」讀音正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "6bab9b05a7b02987083a",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；句中兩個 seed 念成 sheet，set 念成接近 shed，只有句首的 seed 1 正確；建議改說「種子」和「集合」。「重現」讀 chóng，數字正確。"
+  },
+  "ch04_s04": {
+   "fingerprint": "9855a88759f81f904e3c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；mtvec 逐段聽得出 M、T、vec；「還原」讀 huán，「重跑」讀 chóng，「中斷」正確。"
+  },
+  "ch05_s01": {
+   "fingerprint": "575a23348990df04c3f6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「要量的」讀 liáng，「回答不了」讀 liǎo，add 和「除法」正確；toggle coverage 尾音 l 偏弱，後面有解釋，聽得懂。"
+  },
+  "ch05_s02": {
+   "fingerprint": "775d656d090d8bd86a07",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；toggle 82.22% 的 toggle 尾音 l 不見，剪出來五次都聽成「它夠」，會變成「它夠 82.22%」；建議改成「toggle coverage 是 82.22%」。「量出來」「重新量」、waiver、其他數字正確。"
+  },
+  "ch05_s03": {
+   "fingerprint": "5c7a1a28fc2cb9ee809b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「命中」讀四聲、「對調」讀 diào，load 的 d 有念出來；bin 前三次辨識正確，第四次被寫成同音的「兵」。"
+  },
+  "ch05_s04": {
+   "fingerprint": "30b8e484fbaaf2e3dbb0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「量到」「沒有量」讀 liáng；三個 bin 念得短，被寫成「病」或「賓」，上一幕已介紹過 bin，聽得懂，已列入試聽。"
+  },
+  "ch06_s01": {
+   "fingerprint": "e674aa27370fe37a1038",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PMP、formal verification、496 個 bit、「當成」（四聲）都正確，沒有漏字。"
+  },
+  "ch06_s02": {
+   "fingerprint": "43913c6e61d09588f202",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；property、decoder、43 億都正確；「得自己寫」依發音表念成「要自己寫」，意思相同，字幕是原文。"
+  },
+  "ch06_s03": {
+   "fingerprint": "8d51ba459f22dec06d3a",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s04": {
+   "fingerprint": "2306c8bc450e966610f4",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；EQY、上游、77、71 都正確；開頭的 formal 尾音 l 偏弱，前一幕剛講過，聽得懂，已列入試聽。"
+  },
+  "ch07_s01": {
+   "fingerprint": "b736ed670e1a4a43104d",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；checker、negative test、regression 都正確；第二個 FAIL 接近 fill，前一句剛清楚念過 FAIL，聽得懂。"
+  },
+  "ch07_s02": {
+   "fingerprint": "575eed228e87adbc4a63",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與稿子完全相符；「拿掉一行」讀 háng，「重新」讀 chóng，bug injection、ALU、decoder 正確。"
+  },
+  "ch07_s03": {
+   "fingerprint": "8d70ef4c48af15934808",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與稿子完全相符；「大量」讀四聲 liàng，max 正確，沒有異常停頓。"
+  },
+  "ch08_s01": {
+   "fingerprint": "774a5ff3af53ac064449",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；shell 的 l 不見，整幕和剪短片段都聽成「秀」，整句變成「從開機到秀」，換過五種寫法都一樣；建議改說「從開機到可以輸入指令」。tandem、Linux、UART、數字正確。"
+  },
+  "ch08_s02": {
+   "fingerprint": "a6ed1d9b141852214c75",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；FPGA、CDC 逐字母念，「長時間」「傳到」讀音正確；「2 項」被寫成「兩項」不影響內容。"
+  },
+  "ch08_s03": {
+   "fingerprint": "3a5a82967f62b3b27bdc",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「量出」讀 liáng，load 的 d 有念出來；formal 尾音 l 偏弱，後面接「證明」，聽得懂，已列入試聽。"
+  }
+ }
+}

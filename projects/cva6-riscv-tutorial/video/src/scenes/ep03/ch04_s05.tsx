@@ -62,7 +62,7 @@ export const Ch04S05: React.FC<SceneProps> = ({ scene, lang }) => {
   return (
     <Stage scene={scene}>
       {/* devices */}
-      <T x={DW / 2} y={rowY(3) + RH + 34} size={28} weight={700} color={THEME.textSecondary} anchor="middle">{zh ? "外部的裝置" : "outside devices"}</T>
+      <T x={DW / 2} y={rowY(3) + RH + 34} size={28} weight={700} color={THEME.textSecondary} anchor="middle">{zh ? "中斷來源" : "interrupt sources"}</T>
       {devices.map((d, i) => (
         <g key={i}>
           <Box x={0} y={rowY(i)} w={DW} h={RH} color={i === 0 ? DEV : THEME.textMuted} strokeWidth={i === 0 ? 3 : 2} />
@@ -143,8 +143,10 @@ export const Ch04S05: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
 
       {/* 2: pick and notify */}
-      <Appear at={s2}>
+      <Appear at={s2} until={got}>
         <Arrow points={[[TX + 344, rowM(0)], [QX - 4, rowM(0)]]} color={HOT} width={4} />
+      </Appear>
+      <Appear at={s2}>
         <Box x={QX} y={NOTIFY - 26} w={QW} h={124} color={HOT} strokeWidth={3} />
         <Lines x={QX + QW / 2} y={NOTIFY + 36} lines={zh ? ["挑出", "優先權最高的"] : ["pick the", "highest priority"]} size={27} weight={700} />
       </Appear>

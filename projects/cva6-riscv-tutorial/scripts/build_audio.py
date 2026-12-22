@@ -97,7 +97,8 @@ async def synth(sem, stem: Path, text: str, voice: str, speed: str) -> dict:
 
 def subtitle_chunks(text: str, zh: bool) -> list[tuple[int, int]]:
     """Cut a sentence into subtitle lines, [(start, end), ...]: the cheapest set of cuts, where a cut costs more the more
-    it separates what belongs together, and lines that are very short or uneven cost too."""
+    it separates what belongs together, and lines that are very short or uneven cost too. A Chinese line under 7 characters
+    is allowed only between punctuation marks: elsewhere it is gone before it can be read."""
     limit, short = (26, 9) if zh else (84, 28)
     cost = {0: 0, len(text): 0}
     for i in range(1, len(text)):
@@ -115,7 +116,7 @@ def subtitle_chunks(text: str, zh: bool) -> list[tuple[int, int]]:
     best = {0: (0, 0)}
     for i in sorted(cost)[1:]:
         options = [(best[j][0] + cost[i] + 10 + 4 * max(0, short - (i - j)) + (i - j) ** 2 / limit / 4, j)
-                   for j in best if i - j <= limit + 1]
+                   for j in best if i - j <= limit + 1 and (not zh or i - j >= 7 or cost[j] == cost[i] == 0)]
         if options:
             best[i] = min(options)
     cuts, i = [], len(text)

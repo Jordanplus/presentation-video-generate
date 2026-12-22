@@ -134,7 +134,7 @@ export const Ch07S03: React.FC<SceneProps> = ({ scene, lang }) => {
             <Appear at={sets}>
               <polyline points={`${x1},${TY + 48} ${x1},${TY + 60} ${x2},${TY + 60} ${x2},${TY + 48}`} fill="none" stroke={THEME.textPrimary} strokeWidth={3} />
             </Appear>
-            <T x={g === 2 ? x2 : (x1 + x2) / 2} y={TY + 84} size={28} weight={700} anchor={g === 2 ? "end" : "middle"}>{g === 2 && zh ? "效能程式" : s.name}</T>
+            <T x={g === 2 ? x2 : (x1 + x2) / 2} y={TY + 84} size={28} weight={700} anchor={g === 2 ? "end" : "middle"}>{g === 2 && zh ? "效能測試程式" : s.name}</T>
           </g>
         );
       })}

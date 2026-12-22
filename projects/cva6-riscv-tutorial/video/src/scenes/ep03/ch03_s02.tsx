@@ -156,8 +156,8 @@ export const Ch03S02: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* 3: next scene */}
       <Appear at={cols[2].t + 0.35} until={route}>
         <Box x={colX(2)} y={rowY(UART)} w={CW} h={ROW} color={THEME.textPrimary} fill="none" strokeWidth={4} />
-        <T x={PX + PW / 2} y={rowY(1) + 60} size={40} weight={700} anchor="middle">{zh ? "讀一次，" : "Can a read"}</T>
-        <T x={PX + PW / 2} y={rowY(1) + 116} size={40} weight={700} anchor="middle">{zh ? "裝置會不會變？" : "change the device?"}</T>
+        <T x={PX + PW / 2} y={rowY(1) + 60} size={40} weight={700} anchor="middle">{zh ? "讀完以後，" : "Does a read leave"}</T>
+        <T x={PX + PW / 2} y={rowY(1) + 116} size={40} weight={700} anchor="middle">{zh ? "裝置還是原樣嗎？" : "the device unchanged?"}</T>
       </Appear>
       <Appear at={next} until={route}>
         <T x={PX + PW / 2} y={rowY(1) + 190} size={32} weight={700} color={DEVICE} anchor="middle">{zh ? "下一段" : "coming up next"}</T>

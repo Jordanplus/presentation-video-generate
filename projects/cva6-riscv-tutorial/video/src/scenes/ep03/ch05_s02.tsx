@@ -33,7 +33,6 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const jump = at("跳到 Debug Module", "jumps to a small ROM");
   const debugMode = at("然後進入 Debug Mode", "Then it enters Debug Mode");
   const spin = at("這段程式只會繞圈", "The code there just loops");
-  const want = at("想看 a0", "To show you a0");
   const prepare = at("準備好幾條指令", "prepares a few instructions");
   const run = at("把 a0 的值存到", "and they store a0");
   const resume = at("要繼續的時候", "To resume");
@@ -51,14 +50,15 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const toLoop = back + 0.8;
   const go = Math.max(carry + 0.3, toLoop + 0.8);
   // whole rounds of the ROM's loop, and the command is found at its second step
-  const steps = 3 * Math.max(0, Math.round(((toCmd - toRom) / 0.9 - 2) / 3)) + 2;
+  const found = toCmd - 1.8;
+  const steps = 3 * Math.max(0, Math.round(((found - toRom) / 0.9 - 1) / 3)) + 1;
   const pc =
     t < request
       ? inLoop(3 + Math.floor((t - request) / STEP))
       : t < toRom
         ? inLoop(2)
         : t < toCmd
-          ? inRom(Math.min(steps - 1, Math.floor(((t - toRom) / (toCmd - toRom)) * steps)))
+          ? inRom(Math.min(steps, Math.floor(((t - toRom) / (found - toRom)) * steps)))
           : t < fromCmd
             ? ([CMD.x, romY(1) + ROM_H / 2] as [number, number])
             : t < toLoop
@@ -194,12 +194,12 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
           {zh ? "除錯器讀到 a0" : "the debugger reads a0"}
         </T>
       </Appear>
-      <Appear at={want} until={resume}>
+      <Appear at={found} until={toCmd - 0.35}>
         <Box x={ROM.x} y={romY(1)} w={ROM.w} h={ROM_H} color={DEBUGGER} fill="none" strokeWidth={5} />
       </Appear>
 
       {/* resume */}
-      <Appear at={resume}>
+      <Appear at={resume} until={toLoop - 0.35}>
         <Box x={ROM.x} y={romY(2)} w={ROM.w} h={ROM_H} color={DEBUGGER} fill="none" strokeWidth={5} />
       </Appear>
       <Appear at={back}>

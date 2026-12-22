@@ -155,7 +155,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
         </g>
       </Appear>
       <Appear at={t.split + 0.35}>
-        <T x={SX + SW / 2} y={EY + 26} size={24} weight={700} color={THEME.textSecondary} anchor="middle">{zh ? "load 那一段 pipeline" : "the load's part of the pipeline"}</T>
+        <T x={SX + SW / 2} y={EY + 26} size={24} weight={700} color={THEME.textSecondary} anchor="middle">{zh ? "load 那一段 pipeline" : "the load path"}</T>
         <rect x={SX + 14} y={EY + 56} width={SW - 28} height={52} rx={8} fill={INSN.ld} fillOpacity={0.2} stroke={INSN.ld} strokeWidth={2.5} />
         <Reg x={SX} y={EY + 46} h={72} />
         <Reg x={SX + SW} y={EY + 46} h={72} />

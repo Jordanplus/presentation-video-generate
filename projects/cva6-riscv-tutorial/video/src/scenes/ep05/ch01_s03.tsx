@@ -119,12 +119,12 @@ export const Ch01S03: React.FC<SceneProps> = ({ scene, lang }) => {
               ) : null}
               {i === 1 ? (
                 <g opacity={lit[1]}>
-                  <path d={`M${X[1] + 20},${PIC + 62} H${X[1] + 58} M${X[1] + 20},${PIC + 100} H${X[1] + 58} M${X[1] + 160},${PIC + 81} H${X[1] + 176} M${X[1] + 252},${PIC + 81} H${X[1] + 262}`} {...wire} />
+                  <path d={`M${X[1] + 22},${PIC + 62} H${X[1] + 54} M${X[1] + 22},${PIC + 100} H${X[1] + 54} M${X[1] + 145},${PIC + 81} H${X[1] + 160} M${X[1] + 220},${PIC + 81} H${X[1] + 246}`} {...wire} />
                   <T x={X[1] + 30} y={PIC + 42} size={24} mono anchor="middle">a</T>
                   <T x={X[1] + 30} y={PIC + 122} size={24} mono anchor="middle">b</T>
-                  <Nand x={X[1] + 58} y={PIC + 81} scale={0.9} />
-                  <Inverter x={X[1] + 176} y={PIC + 81} scale={0.8} />
-                  <T x={X[1] + 246} y={PIC + 42} size={24} mono anchor="middle">y</T>
+                  <Nand x={X[1] + 54} y={PIC + 81} scale={0.8} />
+                  <Inverter x={X[1] + 160} y={PIC + 81} scale={0.7} />
+                  <T x={X[1] + 236} y={PIC + 58} size={24} mono anchor="middle">y</T>
                 </g>
               ) : null}
             </g>

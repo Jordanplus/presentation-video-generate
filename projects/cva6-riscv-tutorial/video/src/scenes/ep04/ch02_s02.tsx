@@ -52,7 +52,7 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const wrong = at("中間錯了", "Something can go wrong");
-  const hidden = at("也可能剛好沒影響", "happen not to change");
+  const same = useAppear(at("也可能剛好沒影響", "happen not to change"));
   const each = at("所以要逐條比", "So we compare every");
   const tb = at("CVA6 外面包著", "Around CVA6");
   const feeds = at("負責餵程式", "which feeds in the program");
@@ -93,8 +93,9 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
       <T x={(1466 + W) / 2} y={y + 40} size={38} weight={700} mono anchor="middle">2,080</T>
       {bad ? (
         <Appear at={wrong}>
-          <rect x={210 + BAD * 148} y={y} width={134} height={80} rx={10} fill="#3B1A22" stroke={THEME.red} strokeWidth={4} />
-          <Mark x={277 + BAD * 148} y={y + 40} ok={false} scale={0.9} />
+          <rect x={210 + BAD * 148} y={y} width={134} height={80} rx={10} fill="none" stroke={THEME.red} strokeWidth={4} />
+          <circle cx={344 + BAD * 148} cy={y} r={17} fill="#3B1A22" stroke={THEME.red} strokeWidth={3} />
+          <Mark x={344 + BAD * 148} y={y} ok={false} scale={0.28} />
         </Appear>
       ) : null}
     </g>
@@ -108,8 +109,11 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
         {tape(420, "Spike", THEME.textPrimary, false)}
         <T x={(1466 + W) / 2} y={350} size={52} weight={700} color={THEME.emerald} anchor="middle">=</T>
         <T x={(1466 + W) / 2} y={160} size={28} weight={700} color={THEME.textSecondary} anchor="middle">{zh ? "最後的答案" : "final answer"}</T>
-        <Appear at={hidden}>
-          <T x={277 + BAD * 148} y={160} size={28} weight={700} color={THEME.red} anchor="middle">{zh ? "假如這裡錯了，答案卻一樣" : "if this is wrong, the answer can still match"}</T>
+        <Appear at={wrong}>
+          <T x={277 + BAD * 148} y={160} size={28} weight={700} color={THEME.red} anchor="middle">
+            {zh ? "假如這裡多寫了一個暫存器" : "if this also writes an extra register"}
+            <tspan fillOpacity={same}>{zh ? "，答案仍然一樣" : ", the answer still matches"}</tspan>
+          </T>
         </Appear>
         {TAPE.map((_, i) => (
           <Appear key={i} at={each + i * 0.08}>
@@ -131,7 +135,7 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={feeds}>
         <Arrow points={[[24, 121], [106, 121]]} color={THEME.textPrimary} width={4} />
-        <Lines x={66} y={216} lines={zh ? ["餵程式"] : ["feed", "program"]} size={26} />
+        <Lines x={66} y={216} lines={zh ? ["餵程式"] : ["feed the", "program"]} size={26} />
       </Appear>
       <Appear at={sees}>
         <Arrow points={[[284, 121], [368, 121]]} color={THEME.textPrimary} width={4} />
@@ -181,7 +185,7 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={match + 1.4}>
         <T x={TX} y={702} size={30} weight={700} color={THEME.textSecondary}>{zh ? "→ 再比下一條" : "→ on to the next instruction"}</T>
       </Appear>
-      <Appear at={line}>
+      <Appear at={spike}>
         <Source>{zh ? "兩行都是真實紀錄；程式是不印字的版本" : "Both lines are real log lines, from the quiet version of the program"}</Source>
       </Appear>
     </Stage>

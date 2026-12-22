@@ -513,13 +513,13 @@
   },
   {
    "display": "write-through 的",
-   "tts": "\"write-through\" 的",
-   "note": "heard as rise-two (independent audio review 2026-12-22)"
+   "tts": "write, through 的",
+   "note": "heard as rise-two, with quotation marks as well (audio review, recogniser, 2026-12-23)"
   },
   {
    "display": "PTE 填",
-   "tts": "\"PTE\" 填",
-   "note": "the E was lost (independent audio review 2026-12-22)"
+   "tts": "PTE-填",
+   "note": "the E was lost, with quotation marks as well (audio review, recogniser, 2026-12-23)"
   },
   {
    "display": "TLB 都 miss",
@@ -663,8 +663,8 @@
   },
   {
    "display": "開 load store",
-   "tts": "開 \"load\" store",
-   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+   "tts": "開 loadd store",
+   "note": "the d of load was lost, with quotation marks as well (ep05, audio review, recogniser, 2026-12-23)"
   },
   {
    "display": "load 多",
@@ -708,8 +708,8 @@
   },
   {
    "display": "slack 是",
-   "tts": "slack, 是",
-   "note": "heard as shlack (ep05, recogniser, 2026-12-23)"
+   "tts": "zlack, 是",
+   "note": "heard as shlack, with \"slack, 是\" as well (ep05, audio review, recogniser, 2026-12-23)"
   },
   {
    "display": "slack 不",
@@ -825,6 +825,146 @@
    "display": "add 緊",
    "tts": "add-緊",
    "note": "add ran into 緊 (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 的某",
+   "tts": "U-A-R-T 的某",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 抓",
+   "tts": "U-A-R-T 抓",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 說",
+   "tts": "U-A-R-T 說",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 是",
+   "tts": "U-A-R-T 是",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 收",
+   "tts": "U-A-R-T 收",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 拉",
+   "tts": "U-A-R-T 拉",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 放",
+   "tts": "U-A-R-T 放",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 這一",
+   "tts": "U-A-R-T 這一",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 的中",
+   "tts": "U-A-R-T 的中",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 走",
+   "tts": "U-A-R-T 走",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "：UART 的狀",
+   "tts": "：U-A-R-T 的狀",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "一直讀 UART",
+   "tts": "一直讀 U-A-R-T",
+   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "PLIC",
+   "tts": "plick",
+   "note": "said as a word, like CLINT and as in the English version; spelled, the L was lost: POIC (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "再用 ecall",
+   "tts": "再用 E, call,",
+   "note": "before 請; heard as equal (audio review, recogniser, 2026-12-23); ends at ecall so that a subtitle may break before 請"
+  },
+  {
+   "display": "beat 連",
+   "tts": "beat-連",
+   "note": "the t was lost, heard as B (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": " 都到齊",
+   "tts": "-都到齊",
+   "note": "beat: the t was lost, heard as B (audio review, recogniser, 2026-12-23); starts after beat so that a subtitle may break before 都"
+  },
+  {
+   "display": " 都多等",
+   "tts": "-都多等",
+   "note": "beat: the t was lost, heard as B (audio review, recogniser, 2026-12-23); starts after beat so that a subtitle may break before 都"
+  },
+  {
+   "display": "beat 回",
+   "tts": "beat-回",
+   "note": "the t was lost, heard as B (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "mcause 暫",
+   "tts": "M \"cause,\" 暫",
+   "note": "cause was slurred: M-Cast, MQuest (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "叫做 TLB",
+   "tts": "叫做 T、L、B",
+   "note": "first mention; the L was lost: TOB (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 會",
+   "tts": "load-會",
+   "note": "the d of load was lost (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "叫 slack",
+   "tts": "叫 zlack",
+   "note": "first mention; heard as shlack (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "隔了一條 addi",
+   "tts": "隔了一條 \"add\" I",
+   "note": "add-I was slurred here, heard as 呆; ends at addi so that a subtitle may break after the comma (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 和 store 的位址",
+   "tts": "\"load\" 和 store 的位址",
+   "note": "the d of load was lost (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "是 sign-off",
+   "tts": "是 zsign-off",
+   "note": "the s became sh after 是: shine off (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "所以 1 永遠",
+   "tts": "所以 \"1\" 永遠",
+   "note": "read yi4, should be yi1 (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "換一條 cache line",
+   "tts": "換一條 cache- line",
+   "note": "heard as cast line (ep05, audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "module 讀",
+   "tts": "modual 讀",
+   "note": "the l was lost (ep05, audio review, recogniser, 2026-12-23)"
   }
  ]
 }

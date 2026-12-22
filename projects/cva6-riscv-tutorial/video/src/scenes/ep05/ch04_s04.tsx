@@ -12,7 +12,7 @@ const BW = 160;
 const RX = 1130;
 const RW = 1808 - RX;
 
-const Column: React.FC<{ BASE: number; SCALE: number; i: number; ps: number; at: number; color: string; name: string[]; mhz?: string; mhzAt?: number; note?: string }> = ({ BASE, SCALE, i, ps, at, color, name, mhz, mhzAt, note }) => {
+const Column: React.FC<{ BASE: number; SCALE: number; i: number; ps: number; at: number; color: string; name: string[]; size: number; mhz?: string; mhzAt?: number; note?: string }> = ({ BASE, SCALE, i, ps, at, color, name, size, mhz, mhzAt, note }) => {
   const grow = useRamp(at, at + 0.6);
   const x = i * COL + 6;
   const h = ps * SCALE * grow;
@@ -21,7 +21,7 @@ const Column: React.FC<{ BASE: number; SCALE: number; i: number; ps: number; at:
       <rect x={x} y={BASE - h} width={BW} height={h} rx={6} fill={color} fillOpacity={0.3} stroke={color} strokeWidth={3} />
       <T x={x + BW / 2} y={BASE - ps * SCALE - 26} size={32} weight={700} anchor="middle">{ps.toLocaleString("en-US")}</T>
       {note ? <T x={x + BW / 2} y={BASE - 34} size={28} weight={700} color={color} anchor="middle">{note}</T> : null}
-      <Lines x={x + BW / 2} y={BASE + 54} lines={name} size={26} color={THEME.textSecondary} />
+      <Lines x={x + BW / 2} y={BASE + 54} lines={name} size={size} color={THEME.textSecondary} />
       {mhz && mhzAt !== undefined ? (
         <Appear at={mhzAt}><T x={x + BW / 2} y={BASE - ps * SCALE - 72} size={36} weight={700} color={color === THEME.emerald ? color : THEME.textPrimary} anchor="middle">{mhz}</T></Appear>
       ) : null}
@@ -56,6 +56,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
   const tall = 1 - trip;
   const BASE = 432 + 140 * tall;
   const SCALE = 0.165 + 0.07 * tall; // px per ps, from zero
+  const size = zh ? 26 : 24; // of the names under the columns
   const steps: Array<[string, number]> = [
     [zh ? "讀出" : "read", t.read],
     [zh ? "修改" : "modify", t.modify],
@@ -67,11 +68,11 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* the period after each step, from zero */}
       <T x={0} y={20} size={28} weight={700}>{zh ? "最短週期（ps）" : "Minimum period (ps)"}</T>
       <line x1={0} x2={5 * COL - 30} y1={BASE} y2={BASE} stroke={THEME.textMuted} strokeWidth={3} />
-      <Column {...{ BASE, SCALE }} i={0} at={-2} ps={1581} color={THEME.cobalt} name={zh ? ["原本"] : ["original"]} mhz="633 MHz" mhzAt={t.mhz} />
-      <Column {...{ BASE, SCALE }} i={1} at={-2} ps={1983} color={THEME.red} name={zh ? ["前後加", "暫存器"] : ["registers", "around it"]} note={zh ? "不採用" : "rejected"} />
-      <Column {...{ BASE, SCALE }} i={2} at={-2} ps={1504} color={THEME.cobalt} name={zh ? ["換成", "多工器"] : ["replaced by", "a multiplexer"]} />
-      <Column {...{ BASE, SCALE }} i={3} at={t.r1381} ps={1381} color={THEME.cobalt} name={zh ? ["atomic 加一級", "多修一輪時序"] : ["cut in atomics,", "2nd repair"]} />
-      <Column {...{ BASE, SCALE }} i={4} at={t.r1383} ps={1383} color={THEME.emerald} name={zh ? ["併入其他修正", "重跑全部測試"] : ["other fixes,", "all tests rerun"]} mhz="723 MHz" mhzAt={t.mhz} />
+      <Column {...{ BASE, SCALE, size }} i={0} at={-2} ps={1581} color={THEME.cobalt} name={zh ? ["原本"] : ["original"]} mhz="633 MHz" mhzAt={t.mhz} />
+      <Column {...{ BASE, SCALE, size }} i={1} at={-2} ps={1983} color={THEME.red} name={zh ? ["前後加", "暫存器"] : ["registers", "around it"]} note={zh ? "不採用" : "rejected"} />
+      <Column {...{ BASE, SCALE, size }} i={2} at={-2} ps={1504} color={THEME.cobalt} name={zh ? ["換成", "多工器"] : ["replaced by", "a multiplexer"]} />
+      <Column {...{ BASE, SCALE, size }} i={3} at={t.r1381} ps={1381} color={THEME.cobalt} name={zh ? ["atomic 加一級", "多修一輪時序"] : ["cut in atomics,", "2nd timing repair"]} />
+      <Column {...{ BASE, SCALE, size }} i={4} at={t.r1383} ps={1383} color={THEME.emerald} name={zh ? ["併入其他修正", "重跑全部測試"] : ["other fixes,", "all tests rerun"]} mhz="723 MHz" mhzAt={t.mhz} />
 
       {/* which path is the slowest now */}
       <T x={RX} y={20} size={28} weight={700}>{zh ? "最慢的路徑" : "Slowest path"}</T>
@@ -151,7 +152,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
         <Lines x={1579} y={616} lines={zh ? ["兩處時序修改", "都沒有動到 CPU 的 pipeline"] : ["neither timing fix", "touched the CPU's pipeline"]} size={30} weight={700} />
       </Appear>
       <Appear at={-1} until={t.r1381}><Source>{zh ? "tt，pre-layout" : "tt, pre-layout"}</Source></Appear>
-      <Appear at={t.r1381 + 0.35}><Source>{zh ? "tt，pre-layout；最後兩格另含不是為了時序做的 patch（0060–0069、0060–0077）；執行時間由週期數 × 週期換算" : "tt, pre-layout; the last two columns also contain patches not made for timing (0060–0069, 0060–0077); time = cycles × period"}</Source></Appear>
+      <Appear at={t.r1381 + 0.35}><Source>{zh ? "tt，pre-layout；最後兩格另含不是為了時序做的 patch（0060～0069、0060～0077）；執行時間由週期數 × 週期換算" : "tt, pre-layout; the last two columns also contain patches not made for timing (0060–0069, 0060–0077); time = cycles × period"}</Source></Appear>
     </Stage>
   );
 };

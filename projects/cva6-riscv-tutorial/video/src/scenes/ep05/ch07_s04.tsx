@@ -192,7 +192,7 @@ export const Ch07S04: React.FC<SceneProps> = ({ scene, lang }) => {
       ))}
       <line x1={0} x2={PW} y1={BY + 44 + 2 * RH} y2={BY + 44 + 2 * RH} stroke={THEME.borderSubtle} strokeWidth={2} />
       <T x={COL.entry} y={BY + BH - RM / 2} size={26} weight={700} mono color={THEME.textMuted} anchor="middle">
-        2–7
+        {zh ? "2～7" : "2–7"}
       </T>
       <T x={COL.range} y={BY + BH - RM / 2} size={26} color={THEME.textMuted}>
         {zh ? "留給程式自己設定" : "left for the program to set"}

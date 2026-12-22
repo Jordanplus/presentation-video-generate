@@ -1,0 +1,186 @@
+{
+ "review": "picture.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "29ac61c7876f60d56f7a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "終端機五行輸出、「不是晶片」與模擬器方塊、核心四項內容、五個空白核取方塊依旁白逐項出現，文字與主控台紀錄一致，沒有重疊。"
+  },
+  "ch01_s02": {
+   "fingerprint": "3142b7b4d662c6f8728f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "迴圈四條指令、5／20／5 週期的格子數、第 1 條與第 2 條 cache line 的整數編號都正確，結尾的讀取請求與整條 line 傳回也對得上旁白。"
+  },
+  "ch01_s03": {
+   "fingerprint": "09535bf14e7f62e0ca2d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "core complex 由內到外逐層出現，兩個 port 的位元寬度與連接的裝置正確，結尾 load 路徑清楚；中段「bus: a set of wires」左右箭頭的起點略伸到字的下緣，沒有壓到字，屬小瑕疵。"
+  },
+  "ch02_s01": {
+   "fingerprint": "74960ff6b369b5463a77",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch02_s02": {
+   "fingerprint": "5bf3cd88798f1ac3622b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "五個 channel 的名稱與箭頭方向正確，下半部「一次一筆」與「分開的 channel」對照清楚，最多 8 筆的標示與旁白一致。"
+  },
+  "ch02_s03": {
+   "fingerprint": "e0e0ab2fa408336478eb",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "整數 9 到 16 分成四個 beat、4 × 16 = 64，AR 四個欄位與說明正確，len = 3 對應 4 個 beat 的標示清楚。"
+  },
+  "ch02_s04": {
+   "fingerprint": "0806aa4bca05ef68e1b9",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "各事件的週期（0、3、6、9、10–13、14–17、20）與旁白相符，第 2 集週期對照列相差 3，15 個額外週期的長條由第 5 到第 20 週期，畫面沒有殘留。"
+  },
+  "ch03_s01": {
+   "fingerprint": "a0cc43266868e689f195",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "位址表的起點與大小與來源一致，store 到 DRAM 與 UART 的結果、讀 0x2000_0000 得到錯誤與 access fault 都依旁白出現，箭頭沒有壓字。"
+  },
+  "ch03_s02": {
+   "fingerprint": "010daebaaef5f1767a0a",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s03": {
+   "fingerprint": "59d2a4541abf556943ae",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "左側記憶體三次都讀到 7，右側第一次領走 2 號中斷、第二次讀到 0；下半部被取消的 load 對照（沒影響／中斷遺失）清楚正確。"
+  },
+  "ch03_s04": {
+   "fingerprint": "396913827ec490fcffcc",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "時間軸、三個訊號的波形與 load_unit.sv 第 248 到 250 行對得上，stall_ni 在 lw 成為最老指令時降為 0，程式碼完整沒有被切掉。"
+  },
+  "ch04_s01": {
+   "fingerprint": "3d118ff21f93dcb509bf",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "輪詢與中斷兩條時間軸對照清楚，bsp.c 程式碼可讀，計時器中斷把控制權交回作業系統的第三段依旁白出現，沒有重疊。"
+  },
+  "ch04_s02": {
+   "fingerprint": "de9d1a0ca5b65704891d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s03": {
+   "fingerprint": "89f061daef10d72e7b0b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "ld、add 已提交，中斷落在 addi 之前，四個步驟（mepc、mcause = 7、MIE = 0、PC = mtvec）逐句出現，一般暫存器沒有儲存的提示清楚。"
+  },
+  "ch04_s04": {
+   "fingerprint": "d1a94fa7239e16a0ef59",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "處理程式五個步驟與 main.c 程式碼正確，mret 箭頭回到 addi，範例輸出三行與來源一致，左下終端機沒有碰到箭頭。"
+  },
+  "ch04_s05": {
+   "fingerprint": "136ad8a7f5f92003bb54",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s01": {
+   "fingerprint": "9b1406c3c87a65cc516b",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s02": {
+   "fingerprint": "c30afd5901642c8add8d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s03": {
+   "fingerprint": "a1e739daa22835a322c9",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "dcsr 的 step 是 bit 2，dpc 走一步 +4、壓縮指令 +2，方塊高度代表指令長度；測試腳本與 51 項通過、OpenOCD／GDB 尚未驗證的卡片正確。"
+  },
+  "ch06_s01": {
+   "fingerprint": "ff0d2bc98b970df6de6e",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s02": {
+   "fingerprint": "1b3d8cd6bbd0585bf3dc",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "U／S／M 三層與 ecall 方向正確，rdtime 的四個步驟編號在圖上與右側文字一致，開機紀錄可讀。"
+  },
+  "ch06_s03": {
+   "fingerprint": "e361b4b3e5cdca68eb8a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "UART 三個欄位分別連到驅動程式、位址與 PLIC 來源 1，DTB 進入映像檔再到 OpenSBI 與 Linux，位址定義的「產生」與「檢查」兩條關係正確。"
+  },
+  "ch06_s04": {
+   "fingerprint": "e8be539bb1ddd26ba59e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "計時器中斷 7 → OpenSBI 設 STIP → 5 → ecall → mtimecmp 的路線正確，UART 路線跳過 OpenSBI，5,825 次與來源一致。"
+  },
+  "ch06_s05": {
+   "fingerprint": "58dddda6337ee170bc0d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s01": {
+   "fingerprint": "8439ce44174c918299bd",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "同一份映像送到三個平台，Spike 沒有 pipeline 與 cache、QBox 的 CPU 是 QEMU，5.1 秒、1.4 秒與 1.9 小時的比例長條正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "f05e67816b1ce6e24a38",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "另外多看 8 個時間點：開機紀錄、cpuinfo、interrupts 三段輸出與右側說明同步，RV64IMAC、Sv39、兩條中斷路線都正確，結尾清楚說明這不是 CVA6 的 RTL。"
+  },
+  "ch07_s03": {
+   "fingerprint": "769c382da80712069417",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "週期數、指令數與 13.4 秒的算式正確，約 500 倍的說法相符，RTL 與 Spike 逐項相等的對照與 FPGA 尚未開機的提示清楚。"
+  },
+  "ch08_s01": {
+   "fingerprint": "b0093518bacacd550b9b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "修正前後的設定值與位址範圍正確，時間軸顯示修正前讀到 0、修正後讀到 2，文字沒有重疊。"
+  },
+  "ch08_s02": {
+   "fingerprint": "1a1255a5daeb6738d671",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "56 = 17 + 39 位元、4 位元小例子 1000 → 000、0x80_0000_0000 變成 0 的例子都正確，修正後的檢查與兩個錯誤的對照清楚。"
+  },
+  "ch08_s03": {
+   "fingerprint": "23e651edb9d58cc1e697",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "五個核取方塊依旁白逐項打勾，再加上除錯路徑；下一集問題與商標聲明完整可讀，結尾畫面單獨看也成立。"
+  }
+ }
+}

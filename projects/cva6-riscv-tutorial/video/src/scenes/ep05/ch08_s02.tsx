@@ -58,8 +58,8 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const NUM = CARD + 254 + 72 * tall; // the figure
   const SUB = CARD + 336 + 96 * tall; // and what it means
   const titles = zh
-    ? [["Pipeline"], ["快取與虛擬記憶體"], ["SoC 與 Linux"], ["驗證"], ["從 RTL 到邏輯閘"]]
-    : [["Pipeline"], ["Caches and", "virtual memory"], ["SoC and Linux"], ["Verification"], ["RTL to gates"]];
+    ? [["Pipeline"], ["cache、虛擬記憶體", "與權限"], ["SoC 與 Linux"], ["驗證"], ["從 RTL 到邏輯閘"]]
+    : [["Pipeline"], ["Caches, virtual", "memory, and protection"], ["SoC and Linux"], ["Verification"], ["RTL to gates"]];
   const figure = (i: number, on: number, text: string, sub: string[], subOn: number, color: string = THEME.textPrimary, size = 56) => (
     <>
       <Appear at={on}>
@@ -96,7 +96,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
             {String(i + 1)}
           </T>
           <Box x={x(i)} y={CARD} w={CW} h={CH} color={lit[i] > 0 ? THEME.borderGlow : THEME.textMuted} strokeWidth={2.5} />
-          <Lines x={mid(i)} y={CARD + 50} lines={titles[i]} size={30} weight={700} />
+          <Lines x={mid(i)} y={CARD + 50} lines={titles[i]} size={i === 1 && !zh ? 26 : 30} weight={700} />
         </g>
       ))}
       <Appear at={t.all}>

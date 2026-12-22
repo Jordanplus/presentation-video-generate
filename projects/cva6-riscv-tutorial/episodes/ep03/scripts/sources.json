@@ -1049,6 +1049,12 @@
       "quote": "[   10.021392] 10000000.serial: ttyS0 at MMIO 0x10000000"
     },
     {
+      "claim": "irq = 12 of the UART line is Linux's own number: /proc/interrupts, from the same image, lists 12 as PLIC source 1",
+      "path": "tutorial:demo/captures/linux_on_qbox.json",
+      "lines": "172",
+      "quote": " 12:        204 SiFive PLIC   1 Edge      ttyS0"
+    },
+    {
       "claim": "init line",
       "path": "build/rtl_linux/console.log",
       "lines": "301",

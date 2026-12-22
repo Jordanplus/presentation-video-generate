@@ -92,7 +92,8 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
         </g>
       </Appear>
       <Appear at={t.wide}>
-        <T x={MAP.xbar.x + MAP.xbar.w - (zh ? 14 : 6)} y={MAP.xbar.y + 32} size={22} weight={600} color={THEME.textSecondary} anchor="end">{zh ? "128 bit" : "128-bit"}</T>
+        {/* above its box in English, where the name of the crossbar leaves no room */}
+        <T x={MAP.xbar.x + MAP.xbar.w - (zh ? 14 : 2)} y={MAP.xbar.y + (zh ? 32 : -18)} size={22} weight={600} color={THEME.textSecondary} anchor="end">{zh ? "128 bit" : "128-bit"}</T>
       </Appear>
       <Appear at={t.narrow}>
         <T x={MAP.ioXbar.x + 34} y={MAP.ioXbar.y + 32} size={22} weight={600} color={THEME.textSecondary}>{zh ? "64 bit" : "64-bit"}</T>

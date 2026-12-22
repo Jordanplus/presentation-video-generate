@@ -142,8 +142,8 @@ export const Ch05S05: React.FC<SceneProps> = ({ scene, lang }) => {
         </T>
       </Appear>
       <Appear at={t.period}>{cell(1, 0, [zh ? "約 1,000 ps" : "≈ 1,000 ps"])}</Appear>
-      <Appear at={t.cycles}>{cell(1, 1, [zh ? "多 12–21%" : "12–21% more"], EXTRA)}</Appear>
-      <Appear at={t.gain}>{cell(1, 2, [zh ? "快 10–21%" : "10–21% faster"], THEME.emerald, zh ? "和做完案例一相比" : "vs. the Case 1 design")}</Appear>
+      <Appear at={t.cycles}>{cell(1, 1, [zh ? "多 12～21%" : "12–21% more"], EXTRA)}</Appear>
+      <Appear at={t.gain}>{cell(1, 2, [zh ? "快 10～21%" : "10–21% faster"], THEME.emerald, zh ? "和做完案例一相比" : "vs. the Case 1 design")}</Appear>
       <g opacity={none}>
         <rect x={colX(1) + 4} y={4} width={CW - 8} height={rowY(3) - 8} rx={10} fill="none" stroke={THEME.textPrimary} strokeWidth={4} strokeDasharray="12 9" />
         <T x={colX(1) + CW / 2} y={rowY(3) + 32} size={28} weight={700} anchor="middle">

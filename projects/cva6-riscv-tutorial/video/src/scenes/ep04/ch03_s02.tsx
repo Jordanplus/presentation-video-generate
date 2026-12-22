@@ -97,10 +97,10 @@ export const Ch03S02: React.FC<SceneProps> = ({ scene, lang }) => {
 
         {/* the test program */}
         <Box x={26} y={RTL_Y + 40} w={300} h={SAIL_Y + MH - RTL_Y - 80} color={THEME.textPrimary} strokeWidth={3} />
-        <T x={176} y={186} size={32} weight={700} anchor="middle">riscv-arch-test</T>
-        <T x={176} y={230} size={26} color={THEME.textSecondary} anchor="middle">{zh ? "測試程式" : "test program"}</T>
+        <T x={176} y={167} size={32} weight={700} anchor="middle">riscv-arch-test</T>
+        <T x={176} y={211} size={26} color={THEME.textSecondary} anchor="middle">{zh ? "測試程式" : "test program"}</T>
         <Appear at={t.follows}>
-          <Lines x={176} y={288} lines={zh ? ["符合 RISC-V", "指令集嗎？"] : ["follows the RISC-V", "instruction set?"]} size={26} color={THEME.cyan} />
+          <Lines x={176} y={269} lines={zh ? ["符合 RISC-V", "指令集嗎？"] : ["follows the RISC-V", "instruction set?"]} size={26} color={THEME.cyan} />
         </Appear>
 
         <g transform={`translate(0 ${alone})`}>

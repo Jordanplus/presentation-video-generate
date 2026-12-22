@@ -176,7 +176,7 @@ export const Ch02S01: React.FC<SceneProps> = ({ scene, lang }) => {
         </T>
       </Appear>
       <Appear at={t.hold}>
-        <rect x={edge(1) - 9} y={VALID - 14} width={3 * CW - 4} height={DATA + HI + 28 - VALID} rx={10} fill="none" stroke={THEME.textPrimary} strokeWidth={4} strokeDasharray="12 8" />
+        <rect x={edge(1) - 9} y={VALID - 14} width={3 * CW + 18} height={DATA + HI + 28 - VALID} rx={10} fill="none" stroke={THEME.textPrimary} strokeWidth={4} strokeDasharray="12 8" />
         <rect x={X0} y={662} width={46} height={36} rx={6} fill="none" stroke={THEME.textPrimary} strokeWidth={4} strokeDasharray="8 6" />
         <T x={X0 + 66} y={680} size={30} weight={700}>
           {zh ? "傳完之前：" : "until then: "}

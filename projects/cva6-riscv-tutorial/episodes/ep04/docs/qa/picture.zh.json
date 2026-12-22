@@ -1,0 +1,186 @@
+{
+ "review": "picture.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "e30b20868768bd3c63e3",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch01_s02": {
+   "fingerprint": "7746d88737c39aa6c78f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "16×12 共 192 格，數過亮格是 26 個（含 bne、c.addi、c.add、c.ld），max 標紅並連到錯誤例子，1 與 −1 正確；收尾的問號表示沒走過，文字清楚。"
+  },
+  "ch01_s03": {
+   "fingerprint": "ba52fe80f9a458d5f81e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "三個問題依旁白逐一出現，右側的章號與六種方法對得上第 2 到第 7 章，圖示與文字沒有重疊。"
+  },
+  "ch02_s01": {
+   "fingerprint": "4fd206266f2319c9ea2c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "規格往左寫成軟體（Spike）、往右做成電路（CVA6 RTL），同一支程式送進兩邊，結果在「比對」會合；箭頭方向正確，字夠大。"
+  },
+  "ch02_s02": {
+   "fingerprint": "8db25a51845b11856260",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch02_s03": {
+   "fingerprint": "609416afdddd85c9c9a8",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "result.txt 四行與右側說明一一對應：1,365 條、16 個跳過、4 次控制暫存器寫入；882／490、8／0 與紀錄相符，沒有遮擋。"
+  },
+  "ch02_s04": {
+   "fingerprint": "c03a3b46688c5009135c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第 545 個事件標紅，Spike 那一行前面黏著的 R 有標出來，刪除線與紅色箭頭說明漏掉後對到下一行；三個結論清楚。"
+  },
+  "ch02_s05": {
+   "fingerprint": "3aa4a668b771c052cbb1",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch02_s06": {
+   "fingerprint": "fac9cf809cc8ccbcd2e0",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "四種可能依序填入，13＋13 格、修好 10 個、避開 3 個都對，綠色箭頭由規格指向四格，沒有殘留的問號。"
+  },
+  "ch03_s01": {
+   "fingerprint": "8ba2206f507349c9829b",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s02": {
+   "fingerprint": "66755bd12270cd1669ac",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch03_s03": {
+   "fingerprint": "b9aa0d389f8e39bb199f",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s01": {
+   "fingerprint": "574e2c8830e3b217fbff",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s02": {
+   "fingerprint": "aff4fe0b109c1af2e172",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s03": {
+   "fingerprint": "326ba4160e8e68cfe192",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch04_s04": {
+   "fingerprint": "39b22c1a02c8d68938da",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s01": {
+   "fingerprint": "188896c6670f304155cb",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s02": {
+   "fingerprint": "80a5ea88c06c858647ed",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s03": {
+   "fingerprint": "59ff34f637a76337cadd",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch05_s04": {
+   "fingerprint": "03b202ef7465c24a90e9",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s01": {
+   "fingerprint": "ef37f5eb255661bc417a",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s02": {
+   "fingerprint": "426880fd03cab1f0c5c0",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "CVA6 電路與照規格另寫的判斷在等號會合，程式碼上的兩個標註對得準；12 個區塊的綠點數過是 27 個。"
+  },
+  "ch06_s03": {
+   "fingerprint": "4e82316aa67633b77235",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch06_s04": {
+   "fingerprint": "7703c9671a31a9d58475",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s01": {
+   "fingerprint": "4cbb8964915253e5df10",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s02": {
+   "fingerprint": "f6f573909217b4079b8f",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch07_s03": {
+   "fingerprint": "e9d0e460e3cb662ce67d",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch08_s01": {
+   "fingerprint": "e2da4def9d7a70c612eb",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch08_s02": {
+   "fingerprint": "21c14626d56aaaec19c0",
+   "result": "",
+   "by": "",
+   "note": ""
+  },
+  "ch08_s03": {
+   "fingerprint": "7057b87f9c19870ea3e8",
+   "result": "",
+   "by": "",
+   "note": ""
+  }
+ }
+}

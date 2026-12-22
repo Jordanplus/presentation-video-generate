@@ -111,7 +111,7 @@ export const Ch01S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={here}>
         <rect x={944} y={MY - 22} width={zh ? 200 : 370} height={44} rx={22} fill={THEME.textPrimary} />
-        <T x={944 + (zh ? 100 : 185)} y={MY} size={24} weight={700} color={THEME.bgDeep} anchor="middle">{zh ? "這一集的問題" : "the question of this episode"}</T>
+        <T x={944 + (zh ? 100 : 185)} y={MY} size={24} weight={700} color={THEME.bgDeep} anchor="middle">{zh ? "這一集的問題" : "the question for this episode"}</T>
       </Appear>
 
       {/* where verification stands */}

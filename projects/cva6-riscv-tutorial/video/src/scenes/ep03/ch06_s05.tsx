@@ -1,5 +1,5 @@
 import React from "react";
-import { Appear, Arrow, Box, cueAt, Source, Stage, T, W } from "../../components/kit";
+import { Appear, Arrow, Box, cueAt, Source, Stage, T, useAppear, W } from "../../components/kit";
 import { Replay, replayHeight, replayRow, replayWidth, type Mark } from "../../components/Replay";
 import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
@@ -128,7 +128,11 @@ export const Ch06S05: React.FC<SceneProps> = ({ scene, lang }) => {
           {zh ? "開場的畫面" : "the opening screen"}
         </T>
       </Appear>
-      <Source>{zh ? "方括號內是 kernel 時間（秒）" : "number in brackets = kernel time in seconds"}</Source>
+      {/* Linux numbers its interrupts itself; /proc/interrupts in ch07_s02 shows both numbers, "12: ... SiFive PLIC 1" */}
+      <Source>
+        {zh ? "方括號內是 kernel 時間（秒）" : "number in brackets = kernel time in seconds"}
+        <tspan fillOpacity={useAppear(uart + 0.5)}>{zh ? "；irq = 12 是 Linux 自己編的號碼，UART 在 PLIC 上仍是 1 號" : "; irq = 12 is Linux's own number: on the PLIC, the UART is still source 1"}</tspan>
+      </Source>
     </Stage>
   );
 };

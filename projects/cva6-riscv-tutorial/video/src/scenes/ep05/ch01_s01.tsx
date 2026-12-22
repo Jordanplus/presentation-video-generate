@@ -94,10 +94,11 @@ export const Ch01S01: React.FC<SceneProps> = ({ scene, lang }) => {
     check: at("後面用實測", "We'll check it"),
   };
   const said = [useAppear(t.path), useAppear(t.slow)];
-  const names = zh ? ["Pipeline", "Cache", "SoC 與 Linux", "驗證", "從 RTL 到邏輯閘"] : ["Pipeline", "Caches", "SoC and Linux", "Verification", "RTL to gates"];
+  const names = zh ? ["Pipeline", "cache、虛擬記憶體與權限", "SoC 與 Linux", "驗證", "從 RTL 到邏輯閘"] : ["Pipeline", "Caches, virtual memory, and protection", "SoC and Linux", "Verification", "RTL to gates"];
+  const two = zh ? ["cache、虛擬記憶體", "與權限"] : ["Caches, virtual", "memory, and protection"]; // the title of episode 2, clear of the ld
   const pics = [
     [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={54 + i * 39} y={PIC + 14} width={32} height={70} rx={6} fill={THEME.cobalt} fillOpacity={0.28} stroke={THEME.textSecondary} strokeWidth={2.5} />),
-    Array.from({ length: 12 }, (_, i) => <rect key={i} x={cx(1) + 82 + (i % 4) * 44} y={PIC + 12 + Math.floor(i / 4) * 25} width={44} height={25} fill={HIT} fillOpacity={0.3} stroke={HIT} strokeWidth={2} />),
+    Array.from({ length: 12 }, (_, i) => <rect key={i} x={cx(1) + 82 + (i % 4) * 44} y={PIC + 16 + Math.floor(i / 4) * 25} width={44} height={25} fill={HIT} fillOpacity={0.3} stroke={HIT} strokeWidth={2} />),
     <g key="s">
       <Unit x={cx(2) + 110} y={PIC} w={120} h={36}>{zh ? "核心" : "core"}</Unit>
       <path d={`M${cx(2) + 170},${PIC + 36} V${PIC + 50} M${cx(2) + 96},${PIC + 50} V${PIC + 64} M${cx(2) + 244},${PIC + 50} V${PIC + 64}`} stroke={THEME.textSecondary} strokeWidth={3} />
@@ -125,7 +126,7 @@ export const Ch01S01: React.FC<SceneProps> = ({ scene, lang }) => {
           <Box x={cx(i)} y={0} w={CW} h={CH} color={i === 4 && lit[4] > 0 ? THEME.textPrimary : THEME.borderGlow} strokeWidth={i === 4 ? 2 + 2 * lit[4] : 2} />
           <circle cx={cx(i) + 32} cy={30} r={19} fill={THEME.bgDeep} stroke={lit[i] > 0 ? INSN.ld : THEME.textMuted} strokeWidth={3} />
           <T x={cx(i) + 32} y={30} size={24} weight={700} anchor="middle">{i + 1}</T>
-          <T x={cx(i) + 62} y={30} size={26} weight={700}>{n}</T>
+          {i === 1 ? two.map((l, k) => <T key={l} x={cx(i) + 62} y={[28, 57][k]} size={22} weight={700}>{l}</T>) : <T x={cx(i) + 62} y={30} size={26} weight={700}>{n}</T>}
           {pics[i]}
         </g>
       ))}

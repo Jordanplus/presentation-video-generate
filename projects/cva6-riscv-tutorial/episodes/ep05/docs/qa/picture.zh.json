@@ -1,0 +1,198 @@
+{
+ "review": "picture.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "83a7e2d887ea52b26072",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：五集方塊隨旁白亮起，RTL 換成邏輯閘，再插入橘色暫存器切成兩段，最後列出「變快／變慢」且不洩漏答案；沒有重疊，字清楚。"
+  },
+  "ch01_s02": {
+   "fingerprint": "928f12508991dbde0e30",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：式子依序填入 254、1,383 ps、約 351 ns，與腳本一致；下方格子圖把週期數和週期長度分開比較，標籤與雙向箭頭清楚。"
+  },
+  "ch01_s03": {
+   "fingerprint": "32e19b21ef51f38fff7d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：五個步驟隨旁白亮起，netlist 標在合成之後，虛線右側變灰並標「這裡沒有做」，最後出現 PPA 三張卡；內容正確、沒有遮擋。"
+  },
+  "ch02_s01": {
+   "fingerprint": "6220bcd8560e0030f227",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：多工器選 0、選 1 的路徑正確，三個閘的接線與 netlist 來源相符（反相器、NAND、OAI21），357,847 個元件數字正確。"
+  },
+  "ch02_s02": {
+   "fingerprint": "0f8578c7a3c9a4e813e8",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：功能與面積標「固定」、延遲與耗電標「查表」，三種 NAND 的箭頭方向與元件庫數值相符，PDK 資料夾與 ASAP7 卡片清楚。"
+  },
+  "ch02_s03": {
+   "fingerprint": "2468fbf3c9e80f726f05",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：flip-flop 陣列換成 SRAM，fakeram 黑盒子標出尺寸、接腳、時序，32 塊的表格與 154.5 ps 波形正確，沒有重疊。"
+  },
+  "ch03_s01": {
+   "fingerprint": "f19d42a06d463cbc97cb",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：週期 1,000、setup time 30、最晚 970、slack +70 與 −20 都照比例畫且正確，並註明是舉例的數字。"
+  },
+  "ch03_s02": {
+   "fingerprint": "f64accae616371468729",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：路徑長條與週期虛線清楚，報告節錄逐行跟著旁白標亮，數字與 period_1364.txt 相符，1,364 與 1,363 ps 的對照正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "c86ece8467b553f0d515",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：各段依旁白出現，八段延遲與腳本相符，88 個閘與切開的位置（load unit 和 issue 之間）標示清楚；窄格內的字仍可讀。"
+  },
+  "ch03_s04": {
+   "fingerprint": "1966901eb1679032cbab",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：tt、ss、ff 的電壓、溫度、週期、頻率都正確，長條照比例，最後 tt 加框標「這一集的預設」。"
+  },
+  "ch04_s01": {
+   "fingerprint": "1891d35b951af31831e3",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：核心 1,323 ps、core complex 1,581 ps，紅色寬度轉換標為最慢的路徑，ld 走記憶體端不經過它，共用時脈也有畫出；標籤沒有互相遮住。"
+  },
+  "ch04_s02": {
+   "fingerprint": "80ef63c62b1f9d962709",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：前後加的暫存器、1,581 到 1,983 ps、內部超過 1,200 ps、修時序卡住、要切在中間，都與旁白同步且正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "6a3d07ce9201da08e4ae",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：通用轉換器拆成兩個 beat，右側換成多工器加一級暫存器，錯誤回報與 1,504 ps 正確，RTL 節錄與來源相符。"
+  },
+  "ch04_s04": {
+   "fingerprint": "853d57e2c49636323cc0",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：五根長條的數值與頻率正確，atomic 的切點、去回各多 1 週期、CoreMark 週期數與短 12.6% 都有出現，版面沒有擠壓。"
+  },
+  "ch05_s01": {
+   "fingerprint": "8c8d888aa122c5234005",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：RTL 節錄與來源相符，級數 0 與 1 的 a5 送達週期正確，1,365 條一致與最後兩個問題清楚。"
+  },
+  "ch05_s02": {
+   "fingerprint": "23d538182fd3401c6146",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：兩個版本的提交時間軸與實測紀錄相符（5 到 6、4 到 5），add 多等 1 週期的圖正確，318、381、254、317 的長條照比例。"
+  },
+  "ch05_s03": {
+   "fingerprint": "fa89d5e82c6a66276be6",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：1,323 與 1,307 ps、九組 slack 都與來源相符，切短 load 之後其他長條不變；結尾的橘色虛線沒有標籤、兩列變暗沒有說明，屬小問題。"
+  },
+  "ch05_s04": {
+   "fingerprint": "5b78d2b02db11f21df5c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：兩列式子的數字正確，多 9.0%、短 1.2%、多 7.7% 隨旁白出現，「變慢」打勾，結論 NrLoadPipeRegs = 0 清楚。"
+  },
+  "ch05_s05": {
+   "fingerprint": "f8a099114f90058a904c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：四處會增加週期數的切點與其他切點分色，長條縮到 1,000 ps 並標「估計」，表格數字正確，最後標出沒有做出來。"
+  },
+  "ch06_s01": {
+   "fingerprint": "d2faf43cd81e215a9701",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：面積方塊圖照比例，62,459 平方微米、48%、36%、約 5%、68,415 都正確，斜線區的 SRAM 標籤清楚。"
+  },
+  "ch06_s02": {
+   "fingerprint": "fc63acfa8156ba4a7733",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：翻轉次數與波形上的圓點一致，19.8／22.8 mW 與 31.3／31.5 pJ 的長條正確，圓環圖比例與標籤相符。"
+  },
+  "ch06_s03": {
+   "fingerprint": "1fdd53b2a9d9a1862962",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：五張「沒有算進去」的卡片逐一出現，案例一短 12.6%、案例二長 7.7% 正確，可以比與不能比的區分清楚。"
+  },
+  "ch07_s01": {
+   "fingerprint": "e99799a6736db1d25aa7",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 8 個時間點：換掉映像檔、私鑰簽章、公鑰驗證、改 1 個 byte 對不上都與旁白同步，最後示範的 SoC 範圍框清楚，沒有殘留的圖。"
+  },
+  "ch07_s02": {
+   "fingerprint": "21d5d326f9ae28b30c95",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：boot ROM 與 OTP 的角色清楚，OTP 內容和示範紀錄相符，OR 的例子正確，雜湊範例中兩條 ld 的值重算過，相符。"
+  },
+  "ch07_s03": {
+   "fingerprint": "a04553c1260f8d3444ce",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：標頭欄位、三項檢查、錯誤碼 0x10、0x11、0x12 與指令數 11,678、1,518,831 都正確，箭頭沒有交錯。"
+  },
+  "ch07_s04": {
+   "fingerprint": "51cd93a90a443c223292",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：L = 0 與 L = 1 的差別、兩條 PMP 規則的權限、pmp.sv 節錄都正確，load 在 PMP 段被擋下的虛線清楚。"
+  },
+  "ch07_s05": {
+   "fingerprint": "2e1950d193b613b76c02",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：兩次開機的終端機輸出與擷取檔相符，跳過的步驟畫虛線，OTP 由 0 變成已燒錄再上鎖，雜湊的對應有說明。"
+  },
+  "ch07_s06": {
+   "fingerprint": "b656f2cb5b4b18d216cd",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 8 個時間點：三次拒絕停在正確的步驟，錯誤碼與訊息和擷取檔相符，checker 流程與植入錯誤後的 FAIL 清楚，沒有殘留前一步的連線。"
+  },
+  "ch07_s07": {
+   "fingerprint": "cd15eb1158d315490096",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 8 個時間點：三張防不住的卡片隨旁白出現，圖示正確，結尾左右對照防得住與防不住，並標明示範沒有測、不是完整的清單。"
+  },
+  "ch08_s01": {
+   "fingerprint": "632665326b91325ce92d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：已完成與還沒做的清單隨旁白填滿，DFT、CDC、netlist 與 RTL 的小圖正確，字都在框內且可讀。"
+  },
+  "ch08_s02": {
+   "fingerprint": "7bd4b497216ae82f8cc4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點：五張卡的數字（5 到 4、+15、4 個 beat、1,365、1,364 ps）正確，ld 標籤沿路移動，結尾 C 到邏輯閘的流程清楚。"
+  },
+  "ch08_s03": {
+   "fingerprint": "fcce449d93f092fd5170",
+   "result": "REVISE",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點，版面與數字沒有問題，但第 1 張卡寫「效能＝週期數 × 週期長度」不對：乘出來的是執行時間，愈大愈慢，和 ch01_s02 的標題、同一張卡下方的「執行時間」也不一致。請把畫面上的「效能＝」改成「執行時間＝」。"
+  }
+ }
+}

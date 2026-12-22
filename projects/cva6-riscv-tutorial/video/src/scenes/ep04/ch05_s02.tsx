@@ -152,7 +152,7 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
           <tspan dx={18} fontFamily={THEME.fontMono} fontSize={22}>cv64a60ax_nofd_config_pkg.sv:121  DCacheType: config_pkg::HPDCACHE_WT,</tspan>
         </T>
       </Appear>
-      <Source>{zh ? "2026-12-14 量測；設定 cv64a60ax_nofd。長條依比例" : "Measured on 2026-12-14; configuration cv64a60ax_nofd. Bars to scale"}</Source>
+      <Source>{zh ? "2026-12-14 量測；配置 cv64a60ax_nofd。長條依比例" : "Measured on 2026-12-14; configuration cv64a60ax_nofd. Bars to scale"}</Source>
     </Stage>
   );
 };

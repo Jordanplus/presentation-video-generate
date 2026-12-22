@@ -120,20 +120,17 @@ export const Ch05S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const named: Partial<Record<PathId, number>> = { fetch: useAppear(t.fetch), alu: useAppear(t.alu), div: useAppear(t.div), mul: useAppear(t.mul) };
   const naming = useAppear(t.fetch) * (1 - useAppear(t.shorten - 0.2));
   const shrink = 1 - 0.55 * go(t.shorten + 0.2, 0.8);
-  // the report names these five as unchanged after the cut
-  const unchanged: PathId[] = ["fetch", "div", "alu", "perf", "mul"];
   const style = (id: PathId): PathStyle => {
     if (id === "load" || id === "queue")
       return { on: id === "load" ? 1 : 1 - naming, cut, rest: shrink, note: cut > 0.5 ? (id === "load" ? (zh ? "切成兩段" : "cut in two") : zh ? "和 load 同一條" : "same path") : undefined };
-    const steady = unchanged.includes(id) ? 1 : 1 - rest;
-    return { on: Math.min(1 - naming * (1 - (named[id] ?? 0)), steady) };
+    return { on: 1 - naming * (1 - (named[id] ?? 0)) };
   };
 
   return (
     <Stage scene={scene}>
       {/* the two periods */}
       <T x={X} y={mix(110, 14)} size={mix(34, 26)} weight={700}>
-        {zh ? "核心單獨的最短週期" : "Shortest clock period of the core on its own"}
+        {zh ? "核心單獨的最短週期" : "Minimum clock period of the core on its own"}
       </T>
       {(zh ? ["原本", "load 多一級"] : ["Original", "Extra load stage"]).map((l, i) => {
         const c = bar.y[i] + bar.h / 2;
@@ -206,10 +203,7 @@ export const Ch05S03: React.FC<SceneProps> = ({ scene, lang }) => {
         ))}
       </Appear>
       <Appear at={t.rest}>
-        <line x1={LINE + 296.8 * SCALE} x2={LINE + 296.8 * SCALE} y1={CY - 14} y2={CY + 9 * PITCH} stroke={EXTRA} strokeWidth={4} strokeDasharray="10 7" />
-      </Appear>
-      <Appear at={t.rest}>
-        {(zh ? ["這幾條", "沒有變短"] : ["these are", "still as long"]).map((l, i) => (
+        {(zh ? ["其他幾條", "沒有變短"] : ["the others are", "still as long"]).map((l, i) => (
           <T key={l} x={1594} y={CY + 146 + i * 42} size={30} weight={700}>
             {l}
           </T>
@@ -225,7 +219,9 @@ export const Ch05S03: React.FC<SceneProps> = ({ scene, lang }) => {
       <T x={0} y={728} size={20} color={THEME.textMuted}>
         {zh
           ? "v1.0.0-rc3 的 RTL，pre-layout，tt。目前的 RTL 核心單獨是 1,364 ps，變慢的原因沒有逐條分析"
-          : "RTL v1.0.0-rc3, pre-layout, tt. The core of the current RTL alone needs 1,364 ps; why it got slower has not been traced path by path"}
+          : "RTL v1.0.0-rc3, pre-layout, tt. The core of the current RTL alone needs 1,364 ps; the cause has not been traced"}
+        {/* the report names fetch, divider, ALU, counters and multiplier as unchanged after the cut */}
+        <tspan fillOpacity={rest}>{zh ? "。報告點名沒有變短的幾組，不包括 load／store 位址和 CSR" : ". Not among those the report names as unchanged: load/store address, CSR"}</tspan>
       </T>
       <Appear at={t.many}>
         <Source>

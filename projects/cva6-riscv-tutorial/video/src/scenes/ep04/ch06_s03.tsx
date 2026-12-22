@@ -127,7 +127,7 @@ export const Ch06S03: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* nothing left to check */}
       <Appear at={contra}>
         <Box x={0} y={LY} w={880} h={LH} color={THEME.borderGlow} />
-        <T x={28} y={LY + 34} size={30} weight={700}>{zh ? "假設互相矛盾" : "Contradicting assumptions"}</T>
+        <T x={28} y={LY + 34} size={30} weight={700}>{zh ? "假設互相矛盾" : "Contradictory assumptions"}</T>
         <Space x={28} y={LY + 66} w={300} h={146}>
           <rect x={30} y={LY + 68} width={296} height={142} rx={10} fill="url(#empty-slot)" />
         </Space>

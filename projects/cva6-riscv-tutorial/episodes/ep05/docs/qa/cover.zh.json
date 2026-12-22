@@ -1,0 +1,12 @@
+{
+ "review": "cover.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "8b8436caef9c31d9cb27",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 1280×720 原圖和 320×180 縮圖：標題「多切一級，是快還是慢？」、「第 5 集」與 Cover.tsx 的文字一致，load 被橘色暫存器切開和儀表的問號在縮圖仍清楚，右下角留空。"
+  }
+ }
+}

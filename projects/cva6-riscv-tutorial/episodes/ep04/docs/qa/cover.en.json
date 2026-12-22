@@ -1,0 +1,12 @@
+{
+ "review": "cover.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "a8077ae579aaf4de5cfe",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "原尺寸與 320×180 都看過：標題 Right answer, no bugs? 與 Cover.tsx 現在的文字相同，綠色 PASS 標籤蓋住晶片上半隻紅色甲蟲，縮小後仍一眼看懂，右下角片長位置留空。"
+  }
+ }
+}

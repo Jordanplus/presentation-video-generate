@@ -3,76 +3,76 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "ch01_s01": {
-   "fingerprint": "ddbfcc60f0fa36c36d44",
+   "fingerprint": "6fb1e3d17493213be816",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "第一遍的長條圖正常圈是 5、第 8、16、24 圈多出 +15，第二遍全部是 5，兩個問句和片尾的 ld 橫幅都在旁白講到時出現，沒有重疊。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "先是 4 條指令的迴圈，再長出每圈 5 週期的長條，第 8、16、24 圈加上 +15，第二遍全部是 5，原本多出的位置只留虛線框；第 3 圈的 +5 標明第 1 集講過，結尾兩個問句沒有壓到長條。"
   },
   "ch01_s02": {
-   "fingerprint": "4037a2fd35111cdfbed5",
+   "fingerprint": "e76becf8e0e5089dbc8f",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "6 級 pipeline 依序亮起，ld 落進 LSU 後分出「資料在哪裡」和「可以讀嗎」兩格，收尾時 cache、虛擬記憶體、權限檢查與章節編號都清楚。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "6 級 pipeline 依序亮起，LSU 從 Execute 拉出來並寫出位址 = a4 + 0，結尾兩個問題各自對到 cache 與虛擬記憶體、權限檢查，章號正確。"
   },
   "ch01_s03": {
-   "fingerprint": "66cfc38998c148887689",
+   "fingerprint": "d153eeffbd2d41fcef75",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "核心內 1 週期和外面記憶體 16 週期的路徑與下方時間軸一致，cache 快取、hit、miss 依旁白出現，「不是真實 DRAM」的說明沒有壓到箭頭。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "核心與記憶體分在兩邊，時間軸上 hit 在第 1 週期、miss 在第 16 週期拿到資料，cache 框和 hit、miss 標籤隨旁白出現，也標明不是真實 DRAM。"
   },
   "ch02_s01": {
-   "fingerprint": "943417dc189956e7d6d5",
+   "fingerprint": "843de609af11b0a8b8f4",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "8 列數字一列就是一條 64 byte 的 line，每列 1 miss、7 hit，收尾的計數器輸出 8 與預期的 8 次 miss 相符。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "一次搬 8 byte 先打叉，再框出 64 byte 的 line；讀到第 9 個時第二條被框起來，結尾 8 條各 1 miss、7 hit，和計數器輸出 8 一致。"
   },
   "ch02_s02": {
-   "fingerprint": "a24619d8c2f1ea188a3d",
+   "fingerprint": "5c73a79733aafb833e89",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "位址 0x1_0000_1040 切成 tag 0x100001、index 1、offset 0，三段依旁白出現，index 的箭頭指到 set 1，tag 相等後得到 hit。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "位址 0x1_0000_1040 依旁白切成 offset 0、index 1、tag 0x100001，index 的線指到 set 1，兩邊的 tag 接到比較器後得到 hit，數值正確。"
   },
   "ch02_s03": {
-   "fingerprint": "2162f1bcdc1f6212c4ba",
+   "fingerprint": "251c5a2ceea7801c5194",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "兩個陣列的 index 框在一起，先示範一個 set 只放一條時舊的被擠出去，再展開 8 個 way，32 KiB 的算式和換掉一條 line 的圖都正確好讀。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "兩個陣列的 index 都是 0、tag 不同；先演只有一個位置時被擠出去，再展開 8 個 way 並存，算式 32 KiB 正確，結尾畫出 8 個 way 全滿時換掉一條。"
   },
   "ch02_s04": {
-   "fingerprint": "58e9bcce3e6578c9df3c",
+   "fingerprint": "d6bcba3581c6d874134b",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "428 與 318 兩條長條按比例畫，7 個 +15 和 1 個 +5 剛好補滿相差的 110，第 1 個 ld 的 miss 標在計時線左邊，文字沒有碰到。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第一遍 428 與第二遍 318 用同一比例畫，7 個 +15 和 1 個 +5 剛好補滿相差的 110，第 1 個 ld 的 miss 畫在計時起點左邊，和旁白一致。"
   },
   "ch03_s01": {
-   "fingerprint": "d4d9719c23a40a176c0a",
+   "fingerprint": "3a16736fadbd9124c3ce",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "第 0、1、3、6、7 到 10、11 到 14、16 週期的方塊和旁白、量測一致，直條跟著講到的週期移動，收尾的括號標出多 15 個週期。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第 0、1、3、6、7 到 10、11 到 14、16 週期的方塊都和量測紀錄相同，醒目直條跟著旁白移動，結尾的括線從第 1 週期拉到第 16 週期，標出多 15 個週期。"
   },
   "ch03_s02": {
-   "fingerprint": "0def974a610af991d141",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "4 個 beat 都到齊後閘門才打開，資料寫進 cache 並交給 ld，下方表格 15 變 35、428 變 568、第二遍都是 318，數字正確。"
+   "fingerprint": "11175803ba71e6454c71",
+   "result": "",
+   "by": "",
+   "note": ""
   },
   "ch03_s03": {
-   "fingerprint": "32d47740cfb0a90a6fd6",
+   "fingerprint": "76f185a0986eef0f19bc",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "8 筆 MSHR 逐筆填入「在等哪一條 line」和「交給哪一條 load」，8 筆全滿之後 ld 1 完成、ld 9 補進編號 0 那一列，白框沒有蓋到欄名。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "MSHR 表格先填一筆，再填滿 8 筆，第 9 個 ld 顯示排隊，ld 1 完成後第 0 筆換成 ld 9；位址與編號有註明是示意。"
   },
   "ch03_s04": {
-   "fingerprint": "646d5628f72d5dead283",
+   "fingerprint": "2bb43801a671828a8f25",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "上圖 miss 一個接一個、總長 141，下圖前五個 miss 重疊、總長 54，刻度、圖例和提交的位置都對，文字沒有壓到長條或格線。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "上半的 8 個 miss 一個接一個、共 141 週期，下半的 miss 重疊、共 54 週期，長條與提交刻度的位置都和量測紀錄相同，字小但看得清楚。"
   },
   "ch03_s05": {
-   "fingerprint": "2beeaa3862fd1380c567",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "sd 每一筆都經匯流排寫到記憶體，line 在、不在、要換掉三種情況分格畫出，write buffer 還有空位時處理器繼續往下做，收尾畫面清楚。"
+   "fingerprint": "936c575b76c67dc6cdf4",
+   "result": "",
+   "by": "",
+   "note": ""
   },
   "ch04_s01": {
    "fingerprint": "42539ed3a5bf01bea649",
@@ -99,28 +99,28 @@
    "note": "三筆 PTE 的 V、R、W、X、U、A、D 位元都和數值相符，左側較長的「編號 1 的那一筆」沒有碰到箭頭，例外和軟體處理的說明清楚。"
   },
   "ch04_s05": {
-   "fingerprint": "0ce1ab4e093914a762ae",
+   "fingerprint": "f514d8bf6b0d31a933e2",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "時間軸上三筆 PTE 一次 hit、兩次 miss，第 42 週期查完、第 61 週期拿到資料，加長後的「會慢非常多」仍在邊界內。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "walker 的三段 hit、miss、miss 落在第 1 到 42 週期，讀資料落在第 45 到 61 週期，和量測紀錄相同，平常 hit 的短條放在同一把尺上比較。"
   },
   "ch05_s01": {
-   "fingerprint": "4c06c1697fe83dbed132",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "16 個比較符號同時亮起，ld 128 次、查表 1 次，page table 改掉後 TLB 先標出還是舊的內容，執行 sfence.vma 之後那一筆清掉。"
+   "fingerprint": "66451b581b86fc0afec2",
+   "result": "",
+   "by": "",
+   "note": ""
   },
   "ch05_s02": {
-   "fingerprint": "44ef58a65fedeb3bf0c2",
+   "fingerprint": "4dbee8c62fff4b039c0b",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "index 6 加 offset 6 對齊最低 12 bit，第 0 週期同時查 TLB 和 D-cache，第 1 週期比對 tag，RTL 節錄裡 vaddr 與 paddr_i 都標出來且讀得清楚。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "index 6 加 offset 6 剛好對齊最低 12 bit，第 0 週期同時查 TLB 和 D-cache，第 1 週期比對 tag；RTL 節錄裡的 vaddr 和 paddr_i 標示正確。"
   },
   "ch05_s03": {
-   "fingerprint": "7a6769929b687f04dc32",
+   "fingerprint": "0683ad9dfd4d5a2238d8",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "bit 12 落在虛線左邊並標成紅色，兩個實體位址算出同樣的 tag 0x8_0000 而被當成同一條 line，下方三組容量除以 way 的結果都對。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "bit 12 跨過不變的分界線並標紅，兩個實體位址的 tag 都是 0x8_0000、只差 bit 12，計算正確；三張卡片的 4、8、4 KiB 和打勾打叉也正確。"
   },
   "ch06_s01": {
    "fingerprint": "c5ea3833afeda9475e7c",
@@ -135,22 +135,22 @@
    "note": "PMP 表的 8 筆設定和範例程式一致，「只當編號 1 的起點」放得下，符合與都不符合兩條路徑、三種要檢查的存取都畫得清楚。"
   },
   "ch06_s03": {
-   "fingerprint": "2f23ad46878d22577f53",
+   "fingerprint": "bb9a7f3e92b0211f3931",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "四項檢查依旁白逐一出現並標出不通過時的例外編號，收尾縮成四列後，下方的週期 0 和 1 對照仍清楚，資料框在第 1 週期。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "四項檢查依旁白逐列出現，例外編號 4、13、5、5 正確；結尾的時間圖把讀 cache 和檢查上下並排，資料在第 1 週期拿到，文字沒有擠在一起。"
   },
   "ch07_s01": {
-   "fingerprint": "01f5cff91ed3d96394da",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "兩種 fault 分別從位址轉換和實際存取兩格往下指，mcause、mtval 到處理程式的順序正確，終端機最後一行 mcause 5 有標紅並附說明。"
+   "fingerprint": "bf4cbb661bcd11b759a6",
+   "result": "",
+   "by": "",
+   "note": ""
   },
   "ch07_s02": {
-   "fingerprint": "6e16813aaeaf3195bbe2",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 7 個時間點：V = 0、第一次寫入、page fault、處理程式 3 到 5 步、重做箭頭與 demand paging 都在旁白講到時出現，文字都在方框內，沒有重疊或裁切。"
+   "fingerprint": "ffa6771bd44ed79ed144",
+   "result": "",
+   "by": "",
+   "note": ""
   },
   "ch07_s03": {
    "fingerprint": "ef6d22465819e4291d31",
@@ -165,16 +165,16 @@
    "note": "紅綠兩段條件的差別清楚，底線標在 !lsu_exception_i.valid，表格有修正是 15 對 15 為 PASS，拿掉修正是 7 對 15 為 FAIL。"
   },
   "ch08_s01": {
-   "fingerprint": "378fe68f8ebadee5a6fc",
+   "fingerprint": "2cd9f917adf4f325d6f4",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "1、16、61 三條長條依旁白長出，多 15 個的括號位置正確，三張原則卡裡改短的「沒通過：精確例外」排得下，收尾單獨看也懂。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "1、16、61 三條長條用同一把尺，61 那條在第 45 週期分成查表和搬 line 兩段；結尾三張卡片整理出原則，單獨看也看得懂。"
   },
   "ch08_s02": {
-   "fingerprint": "46aa4714d60d4d0144a8",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "第 3 到 14 週期標成「匯流排上有什麼？」，請求分往記憶體和周邊，「一路到 Linux 開機」、檔名和商標聲明都完整、沒有重疊。"
+   "fingerprint": "1842472b75453036b07f",
+   "result": "",
+   "by": "",
+   "note": ""
   }
  }
 }

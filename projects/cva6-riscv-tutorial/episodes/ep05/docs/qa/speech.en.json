@@ -1,0 +1,198 @@
+{
+ "review": "speech.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "586f8e1d84153c573e43",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；RTL 逐字母，句首 For、In、We'll 都有念出，停頓正常。"
+  },
+  "ch01_s02": {
+   "fingerprint": "6fe8834c2f9e555b4408",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；trillionths 全幕被寫成 trillions，剪短段複查聽得出 trillionths，字尾 ths 較輕，列入試聽；swapped 的 d 接 two 屬正常連音；254、1,383、351 正確。"
+  },
+  "ch01_s03": {
+   "fingerprint": "efe2421a61824e62b037",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；PPA 逐字母，power estimate 的 estimate 念名詞，netlist、tape-out、pre-layout 正確，停頓正常。"
+  },
+  "ch02_s01": {
+   "fingerprint": "7bde1a6eb2d90c8402e2",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法與 Yosys 的拼法；CVA6's 念 C-V-A sixes，real 念 reel，use 念動詞，reads 念 reeds，NAND、OR、AND 念成單字，358,000 正確。"
+  },
+  "ch02_s02": {
+   "fingerprint": "e7af9e6f31b4a55a072d",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；ASAP7 只是寫法差異，念成 A-sap seven；前面的 uses 念動詞，real 念 reel，PDK 逐字母，句首 It isn't 有念出，停頓正常。"
+  },
+  "ch02_s03": {
+   "fingerprint": "b6a1b5dc622faf9e4a37",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；two 32-kilobyte 剪三段都聽成 two 32，沒有變成 232；ASAP7、SRAM、fakeram 正確，PhD 的 H 較快，列入試聽；uses、use 念動詞，estimate 念名詞，154.5 正確。"
+  },
+  "ch03_s01": {
+   "fingerprint": "496ded84158aa00f4359",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「before the next edge. It can't arrive」要改：句首的 It 沒有念出來，can't 之前是靜音，全幕與兩段短段都只有 Can't arrive；其餘數字 1,000、30、970、900、70 正確。"
+  },
+  "ch03_s02": {
+   "fingerprint": "dee20ef8a13883fc7118",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字與百分比寫法；STA 逐字母，real 念 reel，1,364、1,268.2、1,267.8 正確，STA 後約一秒的停頓在句號上，正常。"
+  },
+  "ch03_s03": {
+   "fingerprint": "9b4ef6cf887b4d192c3b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 decache，音素是字母 D；may be read 念 red，CSR、MMU、PMP 逐字母，215、88 正確，句首 It's a load 有念出。"
+  },
+  "ch03_s04": {
+   "fingerprint": "7cd7310938e0ea160097",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有寫法；tt、ss、ff 逐字母，STA 正確，1,383、723、495、909 正確，停頓正常。"
+  },
+  "ch04_s01": {
+   "fingerprint": "42cb818538fed8f2ac2e",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；「converts data width」要改：width 念得像 with，字中的 d 聽不到、尾音 th 極弱，全幕與三段短段都被聽成 converts data with；converts 念動詞正確，just read 念 red，UART、I/O 與各數字正確。"
+  },
+  "ch04_s02": {
+   "fingerprint": "3ad7fdcd93a8a90fd463",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；Read the report 念 reed（祈使句），1,581、1,983、1,200 正確，句首 It got slower 有念出。"
+  },
+  "ch04_s03": {
+   "fingerprint": "132f7d904aa4c41622bc",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；queues 被寫成 cues 是同音；read the RTL 念 reed，width converter 全幕與短段都聽得出 width，I/O、128、1,504 正確。"
+  },
+  "ch04_s04": {
+   "fingerprint": "4c326e853f15be6b156d",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有單位與百分比寫法；which read 念 reed（現在式），CoreMark、CPU's 正確，1,381、1,383、633、723、12.6 正確，停頓正常。"
+  },
+  "ch05_s01": {
+   "fingerprint": "b1bb781ac95265c13567",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；CVA6's RTL 念 C-V-A sixes R-T-L，load-store、parameter、1,365 正確，句首 We 有念出，停頓正常。"
+  },
+  "ch05_s02": {
+   "fingerprint": "3dfad0e8f30302985aea",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；add 被寫成 ad 是同音，addi 念 add-eye；reran 正確，5 到 6、4 到 5、254、317、25 percent 正確，停頓正常。"
+  },
+  "ch05_s03": {
+   "fingerprint": "46b37787201ed3d4d0e8",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有寫法；ALU 逐字母，used 念動詞，1,323、1,307、1.2 percent、1,000 正確，停頓正常。"
+  },
+  "ch05_s04": {
+   "fingerprint": "eb91aa5cf4acb0bbcd08",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；CoreMark 被寫成 Cormark 是辨識器的拼法，音素是 core-mark；718,855、783,633、951、1,024、7.7、1.2 正確，句首 A clock 有念出。"
+  },
+  "ch05_s05": {
+   "fingerprint": "c99f9a64e4220432bb88",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；project's 後接 study，s 音相連，辨識器少寫 s；study estimates 念動詞，These are estimates 念名詞，12 to 21、10 to 21 正確。"
+  },
+  "ch06_s01": {
+   "fingerprint": "f56b2b40c5189e830c09",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；this CPU's 的 this 較輕，辨識器寫成 the，不影響意思，列入試聽；SRAM 正確，62,459、68,415、36 percent、5 percent 正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "21617c1ce27cdc03a4dc",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異是單位寫法；record how often 念動詞，estimate、convert 念動詞，reads 念 reeds，Dhrystone、I-cache、22.8、31.3、31.5 正確。"
+  },
+  "ch06_s03": {
+   "fingerprint": "75fac89214efd0bee37f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；SRAM 正確，estimates 念名詞，sign-off、datasheet 正確，Case 1、Case 2 清楚，停頓正常。"
+  },
+  "ch07_s01": {
+   "fingerprint": "6e328953a89d9f6569fb",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；Ed25519 念 E-D two five five one nine，剪短段複查相同；really 正確，SoC 逐字母，it loads 的 it 有念出。"
+  },
+  "ch07_s02": {
+   "fingerprint": "56d2d4b6fa33679b6c30",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；a write ORs 的 ORs 念成一個音節 oars，辨識器照音寫成 oars，符合設計，列入試聽；lives 念動詞，boot ROM、OTP、CPU's 正確，0 與 1 清楚。"
+  },
+  "ch07_s03": {
+   "fingerprint": "fbd00baba6c0cd16bacd",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；records 念動詞，剪短段複查相同；uses 念動詞，boot ROM、OTP 正確，First、Second、Third 後停頓正常。"
+  },
+  "ch07_s04": {
+   "fingerprint": "d305f96c6dad6c722aac",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；ROM 的母音查過是 rom，不是 rum；only be read 念 red，reading 正確，PMP、OTP、M mode、L bit 是字母，215 正確。"
+  },
+  "ch07_s05": {
+   "fingerprint": "7a09754c2d63feafe021",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；we'll 與 all zeros 的差異剪短段或查音素後都正確；real 念 reel，to read 念 reed，OTP、RTL 逐字母，and then 後的停頓在逗號上，正常。"
+  },
+  "ch07_s06": {
+   "fingerprint": "3fd0122520692e1f7a23",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；Third、Fourth、Fifth boot 清楚，refused 正確，vendor's、else's、key's 都有 s 音，兩處 Refused 前後停頓正常。"
+  },
+  "ch07_s07": {
+   "fingerprint": "620c11aea5b7d000041e",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；DRAM 念 D-RAM，JTAG 念 J-tag，OTP、CPU 逐字母，It may 有念出，First、Second、Third 後停頓正常。"
+  },
+  "ch08_s01": {
+   "fingerprint": "c0c27b70071194ac7924",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；兩處 real 念 reel，DFT、CDC、FPGA、RTL 逐字母，JTAG、SRAM 正確，defects 念名詞，停頓正常。"
+  },
+  "ch08_s02": {
+   "fingerprint": "bae58203954cfa657431",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；over AXI 念字母，A 與 X 相連、A 較短，共振峰仍有 A 的滑音，列入試聽；We've 的 ve 併入 followed，不影響意思，也列入試聽；TLB、PMP、1,365 正確。"
+  },
+  "ch08_s03": {
+   "fingerprint": "812d7a5b1c5df0cdcbad",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；Yosys 只是拼法差異；CVA6、OpenSTA、OpenHW、Verilator 正確，keep reading 念 reed，Thanks 有念出，單句列舉停頓正常。"
+  }
+ }
+}

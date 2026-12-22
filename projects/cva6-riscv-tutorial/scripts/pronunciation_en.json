@@ -355,6 +355,31 @@
    "display": "two 32-kilobyte",
    "tts": "two, 32-kilobyte",
    "note": "short pause; was heard as 232 kilobytes"
+  },
+  {
+   "display": "Four ticks",
+   "tts": "Four-ticks",
+   "note": "was the weak \"for ticks\" (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "A product's",
+   "tts": "Uh product's",
+   "note": "the article was silent; \"A, product's\" becomes the letter A (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "It picks instructions",
+   "tts": "\"It\" picks instructions",
+   "note": "It was silent (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "some it wrote",
+   "tts": "some \"it\" wrote",
+   "note": "it was lost: \"summit road\" (audio review, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "It can't arrive",
+   "tts": "\"It\" can't arrive",
+   "note": "It was silent (ep05, audio review, recogniser, 2026-12-23)"
   }
  ]
 }

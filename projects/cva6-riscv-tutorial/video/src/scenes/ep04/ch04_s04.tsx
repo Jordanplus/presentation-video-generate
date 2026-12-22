@@ -159,7 +159,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
       <Appear at={t.fine}>
         <Box x={0} y={LOW} w={420} h={164} color={THEME.emerald} strokeWidth={3} />
         <Mark x={62} y={LOW + 82} ok scale={0.9} />
-        <T x={118} y={LOW + 82} size={36} weight={700}>{zh ? "設計沒有錯" : "Design: correct"}</T>
+        <Lines x={118} y={LOW + 82} lines={zh ? ["不是設計的錯"] : ["Design:", "not at fault"]} size={36} weight={700} anchor="start" />
       </Appear>
       <Appear at={t.spot}>
         <Box x={448} y={LOW} w={580} h={164} color={THEME.amber} strokeWidth={3} />

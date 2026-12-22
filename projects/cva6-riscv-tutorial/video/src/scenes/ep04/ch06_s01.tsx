@@ -19,7 +19,7 @@ export const Space: React.FC<{ x: number; y: number; w: number; h: number; shade
 /* The circuit on the left: its settings, its address, its answer. */
 const TX = 0;
 const TW = 780;
-const TY = 84;
+const TY = 98;
 const RH = 38;
 const COLS = [44, 150, 572];
 const PY = 566;
@@ -102,7 +102,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
         ))}
       </Appear>
       <Appear at={Math.max(bits, entries + 0.5)}>
-        <T x={90} y={TY - 26} size={26} weight={600} color={THEME.textSecondary}>{zh ? "權限設定 8 bit" : "permissions: 8 bits"}</T>
+        <T x={90} y={TY - 26} size={26} weight={600} color={THEME.textSecondary}>{zh ? "設定（權限等）8 bit" : "configuration: 8 bits"}</T>
         <T x={TX + TW - 12} y={TY - 26} size={26} weight={600} color={THEME.textSecondary} anchor="end">{zh ? "位址設定 54 bit" : "address setting: 54 bits"}</T>
         {Array.from({ length: 8 }, (_, i) => (
           <g key={i}>
@@ -113,7 +113,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
         ))}
       </Appear>
       <Appear at={total}>
-        <T x={PX + PW / 2} y={TY + 8 * RH + 56} size={40} weight={700} anchor="middle">{zh ? "8 × (8 + 54) = 496 bit" : "8 × (8 + 54) = 496 bits"}</T>
+        <T x={PX + PW / 2} y={TY + 8 * RH + 50} size={40} weight={700} anchor="middle">{zh ? "8 × (8 + 54) = 496 bit" : "8 × (8 + 54) = 496 bits"}</T>
       </Appear>
       <Appear at={addr}>
         <Lines x={PX - 76} y={PY + PH / 2} lines={zh ? ["存取的位址", "56 bit"] : ["access address", "56 bits"]} size={zh ? 28 : 26} weight={700} anchor="end" />

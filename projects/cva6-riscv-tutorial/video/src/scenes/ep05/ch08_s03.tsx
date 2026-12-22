@@ -45,7 +45,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const H1 = 226 + 494 * (1 - small);
   const big = move - 0.15; // the large pictures leave
   const heads: Array<{ on: number; lines: string[] }> = [
-    { on: t.one, lines: zh ? ["效能＝週期數 × 週期長度，", "兩邊都要量"] : ["Performance = cycles × period:", "measure both"] },
+    { on: t.one, lines: zh ? ["執行時間＝週期數 × 週期長度，", "兩邊都要量"] : ["Execution time = cycles × period:", "measure both"] },
     { on: t.two, lines: zh ? ["測試通過時，先問：", "它抓不抓得到錯？"] : ["A test passes:", "could it have caught a bug?"] },
     { on: t.three, lines: zh ? ["看到數字，先問條件：", "製程、corner、程式"] : ["A number needs conditions:", "process, corner, program"] },
   ];
@@ -150,7 +150,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
             <T x={cardX(i) + 26} y={56} size={44} weight={700}>
               {String(i + 1)}
             </T>
-            <Lines x={cardX(i) + 72} y={64} lines={c.lines} size={31} weight={700} anchor="start" />
+            <Lines x={cardX(i) + 72} y={64} lines={c.lines} size={zh ? 31 : 29} weight={700} anchor="start" />
           </Appear>
         </g>
       ))}

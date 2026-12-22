@@ -86,7 +86,7 @@ export const Ch05S01: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* how many instructions */}
       <Appear at={-1} until={t.add}>
         <T x={W / 2} y={70} size={96} weight={700} mono anchor="middle">123,829,493</T>
-        <T x={W / 2} y={150} size={32} color={THEME.textSecondary} anchor="middle">{zh ? "條隨機測試的指令，全部一致" : "random test instructions, all of them match"}</T>
+        <T x={W / 2} y={150} size={32} color={THEME.textSecondary} anchor="middle">{zh ? "隨機測試執行的指令數，全部一致" : "random test instructions, all of them match"}</T>
       </Appear>
       <Appear at={t.enough} until={t.add}>
         <T x={W / 2} y={520} size={52} weight={700} color={MISSED} anchor="middle">{zh ? "夠了嗎？" : "Is that enough?"}</T>

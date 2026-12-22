@@ -1,0 +1,12 @@
+{
+ "review": "cover.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "4251cf4c114d8d1f288a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "全尺寸與 320 x 180 都看過：「要開 Linux，還缺什麼？」、CPU 與五個問號、命令列提示字元在小圖仍清楚，文字與 Cover.tsx 一致，右下角留給片長的位置是空的。"
+  }
+ }
+}

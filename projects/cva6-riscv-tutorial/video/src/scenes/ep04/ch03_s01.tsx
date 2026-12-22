@@ -164,7 +164,7 @@ export const Ch03S01: React.FC<SceneProps> = ({ scene, lang }) => {
           <T x={checkX + 30} y={436 + 94} size={27} color={THEME.textSecondary}>{zh ? "程式自己比對答案" : "the program checks its own answer"}</T>
         </Appear>
         <Appear at={t.pass + 0.35}>
-          <T x={checkX + 30} y={436 + 94} size={27} color={THEME.textSecondary}>{zh ? "x14 的值正確，其他沒有看" : "x14 is right; it looked at nothing else"}</T>
+          <T x={checkX + 30} y={436 + 94} size={27} color={THEME.textSecondary}>{zh ? "x14 的值正確，其他暫存器沒有檢查" : "x14 is right; it looked at nothing else"}</T>
         </Appear>
       </Appear>
       <Appear at={t.pass}>
@@ -209,8 +209,8 @@ export const Ch03S01: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={regX(9) - 14} y={530} size={27} weight={600} color={THEME.amber} anchor="end">{zh ? "不該寫，也寫了" : "written by mistake"}</T>
       </Appear>
       <Appear at={t.unseen}>
-        <T x={regX(9) + RC / 2 + 22} y={RY + 118} size={27} weight={600} anchor="end">{zh ? "沒有人看 x9" : "nobody looks at x9"}</T>
-        <T x={regX(14) + RC / 2 - 24} y={RY + 118} size={27} weight={600} color={INSN.ld}>{zh ? "程式只看 x14" : "the test only looks at x14"}</T>
+        <T x={regX(9) + RC / 2 + (zh ? 22 : 58)} y={RY + 118} size={27} weight={600} anchor="end">{zh ? "測試沒有檢查 x9" : "the test never looks at x9"}</T>
+        <T x={regX(14) + RC / 2 - (zh ? 24 : 40)} y={RY + 118} size={27} weight={600} color={INSN.ld}>{zh ? "程式只看 x14" : "it only looks at x14"}</T>
       </Appear>
       <Appear at={t.fail}>
         <Source>{zh ? "bne 這一行：riscv-tests/isa/macros/scalar/test_macros.h" : "The bne line: riscv-tests/isa/macros/scalar/test_macros.h"}</Source>

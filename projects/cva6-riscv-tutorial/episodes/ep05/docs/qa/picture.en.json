@@ -1,0 +1,198 @@
+{
+ "review": "picture.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "6f43eb9c92c9c20b3073",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：五集卡片依旁白亮起，RTL 換成邏輯閘，中間插入橘色暫存器切成兩段，最後只列 faster／slower 兩個選項、沒有洩漏答案；文字清楚、沒有重疊。"
+  },
+  "ch01_s02": {
+   "fingerprint": "c980b9fdbc039bca74c7",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：254 × 1,383 ps ≈ 351 ns 依序填入，Episode 1 與 this episode 標在對的框，四列格子說明週期數與週期長度互相影響；數字與講稿一致。"
+  },
+  "ch01_s03": {
+   "fingerprint": "216da2320f70f9013837",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：RTL 到 tape-out 五步驟依旁白亮起，虛線停在 netlist 之後，pre-layout 與 PPA 三張卡都正確；NAND 加反相器與 assign y = a & b 相符。"
+  },
+  "ch02_s01": {
+   "fingerprint": "89083ccb1746f9317b9e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：選擇訊號 0 與 1 的走向正確，RTL 與來源逐字相同，三個 cell 的接線（反相器、NAND、OAI21）與 netlist 一致，最後標 357,847 cells。"
+  },
+  "ch02_s02": {
+   "fingerprint": "45d7f2738077d4a698a8",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：三種 NAND 版本的面積、延遲、漏電箭頭方向與 ASAP7 library 相符，PDK 資料夾與 ASAP7 的勾叉清楚，沒有遮擋。"
+  },
+  "ch02_s03": {
+   "fingerprint": "46dcf8b2b2ffee663cd0",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：先畫 flip-flop 再換成 SRAM，fakeram 黑盒子、32 個 macro 的四列尺寸與 154.5 ps 波形都和來源一致，並標明是估計值。"
+  },
+  "ch03_s01": {
+   "fingerprint": "00455e48e5355006ed22",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：setup time 30 ps、最晚 970、900 到達剩 70 ps、990 到達為 −20 ps，長度按比例，並註明是舉例；紅綠兩列分得清楚。"
+  },
+  "ch03_s02": {
+   "fingerprint": "723d1b721b0964d26ca5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並放大報告：六列數字和欄位位置與 period_1364.txt 相同（−1267.8 那列往右一格是原報告的排法），逐列加亮跟著旁白，1,364 過、1,363 不過。"
+  },
+  "ch03_s03": {
+   "fingerprint": "6d4194c7acd8d55b2c64",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並放大：各段 48、155、215、34、126、149、220、321 ps 與報告一致且按比例，88 個閘、時脈餘量與剪刀位置正確，字沒有被虛線壓到。"
+  },
+  "ch03_s04": {
+   "fingerprint": "c817923d273b0093447d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：tt、ss、ff 的電壓、溫度、週期與頻率都和來源一致，長條同一比例尺，最後加框標明本集預設是 tt。"
+  },
+  "ch04_s01": {
+   "fingerprint": "ba8ea15c533853395200",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並看原尺寸：1,323、1,364、1,581 ps 標在對的方塊，load 走 memory port 到 DRAM、不經過紅色的 width converter，共用時脈標示清楚；方塊名稱與第 3 集相同。"
+  },
+  "ch04_s02": {
+   "fingerprint": "26fa4802c5ecf74e3835",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：前後加暫存器後 1,581 變 1,983 ps，長條按比例，over 1,200 ps 標在轉換器內部，扳手與剪刀指到對的位置，沒有壓到字。"
+  },
+  "ch04_s03": {
+   "fingerprint": "2a8e043d4a312806296d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：左邊通用轉換器拆成兩個 beat，右邊改用多工器加一級暫存器，RTL 三行與來源相同，錯誤回應與 1,504 ps 依旁白出現。"
+  },
+  "ch04_s04": {
+   "fingerprint": "3f077e6e2af832261096",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：五根長條 1,581、1,983、1,504、1,381、1,383 高度按比例，633 與 723 MHz、CoreMark 週期數與 12.6% shorter 都正確，收尾畫面單獨看得懂。"
+  },
+  "ch05_s01": {
+   "fingerprint": "b026d46323dd3de66aa2",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：RTL 九行與來源相同，參數那行加亮，0 與 1 兩列顯示 a5 早到與晚一個週期到，最後列出 1,365 條一致與兩個問題。"
+  },
+  "ch05_s02": {
+   "fingerprint": "046434033456fceb9e3f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：四列提交時間軸 5→6、4→5 與量測紀錄一致，多出的一格標 +1 cycle，issue 圖說明 add 多等一個週期，長條 318／381、254／317 正確。"
+  },
+  "ch05_s03": {
+   "fingerprint": "0d591af56f408346433d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並看原尺寸：1,323 與 1,307 ps、九組 slack 都和報告一致，小字說明報告只列 9 組、切短的長度只是示意；其他路徑仍然一樣長的意思看得出來。"
+  },
+  "ch05_s04": {
+   "fingerprint": "fdc0b7d1afc94e576964",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：週期數乘週期長度等於執行時間的兩列數字正確（≈951、≈1,024 µs，多 7.7%），講到答案時才在 Slower 打勾，參數維持 0 的結論清楚。"
+  },
+  "ch05_s05": {
+   "fingerprint": "67d389a33e41276cc1de",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並看原尺寸：四處要加週期的橘色刀與其他淺色刀分得清楚，1,000 ps、12–21%、10–21% 都標明是估計且 not built，表格沒有擠到。"
+  },
+  "ch06_s01": {
+   "fingerprint": "51703e1e16ec8b5c349b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：面積方塊圖比例與來源相符，48%、36%、5% 與對應色塊一致，綠色外圈對應 9.5% 與 68,415 µm²，標籤都在框內。"
+  },
+  "ch06_s02": {
+   "fingerprint": "0d1ae926dabf6862e45e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：波形上 7 個圓點與 7 times 相符，19.8／22.8 mW 與 31.3／31.5 pJ 的長條、圓環比例 50.8、30.5、18.8 都正確。"
+  },
+  "ch06_s03": {
+   "fingerprint": "5b8ce2e2a5f95b303d33",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：五張沒算進去的項目依旁白出現，繞線後變長標明不按比例，Case 1 短 12.6%、Case 2 長 7.7% 的長條方向正確，右側說明不能和別的晶片規格表比。"
+  },
+  "ch07_s01": {
+   "fingerprint": "7007ead49666cdd8eeb9",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：映像檔被換掉、私鑰簽章、公鑰驗證、改一個 byte 就不符，順序與旁白一致；示範 SoC 與交付的 core complex 範圍分得清楚。"
+  },
+  "ch07_s02": {
+   "fingerprint": "7418b59c62f7b7b0008a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：OTP 各 word 與示範紀錄一致，OR 的 4 bit 例子算對，兩條 ld 的雜湊值自己重算過相符，沒有重疊。"
+  },
+  "ch07_s03": {
+   "fingerprint": "a94854daeb1a36a79dac",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：三項檢查依序亮起，標頭欄位的箭頭指到對的檢查，錯誤碼 0x10、0x11、0x12 與指令數 11,678、1,518,831 都正確。"
+  },
+  "ch07_s04": {
+   "fingerprint": "e6cc72d2e44ad3395455",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並放大表格：boot ROM 只給 R、X，OTP 全部不給，L=1 時 M mode 也要遵守，RTL 與來源相同，紅色虛線在 PMP 被擋下。"
+  },
+  "ch07_s05": {
+   "fingerprint": "569075123ff25fb4c011",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點並放大左欄：第 1、2 次開機的終端機文字與擷取檔一致，步驟、OTP 與目前的映像檔同步更新，兩個雜湊以同樣 4 個 byte 連起來。"
+  },
+  "ch07_s06": {
+   "fingerprint": "cec57b8d1f43f65831f7",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：第 3、4、5 次開機分別停在簽章、雜湊、標頭，錯誤碼正確；最後的 checker 表與植入錯誤後的 FAIL 標明是另外的測試。"
+  },
+  "ch07_s07": {
+   "fingerprint": "c6dbe085055ff5563aed",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：三張沒防到的卡依旁白出現，JTAG 的開鎖圖清楚，收尾左邊 Covered、右邊 Not covered，並標明沒有測、不是完整清單。"
+  },
+  "ch08_s01": {
+   "fingerprint": "8b5bde99f7d5ab74149e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：左邊已完成、右邊未完成的七項依旁白出現，DFT 掃描鏈與 CDC 兩個時脈的小圖正確，字都在框內。"
+  },
+  "ch08_s02": {
+   "fingerprint": "d81a8111a4c2f6b526aa",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看 8 個時間點：五集卡片依序亮起，5→4、+15、4 beats、1,365、1,364 ps 與前幾集一致，最後一列由 C code 走到 logic gates。"
+  },
+  "ch08_s03": {
+   "fingerprint": "368d20152c1f3b7737ec",
+   "result": "REVISE",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 8 個時間點，版面、數字和商標聲明都沒問題，但第 1 張卡從頭到尾寫「Performance = cycles × period」，乘出來的是執行時間（愈大愈慢），和 ch01_s02 的標題 Execution Time = Cycles × Clock Period、同一張卡下方的 time: slower 矛盾；請改成「Time = cycles × period:」（整句 Execution time 會貼近卡片右緣）。"
+  }
+ }
+}

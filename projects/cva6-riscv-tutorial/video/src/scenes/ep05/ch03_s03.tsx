@@ -104,8 +104,8 @@ export const Ch03S03: React.FC<SceneProps> = ({ scene, lang }) => {
         );
       })}
       <Appear at={t.lsu}>
-        <T x={px((418.6 + 727.3) / 2) - 12} y={SY - 36} size={26} weight={600} color={THEME.textSecondary} anchor="middle">
-          {zh ? "load unit、D-cache 互相確認" : "load unit and D-cache confirm"}
+        <T x={px((418.6 + 727.3) / 2) - (zh ? 12 : 0)} y={SY - 36} size={26} weight={600} color={THEME.textSecondary} anchor="middle">
+          {zh ? "load unit、D-cache 互相確認" : "confirm the access"}
         </T>
       </Appear>
       <Appear at={t.ep2}>
