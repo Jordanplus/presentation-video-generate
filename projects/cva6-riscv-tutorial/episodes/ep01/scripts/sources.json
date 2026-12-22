@@ -125,6 +125,12 @@
       "path": "tutorial:episodes/ep01/scripts/issue-timeline.txt",
       "lines": "7-8",
       "quote": "sum_a: 100000700: 631c ld a5,0(a4)\nsum_a: 100000702: 953e add a0,a0,a5"
+    },
+    {
+      "claim": "on screen: the array holds the numbers 1 to 64",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "11-14",
+      "quote": "#define TABLE { ROW(0), ROW(8), ROW(16), ROW(24), ROW(32), ROW(40), ROW(48), ROW(56) }"
     }
   ],
   "ch02_s02": [
@@ -145,6 +151,12 @@
       "path": "build/cva6/core/alu.sv",
       "lines": "131",
       "quote": "NE:       alu_branch_res_o = ~adder_z_flag;"
+    },
+    {
+      "claim": "on screen: the first elements are 1 and 2",
+      "path": "tutorial:demo/01_array_sum/main.c",
+      "lines": "11",
+      "quote": "#define ROW(b) b + 1, b + 2"
     }
   ],
   "ch02_s03": [
@@ -171,6 +183,12 @@
       "path": "docs/ip/zh/hardware-user-guide.md",
       "lines": "241",
       "quote": "解碼，壓縮指令先展開"
+    },
+    {
+      "claim": "on screen: ld a5,0(a4) in 4 bytes is 0x00073783; the decoder expands c.ld (0x631c) to ld rd', imm(rs1') (word checked with riscv64-elf-objdump)",
+      "path": "build/cva6/core/compressed_decoder.sv",
+      "lines": "111-113",
+      "quote": "riscv::OpcodeC0Ld: begin\n// RV64\n//   c.ld -> ld rd', imm(rs1')"
     }
   ],
   "ch03_s01": [
@@ -365,6 +383,12 @@
       "path": "build/cva6/core/frontend/bht.sv",
       "lines": "98-100",
       "quote": "if (bht_update_i.taken)\n            bht_d[update_pc][update_row_index].saturation_counter = saturation_counter + 1;\n          else bht_d[update_pc][update_row_index].saturation_counter = saturation_counter - 1;"
+    },
+    {
+      "claim": "on screen: entry 35 for the bne at 0x100000746 (bits 6 to 1 of the address, 0x46 >> 1 = 35)",
+      "path": "build/cva6/core/frontend/bht.sv",
+      "lines": "63-66",
+      "quote": "assign update_row_index = bht_update_i.pc[ROW_ADDR_BITS+OFFSET-1:OFFSET];"
     }
   ],
   "ch04_s04": [
@@ -659,6 +683,12 @@
       "path": "docs/ip/zh/software-user-guide.md",
       "lines": "164",
       "quote": "量測含迴圈本身的開銷，數字是近似值"
+    },
+    {
+      "claim": "on screen: 1920 / 3 = 640, the value the measuring loop settles on: 640 | 0x700 = 1920 (calculated)",
+      "path": "sw/examples/08_perf/main.c",
+      "lines": "33",
+      "quote": "ori %0, %0, 0x700"
     }
   ],
   "ch06_s03": [
@@ -853,6 +883,30 @@
       "path": "build/cva6/docs/design/design-manual/source/cva6_issue_stage.adoc",
       "lines": "34",
       "quote": "Issue_read_operands module contains all the issue logic and the register file."
+    },
+    {
+      "claim": "definition of an entry from line 94",
+      "path": "build/cva6/core/scoreboard.sv",
+      "lines": "94-99",
+      "quote": "} sb_mem_t;"
+    },
+    {
+      "claim": "stall_raw for rs2",
+      "path": "build/cva6/core/issue_read_operands.sv",
+      "lines": "599",
+      "quote": "stall_raw[i] = 1'b1;"
+    },
+    {
+      "claim": "conditions of the second port from line 330",
+      "path": "build/cva6/core/commit_stage.sv",
+      "lines": "330",
+      "quote": "// Commit Port 2"
+    },
+    {
+      "claim": "the 11 states from line 91",
+      "path": "build/cva6/core/load_unit.sv",
+      "lines": "91-103",
+      "quote": "WAIT_SPEC_LOAD,\nWAIT_FLUSH_GNT"
     }
   ],
   "ch08_s03": [

@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Appear, cueAt, INSN, Source, Stage, T, useAppear, W, type Insn } from "../../components/kit";
+import { Appear, Arrow, cueAt, INSN, Source, Stage, T, useAppear, W, type Insn } from "../../components/kit";
 import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
 
@@ -106,6 +106,7 @@ export const Ch01S01: React.FC<SceneProps> = ({ scene, lang }) => {
     addi: useAppear(at("把位址移到下一格", "move the address")),
     bne: useAppear(at("再判斷要不要跑下一圈", "and decide whether")),
   };
+  const trip = at("每一圈只有四條指令", "Each iteration, or trip");
   const copy = at("現在只做一個改動", "Now make one change");
   const swap = at("把中間兩條指令對調", "swap the two in the middle");
   const moved = interpolate(sec, [swap + 0.2, swap + 1.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -122,6 +123,14 @@ export const Ch01S01: React.FC<SceneProps> = ({ scene, lang }) => {
       {ORDER.map((insn, i) => (
         <Row key={insn} x={0} y={rowY(i)} insn={insn} gloss={gloss[insn]} shown={shown[insn]} />
       ))}
+
+      {/* one trip around the loop, until the second version needs the room */}
+      <Appear at={trip} until={copy}>
+        <Arrow points={[[CW + 6, rowY(3) + RH / 2], [CW + 60, rowY(3) + RH / 2], [CW + 60, rowY(0) + RH / 2], [CW + 6, rowY(0) + RH / 2]]} color={INSN.bne} width={5} />
+        <T x={CW + 88} y={(rowY(0) + rowY(3) + RH) / 2} size={36} weight={700}>
+          {zh ? "一圈：4 條指令" : "one iteration: 4 instructions"}
+        </T>
+      </Appear>
 
       <Appear at={copy}>
         <Heading x={XB} name={zh ? "對調" : "Swapped"} sub="sum_b" />

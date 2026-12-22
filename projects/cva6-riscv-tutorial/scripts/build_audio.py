@@ -96,28 +96,33 @@ async def synth(sem, stem: Path, text: str, voice: str, speed: str) -> dict:
 
 
 def subtitle_chunks(text: str, zh: bool) -> list[tuple[int, int]]:
-    """Cut a sentence into subtitle lines at punctuation, never inside a Latin word: [(start, end), ...]"""
-    limit = 26 if zh else 84
-    stops = r"[，、；：。？！]" if zh else r"(?<=[,;:.?!])\s|\s(?=—)"
-    cuts = [0] + [m.end() for m in re.finditer(stops, text)] + [len(text)]
-    pieces = [(a, b) for a, b in zip(cuts, cuts[1:]) if text[a:b].strip()]
-    lines: list[tuple[int, int]] = []
-    for a, b in pieces:
-        if lines and b - lines[-1][0] <= limit:
-            lines[-1] = (lines[-1][0], b)
-        else:
-            lines.append((a, b))
-    out = []
-    for a, b in lines:
-        while b - a > limit + (4 if zh else 6):
-            n = math.ceil((b - a) / limit)
-            want = a + (b - a) // n
-            ok = [i for i in range(a + 4, b - 3) if text[i - 1] == " " or (zh and not (text[i - 1].isascii() and text[i].isascii()))]
-            cut = min(ok, key=lambda i: abs(i - want))
-            out.append((a, cut))
-            a = cut
-        out.append((a, b))
-    return out
+    """Cut a sentence into subtitle lines, [(start, end), ...]: the cheapest set of cuts, where a cut costs more the more
+    it separates what belongs together, and lines that are very short or uneven cost too."""
+    limit, short = (26, 9) if zh else (84, 28)
+    cost = {0: 0, len(text): 0}
+    for i in range(1, len(text)):
+        before, after = text[i - 1], text[i]
+        if zh and before in "，；：" or not zh and after != " " and before == " " and text[i - 2] in ",;:":
+            cost[i] = 0
+        elif not zh and before == " " and re.match(r"(and|or|but|so|which|that|because|when|where|while|then|to|from|in|on|with|of|for)\b", text[i:]):
+            cost[i] = 30
+        elif zh and before == "、":
+            cost[i] = 15
+        elif before == " ":
+            cost[i] = 60
+        elif zh and not before.isascii() and not after.isascii() and after not in "，、；：。？！）」" and before not in "（「":
+            cost[i] = 40 if before in "的裡中上下時後了" else 90
+    best = {0: (0, 0)}
+    for i in sorted(cost)[1:]:
+        options = [(best[j][0] + cost[i] + 10 + 4 * max(0, short - (i - j)) + (i - j) ** 2 / limit / 4, j)
+                   for j in best if i - j <= limit + 1]
+        if options:
+            best[i] = min(options)
+    cuts, i = [], len(text)
+    while i:
+        cuts.append((best[i][1], i))
+        i = best[i][1]
+    return cuts[::-1]
 
 
 def stamp(sec: float) -> str:

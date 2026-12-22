@@ -5,7 +5,7 @@
 
 | 集 | 主題 | 開場的問題 | 狀態 |
 |---|---|---|---|
-| 1 | pipeline | 同樣四條指令，只對調兩條，為什麼一圈從 5 週期變 4 週期？ | 腳本完成、8 幕樣張 |
+| 1 | pipeline | 同樣四條指令，只對調兩條，為什麼一圈從 5 週期變 4 週期？ | 中英配音、30 幕畫面、字幕、封面完成 |
 | 2 | cache、虛擬記憶體、權限 | 為什麼每 8 圈就有一圈多 15 週期？ | 腳本完成 |
 | 3 | 匯流排、中斷、除錯、Linux 開機 | 一顆 CPU 還缺什麼，才開得了 Linux？ | 腳本完成、demo 樣張 |
 | 4 | 驗證 | 答案算對，就代表 CPU 沒有錯嗎？ | 腳本完成 |
@@ -13,7 +13,7 @@
 
 中文版與英文版是兩支獨立的影片。第 3、5 集各有一段實機 demo，用 `demo/captures/` 裡錄下的真實輸出重播。
 
-配音、動畫、算圖、字幕與封面還沒開始。
+第 2 至 5 集的配音、畫面與算圖還沒開始。成片在 `output/<ep>/`（不進 git）。
 
 ## 檔案
 
@@ -40,6 +40,12 @@ scripts/check_all.sh                             # 五集的結構、時長、�
 (cd video && npm install)                        # 第一次使用
 python3 scripts/build_preview_timeline.py ep01   # 改過腳本之後，重新產生預估時間軸
 python3 scripts/stills.py ep01 ch07_s03          # 輸出一幕的中英靜態圖到 output/stills/ep01/
+
+# 成片（第一次先建環境：uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r scripts/requirements.txt）
+.venv/bin/python scripts/build_audio.py ep01     # 配音、字幕、時間軸（旁白會送到 Microsoft Edge TTS）
+.venv/bin/python scripts/check_speech.py ep01 zh # 用本機 Whisper 把配音轉回文字，和腳本比對
+python3 scripts/render.py ep01 zh                # 算圖與封裝；只重算有改動的幕
+scripts/cover.sh ep01                            # 中英封面
 ```
 
 - 引句檢查會讀 `~/claude_prjs/open-riscv-cva6`（可用 `CVA6_ROOT` 指定），包含它的 `build/` 產物；也會讀 `output/demo/`，

@@ -136,7 +136,7 @@ export const Ch05S05: React.FC<SceneProps> = ({ scene, lang }) => {
       </g>
 
       <Appear at={rtl}>
-        <CodeCard x={0} y={CARD_Y} w={CARD_W} title="core/issue_read_operands.sv:595-601" lines={RTL} size={CODE} highlight={4} />
+        <CodeCard x={0} y={CARD_Y} w={CARD_W} title="core/issue_read_operands.sv:595-601" lines={RTL} size={CODE} />
         <T x={CARD_W + 64} y={CARD_Y + 28} size={28} weight={700} color={INSN.add}>
           {zh ? "add 的 rs2 就是 a5" : "rs2 of add = a5"}
         </T>
@@ -148,6 +148,7 @@ export const Ch05S05: React.FC<SceneProps> = ({ scene, lang }) => {
         <Remark line={1} color={THEME.textPrimary}>{zh ? "a5 能用了嗎？第 1 週期：還不能" : "can a5 be used? in cycle 1: not yet"}</Remark>
       </Appear>
       <Appear at={at("就拉高 stall", "assert stall")}>
+        <rect x={8} y={lineY(4) - CODE * 0.775} width={CARD_W - 16} height={CODE * 1.55} rx={6} fill={THEME.red} fillOpacity={0.24} />
         <Remark line={4} color={THEME.red}>{zh ? "拉高 stall：add 停在 issue stage" : "assert stall: add stays in the issue stage"}</Remark>
       </Appear>
       <Source>{zh ? "時序：RTL 模擬波形，第二遍" : "Timing: RTL simulation waveform, second pass"}</Source>

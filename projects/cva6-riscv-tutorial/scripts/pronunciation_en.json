@@ -50,6 +50,96 @@
    "display": "M-mode",
    "tts": "M, mode",
    "note": "from the NSYSU video"
+  },
+  {
+   "display": "records",
+   "tts": "re-cords",
+   "note": "verb; the voice says the noun RECords. Every \"records\" in the five scripts is a verb"
+  },
+  {
+   "display": "bne",
+   "tts": "B-N-E",
+   "note": "was read \"bean\""
+  },
+  {
+   "display": "addi",
+   "tts": "add-eye",
+   "note": "was read \"addy\". Also hits \"adding\", \"addition\": those need an entry of their own"
+  },
+  {
+   "display": "addition",
+   "tts": "addition",
+   "note": "keeps addi out of addition, additions, additional"
+  },
+  {
+   "display": "a0",
+   "tts": "a-zero",
+   "note": "letter A; a0 was at times the article, \"uh zero\""
+  },
+  {
+   "display": "a1",
+   "tts": "a-one",
+   "note": "letter A; a1 was at times the article, \"uh one\""
+  },
+  {
+   "display": "a4",
+   "tts": "a-four",
+   "note": "letter A; a4 was at times the article, \"uh four\""
+  },
+  {
+   "display": "a5",
+   "tts": "a-five",
+   "note": "letter A; a5 was at times the article, \"uh five\""
+  },
+  {
+   "display": "a0 holds",
+   "tts": "Eay-zero holds",
+   "note": "sentence start: letter A, where a-zero is still \"uh zero\""
+  },
+  {
+   "display": "a1 holds",
+   "tts": "Eay-one holds",
+   "note": "sentence start: letter A, where a-one is still \"uh one\""
+  },
+  {
+   "display": "a4 holds",
+   "tts": "Eay-four holds",
+   "note": "sentence start: letter A, where a-four is still \"uh four\""
+  },
+  {
+   "display": "a5 holds",
+   "tts": "Eay-five holds",
+   "note": "sentence start: letter A, where a-five is still \"uh five\""
+  },
+  {
+   "display": "to a4",
+   "tts": "to Eay-four",
+   "note": "letter A; a-four is weak after \"to\""
+  },
+  {
+   "display": "_",
+   "tts": " ",
+   "note": "signal names without the word underscore"
+  },
+  {
+   "display": "id_stage",
+   "tts": "I-D stage",
+   "note": "letters"
+  },
+  {
+   "display": "ex_stage",
+   "tts": "E-X stage",
+   "note": "letters; was \"X underscore stage\""
+  },
+  {
+   "display": "issue_q",
+   "tts": "issue Q",
+   "note": "letter; issue-Q was heard as queue"
+  },
+  {
+   "display": "issue_read_operands",
+   "tts": "issue reed operands",
+   "note": "was \"red operands\""
   }
  ]
 }

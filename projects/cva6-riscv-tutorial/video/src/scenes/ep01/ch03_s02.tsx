@@ -15,7 +15,7 @@ export const Ch03S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const stages: Array<{ name: string; does: string[]; t: number }> = [
     { name: "PC Gen", does: zh ? ["下一次從哪個", "位址取指令"] : ["which address", "to fetch next"], t: at("第一級", "One, PC Generation") },
     { name: "Fetch", does: zh ? ["從指令快取", "把指令拿進來"] : ["get it from the", "instruction cache"], t: at("第二級", "Two, Fetch") },
-    { name: "Decode", does: zh ? ["是什麼指令、", "用哪些暫存器"] : ["what is it, which", "registers"], t: at("第三級", "Three, Decode") },
+    { name: "Decode", does: zh ? ["是什麼指令、", "用哪些暫存器"] : ["what is it?", "which registers?"], t: at("第三級", "Three, Decode") },
     { name: "Issue", does: zh ? ["資料都準備", "好了嗎？"] : ["are the operands", "ready?"], t: at("第四級", "Four, Issue") },
     { name: "Execute", does: zh ? ["運算，或是", "讀寫記憶體"] : ["compute, or", "access memory"], t: at("第五級", "Five, Execute") },
     { name: "Commit", does: zh ? ["結果正式生效，", "寫進暫存器"] : ["result is official:", "write the register"], t: at("第六級", "Six, Commit") },

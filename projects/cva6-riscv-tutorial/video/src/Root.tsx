@@ -1,5 +1,6 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { Cover } from "./Cover";
 import { Episode } from "./Episode";
 import { EPISODES, type EpisodeId } from "./episodes";
 import type { Lang } from "./types";
@@ -24,5 +25,7 @@ export const RemotionRoot: React.FC = () => (
         );
       })
     )}
+    <Still id="CoverEp01Zh" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep01", lang: "zh" }} />
+    <Still id="CoverEp01En" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep01", lang: "en" }} />
   </>
 );

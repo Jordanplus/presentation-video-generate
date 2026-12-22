@@ -1,5 +1,5 @@
 import React from "react";
-import { Appear, Arrow, CodeCard, cueAt, EmptyCell, INSN, InsnCell, Source, Stage, T, type Insn } from "../../components/kit";
+import { Appear, Arrow, Box, CodeCard, cueAt, EmptyCell, INSN, InsnCell, Source, Stage, T, useAppear, type Insn } from "../../components/kit";
 import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
 
@@ -35,6 +35,11 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
     { from: 17, to: 18, label: zh ? "特權模式" : "mode", t: at("當時的特權模式", "the privilege mode") },
     { from: 19, to: 31, label: zh ? "機器碼" : "machine code", t: at("和機器碼", "and the machine code") },
   ];
+  const tool = at("CVA6 用開源的模擬工具", "CVA6 runs in Verilator");
+  const file = at("會留下一個文字檔", "it leaves behind a text file");
+  const line = at("每提交一條指令", "one line per committed");
+  // The lines light up one after another when the narration says how they come about.
+  const lit = TRACE.map((_, i) => 0.35 + 0.65 * useAppear(line + i * 0.5));
   const first = at("找出迴圈第一條", "Find the first instruction");
   const minus = at("相減", "subtract the cycles");
   const four = at("剛好相差 4", "it's exactly four");
@@ -44,10 +49,40 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
 
   return (
     <Stage scene={scene}>
-      <CodeCard x={CARD.x} y={0} w={CARD.w} title="trace_hart_0.dasm" lines={TRACE.map(([l]) => l)} size={SIZE} />
+      <CodeCard x={CARD.x} y={0} w={CARD.w} title="trace_hart_0.dasm" lines={TRACE.map(([l]) => l)} size={SIZE} colors={lit.map((o) => `rgba(248,250,252,${o})`)} />
       {TRACE.map(([, insn], i) => (
-        <InsnCell key={i} x={SIDE} y={lineMid(i) - 27} w={150} h={54} insn={insn} size={30} />
+        <g key={i} opacity={lit[i]}>
+          <InsnCell x={SIDE} y={lineMid(i) - 27} w={150} h={54} insn={insn} size={30} />
+        </g>
       ))}
+
+      {/* where the file comes from */}
+      <Appear at={tool} until={why - 0.35}>
+        <Box x={CARD.x} y={556} w={300} h={120} color={THEME.borderGlow} />
+        <T x={CARD.x + 150} y={616} size={32} weight={700} anchor="middle">
+          {zh ? "CVA6 的 RTL" : "CVA6 RTL"}
+        </T>
+        <Arrow points={[[CARD.x + 306, 616], [CARD.x + 384, 616]]} />
+        <Box x={CARD.x + 390} y={556} w={360} h={120} color={THEME.borderGlow} />
+        <T x={CARD.x + 570} y={594} size={32} weight={700} anchor="middle">
+          Verilator
+        </T>
+        <T x={CARD.x + 570} y={640} size={26} color={THEME.textSecondary} anchor="middle">
+          {zh ? "開源的模擬工具" : "open-source simulator"}
+        </T>
+      </Appear>
+      <Appear at={file} until={why - 0.35}>
+        <Arrow points={[[CARD.x + 756, 616], [CARD.x + 834, 616]]} />
+        <Box x={CARD.x + 840} y={556} w={520} h={120} color={THEME.textPrimary} />
+        <T x={CARD.x + 1100} y={594} size={32} weight={700} anchor="middle">
+          commit trace
+        </T>
+      </Appear>
+      <Appear at={line} until={why - 0.35}>
+        <T x={CARD.x + 1100} y={640} size={26} color={THEME.textSecondary} anchor="middle">
+          {zh ? "每提交一條指令，寫一行" : "one line per committed instruction"}
+        </T>
+      </Appear>
 
       {columns.map((c) => (
         <Appear key={c.label} at={c.t}>

@@ -36,6 +36,8 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const t = {
+    ready: at("要知道資料", "To know whether data"),
+    unfinished: at("每一條還沒結束", "every unfinished instruction"),
     table: at("CVA6 用的是一張", "a table called the scoreboard"),
     round: at("照順序循環使用", "used in order"),
     ld: at("指令一發出", "When an instruction issues"),
@@ -90,6 +92,18 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
 
   return (
     <Stage scene={scene}>
+      {/* the question the table answers */}
+      <Appear at={t.unfinished} until={t.table}>
+        {([[0, "ld", "a5"], [1, "addi", "a4"]] as Array<[number, Insn, string]>).map(([r, insn, rd]) => (
+          <g key={insn}>
+            <Field row={r} col={0} color={INSN[insn]} mono>{insn}</Field>
+            <T x={COLS[1].x} y={mid(r)} size={28} color={THEME.textSecondary}>
+              {zh ? "還沒結束，要寫 " : "unfinished, will write "}
+              <tspan fontFamily={THEME.fontMono} fontWeight={700} fill={INSN[insn]}>{rd}</tspan>
+            </T>
+          </g>
+        ))}
+      </Appear>
       <Appear at={t.table}>
         {head.map((h, i) => (
           <T key={h} x={COLS[i].x + COLS[i].w / 2} y={24} size={26} color={THEME.textMuted} anchor="middle">{h}</T>
@@ -150,6 +164,7 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* the issue stage */}
       <Box x={PX} y={ISSUE_Y} w={PW} h={ISSUE_H} color={THEME.borderGlow} />
       <T x={PX + 24} y={ISSUE_Y + 40} size={30} weight={700}>Issue stage</T>
+      <Appear at={t.ready} until={t.round}><Issuing code="add a0,a0,a5" color={INSN.add} note={zh ? "a5 準備好了沒？" : "is a5 ready?"} /></Appear>
       <Appear at={t.ld} until={t.addi - 0.35}><Issuing code="ld a5,0(a4)" color={INSN.ld} note={zh ? "佔第 0 格" : "takes entry 0"} /></Appear>
       <Appear at={t.addi} until={t.result}><Issuing code="addi a4,a4,8" color={INSN.addi} note={zh ? "佔第 1 格" : "takes entry 1"} /></Appear>
       <Appear at={t.next}><Issuing code="add a0,a0,a5" color={INSN.add} /></Appear>

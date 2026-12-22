@@ -26,14 +26,13 @@
 
 ## Chapter 1｜開場：對調兩條指令（Opening: Swap Two Instructions）
 
-### `ch01_s01` — Same Four Instructions, Swap Two: 5 Cycles Become 4 (`hybrid` · ZH ~40.7s / EN ~43.8s)
+### `ch01_s01` — Same Four Instructions, Swap Two: 5 Cycles Become 4 (`diagram` · ZH ~40.7s / EN ~43.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：同樣四條指令，對調兩條：5 週期變 4 週期
 - **畫面中文重點字卡**：指令相同、答案相同，只有順序不同 / 一圈：5 週期 → 4 週期 / 一條指令都沒少，時間從哪裡省下來？
 - **畫面英文標題（`MainVideoEn`）**：Same Four Instructions, Swap Two: 5 Cycles Become 4
 - **畫面英文重點字卡**：Same instructions, same answer, different order / One loop iteration: 5 cycles -> 4 cycles / Not one instruction removed. Where did the time go?
-- **程式化動畫規格**：Background illustration at 35% brightness. Two code cards side by side, monospace. Left card, header 'sum_a': four rows 'ld a5,0(a4)', 'add a0,a0,a5', 'addi a4,a4,8', 'bne a4,a1,loop'. Right card, header 'sum_b': same rows with add and addi exchanged. Cue 1 (ZH '每一圈只有四條指令'): the left card appears row by row, each row with its short gloss: read / add up / next address / loop again (讀／加／下一個位址／再一圈). Cue 2 ('把中間兩條指令對調'): the left card is copied to the right and its two middle rows cross over with two curved arrows. Cue 3 ('從 5 個週期變成 4 個週期'): under the cards two bars of unit cells, left 5 cells labelled '5 cycles／週期', right 4 cells labelled '4 cycles／週期'. Cue 4 (last question): a large question mark on the missing fifth cell. Colours used for the four instructions in the whole episode: ld cyan, add amber, addi green, bne violet; an empty slot is a hatched grey cell with a red outline.
-- **AI 插畫提示詞**：`Deep navy blue background (#0B1020), a translucent isometric processor die seen from above, four glowing light pulses (cyan, amber, green, violet) travelling along one conveyor-like channel, one gap between two pulses, calm dark area in the lower half for overlays, 16:9 widescreen, strictly no text`
+- **程式化動畫規格**：Two code cards side by side, monospace. Left card, header 'sum_a': four rows 'ld a5,0(a4)', 'add a0,a0,a5', 'addi a4,a4,8', 'bne a4,a1,loop'. Right card, header 'sum_b': same rows with add and addi exchanged. Cue 1 (ZH '每一圈只有四條指令'): the left card appears row by row, each row with its short gloss: read / add up / next address / loop again (讀／加／下一個位址／再一圈). Cue 2 ('把中間兩條指令對調'): the left card is copied to the right and its two middle rows cross over with two curved arrows. Cue 3 ('從 5 個週期變成 4 個週期'): under the cards two bars of unit cells, left 5 cells labelled '5 cycles／週期', right 4 cells labelled '4 cycles／週期'. Cue 4 (last question): a large question mark on the missing fifth cell. Colours used for the four instructions in the whole episode: ld cyan, add amber, addi green, bne violet; an empty slot is a hatched grey cell with a red outline.
 
 **【中文旁白】**  
 先看一個實驗。這是一個把陣列加總的迴圈，每一圈只有四條指令：從記憶體讀一個數、把它加進總和、把位址移到下一格，再判斷要不要跑下一圈。現在只做一個改動，把中間兩條指令對調。加總的答案完全相同，可是在 CVA6 這顆處理器上，每一圈從 5 個週期變成 4 個週期，少了五分之一。一個週期，就是時脈從這個上緣到下一個上緣的時間。指令一條都沒少，時間是從哪裡省下來的？這就是這一集要回答的問題。
@@ -505,14 +504,13 @@ If you'd like to read the RTL, here's a good order. Start with the scoreboard, o
 
 ---
 
-### `ch08_s03` — Recap, and a Question for Next Time (`hybrid` · ZH ~41.7s / EN ~44.6s)
+### `ch08_s03` — Recap, and a Question for Next Time (`diagram` · ZH ~41.7s / EN ~44.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：重點回顧，與留給下一集的問題
 - **畫面中文重點字卡**：Pipeline 讓指令重疊；CVA6 每週期最多發出 1 條 / Load 的結果比 ALU 晚 1 個週期，馬上要用就會空一格 / 依序發出、可以亂序做完、依序提交 / 下一集：每 8 圈就有一圈多 15 個週期，為什麼？
 - **畫面英文標題（`MainVideoEn`）**：Recap, and a Question for Next Time
 - **畫面英文重點字卡**：A pipeline overlaps instructions; CVA6 issues at most 1 per cycle / A load's result comes 1 cycle later than an ALU's: use it at once and a slot stays empty / Issue in order, finish out of order, commit in order / Next: every 8th iteration takes 15 extra cycles. Why?
-- **程式化動畫規格**：Background illustration at 35% brightness. Three recap cards, one per point, each with a miniature of an earlier picture: overlapped bars (ch03_s01), the empty slot (ch07_s03), the scoreboard (ch05_s02). Cue (ZH '最後留一個問題'): the cards shrink to the top; a bar chart 'cycles per iteration, original version, first pass／每圈週期，原本的版本，第一遍' for iterations 4 to 24 draws: all bars 5, except iterations 8, 16 and 24 with 20, labelled '+15'. Next to it a dim chart 'second pass／第二遍': all bars 5. End card, last 3 seconds: 'Next: Episode 2, Memory and Protection／下一集：記憶體與保護' and the legal line 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
-- **AI 插畫提示詞**：`Deep navy blue background (#0B1020), a glowing cyan light pulse leaving a processor block and travelling down a long bridge toward a large dim honeycomb memory structure in the distance, sense of depth, calm dark upper half for overlays, 16:9 widescreen, strictly no text`
+- **程式化動畫規格**：Three recap cards, one per point, each with a miniature of an earlier picture: overlapped bars (ch03_s01), the empty slot (ch07_s03), the scoreboard (ch05_s02). Cue (ZH '最後留一個問題'): the cards shrink to the top; a bar chart 'cycles per iteration, original version, first pass／每圈週期，原本的版本，第一遍' for iterations 4 to 24 draws: all bars 5, except iterations 8, 16 and 24 with 20, labelled '+15'. Next to it a dim chart 'second pass／第二遍': all bars 5. End card, last 3 seconds: 'Next: Episode 2, Memory and Protection／下一集：記憶體與保護' and the legal line 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
 
 **【中文旁白】**  
 回顧三個重點。第一，pipeline 讓指令重疊執行，CVA6 每個週期最多發出一條。第二，load 的結果比 ALU 晚一個週期，緊接著就要用，就會空一格；移一條不相干的指令過來，就能填滿。第三，指令依序發出，可以亂序做完，再依序提交，靠 scoreboard 記住每一條的狀態。最後留一個問題。第一次跑這個陣列，每 8 圈就有一圈多花了 15 個週期；第二次再跑，就完全沒有了。那 15 個週期裡，ld 到底在等什麼？下一集，我們就跟著它，走進快取和虛擬記憶體。

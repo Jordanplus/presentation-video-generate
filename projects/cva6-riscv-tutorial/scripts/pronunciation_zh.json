@@ -75,6 +75,101 @@
    "display": "checker",
    "tts": "check-ker",
    "note": "from the NSYSU video"
+  },
+  {
+   "display": "量測",
+   "tts": "良測",
+   "note": "read liang4, should be liang2"
+  },
+  {
+   "display": "一行的",
+   "tts": "一航的",
+   "note": "read xing2, should be hang2"
+  },
+  {
+   "display": "兩行",
+   "tts": "兩航",
+   "note": "read xing2"
+  },
+  {
+   "display": "百多行",
+   "tts": "百多航",
+   "note": "read xing2"
+  },
+  {
+   "display": "空一格",
+   "tts": "控一格",
+   "note": "read kong1, should be kong4"
+  },
+  {
+   "display": "空出來",
+   "tts": "控出來",
+   "note": "read kong1, should be kong4"
+  },
+  {
+   "display": "當成",
+   "tts": "宕成",
+   "note": "read dang1, should be dang4"
+  },
+  {
+   "display": "相干",
+   "tts": "相甘",
+   "note": "read gan4, should be gan1"
+  },
+  {
+   "display": "得等",
+   "tts": "要等",
+   "note": "read de, should be dei3, which no other character has: another word"
+  },
+  {
+   "display": "得記住",
+   "tts": "要記住",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "4 byte 的",
+   "tts": "4 個 byte 的",
+   "note": "sounds like 400"
+  },
+  {
+   "display": "bne",
+   "tts": "B-N-E",
+   "note": "read as a word"
+  },
+  {
+   "display": "addi",
+   "tts": "add-I",
+   "note": "read like Eddie"
+  },
+  {
+   "display": "RAS",
+   "tts": "R-A-S",
+   "note": "read as a word"
+  },
+  {
+   "display": "load_unit",
+   "tts": "load, _unit",
+   "note": "the d of load was lost"
+  },
+  {
+   "display": "load 指令",
+   "tts": "load-指令",
+   "note": "the d of load was lost"
+  },
+  {
+   "display": "for 迴圈",
+   "tts": "for-迴圈",
+   "note": "for sounded like fu4"
+  },
+  {
+   "display": "於 a1",
+   "tts": "於 \"a1\"",
+   "note": "the a was lost"
+  },
+  {
+   "display": "scoreboard",
+   "tts": "score board",
+   "note": "score was slurred"
   }
  ]
 }
