@@ -9,12 +9,14 @@ import { lineOf, secondsBetween, SecureBoot, TERM_BOTTOM, TX } from "./secure_bo
 export const Ch07S05: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
-  const burn = at("寫進 OTP", "into the OTP");
+  const hash = at("把公鑰雜湊", "burns the key hash");
+  const enable = at("啟用位元寫進", "the enable bit into");
   const first = provisionBoot({
     start: at("第一次", "First boot"),
     unchecked: at("檢查還沒啟用", "checking is off"),
     program: at("燒錄程式", "provisioning program"),
-    burn,
+    hash,
+    enable,
   });
   const good = {
     start: at("第二次", "Second boot"),
@@ -35,9 +37,9 @@ export const Ch07S05: React.FC<SceneProps> = ({ scene, lang }) => {
         lang={lang}
         boots={[first.boot, second.boot]}
         runs={[first.run, second.run]}
-        results={[burn + 1.2, good.fault + 0.6]}
-        hashBurned={burn}
-        enableBurned={burn + 0.5}
+        results={[enable + 1, good.fault + 0.6]}
+        hashBurned={hash}
+        enableBurned={enable}
         sweep={at("連續開機五次", "five times in a row")}
         accessFault={good.fault}
       >

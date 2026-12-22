@@ -198,6 +198,49 @@ const HiddenBugPicture: React.FC<{ lang: Lang }> = () => (
   </g>
 );
 
+/* ---- Episode 5: the load path cut in two by one more pipeline register, and a speed dial that has not decided. ---- */
+const HALF = { y: 236, w: 272, h: 320, gap: 28 };
+const REG = { x: LEFT + HALF.w + HALF.gap, y: 180, w: 100, h: 432 };
+const DIAL = { x: 1012, y: 396, r: 184, band: 64 };
+
+/* A piece of the dial, in degrees clockwise from the top. */
+const dialArc = (from: number, to: number) => {
+  const [a, b] = [from, to].map((deg) => {
+    const t = (deg * Math.PI) / 180;
+    return `${DIAL.x + DIAL.r * Math.sin(t)},${DIAL.y - DIAL.r * Math.cos(t)}`;
+  });
+  return `M${a} A${DIAL.r},${DIAL.r} 0 0 1 ${b}`;
+};
+
+const ExtraStagePicture: React.FC<{ lang: Lang }> = () => (
+  <g>
+    {["lo", "ad"].map((part, i) => (
+      <g key={part} transform={`translate(${i ? REG.x + REG.w + HALF.gap : LEFT},${HALF.y})`}>
+        {/* round outside, square where it was cut */}
+        <path
+          d={`M0,0 H${HALF.w - 18} a18,18 0 0 1 18,18 V${HALF.h - 18} a18,18 0 0 1 -18,18 H0 z`}
+          transform={i ? undefined : `translate(${HALF.w},0) scale(-1,1)`}
+          fill={THEME.cyan}
+        />
+        <Txt x={HALF.w / 2} y={HALF.h / 2 + 70} size={196} color={THEME.bgDeep} font={THEME.fontMono} anchor="middle">
+          {part}
+        </Txt>
+      </g>
+    ))}
+    <rect x={REG.x} y={REG.y} width={REG.w} height={REG.h} rx={10} fill={THEME.amber} />
+    {/* the clock input of a register */}
+    <path d={`M${REG.x},${REG.y + REG.h - 110} l52,38 l-52,38`} stroke={THEME.bgDeep} strokeWidth={13} strokeLinejoin="round" fill="none" />
+    <path d={dialArc(-128, -7)} stroke={THEME.red} strokeWidth={DIAL.band} fill="none" />
+    <path d={dialArc(7, 128)} stroke={THEME.emerald} strokeWidth={DIAL.band} fill="none" />
+    <path d={`M${DIAL.x - 24},${DIAL.y} L${DIAL.x - 5},${DIAL.y - 200} h10 L${DIAL.x + 24},${DIAL.y} z`} fill={THEME.textPrimary} />
+    <circle cx={DIAL.x} cy={DIAL.y} r={44} fill={THEME.textPrimary} />
+    <circle cx={DIAL.x} cy={DIAL.y} r={15} fill={THEME.bgDeep} />
+    <Txt x={DIAL.x} y={612} size={150} anchor="middle">
+      ?
+    </Txt>
+  </g>
+);
+
 /* ---- The series. A new episode is one entry here and two Stills in Root.tsx. ---- */
 interface CoverSpec {
   question: Record<Lang, string>;
@@ -209,6 +252,7 @@ const COVERS = {
   ep02: { question: { zh: "為什麼每 8 圈就卡一次？", en: "Why is every 8th slow?" }, Picture: EveryEighthPicture },
   ep03: { question: { zh: "要開 Linux，還缺什麼？", en: "What does Linux need?" }, Picture: MissingPartsPicture },
   ep04: { question: { zh: "答案對，CPU 就沒錯嗎？", en: "Right answer, no bugs?" }, Picture: HiddenBugPicture },
+  ep05: { question: { zh: "多切一級，是快還是慢？", en: "Add a stage: faster?" }, Picture: ExtraStagePicture },
 } satisfies Record<string, CoverSpec>;
 
 export type CoverProps = { ep: keyof typeof COVERS; lang: Lang };

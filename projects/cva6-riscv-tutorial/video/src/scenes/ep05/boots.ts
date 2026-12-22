@@ -7,7 +7,7 @@ interface Play {
   run: { boot: number; at: number; steps: Step[] };
 }
 
-export function provisionBoot(t: { start: number; unchecked: number; program: number; burn: number }): Play {
+export function provisionBoot(t: { start: number; unchecked: number; program: number; hash: number; enable: number }): Play {
   const l = (part: string) => lineOf(0, part);
   return {
     boot: {
@@ -30,7 +30,8 @@ export function provisionBoot(t: { start: number; unchecked: number; program: nu
         { at: t.start + 0.3, lines: [l("CVA6 secure boot ROM")] },
         { at: t.unchecked, lines: [l("secure boot disabled")] },
         { at: t.program, lines: [l("programming the OTP")] },
-        { at: t.burn, every: 0.5, lines: [l("PASS 1"), l("PASS 2"), l("done, all checks passed")] },
+        { at: t.hash, lines: [l("PASS 1")] },
+        { at: t.enable, every: 0.5, lines: [l("PASS 2"), l("done, all checks passed")] },
       ],
     },
   };

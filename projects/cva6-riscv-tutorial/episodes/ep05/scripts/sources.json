@@ -11,6 +11,12 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "16",
    "quote": "只把 load 加一級（`NrLoadPipeRegs=1`）"
+  },
+  {
+   "claim": "The RTL on screen: the last multiplexer before a load's result (excerpt)",
+   "path": "build/cva6/core/load_unit.sv",
+   "lines": "672-676",
+   "quote": "// result mux always_comb begin unique case (ldbuf_rdata.operation) ariane_pkg::LW, ariane_pkg::LWU, ariane_pkg::HLV_W, ariane_pkg::HLV_WU, ariane_pkg::HLVX_WU: result_o = {{CVA6Cfg.XLEN - 32{rdata_sign_bit}}, endian_data[31:0]};"
   }
  ],
  "ch01_s02": [
@@ -31,6 +37,24 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "123",
    "quote": "效能（同一份程式的執行時間）＝週期數 × 時脈週期。"
+  },
+  {
+   "claim": "Original loop: 5 cycles per iteration in the second pass",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "70",
+   "quote": "iter 2 10 11 12 13 period 5"
+  },
+  {
+   "claim": "Swapped loop: 4 cycles per iteration in the second pass",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "201",
+   "quote": "iter 2 8 8 9 10 period 4"
+  },
+  {
+   "claim": "64 iterations: the last one is number 63, counted from 0",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "131",
+   "quote": "iter 63 315 316 317 318 period"
   }
  ],
  "ch01_s03": [
@@ -101,6 +125,30 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "703",
    "quote": "| cell 數 | 357,847 | 362,011 |"
+  },
+  {
+   "claim": "The mux RTL on screen",
+   "path": "build/cva6/core/cache_subsystem/hpdcache/rtl/src/common/hpdcache_mux.sv",
+   "lines": "75-81",
+   "quote": "always_comb begin : data_out_mux_comb data_o = '0; for (int unsigned i = 0; i < NINPUT; i++) begin data_o |= (i == uint32'(sel_i)) ? data_i[i] : '0; end end"
+  },
+  {
+   "claim": "The library also has a NOR2xp33",
+   "path": ".tools/asap7-pdk/asap7_rvt_tt.lib",
+   "lines": "920377",
+   "quote": "cell (NOR2xp33_ASAP7_75t_R) {"
+  },
+  {
+   "claim": "The library also has an AOI21xp33",
+   "path": ".tools/asap7-pdk/asap7_rvt_tt.lib",
+   "lines": "273731",
+   "quote": "cell (AOI21xp33_ASAP7_75t_R) {"
+  },
+  {
+   "claim": "The library also has an XOR2xp5",
+   "path": ".tools/asap7-pdk/asap7_rvt_tt.lib",
+   "lines": "942296",
+   "quote": "cell (XOR2xp5_ASAP7_75t_R) {"
   }
  ],
  "ch02_s02": [
@@ -133,6 +181,60 @@
    "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
    "lines": "90",
    "quote": "6.1 10.7 17.8 680.0 v ex_stage_i/lsu_i/i_load_unit/gain2064/Y (BUFx6f_ASAP7_75t_SL)"
+  },
+  {
+   "claim": "Baseline NAND2xp5 (RVT): area",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "20483",
+   "quote": "area : 0.05832;"
+  },
+  {
+   "claim": "Baseline NAND2xp5 (RVT): first leakage value",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "20495",
+   "quote": "value : 66.3488;"
+  },
+  {
+   "claim": "Baseline NAND2xp5 (RVT): first row of the delay table",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "20558",
+   "quote": "7.88236, 10.0571, 14.3825"
+  },
+  {
+   "claim": "Stronger drive NAND2x1p5 (RVT): larger area",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "19295",
+   "quote": "area : 0.11664;"
+  },
+  {
+   "claim": "Stronger drive NAND2x1p5 (RVT): more leakage",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "19307",
+   "quote": "value : 167.401;"
+  },
+  {
+   "claim": "Stronger drive NAND2x1p5 (RVT): shorter delays",
+   "path": ".tools/asap7-pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+   "lines": "19370",
+   "quote": "7.43041, 8.34975, 10.1726"
+  },
+  {
+   "claim": "Low threshold NAND2xp5 (LVT): the same area",
+   "path": ".tools/asap7-mvt/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+   "lines": "20483",
+   "quote": "area : 0.05832;"
+  },
+  {
+   "claim": "Low threshold NAND2xp5 (LVT): more leakage",
+   "path": ".tools/asap7-mvt/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+   "lines": "20495",
+   "quote": "value : 648.971;"
+  },
+  {
+   "claim": "Low threshold NAND2xp5 (LVT): shorter delays",
+   "path": ".tools/asap7-mvt/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+   "lines": "20558",
+   "quote": "6.61464, 8.41732, 12.022"
   }
  ],
  "ch02_s03": [
@@ -177,6 +279,48 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "451",
    "quote": "| tt | 154.5 ps | 11.5 ps |"
+  },
+  {
+   "claim": "Source of the numbers: the dissertation's author, university and year",
+   "path": "synth/fakeram/gen_fakeram.py",
+   "lines": "17-18",
+   "quote": "PhD dissertation, Arizona State University, Dec. 2019"
+  },
+  {
+   "claim": "The pins of the black box (be is optional and not drawn)",
+   "path": "synth/fakeram/gen_fakeram.py",
+   "lines": "9",
+   "quote": "ports clk, ce, we, addr, wd, [be,] rd"
+  },
+  {
+   "claim": "How 154.5 ps is derived from the dissertation",
+   "path": "synth/fakeram/gen_fakeram.py",
+   "lines": "35",
+   "quote": "166 - 11.5 = 154.5 ps [V19]"
+  },
+  {
+   "claim": "I-cache tag: 8 macros of 64 x 45",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "400",
+   "quote": "I-cache tag＋valid | 64 × 45"
+  },
+  {
+   "claim": "I-cache data: 8 macros of 64 x 512",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "401",
+   "quote": "I-cache data | 64 × 512"
+  },
+  {
+   "claim": "D-cache directory: 8 macros of 64 x 48",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "402",
+   "quote": "D-cache directory | 64 × 48"
+  },
+  {
+   "claim": "D-cache data: 8 macros of 256 x 128",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "403",
+   "quote": "D-cache data | 256 × 128"
   }
  ],
  "ch03_s01": [
@@ -229,6 +373,18 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "471",
    "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
+  },
+  {
+   "claim": "The period line of the report",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "134",
+   "quote": "1364.0 1364.0 clock core_clk (rise edge)"
+  },
+  {
+   "claim": "The slack line of the report",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "145",
+   "quote": "0.5 slack (MET)"
   }
  ],
  "ch03_s03": [
@@ -261,6 +417,42 @@
    "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
    "lines": "131",
    "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_56470_/D"
+  },
+  {
+   "claim": "The flip-flop at the start of the path",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "42",
+   "quote": "38.1 38.1 ^ csr_regfile_i/_18738_/QN"
+  },
+  {
+   "claim": "CSR segment ends at 48.4 ps",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "43",
+   "quote": "48.4 v csr_regfile_i/_09813_/Y"
+  },
+  {
+   "claim": "First load unit segment ends at 452.1 ps (34 ps)",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "72",
+   "quote": "452.1 v ex_stage_i/lsu_i/i_load_unit/_3512_/Y"
+  },
+  {
+   "claim": "D-cache segment ends at 577.9 ps (126 ps)",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "83",
+   "quote": "577.9 v gen_cache_hpd.i_cache_subsystem/i_dcache/i_hpdcache/core_req_arbiter_i/_23_/Y"
+  },
+  {
+   "claim": "Second load unit segment ends at 727.3 ps (149 ps)",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "94",
+   "quote": "727.3 v ex_stage_i/lsu_i/i_load_unit/_3522_/Y"
+  },
+  {
+   "claim": "Issue segment ends at 947.0 ps (220 ps), the scoreboard takes the other 321 ps",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "106",
+   "quote": "947.0 ^ issue_stage_i/i_issue_read_operands/_05740_/Y"
   }
  ],
  "ch03_s04": [
@@ -395,6 +587,18 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "618",
    "quote": "| e3 | 以 lane 選擇與 `i_io_cut` 取代 `axi_dw_converter`；atomics 同 e1 | 1,504 ps"
+  },
+  {
+   "claim": "The lane selection loop on screen",
+   "path": "rtl/cc/cva6_cc.sv",
+   "lines": "764-766",
+   "quote": "for (int unsigned l = IoLanes - 1; l > 0; l--) begin"
+  },
+  {
+   "claim": "The experiment also changed which modules get the fast synthesis script",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "611",
+   "quote": "`ABC_FAST_CC` 由 `axi_dw_downsizer` 改成 `axi_riscv_amos axi_riscv_amos_alu axi_riscv_lrsc`"
   }
  ],
  "ch04_s04": [
@@ -451,6 +655,12 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "12",
    "quote": "**這是最划算的一步，不需要改核心的 pipeline。**"
+  },
+  {
+   "claim": "The 1,381 ps version already contains patches 0060-0069, the last one 0060-0077",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "621",
+   "quote": "e4 是 0001–0069）；完整 regression 是 0001–0077"
   }
  ],
  "ch05_s01": [
@@ -477,6 +687,12 @@
    "path": "tutorial:episodes/ep05/scripts/evidence/trace_compare_ld1.txt",
    "lines": "2-3",
    "quote": "\"status\": \"match\", \"compared\": 1365,"
+  },
+  {
+   "claim": "The RTL on screen: the registers on the load return path",
+   "path": "build/cva6/core/load_store_unit.sv",
+   "lines": "652-660",
+   "quote": "shift_reg #( .dtype(logic [$bits(ld_valid) + $bits(ld_trans_id) + $bits(ld_result) + $bits(ld_ex) - 1:0]), .Depth(CVA6Cfg.NrLoadPipeRegs) ) i_pipe_reg_load ( .clk_i, .rst_ni, .d_i({ld_valid, ld_trans_id, ld_result, ld_ex}), .d_o({load_valid_o, load_trans_id_o, load_result_o, load_exception_o}) );"
   }
  ],
  "ch05_s02": [
@@ -527,6 +743,36 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "58",
    "quote": "load-use 多 1 拍（實測 §4）"
+  },
+  {
+   "claim": "The parameter in the configuration file",
+   "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+   "lines": "139",
+   "quote": "NrLoadPipeRegs: int'(0),"
+  },
+  {
+   "claim": "The experiment changes only this line, in a copy",
+   "path": "tutorial:episodes/ep05/scripts/evidence/build_ld1.sh",
+   "lines": "13",
+   "quote": "s/NrLoadPipeRegs: int'(0)/NrLoadPipeRegs: int'(1)/"
+  },
+  {
+   "claim": "sum_a without the stage: the second pass takes 318 cycles",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "67",
+   "quote": "-- pass 2: 318 cycles from the first load to the last branch"
+  },
+  {
+   "claim": "sum_a without the stage: commit cycles of one iteration",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "70",
+   "quote": "iter 2 10 11 12 13 period 5"
+  },
+  {
+   "claim": "sum_b without the stage: commit cycles of one iteration",
+   "path": "tutorial:episodes/ep05/scripts/evidence/loop_cycles_base.txt",
+   "lines": "201",
+   "quote": "iter 2 8 8 9 10 period 4"
   }
  ],
  "ch05_s03": [
@@ -559,6 +805,72 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "68",
    "quote": "有一部分是 repair_timing 造成的：它會把所有違規路徑都修到同一個目標"
+  },
+  {
+   "claim": "Slack, instruction fetch",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "57",
+   "quote": "| frontend | `i_frontend` | −305.9 |"
+  },
+  {
+   "claim": "Slack, load result",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "58",
+   "quote": "| load 結果回 scoreboard | `i_scoreboard` | −305.8 |"
+  },
+  {
+   "claim": "Slack, divider",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "59",
+   "quote": "| 除法器的 flush | `i_div` | −305.5 |"
+  },
+  {
+   "claim": "Slack, ALU",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "60",
+   "quote": "| ALU 與 bypass | `ex_stage_i` | −305.5 |"
+  },
+  {
+   "claim": "Slack, performance counters",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "61",
+   "quote": "| 效能計數器 | `perf_counters_i` | −304.7 |"
+  },
+  {
+   "claim": "Slack, instruction queue; it is the same path as the load result",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "62",
+   "quote": "| instruction queue | `i_fifo_instr_data` | −301.3 | 與 load 結果回 scoreboard 同一條，接著經 id stage 回到 instruction queue |"
+  },
+  {
+   "claim": "Slack, load/store address",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "63",
+   "quote": "| LSU 位址與 DTLB | `lsu_bypass_i` | −299.6 |"
+  },
+  {
+   "claim": "Slack, CSR",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "64",
+   "quote": "| CSR／例外 | `csr_regfile_i` | −298.8 |"
+  },
+  {
+   "claim": "Slack, multiplier",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "65",
+   "quote": "| 乘法器 | `i_multiplier` | −296.8 |"
+  },
+  {
+   "claim": "The core alone needs 1,364 ps in the current RTL",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "677",
+   "quote": "核心：nofd tt 1,323 → 1,364"
+  },
+  {
+   "claim": "Why it got slower has not been traced",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "681",
+   "quote": "多少來自時序修復在不同 netlist 上的結果不同，沒有查（推論）。"
   }
  ],
  "ch05_s04": [
@@ -629,6 +941,54 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "22",
    "quote": "核心加深 pipeline 先不做；等客戶明確提出超過約 750 MHz（tt）的需求，再評估。"
+  },
+  {
+   "claim": "Case 2: cycles +9.01%",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "107",
+   "quote": "| CoreMark 週期 | 718,855 | 783,633 | +9.01% |"
+  },
+  {
+   "claim": "Case 2: period",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "110",
+   "quote": "| 核心 tt／ss／ff 最短週期 | 1,323／1,942／1,062 ps | 1,307／1,916／1,039 ps |"
+  },
+  {
+   "claim": "Case 2: execution time 7.7% longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "112",
+   "quote": "| CoreMark 執行時間（週期數 × tt 週期） | 1 | 1.077 | **慢 7.7%** |"
+  },
+  {
+   "claim": "Divider cut: next to no cycles",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "59",
+   "quote": "幾乎沒有影響（除法器本來就要多個週期）"
+  },
+  {
+   "claim": "ALU cut (slow bit manipulation in two cycles): at most +0.33%",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "96",
+   "quote": "| 慢的 bitmanip 改成兩週期 | ≤ +0.33% | 0 |"
+  },
+  {
+   "claim": "Performance counter cut: no cycles",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "61",
+   "quote": "沒有影響（計數晚一拍）"
+  },
+  {
+   "claim": "CSR cut: next to no cycles",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "64",
+   "quote": "只影響 trap 延遲，benchmark 幾乎沒有影響"
+  },
+  {
+   "claim": "The instruction queue is the same path as the load result",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "62",
+   "quote": "與 load 結果回 scoreboard 同一條，接著經 id stage 回到 instruction queue"
   }
  ],
  "ch06_s01": [
@@ -667,6 +1027,66 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "704",
    "quote": "| OpenROAD 三步之後（µm²） | 68,415（+9.5%） |"
+  },
+  {
+   "claim": "SRAM in the D-cache",
+   "path": "flow/status/p6_synth.json",
+   "lines": "111",
+   "quote": "\"sram_um2\": 10136.4"
+  },
+  {
+   "claim": "SRAM in the I-cache",
+   "path": "flow/status/p6_synth.json",
+   "lines": "115",
+   "quote": "\"sram_um2\": 12397.5"
+  },
+  {
+   "claim": "Issue area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "118",
+   "quote": "\"area_um2\": 5679.8"
+  },
+  {
+   "claim": "Memory atomics area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "122",
+   "quote": "\"area_um2\": 3485.9"
+  },
+  {
+   "claim": "MMU area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "126",
+   "quote": "\"area_um2\": 3452.2"
+  },
+  {
+   "claim": "Main crossbar area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "134",
+   "quote": "\"area_um2\": 2778.1"
+  },
+  {
+   "claim": "LSU area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "138",
+   "quote": "\"area_um2\": 2745.7"
+  },
+  {
+   "claim": "Fetch area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "142",
+   "quote": "\"area_um2\": 2382.6"
+  },
+  {
+   "claim": "I/O path area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "146",
+   "quote": "\"area_um2\": 1696.4"
+  },
+  {
+   "claim": "PLIC (others: the remainder of 62,459) area",
+   "path": "flow/status/p6_synth.json",
+   "lines": "150",
+   "quote": "\"area_um2\": 1485.3"
   }
  ],
  "ch06_s02": [
@@ -705,6 +1125,30 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "725",
    "quote": "I-cache 每次取指讀 8 個 way"
+  },
+  {
+   "claim": "723 MHz after Case 1",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "469",
+   "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
+  },
+  {
+   "claim": "633 MHz before Case 1",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "28",
+   "quote": "| core complex `cva6_cc`（交付） | 1,581 ps（633 MHz） |"
+  },
+  {
+   "claim": "Glitches, clock tree and wires are not included",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "736",
+   "quote": "zero-delay（不含 glitch）、沒有時脈樹功耗、沒有繞線負載"
+  },
+  {
+   "claim": "SRAM energy is an estimate",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "734",
+   "quote": "SRAM 的時序、面積與能量是推算值"
   }
  ],
  "ch06_s03": [
@@ -725,6 +1169,36 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "20",
    "quote": "開源工具的 pre-layout 估計，不是 sign-off"
+  },
+  {
+   "claim": "1,383 ps",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "469",
+   "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
+  },
+  {
+   "claim": "22.8 mW",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "719",
+   "quote": "| nofd core complex | 22.8 mW |"
+  },
+  {
+   "claim": "Case 1: execution time 12.6% shorter",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "633",
+   "quote": "（執行時間短 12.6%、12.2%）"
+  },
+  {
+   "claim": "Case 2: execution time 7.7% longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "112",
+   "quote": "| CoreMark 執行時間（週期數 × tt 週期） | 1 | 1.077 | **慢 7.7%** |"
+  },
+  {
+   "claim": "ASAP7 is an academic PDK",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "732",
+   "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library"
   }
  ],
  "ch07_s01": [
@@ -789,6 +1263,18 @@
    "path": "demo/secure_boot/README.md",
    "lines": "44",
    "quote": "產品要換成真正的 OTP macro"
+  },
+  {
+   "claim": "Word layout; the rest is reserved; the hash is the first 32 bytes of SHA-512",
+   "path": "demo/secure_boot/README.md",
+   "lines": "42",
+   "quote": "word 1–8 是 `PK_HASH`，即 SHA-512(公鑰) 的前 32 byte（little endian）；其餘保留"
+  },
+  {
+   "claim": "First line of the RTL excerpt",
+   "path": "demo/secure_boot/soc/cva6_otp.sv",
+   "lines": "65",
+   "quote": "always_ff @(posedge clk_i) begin"
   }
  ],
  "ch07_s03": [
@@ -833,6 +1319,42 @@
    "path": "flow/status/demo_secure_boot.json",
    "lines": "483",
    "quote": "TANDEM-MATCH events 11678"
+  },
+  {
+   "claim": "Header fields (a reserved field is left out of the picture)",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "42-49",
+   "quote": "char magic[8]; uint64_t size; // payload bytes from IMG_PAYLOAD uint64_t entry; // absolute; in [IMG_PAYLOAD, IMG_PAYLOAD + size) uint64_t reserved; // 0 uint8_t public_key[32]; uint8_t signature[64];"
+  },
+  {
+   "claim": "Size and entry checks",
+   "path": "demo/secure_boot/rom/rom.c",
+   "lines": "33",
+   "quote": "return h->size > 0 && h->size <= IMG_MAX_SIZE && h->reserved == 0 && h->entry >= IMG_PAYLOAD"
+  },
+  {
+   "claim": "Error code 0x10",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "36",
+   "quote": "#define ROM_ERR_HEADER 0x10"
+  },
+  {
+   "claim": "Error code 0x11",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "37",
+   "quote": "#define ROM_ERR_KEY    0x11"
+  },
+  {
+   "claim": "Error code 0x12",
+   "path": "demo/secure_boot/include/sb_platform.h",
+   "lines": "38",
+   "quote": "#define ROM_ERR_SIG    0x12"
+  },
+  {
+   "claim": "All three passed: about 1.5 million instructions, program included",
+   "path": "flow/status/demo_secure_boot.json",
+   "lines": "255",
+   "quote": "TANDEM-MATCH events 1528664"
   }
  ],
  "ch07_s04": [
@@ -859,6 +1381,60 @@
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "678",
    "quote": "CSR → MMU → 資料端 PMP 約 215 ps"
+  },
+  {
+   "claim": "The other PMP entries are left to the program",
+   "path": "demo/secure_boot/README.md",
+   "lines": "63",
+   "quote": "其餘 entry 留給 payload 自己設定。"
+  },
+  {
+   "claim": "8 PMP entries: 0 to 7",
+   "path": "rtl/config/cv64a60ax_nofd_config_pkg.sv",
+   "lines": "85",
+   "quote": "NrPMPEntries: unsigned'(8)"
+  },
+  {
+   "claim": "Bar: end of the segment CSR",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "43",
+   "quote": "48.4 v csr_regfile_i/_09813_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment PMP",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "70",
+   "quote": "418.6 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment load unit, first part",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "72",
+   "quote": "452.1 v ex_stage_i/lsu_i/i_load_unit/_3512_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment D-cache",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "83",
+   "quote": "577.9 v gen_cache_hpd.i_cache_subsystem/i_dcache/i_hpdcache/core_req_arbiter_i/_23_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment load unit",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "94",
+   "quote": "727.3 v ex_stage_i/lsu_i/i_load_unit/_3522_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment issue",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "106",
+   "quote": "947.0 ^ issue_stage_i/i_issue_read_operands/_05740_/Y"
+  },
+  {
+   "claim": "Bar: end of the segment scoreboard",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "130",
+   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_45477_/Y"
   }
  ],
  "ch07_s05": [
@@ -1221,6 +1797,18 @@
    "path": "docs/ip/zh/verification-report.md",
    "lines": "950",
    "quote": "| FPGA（Genesys 2） | 未開始 |"
+  },
+  {
+   "claim": "The SRAM wrapper is still to be done",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "877",
+   "quote": "| SRAM wrapper、clock／reset wrapper | 未開始 |"
+  },
+  {
+   "claim": "fakeram is an estimate, not a real macro",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "439",
+   "quote": "fakeram 是本專案自行撰寫的產生器所產生的 black box 與估計時序模型"
   }
  ],
  "ch08_s02": [
@@ -1265,6 +1853,24 @@
    "path": "docs/reports/2026-12-10-pipeline-depth.md",
    "lines": "58",
    "quote": "| load 結果回 scoreboard | `i_scoreboard` |"
+  },
+  {
+   "claim": "The core's clock period is 1,364 ps",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "471",
+   "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
+  },
+  {
+   "claim": "The path that sets it ends in the scoreboard at 1,267.8 ps; the rest is clock margin and setup",
+   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "lines": "130",
+   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_45477_/Y"
+  },
+  {
+   "claim": "Case 2: execution time 7.7% longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "112",
+   "quote": "| CoreMark 執行時間（週期數 × tt 週期） | 1 | 1.077 | **慢 7.7%** |"
   }
  ],
  "ch08_s03": [
@@ -1291,6 +1897,42 @@
    "path": "docs/ip/zh/acceptance-procedure.md",
    "lines": "115",
    "quote": "lint 與所有 RTL 模擬"
+  },
+  {
+   "claim": "Case 2: cycles +9.01%",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "107",
+   "quote": "| CoreMark 週期 | 718,855 | 783,633 | +9.01% |"
+  },
+  {
+   "claim": "Case 2: period",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "110",
+   "quote": "| 核心 tt／ss／ff 最短週期 | 1,323／1,942／1,062 ps | 1,307／1,916／1,039 ps |"
+  },
+  {
+   "claim": "Case 2: execution time 7.7% longer",
+   "path": "docs/reports/2026-12-10-pipeline-depth.md",
+   "lines": "112",
+   "quote": "| CoreMark 執行時間（週期數 × tt 週期） | 1 | 1.077 | **慢 7.7%** |"
+  },
+  {
+   "claim": "22.8 mW",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "719",
+   "quote": "| nofd core complex | 22.8 mW |"
+  },
+  {
+   "claim": "The program is Dhrystone",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "714",
+   "quote": "跑 Dhrystone（27,153 個週期"
+  },
+  {
+   "claim": "ASAP7 is academic; tt is 0.70 V, 25°C",
+   "path": "docs/ip/zh/implementation-guide.md",
+   "lines": "732",
+   "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library；corner：tt 0.70 V／25°C"
   }
  ]
 }

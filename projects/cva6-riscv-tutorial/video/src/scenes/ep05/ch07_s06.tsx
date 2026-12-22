@@ -25,7 +25,7 @@ export const Ch07S06: React.FC<SceneProps> = ({ scene, lang }) => {
   const fine = at("簽章本身沒錯", "The signature itself is fine");
   const differs = at("公鑰的雜湊和 OTP 不同", "key's hash doesn't match");
   const no = at("，拒絕。", "Refused.");
-  const fifth = at("第五次", "Fifth boot");
+  const fifth = Math.max(at("第五次", "Fifth boot"), no + 1.7); // the refusal of boot 4 stays readable
   const header = at("第一項就擋下", "Refused at the first check");
   const none = at("一條指令都沒有執行", "Not one instruction");
   const checker = at("checker，", "A checker decides");
@@ -98,7 +98,7 @@ export const Ch07S06: React.FC<SceneProps> = ({ scene, lang }) => {
         bugRuns={removed + 0.8}
       />
 
-      <Appear at={checker}>
+      <Appear at={checker + 0.35}>
         <T x={TX} y={22} size={34} weight={700}>
           Checker
         </T>

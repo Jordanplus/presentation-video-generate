@@ -630,6 +630,201 @@
    "display": "EQY",
    "tts": "E Q Y",
    "note": "heard as E-Q-I (ep04, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "都要量",
+   "tts": "都要良",
+   "note": "read liang4, should be liang2 (ep05, sound compared with homophones, 2026-12-23)"
+  },
+  {
+   "display": "得多等",
+   "tts": "要多等",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "得一起切",
+   "tts": "要一起切",
+   "note": "read de, should be dei3: another word"
+  },
+  {
+   "display": "load 交",
+   "tts": "load-交",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 要通",
+   "tts": "load-要通",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": " 的結果離",
+   "tts": "-的結果離",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23); starts after load so that a subtitle may break after 的"
+  },
+  {
+   "display": "開 load store",
+   "tts": "開 \"load\" store",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 多",
+   "tts": "load-多",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 只是",
+   "tts": "load-只是",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "load 讀 OTP",
+   "tts": "load-讀 O-T-P",
+   "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": " ps",
+   "tts": " P-S",
+   "note": "read as 馬力 (horsepower) after some numbers: 1 ps, 1,504 ps (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "mW",
+   "tts": "milliwatt",
+   "note": "MW was heard; like megahertz (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "叫 setup",
+   "tts": "叫、sedup",
+   "note": "heard as shut up: the s became sh after 叫 (ep05, sound of the s measured, 2026-12-23)"
+  },
+  {
+   "display": "setup 是",
+   "tts": "sset up 是",
+   "note": "heard as shut up (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "扣掉 setup",
+   "tts": "扣掉、sedup",
+   "note": "heard as shut up: the s became sh after 掉 (ep05, sound of the s measured, 2026-12-23)"
+  },
+  {
+   "display": "slack 是",
+   "tts": "slack, 是",
+   "note": "heard as shlack (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "slack 不",
+   "tts": "slack, 不",
+   "note": "heard as shlack (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "slack 相",
+   "tts": "slack, 相",
+   "note": "heard as shlag (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "cache 子",
+   "tts": "cache-子",
+   "note": "cache ended in s (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "cache 的陣列，",
+   "tts": "\"cache\" 的陣列，",
+   "note": "cache ended in s (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "fakeram",
+   "tts": "\"fake\" \"ram\"",
+   "note": "heard as fagram (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "、AND 和",
+   "tts": "、ANT 和",
+   "note": "AND was lost; ANT is heard as AND here (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "CSR 出",
+   "tts": "C S R, 出",
+   "note": "the R was heard as er4, two (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "UART 這類",
+   "tts": "U art, 這類",
+   "note": "the T was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "beat 送",
+   "tts": "beat-送",
+   "note": "the t was lost, heard as bi4 (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "beat，最",
+   "tts": "\"beat\"，最",
+   "note": "heard as bit (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "beat 搬",
+   "tts": "\"beat\" 搬",
+   "note": "the t was lost (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "8 個 byte 就是",
+   "tts": "8 個 byte-就是",
+   "note": "the t was lost, heard as by (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "tape-out 前",
+   "tts": "tape-out, 前",
+   "note": "heard as table (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "tape-out 還",
+   "tts": "tape-out, 還",
+   "note": "heard as table (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "netlist 模",
+   "tts": "\"netlist\" 模",
+   "note": "heard as netless (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "SRAM 就",
+   "tts": "S Ram 就",
+   "note": "heard as sham (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "JTAG 和",
+   "tts": "JTAG, 和",
+   "note": "heard as JTAC (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "miss 的請求經",
+   "tts": "miss, 的請求經",
+   "note": "heard as Mr (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "停在 ROM 裡",
+   "tts": "停在 \"Rome\" 裡",
+   "note": "no pause between ROM and 裡 (ep05, 2026-12-23)"
+  },
+  {
+   "display": "拿掉 ROM 的",
+   "tts": "拿掉 Rome 的",
+   "note": "no pause between ROM and 的 (ep05, 2026-12-23)"
+  },
+  {
+   "display": "頭看這條 ld。",
+   "tts": "頭看這條 欸樓 D。",
+   "note": "L, D was heard as 第一 here (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "改了一個 byte。",
+   "tts": "改了一個 \"byte\"。",
+   "note": "heard as bike (ep05, recogniser, 2026-12-23)"
+  },
+  {
+   "display": "add 緊",
+   "tts": "add-緊",
+   "note": "add ran into 緊 (ep05, recogniser, 2026-12-23)"
   }
  ]
 }

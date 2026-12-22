@@ -325,6 +325,36 @@
    "display": "ones the real circuit",
    "tts": "ones the reel circuit",
    "note": "was \"rayal\", \"rail\"; real before other words is right"
+  },
+  {
+   "display": "that converts data",
+   "tts": "that convurts data",
+   "note": "verb; the voice says the noun CONverts after \"that\""
+  },
+  {
+   "display": "core uses 32",
+   "tts": "core yoozes 32",
+   "note": "verb; the voice says the noun after \"the core\""
+  },
+  {
+   "display": "write ORs",
+   "tts": "write oars",
+   "note": "the operation OR as a verb; was spelled O-R-s"
+  },
+  {
+   "display": "ASAP7",
+   "tts": "A-sap seven",
+   "note": "said as a word; spelled, it lost letters: \"but A-P 7\". With the digit 7, \"uses\" before it became the noun"
+  },
+  {
+   "display": "over AXI",
+   "tts": "over A-X-I",
+   "note": "letters; was \"ak-sigh\". AXI alone would change AXI4 in episode 3"
+  },
+  {
+   "display": "two 32-kilobyte",
+   "tts": "two, 32-kilobyte",
+   "note": "short pause; was heard as 232 kilobytes"
   }
  ]
 }
