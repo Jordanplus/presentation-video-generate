@@ -1,0 +1,1680 @@
+{
+ "episode": "ep02",
+ "lang": "zh",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 37069,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "接回上一集：ld 算出位址之後",
+   "title": "多出來的 15 個週期",
+   "bullets": [
+    "原本的版本，正常的一圈：5 個週期",
+    "每 8 圈有一圈：20 個週期",
+    "同一段程式跑第 2 遍：每一圈都是 5"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1260,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.966,
+     "text": "上一集，我們用 4 條指令的迴圈，把 64 個數字加起來。"
+    },
+    {
+     "start": 5.966,
+     "end": 12.063,
+     "text": "這一集用的，是還沒對調的原本版本：正常的一圈是 5 個週期。"
+    },
+    {
+     "start": 12.063,
+     "end": 19.137,
+     "text": "但是第一次跑的時候，每 8 圈就有一圈變成 20 個週期，多了 15 個週期。"
+    },
+    {
+     "start": 19.137,
+     "end": 25.478,
+     "text": "可是同一個迴圈馬上再跑一遍，這些多出來的週期全部不見了。"
+    },
+    {
+     "start": 25.478,
+     "end": 28.405,
+     "text": "指令一條都沒改，答案也一樣。"
+    },
+    {
+     "start": 28.405,
+     "end": 31.332,
+     "text": "那 15 個週期，處理器在做什麼？"
+    },
+    {
+     "start": 31.332,
+     "end": 33.527,
+     "text": "為什麼第二遍就不用？"
+    },
+    {
+     "start": 33.527,
+     "end": 41.088,
+     "text": "這一集，我們跟著那條 ld 走進記憶體系統，把答案一個週期一個週期找出來。"
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "接回上一集：ld 算出位址之後",
+   "title": "一條 ld 要回答的兩個問題",
+   "bullets": [
+    "LSU 算出位址，接著存取記憶體",
+    "資料在哪裡？ → cache",
+    "可不可以讀？ → 虛擬記憶體與權限"
+   ],
+   "startFrame": 1260,
+   "durationInFrames": 1113,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.063,
+     "text": "先接回上一集。"
+    },
+    {
+     "start": 2.063,
+     "end": 7.917,
+     "text": "CVA6 是一顆 6 級 pipeline 的 RISC-V 處理器，指令依序發出、依序提交；"
+    },
+    {
+     "start": 7.917,
+     "end": 10.356,
+     "text": "提交，就是結果正式生效。"
+    },
+    {
+     "start": 10.356,
+     "end": 14.99,
+     "text": "ld 這條指令，從記憶體讀 8 個 byte，放進暫存器。"
+    },
+    {
+     "start": 14.99,
+     "end": 17.917,
+     "text": "它由 load store unit 執行，簡稱 LSU。"
+    },
+    {
+     "start": 17.917,
+     "end": 22.551,
+     "text": "LSU 把位址算出來之後，硬體還要回答兩個問題。"
+    },
+    {
+     "start": 22.551,
+     "end": 24.259,
+     "text": "第一，資料在哪裡？"
+    },
+    {
+     "start": 24.259,
+     "end": 27.185,
+     "text": "第二，這支程式可不可以讀它？"
+    },
+    {
+     "start": 27.185,
+     "end": 31.332,
+     "text": "這一集的前半回答第一個問題，主角是 cache；"
+    },
+    {
+     "start": 31.332,
+     "end": 36.21,
+     "text": "後半回答第二個，主角是虛擬記憶體和權限檢查。"
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "接回上一集：ld 算出位址之後",
+   "title": "記憶體為什麼慢？",
+   "bullets": [
+    "資料在核心內：1 個週期拿到",
+    "資料在外面的記憶體：16 個週期",
+    "cache：核心裡小而快的副本",
+    "找到叫 hit，找不到叫 miss"
+   ],
+   "startFrame": 2373,
+   "durationInFrames": 1186,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.259,
+     "text": "為什麼不能每次都直接去記憶體拿？"
+    },
+    {
+     "start": 4.259,
+     "end": 4.99,
+     "text": "因為遠。"
+    },
+    {
+     "start": 4.99,
+     "end": 12.795,
+     "text": "在我們的模擬裡，資料如果就在核心裡面，ld 送出請求之後，下一個週期就拿到。"
+    },
+    {
+     "start": 12.795,
+     "end": 16.454,
+     "text": "要到外面的記憶體拿，得等 16 個週期。"
+    },
+    {
+     "start": 16.454,
+     "end": 23.771,
+     "text": "這裡用的是簡化的記憶體模型，不是真實的 DRAM，換一種記憶體，數字就不同。"
+    },
+    {
+     "start": 23.771,
+     "end": 31.332,
+     "text": "解決的辦法，是在核心裡放一塊小而快的記憶體，把用過的資料留一份副本。"
+    },
+    {
+     "start": 31.332,
+     "end": 34.502,
+     "text": "這塊記憶體就是 cache，中文叫快取。"
+    },
+    {
+     "start": 34.502,
+     "end": 37.185,
+     "text": "在 cache 裡找到資料，叫做 hit；"
+    },
+    {
+     "start": 37.185,
+     "end": 38.649,
+     "text": "找不到，叫做 miss。"
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "Cache 基本：line、set、tag、way",
+   "title": "一次搬一條 cache line",
+   "bullets": [
+    "cache line：一次搬動的單位，64 byte",
+    "64 ÷ 8 = 8 個數字",
+    "64 個數字 = 8 條 line = 8 次 miss"
+   ],
+   "startFrame": 3559,
+   "durationInFrames": 1150,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 7.185,
+     "text": "cache 和記憶體之間搬資料，不是一次搬 8 個 byte，而是一次搬一整塊。"
+    },
+    {
+     "start": 7.185,
+     "end": 9.137,
+     "text": "這一塊叫做 cache line。"
+    },
+    {
+     "start": 9.137,
+     "end": 13.771,
+     "text": "CVA6 的一條 line 是 64 byte，剛好放得下 8 個數字。"
+    },
+    {
+     "start": 13.771,
+     "end": 24.015,
+     "text": "所以讀第 1 個數字的時候 miss，硬體會把第 1 到第 8 個一起搬進來，接下來的 7 次 ld 全部都是 hit。"
+    },
+    {
+     "start": 24.015,
+     "end": 27.917,
+     "text": "讀到第 9 個，它在下一條 line，又 miss 一次。"
+    },
+    {
+     "start": 27.917,
+     "end": 32.795,
+     "text": "64 個數字剛好占 8 條 line，所以應該有 8 次 miss。"
+    },
+    {
+     "start": 32.795,
+     "end": 37.429,
+     "text": "CVA6 裡面有硬體計數器，實際量到的也是 8 次。"
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "Cache 基本：line、set、tag、way",
+   "title": "用位址決定放在哪裡：set 與 tag",
+   "bullets": [
+    "offset（6 bit）：line 裡的哪一個 byte",
+    "index（6 bit）：64 個 set 的哪一個",
+    "tag（其餘高位）：確認是不是要找的那一條"
+   ],
+   "startFrame": 4709,
+   "durationInFrames": 1135,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.283,
+     "text": "搬進 cache 的 line 要放在哪裡？"
+    },
+    {
+     "start": 3.283,
+     "end": 8.405,
+     "text": "如果哪裡都能放，找的時候就得把每一格都比一遍。"
+    },
+    {
+     "start": 8.405,
+     "end": 16.454,
+     "text": "CVA6 把放資料的 cache，也就是 D-cache，分成 64 組，每一組叫一個 set，由位址決定放哪一組。"
+    },
+    {
+     "start": 16.454,
+     "end": 23.039,
+     "text": "位址切成三段：最低的 6 個 bit 叫 offset，指出 64 byte 裡的哪一個 byte。"
+    },
+    {
+     "start": 23.039,
+     "end": 26.941,
+     "text": "往上 6 個 bit 叫 index，指出是哪一個 set。"
+    },
+    {
+     "start": 26.941,
+     "end": 30.844,
+     "text": "剩下的高位叫 tag，跟資料一起存進 cache。"
+    },
+    {
+     "start": 30.844,
+     "end": 36.941,
+     "text": "要找資料時，先用 index 選出 set，再比對存著的 tag，一樣才是 hit。"
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "Cache 基本：line、set、tag、way",
+   "title": "同一個 set 放 8 條：way",
+   "bullets": [
+    "不同位址會對應到同一個 set",
+    "每個 set 有 8 個 way，靠 tag 分辨",
+    "64 set × 8 way × 64 byte = 32 KiB"
+   ],
+   "startFrame": 5844,
+   "durationInFrames": 1347,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.966,
+     "text": "只看 index 會有一個問題：不同的位址會落在同一個 set。"
+    },
+    {
+     "start": 5.966,
+     "end": 16.941,
+     "text": "我們的程式就有兩個陣列，起點剛好相差 4096 byte，index 那 6 個 bit 完全一樣，所以兩個陣列用到同樣的 8 個 set。"
+    },
+    {
+     "start": 16.941,
+     "end": 22.795,
+     "text": "如果一個 set 只能放一條 line，它們就會一直把對方擠出去。"
+    },
+    {
+     "start": 22.795,
+     "end": 28.161,
+     "text": "所以 CVA6 的每個 set 有 8 個位置，每個位置叫一個 way。"
+    },
+    {
+     "start": 28.161,
+     "end": 32.551,
+     "text": "兩個陣列可以同時留在 cache 裡，用 tag 來分辨。"
+    },
+    {
+     "start": 32.551,
+     "end": 37.917,
+     "text": "64 個 set，乘 8 個 way，乘 64 byte，就是 D-cache 的容量，32 KiB。"
+    },
+    {
+     "start": 37.917,
+     "end": 44.015,
+     "text": "如果 8 個 way 都滿了，硬體就用接近隨機的方式，選一個換掉。"
+    }
+   ]
+  },
+  {
+   "id": "ch02_s04",
+   "chapterNum": 2,
+   "chapterTitle": "Cache 基本：line、set、tag、way",
+   "title": "對帳：第二遍為什麼少 110 個週期",
+   "bullets": [
+    "第 1 遍 428，第 2 遍 318，差 110",
+    "7 次 miss × 15 = 105",
+    "加上 1 次分支預測錯誤的 5 = 110"
+   ],
+   "startFrame": 7191,
+   "durationInFrames": 1194,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.039,
+     "text": "現在可以解釋第二遍了。"
+    },
+    {
+     "start": 3.039,
+     "end": 11.82,
+     "text": "整個陣列只有 512 byte，第一遍跑完，8 條 line 都還留在 cache 裡，所以第二遍一次 miss 都沒有。"
+    },
+    {
+     "start": 11.82,
+     "end": 13.039,
+     "text": "我們來對帳。"
+    },
+    {
+     "start": 13.039,
+     "end": 19.868,
+     "text": "從第 1 個 ld 提交開始算，第一遍花 428 個週期，第二遍 318 個，相差 110。"
+    },
+    {
+     "start": 19.868,
+     "end": 24.99,
+     "text": "這段時間裡有 7 次 miss，每次多 15 個週期，一共 105。"
+    },
+    {
+     "start": 24.99,
+     "end": 31.82,
+     "text": "再加上上一集看過的那次分支預測錯誤，多 5 個週期，剛好就是 110。"
+    },
+    {
+     "start": 31.82,
+     "end": 34.502,
+     "text": "那第 1 個 ld 自己的 miss 呢？"
+    },
+    {
+     "start": 34.502,
+     "end": 38.893,
+     "text": "它發生在開始計時之前，所以不在這筆帳裡。"
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "CVA6 的 D-cache：那 15 個週期",
+   "title": "一次 miss，一個週期一個週期看",
+   "bullets": [
+    "hit：第 1 週期拿到資料",
+    "miss：第 16 週期拿到資料",
+    "16 − 1 = 15：搬一條 line 進來的時間"
+   ],
+   "startFrame": 8385,
+   "durationInFrames": 1384,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.746,
+     "text": "現在把第 9 個數字的那次 miss 放大來看。"
+    },
+    {
+     "start": 4.746,
+     "end": 12.795,
+     "text": "以下是 RTL 模擬實際印出來的時間，ld 把請求送進 D-cache 的那一刻，當成第 0 週期。"
+    },
+    {
+     "start": 12.795,
+     "end": 16.21,
+     "text": "如果是 hit，第 1 週期就拿到資料。"
+    },
+    {
+     "start": 16.21,
+     "end": 17.185,
+     "text": "這次是 miss。"
+    },
+    {
+     "start": 17.185,
+     "end": 20.112,
+     "text": "第 1 週期，比對 tag，發現沒有。"
+    },
+    {
+     "start": 20.112,
+     "end": 23.283,
+     "text": "第 3 週期，D-cache 送出讀取的請求。"
+    },
+    {
+     "start": 23.283,
+     "end": 25.966,
+     "text": "第 6 週期，請求到達記憶體。"
+    },
+    {
+     "start": 25.966,
+     "end": 31.088,
+     "text": "第 7 到第 10 週期，記憶體分 4 次，把 64 byte 送出來。"
+    },
+    {
+     "start": 31.088,
+     "end": 34.015,
+     "text": "第 14 週期，最後一份回到 D-cache。"
+    },
+    {
+     "start": 34.015,
+     "end": 36.454,
+     "text": "第 16 週期，ld 拿到資料。"
+    },
+    {
+     "start": 36.454,
+     "end": 38.405,
+     "text": "16 減 1，剛好是 15。"
+    },
+    {
+     "start": 38.405,
+     "end": 45.234,
+     "text": "這就是答案：多出來的 15 個週期，是從記憶體搬一條 line 進來的時間。"
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "CVA6 的 D-cache：那 15 個週期",
+   "title": "4 個 beat 都到齊才算數",
+   "bullets": [
+    "beat：匯流排的一次傳輸，16 byte",
+    "64 byte = 4 個 beat",
+    "每個 beat 慢 5 週期 → 每次 miss 多 35，而不是 15",
+    "第 2 遍不受影響：還是 318"
+   ],
+   "startFrame": 9769,
+   "durationInFrames": 1230,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.307,
+     "text": "為什麼要分 4 次？"
+    },
+    {
+     "start": 2.307,
+     "end": 6.941,
+     "text": "因為連到記憶體的匯流排，一次只能傳 16 byte。"
+    },
+    {
+     "start": 6.941,
+     "end": 11.332,
+     "text": "每傳一次，叫做一個 beat，64 byte 就是 4 個 beat。"
+    },
+    {
+     "start": 11.332,
+     "end": 18.161,
+     "text": "CVA6 的 D-cache 會等 4 個 beat 都到齊，才開始把資料寫進 cache，同時交給 ld。"
+    },
+    {
+     "start": 18.161,
+     "end": 20.112,
+     "text": "這可以用實驗確認。"
+    },
+    {
+     "start": 20.112,
+     "end": 24.99,
+     "text": "我們讓模擬的記憶體，每個 beat 都多等 5 個週期。"
+    },
+    {
+     "start": 24.99,
+     "end": 32.307,
+     "text": "結果，每次 miss 從多 15 個週期，變成多 35 個，剛好增加 4 乘 5，也就是 20。"
+    },
+    {
+     "start": 32.307,
+     "end": 33.527,
+     "text": "那第二遍呢？"
+    },
+    {
+     "start": 33.527,
+     "end": 35.966,
+     "text": "還是 318 個週期，完全沒變。"
+    },
+    {
+     "start": 35.966,
+     "end": 40.112,
+     "text": "資料已經在 cache 裡，記憶體再慢也沒有影響。"
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "CVA6 的 D-cache：那 15 個週期",
+   "title": "MSHR：記住哪些 miss 還沒回來",
+   "bullets": [
+    "MSHR：每一筆記錄一個還沒完成的 miss",
+    "內容：等哪一條 line、交給哪一條 load",
+    "CVA6 有 8 筆：最多同時記住 8 個 miss"
+   ],
+   "startFrame": 10999,
+   "durationInFrames": 1091,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.966,
+     "text": "等一條 line 要這麼久，能不能在等的時候，先去要下一條？"
+    },
+    {
+     "start": 5.966,
+     "end": 9.624,
+     "text": "可以，但是 D-cache 必須記得自己在等什麼。"
+    },
+    {
+     "start": 9.624,
+     "end": 14.259,
+     "text": "記錄這件事的表，叫做 MSHR，全名是 miss status holding register。"
+    },
+    {
+     "start": 14.259,
+     "end": 23.283,
+     "text": "每發生一次 miss，就填一筆，寫下兩件事：在等哪一條 line，還有資料回來之後要交給哪一條 load。"
+    },
+    {
+     "start": 23.283,
+     "end": 30.112,
+     "text": "CVA6 的 D-cache 有 8 筆 MSHR，所以最多可以同時記住 8 個還沒完成的 miss。"
+    },
+    {
+     "start": 30.112,
+     "end": 35.478,
+     "text": "8 筆都用完了，新的 miss 就得排隊，等前面有一筆完成。"
+    }
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "chapterNum": 3,
+   "chapterTitle": "CVA6 的 D-cache：那 15 個週期",
+   "title": "只換順序：141 個週期變 54 個",
+   "bullets": [
+    "ld、add、ld、add……：141 個週期",
+    "8 個 ld 之後再 8 個 add：54 個週期",
+    "指令種類與數量相同，miss 重疊了"
+   ],
+   "startFrame": 12090,
+   "durationInFrames": 1238,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.527,
+     "text": "同時處理多個 miss，差別有多大？"
+    },
+    {
+     "start": 3.527,
+     "end": 8.161,
+     "text": "我們寫了兩段程式，都讀 8 條不在 cache 裡的 line。"
+    },
+    {
+     "start": 8.161,
+     "end": 13.283,
+     "text": "第一種寫法，每個 ld 後面緊跟著一個要用它的 add。"
+    },
+    {
+     "start": 13.283,
+     "end": 23.527,
+     "text": "add 得等資料，而 CVA6 是依序發出指令，後面的 ld 只好跟著等，結果 miss 一次只能處理一個，總共 141 個週期。"
+    },
+    {
+     "start": 23.527,
+     "end": 28.161,
+     "text": "第二種寫法，先連續做 8 個 ld，再做 8 個 add。"
+    },
+    {
+     "start": 28.161,
+     "end": 31.82,
+     "text": "這時候 miss 可以重疊，只要 54 個週期。"
+    },
+    {
+     "start": 31.82,
+     "end": 34.746,
+     "text": "指令的數量一樣，只換了順序。"
+    },
+    {
+     "start": 34.746,
+     "end": 40.356,
+     "text": "我們的加總迴圈屬於第一種，所以它用不到這 8 筆 MSHR。"
+    }
+   ]
+  },
+  {
+   "id": "ch03_s05",
+   "chapterNum": 3,
+   "chapterTitle": "CVA6 的 D-cache：那 15 個週期",
+   "title": "store：write-through 與 write buffer",
+   "bullets": [
+    "write-through：每一筆寫入都送到記憶體",
+    "line 在 cache 裡就一起更新；不在就不搬進來",
+    "write buffer（8 筆）：先放著，沒滿就不用等"
+   ],
+   "startFrame": 13328,
+   "durationInFrames": 1355,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.063,
+     "text": "讀講完了，寫呢？"
+    },
+    {
+     "start": 2.063,
+     "end": 6.21,
+     "text": "把暫存器的值寫進記憶體的指令，叫做 store。"
+    },
+    {
+     "start": 6.21,
+     "end": 10.844,
+     "text": "CVA6 的 D-cache 採用 write-through：每一筆寫入都會送到記憶體。"
+    },
+    {
+     "start": 10.844,
+     "end": 14.746,
+     "text": "如果那條 line 剛好在 cache 裡，就一起更新；"
+    },
+    {
+     "start": 14.746,
+     "end": 18.405,
+     "text": "如果不在，不會為了寫入把它搬進來。"
+    },
+    {
+     "start": 18.405,
+     "end": 21.576,
+     "text": "寫到記憶體很慢，處理器要等嗎？"
+    },
+    {
+     "start": 21.576,
+     "end": 22.063,
+     "text": "不用。"
+    },
+    {
+     "start": 22.063,
+     "end": 27.917,
+     "text": "寫入的資料先放進一個 8 筆的 write buffer，再由它送往記憶體；"
+    },
+    {
+     "start": 27.917,
+     "end": 31.576,
+     "text": "只要還有空位，處理器就繼續往下做。"
+    },
+    {
+     "start": 31.576,
+     "end": 41.332,
+     "text": "write-through 的好處是，寫入都已經另外送去記憶體了，所以要換掉一條 line，直接丟掉就可以，不用先寫回去。"
+    },
+    {
+     "start": 41.332,
+     "end": 44.259,
+     "text": "代價是，寫入都得經過匯流排。"
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "虛擬記憶體：位址要先轉換",
+   "title": "每支程式都有自己的位址",
+   "bullets": [
+    "虛擬位址：程式用的位址",
+    "實體位址：記憶體真正的位址",
+    "每支程式一份對照表，互相碰不到"
+   ],
+   "startFrame": 14683,
+   "durationInFrames": 1421,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.966,
+     "text": "接著回答第二個問題：這支程式可不可以讀這個位址？"
+    },
+    {
+     "start": 5.966,
+     "end": 14.259,
+     "text": "我們的加總程式直接使用記憶體真正的位址，整台機器只有它一支程式，沒有問題。"
+    },
+    {
+     "start": 14.259,
+     "end": 23.527,
+     "text": "但是作業系統要同時執行很多支程式，如果都用真正的位址，它們就能互相讀寫對方的資料。"
+    },
+    {
+     "start": 23.527,
+     "end": 26.21,
+     "text": "解決的辦法是虛擬記憶體。"
+    },
+    {
+     "start": 26.21,
+     "end": 34.502,
+     "text": "程式使用的位址叫虛擬位址，硬體每次存取都把它換成真正的位址，叫做實體位址。"
+    },
+    {
+     "start": 34.502,
+     "end": 37.673,
+     "text": "每支程式有自己的一份對照表。"
+    },
+    {
+     "start": 37.673,
+     "end": 43.283,
+     "text": "同一個虛擬位址，在兩支程式裡可以對應到不同的地方；"
+    },
+    {
+     "start": 43.283,
+     "end": 46.454,
+     "text": "對照表裡沒有的地方，就碰不到。"
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "虛擬記憶體：位址要先轉換",
+   "title": "page 與三層的 page table",
+   "bullets": [
+    "page：4 KiB，對照的單位",
+    "Sv39：39 bit 虛擬位址 = 27 bit 編號 + 12 bit",
+    "一張大表要 1 GiB，所以拆成三層"
+   ],
+   "startFrame": 16104,
+   "durationInFrames": 1325,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 7.673,
+     "text": "對照表不可能替每個 byte 都記一筆，所以用 4 KiB 當單位，叫做一個 page。"
+    },
+    {
+     "start": 7.673,
+     "end": 13.283,
+     "text": "位址最低的 12 個 bit，是在 page 裡面的位置，轉換前後不變；"
+    },
+    {
+     "start": 13.283,
+     "end": 16.21,
+     "text": "要換掉的，只有上面的 page 編號。"
+    },
+    {
+     "start": 16.21,
+     "end": 18.649,
+     "text": "這份對照表就叫 page table。"
+    },
+    {
+     "start": 18.649,
+     "end": 25.722,
+     "text": "CVA6 支援的格式是 Sv39，虛擬位址有 39 個 bit，扣掉 12 個，編號有 27 個 bit。"
+    },
+    {
+     "start": 25.722,
+     "end": 30.6,
+     "text": "如果做成一張大表，每筆 8 byte，一張就要 1 GiB。"
+    },
+    {
+     "start": 30.6,
+     "end": 35.966,
+     "text": "所以 Sv39 把 27 個 bit 切成三段，每段 9 個 bit，分三層查。"
+    },
+    {
+     "start": 35.966,
+     "end": 39.624,
+     "text": "每一張小表只有 512 筆，剛好一個 page；"
+    },
+    {
+     "start": 39.624,
+     "end": 43.283,
+     "text": "沒用到的範圍，下一層的表就不用建。"
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "虛擬記憶體：位址要先轉換",
+   "title": "跟著硬體查一次表",
+   "bullets": [
+    "satp：第一層表在哪裡",
+    "root[1] → l1[0] → l0[0] → 資料的 page",
+    "多讀三次記憶體：page table walk"
+   ],
+   "startFrame": 17429,
+   "durationInFrames": 1486,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.551,
+     "text": "來看一次真的查表。"
+    },
+    {
+     "start": 2.551,
+     "end": 10.356,
+     "text": "這是一支打開 Sv39 的範例程式，在 RTL 模擬上執行，要存取畫面上這個虛擬位址。"
+    },
+    {
+     "start": 10.356,
+     "end": 16.454,
+     "text": "硬體先看一個叫 satp 的控制暫存器，裡面寫著第一層表在哪裡。"
+    },
+    {
+     "start": 16.454,
+     "end": 25.234,
+     "text": "位址的第一段 9 個 bit，值是 1，所以讀第一層編號 1 的那一筆，得到第二層表的位置。"
+    },
+    {
+     "start": 25.234,
+     "end": 31.576,
+     "text": "第二段是 0，讀第二層編號 0 的那一筆，得到第三層表的位置。"
+    },
+    {
+     "start": 31.576,
+     "end": 38.893,
+     "text": "第三段也是 0，讀第三層編號 0 的那一筆，裡面寫的就是資料所在的 page。"
+    },
+    {
+     "start": 38.893,
+     "end": 43.771,
+     "text": "把 page 的起點，加上最低的 12 個 bit，就是實體位址。"
+    },
+    {
+     "start": 43.771,
+     "end": 48.649,
+     "text": "查一次要多讀三次記憶體，這個過程叫 page table walk。"
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "虛擬記憶體：位址要先轉換",
+   "title": "PTE：一筆裡面有什麼",
+   "bullets": [
+    "PTE：page table 的一筆，64 bit",
+    "V 有效；R／W／X 可讀、可寫、可執行",
+    "U：U 模式的程式可以用",
+    "A 存取過、D 寫過：CVA6 請軟體來設"
+   ],
+   "startFrame": 18915,
+   "durationInFrames": 1465,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.259,
+     "text": "表裡的每一筆，叫 page table entry，簡稱 PTE。"
+    },
+    {
+     "start": 4.259,
+     "end": 10.112,
+     "text": "它有 64 個 bit，上面主要是 page 編號，最低的幾個 bit 是權限。"
+    },
+    {
+     "start": 10.112,
+     "end": 12.063,
+     "text": "V 表示這一筆有效。"
+    },
+    {
+     "start": 12.063,
+     "end": 15.478,
+     "text": "R、W、X 分別是可讀、可寫、可執行；"
+    },
+    {
+     "start": 15.478,
+     "end": 22.307,
+     "text": "如果三個都是 0，代表這一筆不是資料的 page，而是指向下一層的表。"
+    },
+    {
+     "start": 22.307,
+     "end": 25.722,
+     "text": "U 表示一般的使用者程式可以用。"
+    },
+    {
+     "start": 25.722,
+     "end": 29.868,
+     "text": "A 表示這個 page 被存取過，D 表示被寫過。"
+    },
+    {
+     "start": 29.868,
+     "end": 33.283,
+     "text": "CVA6 的硬體不會自己去設 A 和 D。"
+    },
+    {
+     "start": 33.283,
+     "end": 43.771,
+     "text": "讀一個 A 是 0 的 page，或寫一個 D 是 0 的 page，都會產生例外，也就是停下來，跳到軟體的處理程式去設。"
+    },
+    {
+     "start": 43.771,
+     "end": 47.917,
+     "text": "所以查完表，得到的不只是位址，還有權限。"
+    }
+   ]
+  },
+  {
+   "id": "ch04_s05",
+   "chapterNum": 4,
+   "chapterTitle": "虛擬記憶體：位址要先轉換",
+   "title": "查表的代價",
+   "bullets": [
+    "page table walker：查表的硬體",
+    "讀 PTE 也走 D-cache，也會 miss",
+    "實測第 1 個 ld：61 個週期才拿到資料"
+   ],
+   "startFrame": 20380,
+   "durationInFrames": 1230,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.698,
+     "text": "負責查表的硬體，叫 page table walker，是一個狀態機，一次讀一筆 PTE。"
+    },
+    {
+     "start": 6.698,
+     "end": 11.332,
+     "text": "它讀 PTE 也經過 D-cache，所以 PTE 自己也會 hit 或 miss。"
+    },
+    {
+     "start": 11.332,
+     "end": 12.551,
+     "text": "代價有多大？"
+    },
+    {
+     "start": 12.551,
+     "end": 17.429,
+     "text": "我們把加總的陣列改用虛擬位址，再跑一次模擬。"
+    },
+    {
+     "start": 17.429,
+     "end": 21.576,
+     "text": "第 1 個 ld 送出請求，一樣當成第 0 週期。"
+    },
+    {
+     "start": 21.576,
+     "end": 28.893,
+     "text": "第 1 週期開始查表，到第 42 週期才查完，因為三筆 PTE 裡有兩筆不在 cache。"
+    },
+    {
+     "start": 28.893,
+     "end": 32.795,
+     "text": "接著讀資料，又 miss，到第 61 週期才拿到。"
+    },
+    {
+     "start": 32.795,
+     "end": 35.234,
+     "text": "平常 hit 只要 1 個週期。"
+    },
+    {
+     "start": 35.234,
+     "end": 40.112,
+     "text": "如果每一次 ld 都要這樣查三層，程式會慢非常多。"
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "TLB，以及跟 cache 同時查",
+   "title": "TLB：把查過的結果留下來",
+   "bullets": [
+    "TLB：最近用過的位址轉換",
+    "指令、資料各一個，各 16 筆，同時比對",
+    "實測：128 次 ld，只查 1 次表",
+    "改了 page table 要執行 sfence.vma"
+   ],
+   "startFrame": 21610,
+   "durationInFrames": 1260,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.99,
+     "text": "解決的辦法和前面一樣：用過的結果留下來。"
+    },
+    {
+     "start": 4.99,
+     "end": 8.893,
+     "text": "專門存放位址轉換結果的小表，叫做 TLB。"
+    },
+    {
+     "start": 8.893,
+     "end": 16.698,
+     "text": "CVA6 有兩個，取指令用一個，讀寫資料用一個，各有 16 筆，查的時候 16 筆同時比對。"
+    },
+    {
+     "start": 16.698,
+     "end": 21.088,
+     "text": "我們的陣列只有 512 byte，全部在同一個 page 裡。"
+    },
+    {
+     "start": 21.088,
+     "end": 29.137,
+     "text": "所以跑兩遍、總共 128 次 ld，硬體只查了 1 次 page table，其他都直接用 TLB 裡的結果。"
+    },
+    {
+     "start": 29.137,
+     "end": 30.844,
+     "text": "不過副本會過期。"
+    },
+    {
+     "start": 30.844,
+     "end": 41.088,
+     "text": "作業系統改了 page table 之後，TLB 裡可能還是舊的內容，所以要執行一條叫 sfence.vma 的指令，讓硬體把舊的清掉。"
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "TLB，以及跟 cache 同時查",
+   "title": "TLB 和 cache 同時查：VIPT",
+   "bullets": [
+    "最低 12 bit 轉換前後相同",
+    "offset 6 + index 6 = 12 bit",
+    "第 0 週期：index 查 cache，同時查 TLB",
+    "第 1 週期：用實體位址的 tag 比對"
+   ],
+   "startFrame": 22870,
+   "durationInFrames": 1186,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.063,
+     "text": "還有一個問題。"
+    },
+    {
+     "start": 2.063,
+     "end": 6.21,
+     "text": "找 cache 要用位址，而位址要先查 TLB 才知道。"
+    },
+    {
+     "start": 6.21,
+     "end": 10.112,
+     "text": "如果先查 TLB、再查 cache，每個 ld 都會變慢。"
+    },
+    {
+     "start": 10.112,
+     "end": 12.063,
+     "text": "CVA6 讓兩件事同時做。"
+    },
+    {
+     "start": 12.063,
+     "end": 16.454,
+     "text": "關鍵是，位址最低的 12 個 bit，轉換前後一樣；"
+    },
+    {
+     "start": 16.454,
+     "end": 20.112,
+     "text": "而 cache 的 offset 加 index，剛好也是 12 個 bit。"
+    },
+    {
+     "start": 20.112,
+     "end": 28.405,
+     "text": "所以在第 0 週期，LSU 直接用虛擬位址的最低 12 個 bit 去選 cache 的 set，同時去查 TLB。"
+    },
+    {
+     "start": 28.405,
+     "end": 34.015,
+     "text": "到第 1 週期，實體位址出來了，再拿它的高位，去比對 tag。"
+    },
+    {
+     "start": 34.015,
+     "end": 38.649,
+     "text": "index 用虛擬位址，tag 用實體位址，這種做法叫 VIPT。"
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "TLB，以及跟 cache 同時查",
+   "title": "為什麼一個 way 最多 4 KiB",
+   "bullets": [
+    "32 KiB ÷ 8 way = 4 KiB：剛好在上限",
+    "64 KiB ÷ 8 way = 8 KiB：index 用到會變的 bit",
+    "要加大：加 way（64 KiB、16 way）"
+   ],
+   "startFrame": 24056,
+   "durationInFrames": 1369,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.966,
+     "text": "在 CVA6 裡，VIPT 帶來一個限制：cache 的每個 way，最多 4 KiB。"
+    },
+    {
+     "start": 5.966,
+     "end": 14.99,
+     "text": "假設要把 D-cache 加大到 64 KiB，還是 8 個 way，那麼一個 way 就變成 8 KiB，index 要多用一個 bit。"
+    },
+    {
+     "start": 14.99,
+     "end": 19.624,
+     "text": "但是這個 bit 屬於 page 編號，轉換之後可能會變。"
+    },
+    {
+     "start": 19.624,
+     "end": 27.429,
+     "text": "而在這個寫法裡，tag 只存 index 上面的 bit，這個 bit 沒有存進去，也就不會被比對。"
+    },
+    {
+     "start": 27.429,
+     "end": 33.527,
+     "text": "結果，兩個不同的實體位址會被當成同一條 line，讀到錯的資料。"
+    },
+    {
+     "start": 33.527,
+     "end": 40.6,
+     "text": "所以要加大，就增加 way 的數量：64 KiB 配 16 個 way，一個 way 還是 4 KiB。"
+    },
+    {
+     "start": 40.6,
+     "end": 44.746,
+     "text": "現在的 32 KiB 配 8 個 way，剛好就在上限。"
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "特權模式與 PMP：誰可以做什麼",
+   "title": "三種特權模式：M、S、U",
+   "bullets": [
+    "U：一般程式",
+    "S：作業系統，管理 page table",
+    "M：權限最高，重置後從這裡開始",
+    "往上求助：ecall"
+   ],
+   "startFrame": 25425,
+   "durationInFrames": 1362,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.307,
+     "text": "page table 由誰管理？"
+    },
+    {
+     "start": 2.307,
+     "end": 5.234,
+     "text": "當然不能讓一般程式自己改。"
+    },
+    {
+     "start": 5.234,
+     "end": 9.137,
+     "text": "RISC-V 用特權模式來區分權限，CVA6 有三種。"
+    },
+    {
+     "start": 9.137,
+     "end": 12.063,
+     "text": "U 模式給一般程式，權限最小。"
+    },
+    {
+     "start": 12.063,
+     "end": 15.722,
+     "text": "S 模式給作業系統，page table 由它管理。"
+    },
+    {
+     "start": 15.722,
+     "end": 20.6,
+     "text": "M 模式權限最大，處理器重置之後就在這個模式。"
+    },
+    {
+     "start": 20.6,
+     "end": 27.429,
+     "text": "權限不夠的指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。"
+    },
+    {
+     "start": 27.429,
+     "end": 34.502,
+     "text": "一般程式需要幫忙時，就用 ecall 這條指令，把控制權交給權限更高的軟體。"
+    },
+    {
+     "start": 34.502,
+     "end": 44.502,
+     "text": "順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。"
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "特權模式與 PMP：誰可以做什麼",
+   "title": "PMP：連作業系統也要檢查",
+   "bullets": [
+    "PMP：實體位址的存取權限，由 M 模式設定",
+    "8 筆設定，編號最小而符合的那筆決定",
+    "都不符合：S、U 不准，M 可以"
+   ],
+   "startFrame": 26787,
+   "durationInFrames": 1399,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.478,
+     "text": "作業系統可以管一般程式，那誰來限制作業系統？"
+    },
+    {
+     "start": 5.478,
+     "end": 8.893,
+     "text": "這是 PMP 的工作，全名是 physical memory protection。"
+    },
+    {
+     "start": 8.893,
+     "end": 17.429,
+     "text": "M 模式的軟體最多可以寫 8 筆設定，每一筆指定一段實體位址，可不可以讀、寫、執行。"
+    },
+    {
+     "start": 17.429,
+     "end": 23.039,
+     "text": "檢查時從編號最小的開始看，第一筆符合的就決定結果。"
+    },
+    {
+     "start": 23.039,
+     "end": 29.137,
+     "text": "如果沒有任何一筆符合，S 和 U 模式一律不准，M 模式可以。"
+    },
+    {
+     "start": 29.137,
+     "end": 33.283,
+     "text": "重點是，PMP 檢查的是轉換之後的實體位址。"
+    },
+    {
+     "start": 33.283,
+     "end": 39.868,
+     "text": "所以，就算作業系統把 page table 指到不該碰的地方，還是會被擋下來。"
+    },
+    {
+     "start": 39.868,
+     "end": 45.722,
+     "text": "在 CVA6 裡，取指令、讀寫資料，還有查 page table，都要經過這個檢查。"
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "特權模式與 PMP：誰可以做什麼",
+   "title": "一條 ld 要通過的檢查",
+   "bullets": [
+    "1. 位址對齊 8 byte",
+    "2. 有對應的 page，而且權限允許",
+    "3. PMP 允許這個實體位址",
+    "4. 記憶體正常回應"
+   ],
+   "startFrame": 28186,
+   "durationInFrames": 1260,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.795,
+     "text": "把前面講的合在一起。"
+    },
+    {
+     "start": 2.795,
+     "end": 8.405,
+     "text": "作業系統上的一支程式，執行一條 ld，硬體要做哪些檢查？"
+    },
+    {
+     "start": 8.405,
+     "end": 13.527,
+     "text": "第一，位址要對齊，讀 8 個 byte，位址就要是 8 的倍數。"
+    },
+    {
+     "start": 13.527,
+     "end": 18.649,
+     "text": "第二，TLB 或 page table 裡，要有這個 page，而且權限允許讀。"
+    },
+    {
+     "start": 18.649,
+     "end": 21.576,
+     "text": "第三，PMP 要允許這個實體位址。"
+    },
+    {
+     "start": 21.576,
+     "end": 26.698,
+     "text": "第四，資料如果要去記憶體拿，記憶體不能回報錯誤。"
+    },
+    {
+     "start": 26.698,
+     "end": 28.405,
+     "text": "這樣會不會很慢？"
+    },
+    {
+     "start": 28.405,
+     "end": 32.551,
+     "text": "不會，因為這些檢查和讀 cache 是同時進行的。"
+    },
+    {
+     "start": 32.551,
+     "end": 41.088,
+     "text": "我們打開位址轉換再量一次：只要 TLB 和 cache 都 hit，ld 還是在下一個週期就拿到資料。"
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "例外：檢查沒通過會怎樣",
+   "title": "page fault 和 access fault",
+   "bullets": [
+    "page fault：位址轉換這一步不通過",
+    "access fault：實體位址這一步不通過",
+    "mcause：原因；mtval：出錯的位址"
+   ],
+   "startFrame": 29446,
+   "durationInFrames": 1369,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.283,
+     "text": "檢查沒有通過，就產生例外。"
+    },
+    {
+     "start": 3.283,
+     "end": 5.722,
+     "text": "最容易搞混的是這兩種。"
+    },
+    {
+     "start": 5.722,
+     "end": 13.039,
+     "text": "page fault，是位址轉換這一步不通過：page table 裡沒有這個 page，或是權限不允許。"
+    },
+    {
+     "start": 13.039,
+     "end": 19.38,
+     "text": "access fault，是實體位址這一步不通過：PMP 不准，或是記憶體回報錯誤。"
+    },
+    {
+     "start": 19.38,
+     "end": 21.576,
+     "text": "兩種的處理方式一樣。"
+    },
+    {
+     "start": 21.576,
+     "end": 33.039,
+     "text": "這條 ld 不會提交，硬體把原因的編號寫進 mcause 暫存器，把出錯的位址寫進 mtval，然後跳到軟體事先準備好的處理程式。"
+    },
+    {
+     "start": 33.039,
+     "end": 44.746,
+     "text": "畫面上是範例程式在 RTL 上實際跑出來的結果：U 模式的程式去讀 PMP 沒有開放的位址，得到 5 號，也就是 load access fault。"
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "例外：檢查沒通過會怎樣",
+   "title": "page fault 不一定是壞事",
+   "bullets": [
+    "demand paging：第一次用到才對應",
+    "處理程式填好 PTE，執行 sfence.vma",
+    "回到原來那條指令，重做一次"
+   ],
+   "startFrame": 30815,
+   "durationInFrames": 1252,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.015,
+     "text": "聽到 fault，很容易以為是程式寫錯了。"
+    },
+    {
+     "start": 4.015,
+     "end": 7.185,
+     "text": "其實 page fault 常常是故意安排的。"
+    },
+    {
+     "start": 7.185,
+     "end": 14.99,
+     "text": "系統可以先不替一個 page 準備記憶體，等程式第一次用到它，自然會產生 page fault。"
+    },
+    {
+     "start": 14.99,
+     "end": 24.259,
+     "text": "這時候處理程式才找一塊記憶體，把 PTE 填好，執行 sfence.vma，然後回到原來那條指令，讓它重做一次。"
+    },
+    {
+     "start": 24.259,
+     "end": 27.185,
+     "text": "這次就成功了，程式不會察覺。"
+    },
+    {
+     "start": 27.185,
+     "end": 29.137,
+     "text": "這種做法叫 demand paging。"
+    },
+    {
+     "start": 29.137,
+     "end": 40.844,
+     "text": "它能成立，靠的是上一集講過的精確例外：出錯的指令沒有提交，它前面的都做完了，所以可以從同一條指令重新開始。"
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "例外：檢查沒通過會怎樣",
+   "title": "真實的錯誤：兩個檢查都不過，該報哪一個？",
+   "bullets": [
+    "寫一個唯讀的 page，PMP 也不准",
+    "規格：先報 page fault（15）",
+    "修正前的 CVA6：報成 access fault（7）"
+   ],
+   "startFrame": 32067,
+   "durationInFrames": 1333,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.283,
+     "text": "接著看一個真實的 RTL 錯誤。"
+    },
+    {
+     "start": 3.283,
+     "end": 7.673,
+     "text": "假設程式要寫一個唯讀的 page，照理是 page fault。"
+    },
+    {
+     "start": 7.673,
+     "end": 11.332,
+     "text": "但是剛好，PMP 也不准寫那個實體位址。"
+    },
+    {
+     "start": 11.332,
+     "end": 14.502,
+     "text": "兩個檢查都不通過，要報哪一個？"
+    },
+    {
+     "start": 14.502,
+     "end": 19.624,
+     "text": "RISC-V 規格有明確規定：位址轉換時發現的 page fault 優先。"
+    },
+    {
+     "start": 19.624,
+     "end": 32.795,
+     "text": "可是在我們拿來當基礎的那一版開源 CVA6 裡，資料存取的 PMP 檢查放在最後面，它一發現不准，就把前面報好的 page fault，改寫成 access fault。"
+    },
+    {
+     "start": 32.795,
+     "end": 34.502,
+     "text": "這會有什麼後果？"
+    },
+    {
+     "start": 34.502,
+     "end": 39.624,
+     "text": "我們的推論是，作業系統看到 page fault，會有機會補救；"
+    },
+    {
+     "start": 39.624,
+     "end": 43.527,
+     "text": "看到 access fault，可能就直接把程式終止了。"
+    }
+   ]
+  },
+  {
+   "id": "ch07_s04",
+   "chapterNum": 7,
+   "chapterTitle": "例外：檢查沒通過會怎樣",
+   "title": "修正只有一個條件",
+   "bullets": [
+    "前面已經有例外，PMP 就不改它",
+    "取指令的路徑本來就對，讀寫資料的沒有",
+    "先寫出會 FAIL 的測試，再確認修正有效"
+   ],
+   "startFrame": 33400,
+   "durationInFrames": 1245,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.332,
+     "text": "怎麼修？"
+    },
+    {
+     "start": 1.332,
+     "end": 6.454,
+     "text": "只改一個條件：前面已經有例外了，PMP 就不要再改它。"
+    },
+    {
+     "start": 6.454,
+     "end": 14.015,
+     "text": "有意思的是，取指令的路徑本來就會保留 page fault，只有讀寫資料的路徑漏掉。"
+    },
+    {
+     "start": 14.015,
+     "end": 16.21,
+     "text": "怎麼知道真的修好了？"
+    },
+    {
+     "start": 16.21,
+     "end": 21.82,
+     "text": "我們寫了一支測試，故意製造剛才的情況，然後跟 Spike 比對。"
+    },
+    {
+     "start": 21.82,
+     "end": 24.99,
+     "text": "Spike 是用軟體寫的 RISC-V 參考模型。"
+    },
+    {
+     "start": 24.99,
+     "end": 28.161,
+     "text": "修正之後，兩邊都報 page fault，15 號。"
+    },
+    {
+     "start": 28.161,
+     "end": 34.746,
+     "text": "再把修正拿掉，RTL 就報 access fault，7 號，Spike 還是 15 號，測試結果是 FAIL。"
+    },
+    {
+     "start": 34.746,
+     "end": 40.6,
+     "text": "最後這一步很重要，它證明這支測試真的抓得到這個錯誤。"
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "小結與下集預告",
+   "title": "一條 ld 的三種時間",
+   "bullets": [
+    "TLB 和 cache 都 hit：1 個週期",
+    "cache miss：16 個週期",
+    "TLB 也 miss：61 個週期（我們的實驗）",
+    "條件：RTL 模擬、簡化的記憶體模型"
+   ],
+   "startFrame": 34645,
+   "durationInFrames": 1252,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.82,
+     "text": "總結這一集。"
+    },
+    {
+     "start": 1.82,
+     "end": 5.234,
+     "text": "同一條 ld，拿到資料的時間差很多。"
+    },
+    {
+     "start": 5.234,
+     "end": 7.917,
+     "text": "TLB 和 cache 都 hit，1 個週期。"
+    },
+    {
+     "start": 7.917,
+     "end": 15.722,
+     "text": "cache miss，要從記憶體搬一條 line，16 個週期，比 hit 多 15 個，這就是一開始的答案。"
+    },
+    {
+     "start": 15.722,
+     "end": 22.063,
+     "text": "如果連 TLB 都 miss，還要先查三層 page table，我們的實驗是 61 個週期。"
+    },
+    {
+     "start": 22.063,
+     "end": 28.649,
+     "text": "這些數字來自 RTL 模擬和簡化的記憶體模型，換一種記憶體就會變。"
+    },
+    {
+     "start": 28.649,
+     "end": 34.015,
+     "text": "原則不變：cache 和 TLB，都是把用過的結果留在近的地方；"
+    },
+    {
+     "start": 34.015,
+     "end": 36.941,
+     "text": "權限檢查和讀資料同時進行；"
+    },
+    {
+     "start": 36.941,
+     "end": 40.844,
+     "text": "沒通過，就用精確的例外交給軟體處理。"
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "小結與下集預告",
+   "title": "下一集：請求離開核心之後",
+   "bullets": [
+    "第 3 到第 14 週期：請求在 D-cache 外面",
+    "第 3 集：匯流排、中斷、除錯，開機到 Linux",
+    "CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書"
+   ],
+   "startFrame": 35897,
+   "durationInFrames": 1172,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.551,
+     "text": "最後回頭看那次 miss。"
+    },
+    {
+     "start": 2.551,
+     "end": 10.844,
+     "text": "從第 3 週期 D-cache 送出請求，到第 14 週期最後一個 beat 回來，我們只說它經過匯流排。"
+    },
+    {
+     "start": 10.844,
+     "end": 13.039,
+     "text": "這條路上到底有什麼？"
+    },
+    {
+     "start": 13.039,
+     "end": 18.893,
+     "text": "請求怎麼知道要去記憶體，而不是去鍵盤或網路這類周邊？"
+    },
+    {
+     "start": 18.893,
+     "end": 23.527,
+     "text": "如果位址指到的不是記憶體，還可以放進 cache 嗎？"
+    },
+    {
+     "start": 23.527,
+     "end": 30.844,
+     "text": "下一集，我們跟著這個請求離開核心，看看還要加上哪些東西，才能啟動 Linux。"
+    },
+    {
+     "start": 30.844,
+     "end": 36.698,
+     "text": "想先自己找答案，可以從 D-cache 的 miss handler 開始讀，檔名在畫面上。"
+    },
+    {
+     "start": 36.698,
+     "end": 38.161,
+     "text": "我們下一集見。"
+    }
+   ]
+  }
+ ]
+}

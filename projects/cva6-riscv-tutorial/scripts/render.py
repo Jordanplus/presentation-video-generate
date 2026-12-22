@@ -47,17 +47,21 @@ def main() -> None:
         raise SystemExit("the timeline is estimated: run build_audio.py first")
 
     src = VIDEO / "src"
-    shared = hashlib.sha256()
-    for f in sorted([*src.glob("*.ts*"), *(src / "components").glob("*"), *(src / "data").glob("capture_*")]):
-        shared.update(f.read_bytes())
-    scene_dir = src / "scenes" / a.ep
-    helpers = [f for f in sorted(scene_dir.glob("*.tsx")) if not re.fullmatch(r"ch\d\d_s\d\d\.tsx", f.name)]
-    for f in helpers:
-        shared.update(f.read_bytes())
+
+    def sources(path: Path, seen: set[Path]) -> set[Path]:
+        """path and every file it imports, directly or not."""
+        if path not in seen:
+            seen.add(path)
+            if path.suffix in (".ts", ".tsx"):
+                for rel in re.findall(r'from "(\.[^"]+)"', path.read_text(encoding="utf-8")):
+                    base = (path.parent / rel).resolve()
+                    sources(next(f for f in (base, base.with_name(base.name + ".tsx"), base.with_name(base.name + ".ts")) if f.is_file()), seen)
+        return seen
 
     def key(sc) -> str:
-        h = shared.copy()
-        h.update((scene_dir / f"{sc['id']}.tsx").read_bytes())
+        h = hashlib.sha256()
+        for f in sorted(sources(src / "scenes" / a.ep / f"{sc['id']}.tsx", set()) | sources(src / "components" / "VideoFrame.tsx", set())):
+            h.update(f.read_bytes())
         h.update(json.dumps([sc, tl["totalFrames"]], ensure_ascii=False).encode())
         return h.hexdigest()
 

@@ -1,0 +1,1765 @@
+{
+ "episode": "ep02",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 44456,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "Back to the Load: What Happens After the Address",
+   "title": "Fifteen Extra Cycles",
+   "bullets": [
+    "Original version, normal iteration: 5 cycles",
+    "One in every eight: 20 cycles",
+    "Second pass, same code: 5 every time"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1395,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Last time, we added up 64 numbers with a four-instruction loop."
+    },
+    {
+     "start": 5.183,
+     "end": 9.767,
+     "text": "In this episode we use the original version, before the swap."
+    },
+    {
+     "start": 9.767,
+     "end": 12.267,
+     "text": "A normal iteration takes 5 cycles."
+    },
+    {
+     "start": 12.267,
+     "end": 19.35,
+     "text": "But on the first run, one iteration in every eight takes 20, which is 15 cycles more."
+    },
+    {
+     "start": 19.35,
+     "end": 25.6,
+     "text": "Stranger still, run the same loop again right away and those extra cycles are gone."
+    },
+    {
+     "start": 25.6,
+     "end": 29.767,
+     "text": "Not one instruction changed, and the answer is the same."
+    },
+    {
+     "start": 29.767,
+     "end": 37.683,
+     "text": "So what is the processor doing during those 15 cycles, and why does the second pass not need them?"
+    },
+    {
+     "start": 37.683,
+     "end": 45.6,
+     "text": "In this episode we follow that one load into the memory system and find the answer, cycle by cycle."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "Back to the Load: What Happens After the Address",
+   "title": "Two Questions Every Load Must Answer",
+   "bullets": [
+    "The LSU computes the address, then accesses memory",
+    "Where is the data? -> caches",
+    "Is the read allowed? -> virtual memory, privilege"
+   ],
+   "startFrame": 1395,
+   "durationInFrames": 1320,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "A quick recap."
+    },
+    {
+     "start": 1.85,
+     "end": 5.6,
+     "text": "CVA6 is a RISC-V processor with a six-stage pipeline."
+    },
+    {
+     "start": 5.6,
+     "end": 12.683,
+     "text": "Instructions issue in order and commit in order, and commit is the moment a result becomes official."
+    },
+    {
+     "start": 12.683,
+     "end": 21.85,
+     "text": "The load we care about reads 8 bytes from memory into a register, and it runs in the load-store unit, or LSU."
+    },
+    {
+     "start": 21.85,
+     "end": 27.683,
+     "text": "Once the LSU has the address, the hardware still has two questions to answer."
+    },
+    {
+     "start": 27.683,
+     "end": 29.35,
+     "text": "Where is the data?"
+    },
+    {
+     "start": 29.35,
+     "end": 32.683,
+     "text": "And is this program allowed to read it?"
+    },
+    {
+     "start": 32.683,
+     "end": 38.1,
+     "text": "The first half of this episode answers the first question, with the cache."
+    },
+    {
+     "start": 38.1,
+     "end": 43.1,
+     "text": "The second half answers the second, with virtual memory and permission checks."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "Back to the Load: What Happens After the Address",
+   "title": "Why Is Memory Slow?",
+   "bullets": [
+    "Data inside the core: 1 cycle",
+    "Data in outside memory: 16 cycles",
+    "Cache: a small, fast copy inside the core",
+    "Found = hit, not found = miss"
+   ],
+   "startFrame": 2715,
+   "durationInFrames": 1433,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "Why not simply go to memory every time?"
+    },
+    {
+     "start": 3.933,
+     "end": 6.017,
+     "text": "Because it is far away."
+    },
+    {
+     "start": 6.017,
+     "end": 15.183,
+     "text": "In our simulation, if the data is already inside the core, the load gets it one cycle after it sends the request."
+    },
+    {
+     "start": 15.183,
+     "end": 21.017,
+     "text": "If the data has to come from outside memory, the wait is 16 cycles."
+    },
+    {
+     "start": 21.017,
+     "end": 28.933,
+     "text": "This is a simplified memory model, not a real DRAM, so a different memory would give a different number."
+    },
+    {
+     "start": 28.933,
+     "end": 38.1,
+     "text": "The solution is to put a small, fast memory inside the core and keep a copy of the data we have used."
+    },
+    {
+     "start": 38.1,
+     "end": 40.183,
+     "text": "That memory is the cache."
+    },
+    {
+     "start": 40.183,
+     "end": 46.85,
+     "text": "Finding the data there is called a hit, and not finding it is called a miss."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "Cache Basics: Lines, Sets, Tags, and Ways",
+   "title": "Moving One Cache Line at a Time",
+   "bullets": [
+    "Cache line: the unit of transfer, 64 bytes",
+    "64 / 8 = 8 numbers per line",
+    "64 numbers = 8 lines = 8 misses"
+   ],
+   "startFrame": 4148,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.433,
+     "text": "Data does not move between memory and the cache 8 bytes at a time."
+    },
+    {
+     "start": 6.433,
+     "end": 12.267,
+     "text": "It moves in a whole block, and that block is called a cache line."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "In CVA6 a line is 64 bytes, exactly enough for eight of our numbers."
+    },
+    {
+     "start": 18.1,
+     "end": 28.517,
+     "text": "So when the load of the first number misses, the hardware brings in numbers one through eight together, and the next seven loads all hit."
+    },
+    {
+     "start": 28.517,
+     "end": 33.1,
+     "text": "Number nine sits in the next line, so it misses again."
+    },
+    {
+     "start": 33.1,
+     "end": 37.683,
+     "text": "Sixty-four numbers fill exactly eight lines, so we expect eight misses."
+    },
+    {
+     "start": 37.683,
+     "end": 41.85,
+     "text": "CVA6 has hardware counters for this, and they measured eight."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "Cache Basics: Lines, Sets, Tags, and Ways",
+   "title": "The Address Picks the Place: Sets and Tags",
+   "bullets": [
+    "Offset (6 bits): which byte in the line",
+    "Index (6 bits): which of the 64 sets",
+    "Tag (the upper bits): is this really our line?"
+   ],
+   "startFrame": 5430,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Where in the cache does a new line go?"
+    },
+    {
+     "start": 4.35,
+     "end": 9.767,
+     "text": "If it could go anywhere, finding it again would mean checking every slot."
+    },
+    {
+     "start": 9.767,
+     "end": 19.767,
+     "text": "CVA6 splits the D-cache, the cache that holds data, into 64 groups called sets, and the address decides which set a line belongs to."
+    },
+    {
+     "start": 19.767,
+     "end": 22.683,
+     "text": "The address is cut into three fields."
+    },
+    {
+     "start": 22.683,
+     "end": 27.683,
+     "text": "The lowest 6 bits are the offset, which byte within the 64."
+    },
+    {
+     "start": 27.683,
+     "end": 31.433,
+     "text": "The next 6 bits are the index, which set."
+    },
+    {
+     "start": 31.433,
+     "end": 38.1,
+     "text": "The remaining upper bits are the tag, and the tag is stored next to the data."
+    },
+    {
+     "start": 38.1,
+     "end": 45.183,
+     "text": "To look something up, the index selects a set, then the stored tag is compared with ours."
+    },
+    {
+     "start": 45.183,
+     "end": 48.517,
+     "text": "Only if they match is it a hit."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "Cache Basics: Lines, Sets, Tags, and Ways",
+   "title": "Eight Lines per Set: Ways",
+   "bullets": [
+    "Different addresses can share a set",
+    "8 ways per set, told apart by the tag",
+    "64 sets x 8 ways x 64 bytes = 32 KiB"
+   ],
+   "startFrame": 6913,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.433,
+     "text": "Using only the index creates a problem: different addresses land in the same set."
+    },
+    {
+     "start": 6.433,
+     "end": 8.517,
+     "text": "Our own program shows it."
+    },
+    {
+     "start": 8.517,
+     "end": 19.767,
+     "text": "It has two arrays whose start addresses are exactly 4096 bytes apart, so their 6 index bits are identical, and both arrays use the same eight sets."
+    },
+    {
+     "start": 19.767,
+     "end": 26.017,
+     "text": "If a set could hold just one line, they would keep pushing each other out."
+    },
+    {
+     "start": 26.017,
+     "end": 30.183,
+     "text": "So every set in CVA6 has eight places, called ways."
+    },
+    {
+     "start": 30.183,
+     "end": 36.433,
+     "text": "Both arrays can stay in the cache at once, and the tag tells them apart."
+    },
+    {
+     "start": 36.433,
+     "end": 43.1,
+     "text": "64 sets, times 8 ways, times 64 bytes gives the size of the D-cache, 32 KiB."
+    },
+    {
+     "start": 43.1,
+     "end": 50.183,
+     "text": "When all eight ways are full, the hardware picks one to replace, more or less at random."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s04",
+   "chapterNum": 2,
+   "chapterTitle": "Cache Basics: Lines, Sets, Tags, and Ways",
+   "title": "Checking the Books: 110 Fewer Cycles",
+   "bullets": [
+    "Pass 1: 428, pass 2: 318, difference 110",
+    "7 misses x 15 = 105",
+    "Plus 5 for one branch mispredict = 110"
+   ],
+   "startFrame": 8445,
+   "durationInFrames": 1470,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Now we can explain the second pass."
+    },
+    {
+     "start": 3.517,
+     "end": 14.767,
+     "text": "The whole array is only 512 bytes, so when the first pass ends, all eight lines are still in the cache, and the second pass never misses."
+    },
+    {
+     "start": 14.767,
+     "end": 16.85,
+     "text": "Do the numbers add up?"
+    },
+    {
+     "start": 16.85,
+     "end": 17.683,
+     "text": "Let's check."
+    },
+    {
+     "start": 17.683,
+     "end": 26.85,
+     "text": "Counting from the commit of the first load, pass one takes 428 cycles and pass two takes 318, a difference of 110."
+    },
+    {
+     "start": 26.85,
+     "end": 32.267,
+     "text": "That window contains seven misses at 15 extra cycles each, which makes 105."
+    },
+    {
+     "start": 32.267,
+     "end": 39.767,
+     "text": "Add the 5 cycles of the one branch mispredict we saw last time, and we get exactly 110."
+    },
+    {
+     "start": 39.767,
+     "end": 42.683,
+     "text": "What about the first load's own miss?"
+    },
+    {
+     "start": 42.683,
+     "end": 48.1,
+     "text": "It happened before the clock started, so it is not in this count."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "The CVA6 D-Cache: Where the 15 Cycles Go",
+   "title": "One Miss, Cycle by Cycle",
+   "bullets": [
+    "Hit: data in cycle 1",
+    "Miss: data in cycle 16",
+    "16 - 1 = 15: the time to bring in one line"
+   ],
+   "startFrame": 9915,
+   "durationInFrames": 1683,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Let's zoom in on the miss for number nine."
+    },
+    {
+     "start": 4.35,
+     "end": 13.1,
+     "text": "These are times printed by the RTL simulation, and cycle zero is when the load hands its request to the D-cache."
+    },
+    {
+     "start": 13.1,
+     "end": 17.267,
+     "text": "On a hit, the data is there in cycle 1."
+    },
+    {
+     "start": 17.267,
+     "end": 19.35,
+     "text": "This one is a miss."
+    },
+    {
+     "start": 19.35,
+     "end": 23.517,
+     "text": "In cycle 1, the tags are compared and nothing matches."
+    },
+    {
+     "start": 23.517,
+     "end": 27.683,
+     "text": "In cycle 3, the D-cache sends out a read request."
+    },
+    {
+     "start": 27.683,
+     "end": 30.6,
+     "text": "In cycle 6, the request reaches memory."
+    },
+    {
+     "start": 30.6,
+     "end": 36.433,
+     "text": "From cycle 7 to cycle 10, memory sends the 64 bytes in four pieces."
+    },
+    {
+     "start": 36.433,
+     "end": 41.017,
+     "text": "In cycle 14, the last piece is back at the D-cache."
+    },
+    {
+     "start": 41.017,
+     "end": 44.35,
+     "text": "In cycle 16, the load gets its data."
+    },
+    {
+     "start": 44.35,
+     "end": 46.85,
+     "text": "16 minus 1 is exactly 15."
+    },
+    {
+     "start": 46.85,
+     "end": 55.183,
+     "text": "There is the answer: the 15 extra cycles are the time it takes to bring in one line from memory."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "The CVA6 D-Cache: Where the 15 Cycles Go",
+   "title": "All Four Beats Have to Arrive",
+   "bullets": [
+    "Beat: one bus transfer, 16 bytes",
+    "64 bytes = 4 beats",
+    "Each beat 5 cycles slower -> a miss costs 35, not 15",
+    "Pass 2 is unaffected: still 318"
+   ],
+   "startFrame": 11598,
+   "durationInFrames": 1520,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "Why four pieces?"
+    },
+    {
+     "start": 1.85,
+     "end": 6.85,
+     "text": "Because the bus to memory carries only 16 bytes at a time."
+    },
+    {
+     "start": 6.85,
+     "end": 11.85,
+     "text": "Each transfer is called a beat, and 64 bytes makes four beats."
+    },
+    {
+     "start": 11.85,
+     "end": 23.1,
+     "text": "The D-cache in CVA6 waits until all four beats have arrived before it starts writing the line into the cache and handing the data to the load."
+    },
+    {
+     "start": 23.1,
+     "end": 26.017,
+     "text": "We can confirm that with an experiment."
+    },
+    {
+     "start": 26.017,
+     "end": 31.017,
+     "text": "We made the simulated memory wait 5 extra cycles on every beat."
+    },
+    {
+     "start": 31.017,
+     "end": 39.35,
+     "text": "The cost of a miss went from 15 extra cycles to 35, an increase of 4 times 5, or 20."
+    },
+    {
+     "start": 39.35,
+     "end": 41.017,
+     "text": "And the second pass?"
+    },
+    {
+     "start": 41.017,
+     "end": 43.1,
+     "text": "Still 318 cycles, completely unchanged."
+    },
+    {
+     "start": 43.1,
+     "end": 49.767,
+     "text": "The data is already in the cache, so it does not matter how slow memory is."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "The CVA6 D-Cache: Where the 15 Cycles Go",
+   "title": "MSHRs: Remembering Misses in Flight",
+   "bullets": [
+    "MSHR: one entry per unfinished miss",
+    "Holds: which line, and which load gets the data",
+    "CVA6 has 8: it can track up to 8 misses at a time"
+   ],
+   "startFrame": 13118,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "If a line takes this long to arrive, can we ask for the next one while we wait?"
+    },
+    {
+     "start": 8.1,
+     "end": 13.1,
+     "text": "Yes, but the D-cache has to remember what it is waiting for."
+    },
+    {
+     "start": 13.1,
+     "end": 18.933,
+     "text": "The table that remembers is made of MSHRs, short for miss status holding registers."
+    },
+    {
+     "start": 18.933,
+     "end": 31.017,
+     "text": "Every miss fills in one entry, and the entry records two things: which line we are waiting for, and which load should get the data when it comes back."
+    },
+    {
+     "start": 31.017,
+     "end": 39.35,
+     "text": "The CVA6 D-cache has 8 MSHRs, so it can keep track of up to eight unfinished misses at a time."
+    },
+    {
+     "start": 39.35,
+     "end": 46.85,
+     "text": "When all eight are taken, a new miss has to wait in line until one of them finishes."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "chapterNum": 3,
+   "chapterTitle": "The CVA6 D-Cache: Where the 15 Cycles Go",
+   "title": "Reordered: 141 Cycles Become 54",
+   "bullets": [
+    "ld, add, ld, add...: 141 cycles",
+    "8 ld, then 8 add: 54 cycles",
+    "Same number of each instruction; the misses overlap"
+   ],
+   "startFrame": 14550,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "How much does overlapping misses help?"
+    },
+    {
+     "start": 3.1,
+     "end": 9.35,
+     "text": "We wrote two short programs that each read eight lines not yet in the cache."
+    },
+    {
+     "start": 9.35,
+     "end": 15.6,
+     "text": "In the first, every load is followed at once by the add that uses it."
+    },
+    {
+     "start": 15.6,
+     "end": 24.767,
+     "text": "The add has to wait for its data, and because CVA6 issues instructions in order, the next load is stuck behind it."
+    },
+    {
+     "start": 24.767,
+     "end": 30.6,
+     "text": "Only one miss is handled at a time, and the total is 141 cycles."
+    },
+    {
+     "start": 30.6,
+     "end": 35.183,
+     "text": "The second does eight loads in a row, then eight adds."
+    },
+    {
+     "start": 35.183,
+     "end": 39.767,
+     "text": "Now the misses can overlap, and it takes just 54 cycles."
+    },
+    {
+     "start": 39.767,
+     "end": 42.267,
+     "text": "Same number of instructions, different order."
+    },
+    {
+     "start": 42.267,
+     "end": 48.933,
+     "text": "Our summing loop is the first kind, so it gets no benefit from having 8 MSHRs."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s05",
+   "chapterNum": 3,
+   "chapterTitle": "The CVA6 D-Cache: Where the 15 Cycles Go",
+   "title": "Stores: Write-Through and the Write Buffer",
+   "bullets": [
+    "Write-through: every write goes to memory",
+    "Line in the cache: update it too; if not, do not fetch it",
+    "Write buffer (8 entries): no waiting until it is full"
+   ],
+   "startFrame": 16045,
+   "durationInFrames": 1658,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.267,
+     "text": "So much for reads."
+    },
+    {
+     "start": 2.267,
+     "end": 3.517,
+     "text": "What about writes?"
+    },
+    {
+     "start": 3.517,
+     "end": 8.517,
+     "text": "The instruction that writes a register to memory is called a store."
+    },
+    {
+     "start": 8.517,
+     "end": 13.517,
+     "text": "The CVA6 D-cache is write-through, which means every write goes to memory."
+    },
+    {
+     "start": 13.517,
+     "end": 18.933,
+     "text": "If the line happens to be in the cache, it is updated too."
+    },
+    {
+     "start": 18.933,
+     "end": 23.933,
+     "text": "If not, the line is not brought in just for the write."
+    },
+    {
+     "start": 23.933,
+     "end": 28.1,
+     "text": "Writing to memory is slow, so does the processor wait?"
+    },
+    {
+     "start": 28.1,
+     "end": 28.517,
+     "text": "No."
+    },
+    {
+     "start": 28.517,
+     "end": 40.183,
+     "text": "The data goes into a write buffer with 8 entries, the buffer sends it on to memory, and as long as it has room, the processor keeps going."
+    },
+    {
+     "start": 40.183,
+     "end": 49.767,
+     "text": "The nice thing about write-through is that the cache never needs to write a line back, so replacing one just means dropping it."
+    },
+    {
+     "start": 49.767,
+     "end": 54.35,
+     "text": "The price is that writes always go out on the bus."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "Virtual Memory: Translating Addresses",
+   "title": "Every Program Gets Its Own Addresses",
+   "bullets": [
+    "Virtual address: what the program uses",
+    "Physical address: where the data really is",
+    "One mapping per program keeps them apart"
+   ],
+   "startFrame": 17703,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "That settles the first question."
+    },
+    {
+     "start": 2.683,
+     "end": 7.267,
+     "text": "Now the second: is this program allowed to read this address?"
+    },
+    {
+     "start": 7.267,
+     "end": 15.183,
+     "text": "Our summing program uses real memory addresses directly, and as the only program on the machine, that is fine."
+    },
+    {
+     "start": 15.183,
+     "end": 18.933,
+     "text": "An operating system, though, runs many programs at once."
+    },
+    {
+     "start": 18.933,
+     "end": 24.767,
+     "text": "If they all used real addresses, they could read and overwrite each other's data."
+    },
+    {
+     "start": 24.767,
+     "end": 26.85,
+     "text": "The solution is virtual memory."
+    },
+    {
+     "start": 26.85,
+     "end": 37.267,
+     "text": "The address a program uses is a virtual address, and on every access the hardware turns it into the real one, called the physical address."
+    },
+    {
+     "start": 37.267,
+     "end": 39.767,
+     "text": "Each program has its own mapping."
+    },
+    {
+     "start": 39.767,
+     "end": 48.933,
+     "text": "Two programs can use the same virtual address and reach different places, and anything outside the mapping is simply out of reach."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "Virtual Memory: Translating Addresses",
+   "title": "Pages and the Three-Level Page Table",
+   "bullets": [
+    "Page: 4 KiB, the unit of mapping",
+    "Sv39: 39-bit address = 27-bit page number + 12",
+    "One flat table would need 1 GiB, so use three levels"
+   ],
+   "startFrame": 19198,
+   "durationInFrames": 1595,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.517,
+     "text": "A mapping cannot have an entry for every byte, so it works in units of 4 KiB, called pages."
+    },
+    {
+     "start": 8.517,
+     "end": 16.017,
+     "text": "The lowest 12 bits of an address are the position inside the page, and translation leaves them alone."
+    },
+    {
+     "start": 16.017,
+     "end": 18.933,
+     "text": "Only the page number above them changes."
+    },
+    {
+     "start": 18.933,
+     "end": 22.267,
+     "text": "The mapping itself is called a page table."
+    },
+    {
+     "start": 22.267,
+     "end": 28.1,
+     "text": "CVA6 supports the Sv39 format: 39-bit virtual addresses, which leaves a 27-bit page number."
+    },
+    {
+     "start": 28.1,
+     "end": 33.933,
+     "text": "At 8 bytes per entry, a single flat table would take a full gigabyte."
+    },
+    {
+     "start": 33.933,
+     "end": 41.85,
+     "text": "So Sv39 cuts the 27 bits into three fields of 9 bits and looks them up in three levels."
+    },
+    {
+     "start": 41.85,
+     "end": 52.267,
+     "text": "Each small table has just 512 entries and fills exactly one page, and for ranges nobody uses, the lower tables do not need to exist."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "Virtual Memory: Translating Addresses",
+   "title": "Following One Page Table Walk",
+   "bullets": [
+    "satp: where the root table is",
+    "root[1] -> l1[0] -> l0[0] -> the data's page",
+    "Three extra memory reads: a page table walk"
+   ],
+   "startFrame": 20793,
+   "durationInFrames": 1645,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Here is a real lookup."
+    },
+    {
+     "start": 2.683,
+     "end": 10.183,
+     "text": "This example program turns Sv39 on, runs on the RTL simulation, and accesses the virtual address on screen."
+    },
+    {
+     "start": 10.183,
+     "end": 16.85,
+     "text": "The hardware starts from a control register called satp, which says where the root table is."
+    },
+    {
+     "start": 16.85,
+     "end": 25.6,
+     "text": "The first 9-bit field is 1, so it reads entry 1 of the root table, which points to the second-level table."
+    },
+    {
+     "start": 25.6,
+     "end": 32.683,
+     "text": "The second field is 0, so it reads entry 0 there, which points to the third-level table."
+    },
+    {
+     "start": 32.683,
+     "end": 40.6,
+     "text": "The third field is also 0, and entry 0 of that table names the page that holds the data."
+    },
+    {
+     "start": 40.6,
+     "end": 47.683,
+     "text": "Add the lowest 12 bits to the start of that page, and you have the physical address."
+    },
+    {
+     "start": 47.683,
+     "end": 53.933,
+     "text": "That is three extra memory reads, and the procedure is called a page table walk."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "Virtual Memory: Translating Addresses",
+   "title": "Inside a Page Table Entry",
+   "bullets": [
+    "PTE: one page table entry, 64 bits",
+    "V valid; R/W/X readable, writable, executable",
+    "U: user programs may use the page",
+    "A accessed, D dirty: software sets them on CVA6"
+   ],
+   "startFrame": 22438,
+   "durationInFrames": 1670,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.017,
+     "text": "Each entry in the table is called a page table entry, or PTE."
+    },
+    {
+     "start": 6.017,
+     "end": 12.267,
+     "text": "It is 64 bits wide: mostly the page number, with permissions in the lowest bits."
+    },
+    {
+     "start": 12.267,
+     "end": 14.767,
+     "text": "V means the entry is valid."
+    },
+    {
+     "start": 14.767,
+     "end": 18.517,
+     "text": "R, W, and X mean readable, writable, and executable."
+    },
+    {
+     "start": 18.517,
+     "end": 23.933,
+     "text": "If all three are zero, the entry just points to the next table."
+    },
+    {
+     "start": 23.933,
+     "end": 27.267,
+     "text": "U means ordinary programs may use the page."
+    },
+    {
+     "start": 27.267,
+     "end": 32.683,
+     "text": "A means it has been accessed, and D means it has been written."
+    },
+    {
+     "start": 32.683,
+     "end": 36.85,
+     "text": "CVA6 hardware does not set A and D by itself."
+    },
+    {
+     "start": 36.85,
+     "end": 49.767,
+     "text": "Reading a page whose A bit is 0, or writing one whose D bit is 0, raises an exception: execution stops and jumps to a software handler, which sets the bit."
+    },
+    {
+     "start": 49.767,
+     "end": 54.767,
+     "text": "So a walk returns not just an address but the permissions too."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s05",
+   "chapterNum": 4,
+   "chapterTitle": "Virtual Memory: Translating Addresses",
+   "title": "What a Walk Costs",
+   "bullets": [
+    "Page table walker: the hardware that does it",
+    "PTE reads go through the D-cache and can miss",
+    "Measured, first ld: 61 cycles to get its data"
+   ],
+   "startFrame": 24108,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 9.35,
+     "text": "The hardware that does the walk is the page table walker, a state machine that reads one PTE at a time."
+    },
+    {
+     "start": 9.35,
+     "end": 16.433,
+     "text": "Its reads go through the D-cache too, so a PTE can hit or miss just like data."
+    },
+    {
+     "start": 16.433,
+     "end": 18.1,
+     "text": "How expensive is it?"
+    },
+    {
+     "start": 18.1,
+     "end": 23.1,
+     "text": "We gave our array a virtual address and ran the simulation again."
+    },
+    {
+     "start": 23.1,
+     "end": 26.017,
+     "text": "Again, cycle 0 is the load's request."
+    },
+    {
+     "start": 26.017,
+     "end": 36.017,
+     "text": "The walk began in cycle 1 and did not finish until cycle 42, because two of the three PTEs were not in the cache."
+    },
+    {
+     "start": 36.017,
+     "end": 41.017,
+     "text": "Then the data itself missed too, so it arrived in cycle 61."
+    },
+    {
+     "start": 41.017,
+     "end": 43.517,
+     "text": "A normal hit takes 1 cycle."
+    },
+    {
+     "start": 43.517,
+     "end": 48.933,
+     "text": "If every load had to walk three levels, programs would run far slower."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "The TLB, and Looking Up Both at Once",
+   "title": "The TLB: Keep the Translations",
+   "bullets": [
+    "TLB: recently used translations",
+    "One for fetch, one for data, 16 entries each",
+    "Measured: 128 loads, 1 walk",
+    "After changing the page table: sfence.vma"
+   ],
+   "startFrame": 25603,
+   "durationInFrames": 1558,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.85,
+     "text": "The solution is the same as before: keep the results you have already looked up."
+    },
+    {
+     "start": 6.85,
+     "end": 11.433,
+     "text": "The small table that holds address translations is called the TLB."
+    },
+    {
+     "start": 11.433,
+     "end": 16.85,
+     "text": "CVA6 has two, one for fetching instructions and one for loads and stores."
+    },
+    {
+     "start": 16.85,
+     "end": 21.85,
+     "text": "Each has 16 entries, and a lookup compares all 16 at once."
+    },
+    {
+     "start": 21.85,
+     "end": 26.433,
+     "text": "Our array is only 512 bytes, all inside a single page."
+    },
+    {
+     "start": 26.433,
+     "end": 33.1,
+     "text": "So in two passes, 128 loads in total, the hardware walked the page table just once."
+    },
+    {
+     "start": 33.1,
+     "end": 35.6,
+     "text": "Every other load used the TLB."
+    },
+    {
+     "start": 35.6,
+     "end": 38.1,
+     "text": "But a copy can go stale."
+    },
+    {
+     "start": 38.1,
+     "end": 51.017,
+     "text": "After the operating system changes a page table, the TLB may still hold the old contents, so software executes an instruction called sfence.vma to have the hardware clear them out."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "The TLB, and Looking Up Both at Once",
+   "title": "TLB and Cache in Parallel: VIPT",
+   "bullets": [
+    "Translation leaves the lowest 12 bits alone",
+    "Offset 6 + index 6 = 12 bits",
+    "Cycle 0: index the cache and look up the TLB",
+    "Cycle 1: compare the physical tag"
+   ],
+   "startFrame": 27161,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "There is one more problem."
+    },
+    {
+     "start": 2.683,
+     "end": 9.35,
+     "text": "The cache needs an address, but we only know the real one after the TLB lookup."
+    },
+    {
+     "start": 9.35,
+     "end": 14.767,
+     "text": "Doing the TLB first and the cache second would slow down every load."
+    },
+    {
+     "start": 14.767,
+     "end": 16.85,
+     "text": "CVA6 does both at once."
+    },
+    {
+     "start": 16.85,
+     "end": 28.517,
+     "text": "The key is that translation does not change the lowest 12 bits of an address, and in this cache the offset plus the index is exactly 12 bits."
+    },
+    {
+     "start": 28.517,
+     "end": 38.933,
+     "text": "So in cycle 0, the LSU uses the lowest 12 bits of the virtual address to select the set, while the TLB lookup runs alongside."
+    },
+    {
+     "start": 38.933,
+     "end": 46.433,
+     "text": "By cycle 1 the physical address is ready, and its upper bits are compared with the stored tags."
+    },
+    {
+     "start": 46.433,
+     "end": 50.183,
+     "text": "Virtual index, physical tag: this scheme is called VIPT."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "The TLB, and Looking Up Both at Once",
+   "title": "Why a Way Can Be at Most 4 KiB",
+   "bullets": [
+    "32 KiB / 8 ways = 4 KiB: right at the limit",
+    "64 KiB / 8 ways = 8 KiB: index uses a translated bit",
+    "To grow, add ways (64 KiB, 16 ways)"
+   ],
+   "startFrame": 28693,
+   "durationInFrames": 1695,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.1,
+     "text": "In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB."
+    },
+    {
+     "start": 8.1,
+     "end": 8.517,
+     "text": "Why?"
+    },
+    {
+     "start": 8.517,
+     "end": 13.1,
+     "text": "Suppose we wanted a 64 KiB D-cache and kept 8 ways."
+    },
+    {
+     "start": 13.1,
+     "end": 18.933,
+     "text": "Each way would become 8 KiB, and the index would need one more bit."
+    },
+    {
+     "start": 18.933,
+     "end": 24.35,
+     "text": "But that bit belongs to the page number, so translation may change it."
+    },
+    {
+     "start": 24.35,
+     "end": 33.933,
+     "text": "And in this design, the stored tag covers only the bits above the index, so this bit is not stored and never compared."
+    },
+    {
+     "start": 33.933,
+     "end": 42.267,
+     "text": "Two different physical addresses would then be taken for the same line, and a load would read the wrong data."
+    },
+    {
+     "start": 42.267,
+     "end": 46.017,
+     "text": "So the way to grow is to add ways."
+    },
+    {
+     "start": 46.017,
+     "end": 51.017,
+     "text": "With 64 KiB and 16 ways, each way is still 4 KiB."
+    },
+    {
+     "start": 51.017,
+     "end": 55.6,
+     "text": "Today's 32 KiB with 8 ways sits exactly at the limit."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "Privilege Modes and PMP: Who May Do What",
+   "title": "Three Privilege Modes: M, S, U",
+   "bullets": [
+    "U: ordinary programs",
+    "S: the operating system, owns the page tables",
+    "M: highest privilege, where reset starts",
+    "Asking for help: ecall"
+   ],
+   "startFrame": 30388,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Who manages the page tables?"
+    },
+    {
+     "start": 2.683,
+     "end": 4.35,
+     "text": "Certainly not ordinary programs."
+    },
+    {
+     "start": 4.35,
+     "end": 8.517,
+     "text": "RISC-V separates powers with privilege modes, and CVA6 has three."
+    },
+    {
+     "start": 8.517,
+     "end": 12.683,
+     "text": "U-mode is for ordinary programs and has the least privilege."
+    },
+    {
+     "start": 12.683,
+     "end": 17.267,
+     "text": "S-mode is for the operating system, which manages the page tables."
+    },
+    {
+     "start": 17.267,
+     "end": 23.1,
+     "text": "M-mode has the most privilege, and it is where the processor starts after reset."
+    },
+    {
+     "start": 23.1,
+     "end": 28.1,
+     "text": "An instruction that needs more privilege than you have will not run."
+    },
+    {
+     "start": 28.1,
+     "end": 33.517,
+     "text": "Execute sfence.vma in U-mode, for example, and the hardware raises an exception."
+    },
+    {
+     "start": 33.517,
+     "end": 40.6,
+     "text": "When a program needs help, it executes the ecall instruction, which hands control to more privileged software."
+    },
+    {
+     "start": 40.6,
+     "end": 50.6,
+     "text": "By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "Privilege Modes and PMP: Who May Do What",
+   "title": "PMP: Even the OS Gets Checked",
+   "bullets": [
+    "PMP: access rights on physical addresses, set by M-mode",
+    "8 entries; the lowest-numbered match decides",
+    "No match: S and U denied, M allowed"
+   ],
+   "startFrame": 31933,
+   "durationInFrames": 1608,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.433,
+     "text": "The operating system controls the programs, but what keeps the operating system in check?"
+    },
+    {
+     "start": 6.433,
+     "end": 10.183,
+     "text": "That is the job of PMP, physical memory protection."
+    },
+    {
+     "start": 10.183,
+     "end": 19.35,
+     "text": "M-mode software can set up to 8 entries, each saying whether a range of physical addresses may be read, written, or executed."
+    },
+    {
+     "start": 19.35,
+     "end": 25.183,
+     "text": "The check starts from the lowest-numbered entry, and the first one that matches decides."
+    },
+    {
+     "start": 25.183,
+     "end": 30.183,
+     "text": "If none match, S-mode and U-mode are refused, while M-mode is allowed."
+    },
+    {
+     "start": 30.183,
+     "end": 35.6,
+     "text": "The key point is that PMP looks at the physical address, after translation."
+    },
+    {
+     "start": 35.6,
+     "end": 44.35,
+     "text": "So even if the operating system points a page table at memory it should not touch, PMP still blocks the access."
+    },
+    {
+     "start": 44.35,
+     "end": 52.683,
+     "text": "In CVA6, instruction fetches, loads and stores, and the reads of a page table walk all go through this check."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "Privilege Modes and PMP: Who May Do What",
+   "title": "The Checks One Load Must Pass",
+   "bullets": [
+    "1. The address is 8-byte aligned",
+    "2. The page is mapped and the permissions allow it",
+    "3. PMP allows the physical address",
+    "4. Memory responds without an error"
+   ],
+   "startFrame": 33541,
+   "durationInFrames": 1545,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Let's put it all together."
+    },
+    {
+     "start": 2.683,
+     "end": 6.85,
+     "text": "A program running under an operating system executes one load."
+    },
+    {
+     "start": 6.85,
+     "end": 8.933,
+     "text": "What does the hardware check?"
+    },
+    {
+     "start": 8.933,
+     "end": 14.767,
+     "text": "First, alignment: to read 8 bytes, the address must be a multiple of 8."
+    },
+    {
+     "start": 14.767,
+     "end": 21.433,
+     "text": "Second, the page must be in the TLB or the page table, with permission to read."
+    },
+    {
+     "start": 21.433,
+     "end": 24.35,
+     "text": "Third, PMP must allow the physical address."
+    },
+    {
+     "start": 24.35,
+     "end": 30.6,
+     "text": "Fourth, if the data has to come from memory, memory must not report an error."
+    },
+    {
+     "start": 30.6,
+     "end": 32.683,
+     "text": "That sounds like a lot."
+    },
+    {
+     "start": 32.683,
+     "end": 33.933,
+     "text": "Is it slow?"
+    },
+    {
+     "start": 33.933,
+     "end": 38.517,
+     "text": "No, because the checks happen while the cache is being read."
+    },
+    {
+     "start": 38.517,
+     "end": 41.85,
+     "text": "We turned address translation on and measured again."
+    },
+    {
+     "start": 41.85,
+     "end": 50.6,
+     "text": "As long as the TLB and the cache both hit, the load still gets its data in the very next cycle."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "Exceptions: When a Check Fails",
+   "title": "Page Fault Versus Access Fault",
+   "bullets": [
+    "Page fault: the translation step fails",
+    "Access fault: the physical access fails",
+    "mcause: the reason; mtval: the address"
+   ],
+   "startFrame": 35086,
+   "durationInFrames": 1608,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "When a check fails, the hardware raises an exception."
+    },
+    {
+     "start": 4.35,
+     "end": 7.267,
+     "text": "Two kinds are easy to mix up."
+    },
+    {
+     "start": 7.267,
+     "end": 16.017,
+     "text": "A page fault means the translation step failed: the page is not in the page table, or its permissions say no."
+    },
+    {
+     "start": 16.017,
+     "end": 22.683,
+     "text": "An access fault means the physical access failed: PMP refused it, or memory reported an error."
+    },
+    {
+     "start": 22.683,
+     "end": 25.183,
+     "text": "Both are handled the same way."
+    },
+    {
+     "start": 25.183,
+     "end": 27.267,
+     "text": "The load does not commit."
+    },
+    {
+     "start": 27.267,
+     "end": 38.933,
+     "text": "The hardware writes a number for the reason into the mcause register and the offending address into mtval, then jumps to a handler that software prepared in advance."
+    },
+    {
+     "start": 38.933,
+     "end": 43.933,
+     "text": "On screen is real output from an example program on the RTL."
+    },
+    {
+     "start": 43.933,
+     "end": 52.683,
+     "text": "A U-mode program reads an address that PMP has not opened up, and it gets cause 5, a load access fault."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "Exceptions: When a Check Fails",
+   "title": "A Page Fault Is Not Always Bad News",
+   "bullets": [
+    "Demand paging: map a page on first use",
+    "The handler fills in the PTE, runs sfence.vma",
+    "Then the same instruction runs again"
+   ],
+   "startFrame": 36694,
+   "durationInFrames": 1520,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.6,
+     "text": "The word fault makes it sound like a bug in the program."
+    },
+    {
+     "start": 5.6,
+     "end": 8.517,
+     "text": "In fact, page faults are often intentional."
+    },
+    {
+     "start": 8.517,
+     "end": 13.1,
+     "text": "The system can leave a page without any memory behind it."
+    },
+    {
+     "start": 13.1,
+     "end": 18.933,
+     "text": "When the program touches that page for the first time, a page fault occurs."
+    },
+    {
+     "start": 18.933,
+     "end": 30.183,
+     "text": "Only then does the handler find some memory, fill in the PTE, execute sfence.vma, and go back to the original instruction so it can run again."
+    },
+    {
+     "start": 30.183,
+     "end": 34.767,
+     "text": "This time it works, and the program never knows anything happened."
+    },
+    {
+     "start": 34.767,
+     "end": 37.267,
+     "text": "This technique is called demand paging."
+    },
+    {
+     "start": 37.267,
+     "end": 41.433,
+     "text": "It relies on the precise exceptions we covered last time."
+    },
+    {
+     "start": 41.433,
+     "end": 49.767,
+     "text": "The faulting instruction has not committed, and everything before it is finished, so execution can restart from that same instruction."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "Exceptions: When a Check Fails",
+   "title": "A Real Bug: Both Checks Fail, Which One Wins?",
+   "bullets": [
+    "A store to a read-only page that PMP also denies",
+    "Spec: report the page fault (15)",
+    "CVA6 before the fix: reported an access fault (7)"
+   ],
+   "startFrame": 38214,
+   "durationInFrames": 1620,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Now for a real RTL bug."
+    },
+    {
+     "start": 3.1,
+     "end": 6.433,
+     "text": "Suppose a program writes to a read-only page."
+    },
+    {
+     "start": 6.433,
+     "end": 8.933,
+     "text": "That should be a page fault."
+    },
+    {
+     "start": 8.933,
+     "end": 13.933,
+     "text": "But it so happens that PMP also forbids writing that physical address."
+    },
+    {
+     "start": 13.933,
+     "end": 17.683,
+     "text": "Both checks fail, so which one do we report?"
+    },
+    {
+     "start": 17.683,
+     "end": 23.1,
+     "text": "The RISC-V specification is clear: a page fault found during translation comes first."
+    },
+    {
+     "start": 23.1,
+     "end": 39.767,
+     "text": "In the open-source version we started from, however, the PMP check for data accesses sits at the end of the path, and whenever it said no, it overwrote the page fault already reported and turned it into an access fault."
+    },
+    {
+     "start": 39.767,
+     "end": 41.017,
+     "text": "Does that matter?"
+    },
+    {
+     "start": 41.017,
+     "end": 53.1,
+     "text": "Our inference is that an operating system seeing a page fault gets a chance to repair the situation, but on an access fault it may simply kill the program."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s04",
+   "chapterNum": 7,
+   "chapterTitle": "Exceptions: When a Check Fails",
+   "title": "The Fix Is One Condition",
+   "bullets": [
+    "If an exception is already set, PMP leaves it alone",
+    "The fetch path had it right; the data path did not",
+    "A test that FAILs without the fix proves the fix"
+   ],
+   "startFrame": 39834,
+   "durationInFrames": 1470,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "How do you fix it?"
+    },
+    {
+     "start": 2.683,
+     "end": 9.35,
+     "text": "By changing one condition: if an exception has already been raised, PMP must leave it alone."
+    },
+    {
+     "start": 9.35,
+     "end": 13.1,
+     "text": "Interestingly, the instruction fetch path already preserved page faults."
+    },
+    {
+     "start": 13.1,
+     "end": 15.6,
+     "text": "Only the data path missed it."
+    },
+    {
+     "start": 15.6,
+     "end": 19.35,
+     "text": "And how do we know it is really fixed?"
+    },
+    {
+     "start": 19.35,
+     "end": 28.933,
+     "text": "We wrote a test that sets up exactly this situation and compares the RTL against Spike, a RISC-V reference model written in software."
+    },
+    {
+     "start": 28.933,
+     "end": 33.1,
+     "text": "With the fix, both report a page fault, cause 15."
+    },
+    {
+     "start": 33.1,
+     "end": 42.267,
+     "text": "Take the fix out, and the RTL reports an access fault, cause 7, while Spike still says 15, so the test FAILs."
+    },
+    {
+     "start": 42.267,
+     "end": 48.1,
+     "text": "That last step matters, because it proves the test can actually catch this bug."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "Recap and What Comes Next",
+   "title": "Three Timings for One Load",
+   "bullets": [
+    "TLB and cache both hit: 1 cycle",
+    "Cache miss: 16 cycles",
+    "TLB miss as well: 61 cycles (our experiment)",
+    "Conditions: RTL simulation, simplified memory model"
+   ],
+   "startFrame": 41304,
+   "durationInFrames": 1632,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.85,
+     "text": "Let's wrap up."
+    },
+    {
+     "start": 1.85,
+     "end": 6.85,
+     "text": "The same load can take very different times to get its data."
+    },
+    {
+     "start": 6.85,
+     "end": 11.017,
+     "text": "If the TLB and the cache both hit, 1 cycle."
+    },
+    {
+     "start": 11.017,
+     "end": 19.767,
+     "text": "On a cache miss, a line has to come from memory, and it takes 16 cycles, 15 more than a hit."
+    },
+    {
+     "start": 19.767,
+     "end": 23.1,
+     "text": "That is the answer to our opening question."
+    },
+    {
+     "start": 23.1,
+     "end": 31.017,
+     "text": "If the TLB misses as well, a three-level walk comes first, and in our experiment that made 61 cycles."
+    },
+    {
+     "start": 31.017,
+     "end": 38.517,
+     "text": "These numbers come from RTL simulation with a simplified memory model, and a different memory will change them."
+    },
+    {
+     "start": 38.517,
+     "end": 40.6,
+     "text": "The principles stay the same."
+    },
+    {
+     "start": 40.6,
+     "end": 45.183,
+     "text": "Caches and TLBs keep what you have used close at hand."
+    },
+    {
+     "start": 45.183,
+     "end": 48.1,
+     "text": "Permission checks run alongside the data read."
+    },
+    {
+     "start": 48.1,
+     "end": 53.517,
+     "text": "And when a check fails, a precise exception hands the problem to software."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "Recap and What Comes Next",
+   "title": "Next: The Request Leaves the Core",
+   "bullets": [
+    "Cycles 3 to 14: the request is outside the D-cache",
+    "Episode 3: buses, interrupts, debug, booting Linux",
+    "CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW"
+   ],
+   "startFrame": 42936,
+   "durationInFrames": 1520,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "One last look at that miss."
+    },
+    {
+     "start": 3.1,
+     "end": 14.767,
+     "text": "From cycle 3, when the D-cache sends the request, to cycle 14, when the last beat comes back, all we said was that it travels over the bus."
+    },
+    {
+     "start": 14.767,
+     "end": 16.85,
+     "text": "What is on that road?"
+    },
+    {
+     "start": 16.85,
+     "end": 26.017,
+     "text": "How does the request know to go to memory, and not to a device such as a keyboard or a network port?"
+    },
+    {
+     "start": 26.017,
+     "end": 31.85,
+     "text": "And if the address is not memory, may it still go into the cache?"
+    },
+    {
+     "start": 31.85,
+     "end": 41.85,
+     "text": "In the next episode we follow the request out of the core, and see what else a processor needs before it can boot Linux."
+    },
+    {
+     "start": 41.85,
+     "end": 48.1,
+     "text": "To look for answers yourself, start with the D-cache miss handler, the file on screen."
+    },
+    {
+     "start": 48.1,
+     "end": 49.767,
+     "text": "See you next time."
+    }
+   ]
+  }
+ ]
+}

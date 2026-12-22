@@ -26,14 +26,13 @@
 
 ## Chapter 1｜接回第 2 集：請求離開核心（The Load Leaves the Core）
 
-### `ch01_s01` — What Does It Take to Boot Linux? (`hybrid` · ZH ~35.4s / EN ~40.8s)
+### `ch01_s01` — What Does It Take to Boot Linux? (`diagram` · ZH ~35.4s / EN ~40.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：一顆 CPU 要加上什麼，才開得了 Linux？
 - **畫面中文重點字卡**：這個 Linux 命令列，跑在模擬的 CVA6 RTL 上 / 只有核心，開不了作業系統 / 要補上：記憶體、位址表、計時器與中斷、序列埠、開機程式
 - **畫面英文標題（`MainVideoEn`）**：What Does It Take to Boot Linux?
 - **畫面英文重點字卡**：This Linux shell runs on simulated CVA6 RTL / A core alone cannot boot an operating system / To add: a path to memory, an address map, timer and interrupts, a serial port, boot code
 - **程式化動畫規格**：Backdrop: the illustration, darkened. Foreground, left 60%: a terminal window with the last five console lines of the real RTL run: `CVA6-MMU: sv39` / `CVA6-MEM-KB: 220272` / `CVA6-KERNEL: 6.18.63` / `CVA6-SOC-BOOT-OK` / `~ #` with a blinking cursor. [ZH sentences 1-2: 「這是一個 Linux 的命令…」 to 「執行它的不是一顆晶片，而是…」] the terminal fades in, caption under it: 'RTL simulation (Verilator), not a chip'. [ZH sentences 3-4: 「前兩集我們看完了核心：pip…」 to 「但是光有核心，還開不了 Li…」] a square labelled 'CVA6 core' appears on the right with four small tags: pipeline, cache, virtual memory, privilege modes. [ZH sentence 5: 「程式要有地方放，時間到了要有…」] five empty checklist boxes appear below the core, one per phrase: 'memory path', 'address map', 'timer + interrupts', 'serial port', 'boot code'. They stay empty; scene ch08_s03 ticks them. [ZH sentences 6-7: 「所以這一集的問題是：一顆 C…」 to 「我們一項一項補上，最後再回到…」] the question 'What must be added?' above the list.
-- **AI 插畫提示詞**：`Wide view of a dark navy circuit board, one small glowing square processor in the centre with faint unfinished cyan traces leading outward to five empty dark sockets, calm darker left side for a text overlay, technical illustration, 16:9, strictly no text`
 
 **【中文旁白】**  
 這是一個 Linux 的命令列。執行它的不是一顆晶片，而是 CVA6 的 RTL，跑在模擬器裡。前兩集我們看完了核心：pipeline、cache、虛擬記憶體，還有特權模式。但是光有核心，還開不了 Linux。程式要有地方放，時間到了要有人提醒，外面有資料進來要有人通知，印字也要有出口。所以這一集的問題是：一顆 CPU 要加上哪些東西，才開得了 Linux？我們一項一項補上，最後再回到這個命令列。
@@ -510,14 +509,13 @@ Bug two: reading the wrong device. The core computes a 56-bit physical address, 
 
 ---
 
-### `ch08_s03` — The Answer - and the Next Question (`hybrid` · ZH ~41.2s / EN ~47.5s)
+### `ch08_s03` — The Answer - and the Next Question (`diagram` · ZH ~41.2s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：答案，以及下一個問題
 - **畫面中文重點字卡**：記憶體匯流排、位址表、計時器與中斷、序列埠、開機程式 / 再加上除錯的路，卡住時才看得進去 / 下一集：Linux 開起來了、答案也對，CPU 就沒有錯嗎？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：The Answer - and the Next Question
 - **畫面英文重點字卡**：Memory bus, address map, timer and interrupts, serial port, boot code / A debug path to look inside when something hangs / Next: Linux boots and the answers are right - is the CPU correct? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：Same backdrop as ch01_s01, sockets now lit. The five checklist boxes from the opening get their ticks one per phrase, [ZH sentence 2: 「一條通往記憶體的匯流排，一張…」] 'memory path: AXI4', 'address map: PMA', 'timer + interrupts: CLINT, PLIC', 'serial port: UART', 'boot code: boot ROM, OpenSBI, device tree'; a sixth dashed box 'debug: JTAG' appears, [ZH sentence 3: 「另外還要留一條除錯的路，卡住…」]. The terminal `~ #` returns on the right. [ZH sentence 5: 「下一集換一個問題：Linux…」] the question of episode 4 in large type. [ZH sentence 6: 「CVA6 是 Eclipse…」] full-width text card with the trademark statement (fourth bullet), stays at least 3 seconds.
-- **AI 插畫提示詞**：`Wide view of a dark navy circuit board, a small glowing square processor in the centre with bright cyan traces reaching five illuminated sockets around it, calm darker left side for a text overlay, technical illustration, 16:9, strictly no text`
 
 **【中文旁白】**  
 回到開頭的問題：一顆 CPU 要加上哪些東西，才開得了 Linux？一條通往記憶體的匯流排，一張寫清楚規矩的位址表，計時器和中斷控制器，一個序列埠，還有從 boot ROM、OpenSBI 到 kernel，一段接一段的開機程式。另外還要留一條除錯的路，卡住的時候才看得進去。這些東西之間的約定，也要對得上。下一集換一個問題：Linux 開起來了，程式的答案也對，這樣就能說 CPU 沒有錯嗎？CVA6 是 Eclipse Foundation 的商標，這部影片沒有經過 OpenHW 或 Eclipse Foundation 背書。

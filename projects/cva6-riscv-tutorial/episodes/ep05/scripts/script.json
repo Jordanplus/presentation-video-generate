@@ -21,7 +21,7 @@
    "scenes": [
     {
      "id": "ch01_s01",
-     "visual_type": "hybrid",
+     "visual_type": "diagram",
      "on_screen_title": "From RTL to Gates: Would One More Stage Help?",
      "on_screen_title_zh": "從 RTL 到邏輯閘：多切一級會變快嗎？",
      "on_screen_bullets": [
@@ -35,7 +35,7 @@
       "問題：在 load 的路徑上加一級暫存器，變快還是變慢？"
      ],
      "diagram_spec": "左側 40% 放標題，右側畫一條橫向的路徑：暫存器方塊 A → 一長條標「load 交回結果的電路 | load return path」→ 暫存器方塊 B。① 說到「變成邏輯閘」時，長條由 RTL 文字淡化成一排邏輯閘符號。② 說到「中間加一級暫存器」時，長條中央插入第三個暫存器 C，長條斷成兩段。③ 說到「變快，還是變慢」時，右下出現兩個選項框「變快 | Faster」「變慢 | Slower」，兩個都不標示答案。畫面角落保留系列名稱與「第 5 集 | Episode 5」。",
-     "illustration_prompt": "Dark navy background (#0B1020), a close-up of a processor die whose left half is a glowing cyan circuit blueprint and whose right half turns into rows of tiny standard-cell blocks, one long bright path running across both halves, calm dark area on the left 40% for typography, 16:9 widescreen, strictly no text",
+     "illustration_prompt": null,
      "narration_zh": "前四集看的都是 RTL：ld 怎麼走過 pipeline、怎麼查 cache、請求怎麼走出核心，又怎麼驗證它是對的。但 RTL 只是一份描述，還不是電路。這一集，我們把它變成邏輯閘，看它能跑多快。先給你一個問題。假設分析工具說：load 交回結果的那段電路太長，拖慢了時脈。最直覺的做法，是在中間加一級暫存器，切成兩段。加完之後，程式會變快，還是變慢？先選一個答案，後面用實測來對。",
      "narration_en": "For four episodes we've been looking at RTL: how a load moves through the pipeline, looks up the cache, sends its request off the core, and how we verify it. But RTL is only a description, not a circuit. In this episode we turn it into logic gates and see how fast it can run. First, a question. Suppose an analysis tool says the path that returns a load's result is too long and is holding back the clock. The obvious fix is to add a register in the middle and split it in two. Does the program get faster, or slower? Pick an answer. We'll check it against measurements."
     },
@@ -698,7 +698,7 @@
     },
     {
      "id": "ch08_s03",
-     "visual_type": "hybrid",
+     "visual_type": "diagram",
      "on_screen_title": "Three Habits to Take with You",
      "on_screen_title_zh": "帶走三個習慣",
      "on_screen_bullets": [
@@ -714,7 +714,7 @@
       "CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書"
      ],
      "diagram_spec": "左側 40% 依序出現三條習慣，每條配一個小圖示：① 乘號與兩個方塊；② 一隻被放大鏡照到的蟲；③ 問號與數字。說到「自己動手」時，右側出現一列工具名稱卡：Verilator（模擬 | Simulation）、Yosys（合成 | Synthesis）、OpenSTA（時序 | Timing）。說到商標那句時，畫面底部出現聲明字卡，停留至少 4 秒：「CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書 | CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW」最後淡出到系列名稱與品牌標誌。",
-     "illustration_prompt": "Wide shot of a finished processor die on a deep navy (#0B1020) background, one thin glowing cyan path traced from the edge of the die into its core, warm light at the end of the path, calm dark area on the left 40% for typography, 16:9 widescreen, strictly no text",
+     "illustration_prompt": null,
      "narration_zh": "五集到這裡結束，請記得三件事。第一，效能是週期數乘上週期長度，兩邊都要量。第二，測試通過時，先問它抓不抓得到錯。第三，看到數字，先問條件：什麼製程、哪個 corner、跑什麼程式。接下來，換你自己動手。CVA6 的原始碼是公開的，模擬用的 Verilator、合成用的 Yosys、時序分析用的 OpenSTA，也都開源。從那條 ld 開始，挑一個 module 讀下去。最後說明，CVA6 是 Eclipse Foundation 的商標，這個系列沒有經過 Eclipse Foundation 或 OpenHW 的背書。謝謝收看。",
      "narration_en": "That's all five episodes. Remember three things. First, performance is the number of cycles times the length of a cycle, so measure both. Second, when a test passes, ask whether it could have caught a bug. Third, when you see a number, ask about the conditions: which process, which corner, which program. Now it's your turn. The CVA6 source code is public, and the tools are open source too: Verilator for simulation, Yosys for synthesis, and OpenSTA for timing. Start from that one load, pick a module, and keep reading. CVA6 is a trademark of the Eclipse Foundation, and this series is not endorsed by the Eclipse Foundation or OpenHW. Thanks for watching."
     }

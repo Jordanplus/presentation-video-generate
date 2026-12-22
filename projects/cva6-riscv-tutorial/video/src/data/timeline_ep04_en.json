@@ -1,0 +1,1958 @@
+{
+ "episode": "ep04",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 44989,
+ "logoFile": "assets/brand/arvinsa-logo-reverse.png",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "A Right Answer Is Not a Right CPU",
+   "title": "The Program Got the Right Answer. Is the CPU Right?",
+   "bullets": [
+    "Ep. 1-3: one load through the pipeline, cache and bus",
+    "This episode: how do we know the design is correct?",
+    "Verification: find design errors before the chip is made"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 1370,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 8.933,
+     "text": "Over the last three episodes we followed one load instruction through the pipeline, the cache, address translation, and the bus."
+    },
+    {
+     "start": 8.933,
+     "end": 17.267,
+     "text": "Our little program, which adds up the numbers from 1 to 64, gets 2,080 every time and prints PASS."
+    },
+    {
+     "start": 17.267,
+     "end": 19.35,
+     "text": "So is this CPU correct?"
+    },
+    {
+     "start": 19.35,
+     "end": 22.267,
+     "text": "That is the question for this episode."
+    },
+    {
+     "start": 22.267,
+     "end": 29.35,
+     "text": "Chip designers call this work verification: finding the errors in a design before the chip is made."
+    },
+    {
+     "start": 29.35,
+     "end": 32.267,
+     "text": "You can patch software after it ships."
+    },
+    {
+     "start": 32.267,
+     "end": 41.017,
+     "text": "If a finished chip has a bug in its circuits, you usually have to fix the design and build new silicon."
+    },
+    {
+     "start": 41.017,
+     "end": 44.767,
+     "text": "So the errors need to be found before fabrication."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "chapterNum": 1,
+   "chapterTitle": "A Right Answer Is Not a Right CPU",
+   "title": "One Program Touches 26 of 192 Instructions",
+   "bullets": [
+    "Quiet version: 1,365 instructions, only 26 different ones",
+    "Supported by this CPU: 192",
+    "A bug in an unused instruction stays invisible"
+   ],
+   "startFrame": 1370,
+   "durationInFrames": 1383,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "First, how much of the CPU does this program use?"
+    },
+    {
+     "start": 4.767,
+     "end": 10.6,
+     "text": "Without its printing code, it executes 1,365 instructions, but only 26 different ones."
+    },
+    {
+     "start": 10.6,
+     "end": 15.6,
+     "text": "This CPU supports 192, so there are 166 the program never touches."
+    },
+    {
+     "start": 15.6,
+     "end": 18.517,
+     "text": "Now suppose the design has a bug."
+    },
+    {
+     "start": 18.517,
+     "end": 26.433,
+     "text": "The max instruction, which picks the larger of two signed numbers, treats minus one as a huge positive number."
+    },
+    {
+     "start": 26.433,
+     "end": 31.85,
+     "text": "Our program has no max in it, so it still gets 2,080."
+    },
+    {
+     "start": 31.85,
+     "end": 40.6,
+     "text": "At most, a correct answer tells you that on the paths this program took, nothing went wrong that changed the result."
+    },
+    {
+     "start": 40.6,
+     "end": 45.183,
+     "text": "About the paths it did not take, it tells you nothing."
+    }
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "chapterNum": 1,
+   "chapterTitle": "A Right Answer Is Not a Right CPU",
+   "title": "Verification Has to Answer Three Questions",
+   "bullets": [
+    "What counts as correct?",
+    "Which situations have been tested?",
+    "If the design is wrong, will our checks notice?"
+   ],
+   "startFrame": 2753,
+   "durationInFrames": 1345,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "So verification has to answer three questions."
+    },
+    {
+     "start": 3.517,
+     "end": 5.6,
+     "text": "First, what counts as correct?"
+    },
+    {
+     "start": 5.6,
+     "end": 8.933,
+     "text": "We need an independent answer to compare against."
+    },
+    {
+     "start": 8.933,
+     "end": 11.433,
+     "text": "Second, which situations have been tested?"
+    },
+    {
+     "start": 11.433,
+     "end": 16.433,
+     "text": "We have to measure that, or we won't know what is missing."
+    },
+    {
+     "start": 16.433,
+     "end": 21.017,
+     "text": "Third, if the design really is wrong, would our checks notice?"
+    },
+    {
+     "start": 21.017,
+     "end": 23.933,
+     "text": "We will take them in that order."
+    },
+    {
+     "start": 23.933,
+     "end": 29.35,
+     "text": "We start by comparing against a reference model, one instruction at a time."
+    },
+    {
+     "start": 29.35,
+     "end": 32.267,
+     "text": "Next come ready-made tests and random tests."
+    },
+    {
+     "start": 32.267,
+     "end": 38.517,
+     "text": "Then coverage, which measures where the tests have been, and formal, which uses mathematical proof."
+    },
+    {
+     "start": 38.517,
+     "end": 43.933,
+     "text": "Finally, we break the design on purpose and see whether the checks complain."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s01",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "The Reference Model: The Spec as a Program",
+   "bullets": [
+    "The ISA spec says what each instruction must do",
+    "Spike: a simulator that executes the spec, one instruction at a time",
+    "No pipeline, no cache: right results, no real timing"
+   ],
+   "startFrame": 4098,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "First question: what counts as correct?"
+    },
+    {
+     "start": 3.1,
+     "end": 5.183,
+     "text": "RISC-V has a public specification."
+    },
+    {
+     "start": 5.183,
+     "end": 10.6,
+     "text": "It says what the registers and memory must look like after each instruction."
+    },
+    {
+     "start": 10.6,
+     "end": 16.433,
+     "text": "Write that specification as a piece of software, and you have a reference model."
+    },
+    {
+     "start": 16.433,
+     "end": 25.183,
+     "text": "The project we follow in this series, which adds bug fixes and verification to the open-source CVA6, uses one called Spike."
+    },
+    {
+     "start": 25.183,
+     "end": 31.433,
+     "text": "It executes one instruction at a time and models neither the pipeline nor the cache."
+    },
+    {
+     "start": 31.433,
+     "end": 38.1,
+     "text": "So it can't tell you how fast a program runs, only what each instruction should produce."
+    },
+    {
+     "start": 38.1,
+     "end": 46.85,
+     "text": "Take one program, run it on Spike, run it again on a simulation of the CVA6 RTL, and compare the two."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s02",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "Compare Every Instruction, Not Just the Answer",
+   "bullets": [
+    "One record per committed instruction",
+    "Compared: address, instruction, register written, value, memory address",
+    "First ld: both sides read element 0 and write 1 to a5"
+   ],
+   "startFrame": 5530,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "Comparing only the final answer is not enough."
+    },
+    {
+     "start": 3.933,
+     "end": 9.767,
+     "text": "Something can go wrong along the way and happen not to change the result."
+    },
+    {
+     "start": 9.767,
+     "end": 11.85,
+     "text": "So we compare every instruction."
+    },
+    {
+     "start": 11.85,
+     "end": 19.767,
+     "text": "Around CVA6 sits a test environment called the testbench, which feeds in the program and watches what comes out."
+    },
+    {
+     "start": 19.767,
+     "end": 31.85,
+     "text": "Each time CVA6 commits an instruction, the testbench writes one line: the instruction's address, the instruction itself, which register it wrote, the value, and the memory address it used."
+    },
+    {
+     "start": 31.85,
+     "end": 33.933,
+     "text": "Spike logs the same things."
+    },
+    {
+     "start": 33.933,
+     "end": 36.85,
+     "text": "Take the first ld of our loop."
+    },
+    {
+     "start": 36.85,
+     "end": 42.683,
+     "text": "Both sides read the start of the array, and both write 1 into a5."
+    },
+    {
+     "start": 42.683,
+     "end": 46.85,
+     "text": "That is a match, so on to the next one."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s03",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "1,365 Match, and 16 Values Were Not Compared",
+   "bullets": [
+    "Quiet version of our program: 1,365 of 1,365 match",
+    "Skipped: 16 counter values, not expected to agree",
+    "Not in the log: values written to control registers"
+   ],
+   "startFrame": 6962,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "Now our own program, in the version that prints nothing."
+    },
+    {
+     "start": 4.767,
+     "end": 7.683,
+     "text": "The result: all 1,365 instructions match."
+    },
+    {
+     "start": 7.683,
+     "end": 9.767,
+     "text": "But 16 values were skipped."
+    },
+    {
+     "start": 9.767,
+     "end": 13.933,
+     "text": "The program reads two counters: clock cycles and D-cache misses."
+    },
+    {
+     "start": 13.933,
+     "end": 21.433,
+     "text": "There, the RTL counts what really happens, while Spike has no pipeline and no cache to count from."
+    },
+    {
+     "start": 21.433,
+     "end": 26.017,
+     "text": "So the numbers do not agree, and neither side is wrong."
+    },
+    {
+     "start": 26.017,
+     "end": 31.017,
+     "text": "The comparison tool skips those values and records how many it skipped."
+    },
+    {
+     "start": 31.017,
+     "end": 32.683,
+     "text": "There is another gap."
+    },
+    {
+     "start": 32.683,
+     "end": 39.767,
+     "text": "Values written to control registers are not in the testbench's log, so they were not compared either."
+    },
+    {
+     "start": 39.767,
+     "end": 46.85,
+     "text": "When you read a verification result, ask how much was compared, and also ask what was not."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s04",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "The Printing Version Fails at Event 545",
+   "bullets": [
+    "Reported: the two instruction addresses differ",
+    "The log: Spike's line starts with a stray letter R",
+    "The comparison tool could not read that line and lost it"
+   ],
+   "startFrame": 8394,
+   "durationInFrames": 1570,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "What about the version that prints?"
+    },
+    {
+     "start": 3.1,
+     "end": 11.017,
+     "text": "Each log line is one event, and the comparison stops at event 545, saying the two instruction addresses differ."
+    },
+    {
+     "start": 11.017,
+     "end": 14.35,
+     "text": "Did the CPU jump to the wrong place?"
+    },
+    {
+     "start": 14.35,
+     "end": 16.433,
+     "text": "Look at the log first."
+    },
+    {
+     "start": 16.433,
+     "end": 26.85,
+     "text": "In the RTL's log, this instruction writes the letter R to the UART, the serial port that sends text out one character at a time."
+    },
+    {
+     "start": 26.85,
+     "end": 29.35,
+     "text": "Spike did execute the same instruction."
+    },
+    {
+     "start": 29.35,
+     "end": 38.933,
+     "text": "But Spike also prints the program's output into that same log, so the letter R got stuck to the front of that line."
+    },
+    {
+     "start": 38.933,
+     "end": 43.1,
+     "text": "The comparison tool didn't recognize the line and dropped it."
+    },
+    {
+     "start": 43.1,
+     "end": 48.1,
+     "text": "So this failure was not the CPU's fault, and not Spike's either."
+    },
+    {
+     "start": 48.1,
+     "end": 51.433,
+     "text": "It was the way we collected the log."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s05",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "Clean the Log, and It Stops at 551: Both Are Right",
+   "bullets": [
+    "Event 551: the UART status read differs",
+    "176 characters: RTL reads the status 1,410 times, Spike 176",
+    "The program's path depends on how fast the device is"
+   ],
+   "startFrame": 9964,
+   "durationInFrames": 1458,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.933,
+     "text": "Take the stray characters off and compare again."
+    },
+    {
+     "start": 3.933,
+     "end": 6.85,
+     "text": "This time it stops at event 551."
+    },
+    {
+     "start": 6.85,
+     "end": 12.267,
+     "text": "The program reads the UART's status, and the two sides get different values."
+    },
+    {
+     "start": 12.267,
+     "end": 16.017,
+     "text": "In the RTL, sending a character really takes time."
+    },
+    {
+     "start": 16.017,
+     "end": 21.017,
+     "text": "In Spike, a character counts as sent the moment you write it."
+    },
+    {
+     "start": 21.017,
+     "end": 26.433,
+     "text": "The program keeps reading the status until it can send the next character."
+    },
+    {
+     "start": 26.433,
+     "end": 34.35,
+     "text": "So for the same 176 characters, the RTL reads it 1,410 times and Spike reads it 176 times."
+    },
+    {
+     "start": 34.35,
+     "end": 36.433,
+     "text": "Neither side breaks the specification."
+    },
+    {
+     "start": 36.433,
+     "end": 41.85,
+     "text": "The path this program takes simply depends on how fast the device is."
+    },
+    {
+     "start": 41.85,
+     "end": 47.683,
+     "text": "That is why we use the quiet version when we compare instruction by instruction."
+    }
+   ]
+  },
+  {
+   "id": "ch02_s06",
+   "chapterNum": 2,
+   "chapterTitle": "Comparing Against a Reference Model",
+   "title": "A FAIL Has Four Possible Causes",
+   "bullets": [
+    "RTL is wrong: the case we are looking for",
+    "Reference model is wrong: 13 errors in Spike itself, 10 fixed",
+    "Testbench or tool is wrong: event 545",
+    "Both are right: event 551"
+   ],
+   "startFrame": 11422,
+   "durationInFrames": 1570,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "So when a comparison fails, there are four possible causes."
+    },
+    {
+     "start": 4.767,
+     "end": 9.767,
+     "text": "One: the RTL is wrong, which is what we are hunting for."
+    },
+    {
+     "start": 9.767,
+     "end": 12.267,
+     "text": "Two: the reference model is wrong."
+    },
+    {
+     "start": 12.267,
+     "end": 18.517,
+     "text": "This project logged 26 problems with Spike, and 13 were errors in the model itself."
+    },
+    {
+     "start": 18.517,
+     "end": 24.35,
+     "text": "It fixed ten of those and writes its tests to avoid the other three."
+    },
+    {
+     "start": 24.35,
+     "end": 31.017,
+     "text": "Three: the testbench or a tool is wrong, like the letter stuck to the log line."
+    },
+    {
+     "start": 31.017,
+     "end": 39.767,
+     "text": "Four: both sides are right, because the specification allows more than one result, or a device runs at a different speed."
+    },
+    {
+     "start": 39.767,
+     "end": 44.767,
+     "text": "To tell which, you go back to the specification and read it."
+    },
+    {
+     "start": 44.767,
+     "end": 48.933,
+     "text": "So when you see a FAIL, find the cause first."
+    },
+    {
+     "start": 48.933,
+     "end": 51.433,
+     "text": "Don't rush to change the RTL."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s01",
+   "chapterNum": 3,
+   "chapterTitle": "Ready-Made ISA Tests",
+   "title": "riscv-tests: A Program That Checks Itself",
+   "bullets": [
+    "Load a known value, compare it with the expected one, else fail",
+    "256 programs, including the project's own",
+    "Every one is also compared with Spike"
+   ],
+   "startFrame": 12992,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "With a reference in hand, we need programs to run."
+    },
+    {
+     "start": 4.767,
+     "end": 11.85,
+     "text": "riscv-tests is a public set of tests, most of them aimed at one kind of instruction each."
+    },
+    {
+     "start": 11.85,
+     "end": 12.683,
+     "text": "Take ld."
+    },
+    {
+     "start": 12.683,
+     "end": 22.267,
+     "text": "The test puts a known value in memory, loads it with ld, and compares it with the expected value written in the program."
+    },
+    {
+     "start": 22.267,
+     "end": 25.183,
+     "text": "If they differ, it jumps to fail."
+    },
+    {
+     "start": 25.183,
+     "end": 27.683,
+     "text": "That is called a self-checking test."
+    },
+    {
+     "start": 27.683,
+     "end": 31.85,
+     "text": "This project runs 256 programs, including some it wrote itself."
+    },
+    {
+     "start": 31.85,
+     "end": 36.85,
+     "text": "Each one is also compared with Spike, one instruction at a time."
+    },
+    {
+     "start": 36.85,
+     "end": 37.683,
+     "text": "Why both?"
+    },
+    {
+     "start": 37.683,
+     "end": 42.267,
+     "text": "Suppose an instruction also writes a register it should not touch."
+    },
+    {
+     "start": 42.267,
+     "end": 47.683,
+     "text": "If the test never looks at that register, the program cannot see that."
+    },
+    {
+     "start": 47.683,
+     "end": 48.933,
+     "text": "The comparison can."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s02",
+   "chapterNum": 3,
+   "chapterTitle": "Ready-Made ISA Tests",
+   "title": "riscv-arch-test: Compare Signatures With a Second Model",
+   "bullets": [
+    "Each program stores its results in memory: the signature",
+    "Sail: RISC-V's official model, separate from Spike",
+    "177 tests x 2 configurations = 354 signatures, all equal"
+   ],
+   "startFrame": 14487,
+   "durationInFrames": 1558,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 6.85,
+     "text": "The second set is riscv-arch-test, which checks that a design follows the RISC-V instruction set."
+    },
+    {
+     "start": 6.85,
+     "end": 8.1,
+     "text": "It works differently."
+    },
+    {
+     "start": 8.1,
+     "end": 16.433,
+     "text": "The program stores each result into a block of memory, and at the end we read out the whole block."
+    },
+    {
+     "start": 16.433,
+     "end": 18.933,
+     "text": "That block is called the signature."
+    },
+    {
+     "start": 18.933,
+     "end": 26.433,
+     "text": "Then we run the same program on another reference model, Sail, and the two signatures must be identical."
+    },
+    {
+     "start": 26.433,
+     "end": 31.433,
+     "text": "Sail is RISC-V's official model, so it gives us a second opinion."
+    },
+    {
+     "start": 31.433,
+     "end": 43.1,
+     "text": "The project selected 177 tests and ran them on two configurations, with and without the coprocessor interface, which lets you attach your own custom circuits to the core."
+    },
+    {
+     "start": 43.1,
+     "end": 46.85,
+     "text": "That makes 354 signatures, and all of them match."
+    },
+    {
+     "start": 46.85,
+     "end": 51.017,
+     "text": "The tool that runs and compares them is called RISCOF."
+    }
+   ]
+  },
+  {
+   "id": "ch03_s03",
+   "chapterNum": 3,
+   "chapterTitle": "Ready-Made ISA Tests",
+   "title": "What the Ready-Made Tests Leave Out",
+   "bullets": [
+    "Not in this version of riscv-arch-test: PMP, Sv39, control registers, some newer extensions",
+    "Each test covers one thing somebody thought of",
+    "Combinations are left: miss + dependent add + interrupt"
+   ],
+   "startFrame": 16045,
+   "durationInFrames": 1558,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 1.433,
+     "text": "Everything passes."
+    },
+    {
+     "start": 1.433,
+     "end": 2.683,
+     "text": "Is that enough?"
+    },
+    {
+     "start": 2.683,
+     "end": 3.517,
+     "text": "Not yet."
+    },
+    {
+     "start": 3.517,
+     "end": 6.433,
+     "text": "First, riscv-arch-test does not cover every feature."
+    },
+    {
+     "start": 6.433,
+     "end": 16.433,
+     "text": "In the version this project uses, PMP, Sv39 page tables, the control registers, and a few newer instruction extensions have no tests in it."
+    },
+    {
+     "start": 16.433,
+     "end": 23.517,
+     "text": "The project covers them with riscv-tests, with its own tests, and with the methods coming up next."
+    },
+    {
+     "start": 23.517,
+     "end": 31.85,
+     "text": "Second, tests like these mostly check one thing at a time, and it is always something a person thought of."
+    },
+    {
+     "start": 31.85,
+     "end": 37.683,
+     "text": "But a bug can also hide where several things happen at the same time."
+    },
+    {
+     "start": 37.683,
+     "end": 46.433,
+     "text": "An ld misses in the cache, the add behind it is waiting for the data, and right then an interrupt arrives."
+    },
+    {
+     "start": 46.433,
+     "end": 51.017,
+     "text": "There are too many combinations like that to write by hand."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s01",
+   "chapterNum": 4,
+   "chapterTitle": "Random Tests, and One Real FAIL",
+   "title": "Let the Computer Write the Programs",
+   "bullets": [
+    "Generator picks instructions, registers and values at random",
+    "No expected answer inside: the reference model judges",
+    "Aimed at trouble: edge values, dependences, exceptions, interrupts"
+   ],
+   "startFrame": 17603,
+   "durationInFrames": 1508,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "If people can't write them all, let the computer do it."
+    },
+    {
+     "start": 5.183,
+     "end": 8.1,
+     "text": "For random testing you write a generator."
+    },
+    {
+     "start": 8.1,
+     "end": 13.933,
+     "text": "It picks instructions, registers, and values at random and builds legal programs from them."
+    },
+    {
+     "start": 13.933,
+     "end": 19.767,
+     "text": "Then you run each program on the RTL and on Spike and compare them."
+    },
+    {
+     "start": 19.767,
+     "end": 26.017,
+     "text": "A program like this contains no expected answers, so a reference model is a must."
+    },
+    {
+     "start": 26.017,
+     "end": 28.517,
+     "text": "Random does not mean careless, though."
+    },
+    {
+     "start": 28.517,
+     "end": 36.017,
+     "text": "The generator favors values that tend to cause trouble: zero, all ones, the largest and the smallest numbers."
+    },
+    {
+     "start": 36.017,
+     "end": 45.183,
+     "text": "It also makes the next instruction use the previous result right away, like the add right after the ld in our loop."
+    },
+    {
+     "start": 45.183,
+     "end": 49.35,
+     "text": "Exceptions, mode changes, and interrupts are mixed in as well."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s02",
+   "chapterNum": 4,
+   "chapterTitle": "Random Tests, and One Real FAIL",
+   "title": "A Seed Must Give the Same Program Again",
+   "bullets": [
+    "Seed: the number a random program is generated from",
+    "Every regression: 200 seeds, about 34 million instructions",
+    "Long run: 700 seeds, about 124 million, no mismatch"
+   ],
+   "startFrame": 19111,
+   "durationInFrames": 1282,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Every random program comes from a single number, called the seed."
+    },
+    {
+     "start": 5.183,
+     "end": 14.767,
+     "text": "The same seed should always produce the same program, so when something fails you can generate it again and look for the cause."
+    },
+    {
+     "start": 14.767,
+     "end": 18.517,
+     "text": "After a design change, you rerun all the tests."
+    },
+    {
+     "start": 18.517,
+     "end": 20.6,
+     "text": "That is called a regression."
+    },
+    {
+     "start": 20.6,
+     "end": 26.433,
+     "text": "In it, the random test uses 200 seeds, about 34 million instructions per configuration."
+    },
+    {
+     "start": 26.433,
+     "end": 33.517,
+     "text": "There was also one long run with 700 seeds, about 124 million instructions, without a single mismatch."
+    },
+    {
+     "start": 33.517,
+     "end": 37.267,
+     "text": "This set has not found a new RTL bug."
+    },
+    {
+     "start": 37.267,
+     "end": 41.85,
+     "text": "A separate random test, aimed at address translation, did find one."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s03",
+   "chapterNum": 4,
+   "chapterTitle": "Random Tests, and One Real FAIL",
+   "title": "Same Seed, a Different Program Every Time",
+   "bullets": [
+    "Program 131, event 92,613: the instruction addresses differ",
+    "Seed 1, run three times: three different programs",
+    "Cause: looping over a Python set, which has no fixed order"
+   ],
+   "startFrame": 20393,
+   "durationInFrames": 1432,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "In a full regression in December 2026, the random test failed."
+    },
+    {
+     "start": 5.183,
+     "end": 12.267,
+     "text": "In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "Normally you generate the program again from the same seed and replay the failure."
+    },
+    {
+     "start": 18.1,
+     "end": 20.6,
+     "text": "This generator could not do that."
+    },
+    {
+     "start": 20.6,
+     "end": 25.6,
+     "text": "It produced a different program every time, even with the same seed."
+    },
+    {
+     "start": 25.6,
+     "end": 29.35,
+     "text": "Seed 1, run three times, gave three different programs."
+    },
+    {
+     "start": 29.35,
+     "end": 32.683,
+     "text": "The cause was in the generator's Python code."
+    },
+    {
+     "start": 32.683,
+     "end": 42.683,
+     "text": "It looped over register names stored in a Python set, and the order of a set can change from one run to the next."
+    },
+    {
+     "start": 42.683,
+     "end": 46.85,
+     "text": "The fix was small: a form with a fixed order."
+    }
+   ]
+  },
+  {
+   "id": "ch04_s04",
+   "chapterNum": 4,
+   "chapterTitle": "Random Tests, and One Real FAIL",
+   "title": "Why They Differed: Two Legal Answers",
+   "bullets": [
+    "mtvec holds the address of the trap handler",
+    "The test wrote all ones; an interrupt came before it was restored",
+    "RTL and Spike correct that value differently, both legally"
+   ],
+   "startFrame": 21825,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.767,
+     "text": "So why did the two sides differ in that run?"
+    },
+    {
+     "start": 4.767,
+     "end": 11.85,
+     "text": "The program was testing a control register called mtvec, which holds the address of the interrupt handler."
+    },
+    {
+     "start": 11.85,
+     "end": 18.1,
+     "text": "The test first writes all ones into it and restores it with the next instruction."
+    },
+    {
+     "start": 18.1,
+     "end": 27.683,
+     "text": "The interrupt happened to arrive between those two instructions, so the CPU had to work out the handler's address from that odd value."
+    },
+    {
+     "start": 27.683,
+     "end": 34.767,
+     "text": "The RTL and Spike correct such a value in different ways, so they jumped to different places."
+    },
+    {
+     "start": 34.767,
+     "end": 36.433,
+     "text": "The specification allows both."
+    },
+    {
+     "start": 36.433,
+     "end": 38.1,
+     "text": "The design was fine."
+    },
+    {
+     "start": 38.1,
+     "end": 43.1,
+     "text": "The test had wandered into a spot with no single right answer."
+    },
+    {
+     "start": 43.1,
+     "end": 50.183,
+     "text": "After the fix, programs that take interrupts no longer do this, and in the rerun everything passed."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s01",
+   "chapterNum": 5,
+   "chapterTitle": "Coverage: Where Have the Tests Been?",
+   "title": "Counting Instructions Is Not Enough",
+   "bullets": [
+    "A hundred million adds say nothing about divide",
+    "Line coverage: was this piece of RTL code executed?",
+    "Toggle coverage: did each bit go 0 to 1 and 1 to 0?"
+   ],
+   "startFrame": 23357,
+   "durationInFrames": 1445,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "More than a hundred million instructions."
+    },
+    {
+     "start": 3.1,
+     "end": 4.35,
+     "text": "Is that enough?"
+    },
+    {
+     "start": 4.35,
+     "end": 6.433,
+     "text": "The count can't answer that."
+    },
+    {
+     "start": 6.433,
+     "end": 11.85,
+     "text": "Run add a hundred million times, and you still know nothing about divide."
+    },
+    {
+     "start": 11.85,
+     "end": 18.1,
+     "text": "What we need to measure is which parts of the design the tests have reached."
+    },
+    {
+     "start": 18.1,
+     "end": 19.767,
+     "text": "That is called coverage."
+    },
+    {
+     "start": 19.767,
+     "end": 24.35,
+     "text": "The first kind is code coverage, recorded automatically by the simulator."
+    },
+    {
+     "start": 24.35,
+     "end": 29.35,
+     "text": "Line coverage asks whether each piece of RTL code was ever executed."
+    },
+    {
+     "start": 29.35,
+     "end": 38.1,
+     "text": "Toggle coverage asks whether every bit of every signal has gone from 0 to 1, and also from 1 to 0."
+    },
+    {
+     "start": 38.1,
+     "end": 43.1,
+     "text": "If a place was never reached, it has certainly not been tested."
+    },
+    {
+     "start": 43.1,
+     "end": 47.267,
+     "text": "Coverage is best at telling you what is still missing."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s02",
+   "chapterNum": 5,
+   "chapterTitle": "Coverage: Where Have the Tests Been?",
+   "title": "CVA6's Numbers: 97.1% and 82.22%",
+   "bullets": [
+    "Line 97.1%, target 95%: met",
+    "Toggle 82.22%, target 85%: not met",
+    "Line was 100% until new circuits were added",
+    "Waiver: an exclusion with its reason and evidence"
+   ],
+   "startFrame": 24802,
+   "durationInFrames": 1482,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Here is what CVA6 measures."
+    },
+    {
+     "start": 2.683,
+     "end": 7.683,
+     "text": "Line coverage is 97.1 percent, above the project's target of 95."
+    },
+    {
+     "start": 7.683,
+     "end": 12.683,
+     "text": "Toggle coverage is 82.22 percent, short of its target of 85."
+    },
+    {
+     "start": 12.683,
+     "end": 14.767,
+     "text": "There are two lessons here."
+    },
+    {
+     "start": 14.767,
+     "end": 18.1,
+     "text": "First, line coverage used to be 100 percent."
+    },
+    {
+     "start": 18.1,
+     "end": 24.35,
+     "text": "Then new circuits came in without a full set of tests, and the number dropped."
+    },
+    {
+     "start": 24.35,
+     "end": 27.683,
+     "text": "So whenever the design changes, you measure again."
+    },
+    {
+     "start": 27.683,
+     "end": 29.767,
+     "text": "Second, look at the denominator."
+    },
+    {
+     "start": 29.767,
+     "end": 38.1,
+     "text": "Some code can never run in this design, for example a feature that is switched off, so it is excluded."
+    },
+    {
+     "start": 38.1,
+     "end": 42.267,
+     "text": "Each item that a person excludes is called a waiver."
+    },
+    {
+     "start": 42.267,
+     "end": 45.183,
+     "text": "It needs a written reason and evidence."
+    },
+    {
+     "start": 45.183,
+     "end": 48.517,
+     "text": "Without that, even a high number means nothing."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s03",
+   "chapterNum": 5,
+   "chapterTitle": "Coverage: Where Have the Tests Been?",
+   "title": "Functional Coverage: A List of Situations",
+   "bullets": [
+    "People list situations from the spec; each one is a bin",
+    "Our two loops land in two different bins",
+    "2,298 bins: 2,281 hit, 17 cannot happen here"
+   ],
+   "startFrame": 26284,
+   "durationInFrames": 1583,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "Code coverage looks only at the code."
+    },
+    {
+     "start": 3.517,
+     "end": 8.1,
+     "text": "It can't tell you whether a particular situation ever came up."
+    },
+    {
+     "start": 8.1,
+     "end": 11.433,
+     "text": "So there is a second kind, functional coverage."
+    },
+    {
+     "start": 11.433,
+     "end": 16.433,
+     "text": "People read the specification and list the situations they want to see."
+    },
+    {
+     "start": 16.433,
+     "end": 20.6,
+     "text": "Then a tool counts whether the tests ran into them."
+    },
+    {
+     "start": 20.6,
+     "end": 23.1,
+     "text": "Each situation is called a bin."
+    },
+    {
+     "start": 23.1,
+     "end": 29.767,
+     "text": "For example, a load whose result is used by the very next instruction is one bin."
+    },
+    {
+     "start": 29.767,
+     "end": 34.35,
+     "text": "A load whose result is used one instruction later is another."
+    },
+    {
+     "start": 34.35,
+     "end": 41.017,
+     "text": "Those happen to be the original and the swapped version of our loop from Episode 1."
+    },
+    {
+     "start": 41.017,
+     "end": 46.017,
+     "text": "This project lists 2,298 bins, and its tests hit 2,281."
+    },
+    {
+     "start": 46.017,
+     "end": 51.85,
+     "text": "The other 17 cannot happen in this configuration, and each has a written reason."
+    }
+   ]
+  },
+  {
+   "id": "ch05_s04",
+   "chapterNum": 5,
+   "chapterTitle": "Coverage: Where Have the Tests Been?",
+   "title": "What Coverage Cannot Tell You",
+   "bullets": [
+    "Reached does not mean checked",
+    "Situations nobody listed have no bin",
+    "Not measured here: states inside the pipeline and caches"
+   ],
+   "startFrame": 27867,
+   "durationInFrames": 1395,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Coverage has one big limitation."
+    },
+    {
+     "start": 2.683,
+     "end": 8.1,
+     "text": "It tells you a place was reached, not that the result was right."
+    },
+    {
+     "start": 8.1,
+     "end": 10.6,
+     "text": "Imagine you switch off every comparison."
+    },
+    {
+     "start": 10.6,
+     "end": 17.683,
+     "text": "The tests still run through the same code, and the coverage number would not change at all."
+    },
+    {
+     "start": 17.683,
+     "end": 22.683,
+     "text": "So high coverage only means something when it comes with reliable checks."
+    },
+    {
+     "start": 22.683,
+     "end": 26.433,
+     "text": "Also, the list of bins is written by people."
+    },
+    {
+     "start": 26.433,
+     "end": 30.6,
+     "text": "If nobody thought of a situation, it has no bin."
+    },
+    {
+     "start": 30.6,
+     "end": 38.933,
+     "text": "This project's bins stop at the instruction level, so combinations of states inside the pipeline and caches are not measured."
+    },
+    {
+     "start": 38.933,
+     "end": 41.85,
+     "text": "Low coverage means you need more tests."
+    },
+    {
+     "start": 41.85,
+     "end": 45.6,
+     "text": "High coverage does not prove the design is correct."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s01",
+   "chapterNum": 6,
+   "chapterTitle": "Formal: Proof Without Running Tests",
+   "title": "Simulation Shows Examples; Formal Covers All Inputs",
+   "bullets": [
+    "PMP: 8 entries, 496 bits of settings, plus the address",
+    "Too many combinations to simulate",
+    "Formal asks: is there any input that breaks this statement?"
+   ],
+   "startFrame": 29262,
+   "durationInFrames": 1532,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.6,
+     "text": "However much you simulate, you are only trying one example after another."
+    },
+    {
+     "start": 5.6,
+     "end": 12.267,
+     "text": "Take PMP from Episode 2, the circuit that decides who may access which part of memory."
+    },
+    {
+     "start": 12.267,
+     "end": 14.767,
+     "text": "It has 8 sets of settings."
+    },
+    {
+     "start": 14.767,
+     "end": 21.017,
+     "text": "Those setting registers alone hold 496 bits, and then there is the address being accessed."
+    },
+    {
+     "start": 21.017,
+     "end": 23.517,
+     "text": "You could never simulate every combination."
+    },
+    {
+     "start": 23.517,
+     "end": 26.017,
+     "text": "Formal verification takes a different approach."
+    },
+    {
+     "start": 26.017,
+     "end": 29.35,
+     "text": "It treats the circuit as a mathematical formula."
+    },
+    {
+     "start": 29.35,
+     "end": 38.1,
+     "text": "You state a condition that must always hold and ask the tool: is there any input at all that breaks it?"
+    },
+    {
+     "start": 38.1,
+     "end": 41.85,
+     "text": "If there is, the tool shows you that input."
+    },
+    {
+     "start": 41.85,
+     "end": 46.433,
+     "text": "If there is none, the condition is proved for every input."
+    },
+    {
+     "start": 46.433,
+     "end": 50.183,
+     "text": "You write no test programs and pick no values."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s02",
+   "chapterNum": 6,
+   "chapterTitle": "Formal: Proof Without Running Tests",
+   "title": "What Was Proved: PMP and the Decoder",
+   "bullets": [
+    "Property: the statement you want proved",
+    "PMP: denies exactly when the spec's rules deny",
+    "Decoder: every 32-bit word, legal or illegal, as the spec says",
+    "27 properties in 12 blocks, only on the configuration without the coprocessor interface"
+   ],
+   "startFrame": 30794,
+   "durationInFrames": 1482,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "You have to spell out what you want proved."
+    },
+    {
+     "start": 4.35,
+     "end": 6.85,
+     "text": "That statement is called a property."
+    },
+    {
+     "start": 6.85,
+     "end": 14.35,
+     "text": "For PMP, the project wrote a second PMP decision straight from the specification, without looking at CVA6's code."
+    },
+    {
+     "start": 14.35,
+     "end": 17.683,
+     "text": "Then it requires the two to agree completely."
+    },
+    {
+     "start": 17.683,
+     "end": 22.267,
+     "text": "When CVA6 denies an access, the specification must deny it too."
+    },
+    {
+     "start": 22.267,
+     "end": 26.017,
+     "text": "When CVA6 allows it, the specification must allow it."
+    },
+    {
+     "start": 26.017,
+     "end": 31.85,
+     "text": "The tool proved this for any address and any settings the registers can hold."
+    },
+    {
+     "start": 31.85,
+     "end": 34.35,
+     "text": "The decoder gets the same treatment."
+    },
+    {
+     "start": 34.35,
+     "end": 44.35,
+     "text": "A 32-bit instruction word has about 4.3 billion possible values, and for each one, the choice between legal and illegal matches the specification."
+    },
+    {
+     "start": 44.35,
+     "end": 48.517,
+     "text": "In all, the project proved 27 properties across 12 blocks."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s03",
+   "chapterNum": 6,
+   "chapterTitle": "Formal: Proof Without Running Tests",
+   "title": "A Wrong Assumption Can Hide a Real Bug",
+   "bullets": [
+    "Assumption: which inputs the tool may ignore",
+    "One was too strong and hid a real address-translation bug",
+    "Cover: show that the situation can really happen"
+   ],
+   "startFrame": 32276,
+   "durationInFrames": 1733,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Formal has traps of its own."
+    },
+    {
+     "start": 3.1,
+     "end": 8.1,
+     "text": "The tool tries every input, including ones the real circuit never sees."
+    },
+    {
+     "start": 8.1,
+     "end": 12.267,
+     "text": "So you add assumptions that tell it what to ignore."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "But if an assumption is too strong, it rules out real bugs as well."
+    },
+    {
+     "start": 18.1,
+     "end": 20.183,
+     "text": "It happened in this project."
+    },
+    {
+     "start": 20.183,
+     "end": 26.017,
+     "text": "One assumption about address translation overlooked a case where a load pauses and waits."
+    },
+    {
+     "start": 26.017,
+     "end": 33.1,
+     "text": "Later the team checked it against an issue reported in the CVA6 community and corrected the assumption."
+    },
+    {
+     "start": 33.1,
+     "end": 41.433,
+     "text": "The tool found the bug right away: code was being executed from a page that is not allowed to execute."
+    },
+    {
+     "start": 41.433,
+     "end": 47.683,
+     "text": "Also, if assumptions contradict each other, no inputs are left to check, and everything passes."
+    },
+    {
+     "start": 47.683,
+     "end": 54.767,
+     "text": "So you also ask the tool for a real example, to show that the situation can happen."
+    },
+    {
+     "start": 54.767,
+     "end": 56.85,
+     "text": "That is called a cover."
+    }
+   ]
+  },
+  {
+   "id": "ch06_s04",
+   "chapterNum": 6,
+   "chapterTitle": "Formal: Proof Without Running Tests",
+   "title": "EQY: Did the Fix Change Only What It Should?",
+   "bullets": [
+    "77 changes on top of upstream CVA6, mostly bug fixes",
+    "EQY compares the circuit before and after a change",
+    "Example: event counter, two commits in a cycle counted as one",
+    "71 changes compared this way, 6 explained by other evidence"
+   ],
+   "startFrame": 34009,
+   "durationInFrames": 1708,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 5.183,
+     "text": "Formal can also compare a circuit before and after a change."
+    },
+    {
+     "start": 5.183,
+     "end": 10.6,
+     "text": "This project adds 77 changes on top of upstream, the original open-source CVA6."
+    },
+    {
+     "start": 10.6,
+     "end": 12.267,
+     "text": "Most are bug fixes."
+    },
+    {
+     "start": 12.267,
+     "end": 18.1,
+     "text": "For every change you have to ask: did it change anything else by accident?"
+    },
+    {
+     "start": 18.1,
+     "end": 19.767,
+     "text": "Take the performance counters."
+    },
+    {
+     "start": 19.767,
+     "end": 23.517,
+     "text": "CVA6 can commit up to two instructions per cycle."
+    },
+    {
+     "start": 23.517,
+     "end": 29.767,
+     "text": "When two instructions of the same kind committed together, the original counted them as one."
+    },
+    {
+     "start": 29.767,
+     "end": 36.433,
+     "text": "A tool called EQY cuts the old and new circuits into small pieces and compares them."
+    },
+    {
+     "start": 36.433,
+     "end": 44.767,
+     "text": "Here only the next counter value differs, and it proved that the difference appears only when two instructions commit together."
+    },
+    {
+     "start": 44.767,
+     "end": 48.517,
+     "text": "Of the 77 changes, 71 were compared this way."
+    },
+    {
+     "start": 48.517,
+     "end": 56.017,
+     "text": "The other 6 either replace a whole block or sit outside the core, so other evidence covers them."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s01",
+   "chapterNum": 7,
+   "chapterTitle": "Who Checks the Checkers?",
+   "title": "Negative Tests: This One Must FAIL",
+   "bullets": [
+    "A broken checker prints PASS no matter what",
+    "Negative test: break something, then the check must FAIL",
+    "38 of the 74 regression items are negative tests"
+   ],
+   "startFrame": 35717,
+   "durationInFrames": 1520,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "Now back to the third question."
+    },
+    {
+     "start": 3.1,
+     "end": 6.85,
+     "text": "The comparisons, the tests, and the proofs all pass."
+    },
+    {
+     "start": 6.85,
+     "end": 11.85,
+     "text": "But the program that does the checking, the checker, could be broken."
+    },
+    {
+     "start": 11.85,
+     "end": 16.433,
+     "text": "Suppose it prints PASS whether the design is right or not."
+    },
+    {
+     "start": 16.433,
+     "end": 17.683,
+     "text": "Could you tell?"
+    },
+    {
+     "start": 17.683,
+     "end": 19.767,
+     "text": "Not from the results alone."
+    },
+    {
+     "start": 19.767,
+     "end": 21.85,
+     "text": "So you try the opposite."
+    },
+    {
+     "start": 21.85,
+     "end": 28.933,
+     "text": "You remove a fix, or damage the design on purpose, and now the check has to FAIL."
+    },
+    {
+     "start": 28.933,
+     "end": 31.433,
+     "text": "That is called a negative test."
+    },
+    {
+     "start": 31.433,
+     "end": 37.683,
+     "text": "The regression in this project has 74 items, and 38 of them are negative tests."
+    },
+    {
+     "start": 37.683,
+     "end": 42.683,
+     "text": "For example, every fix has a case where it is taken out."
+    },
+    {
+     "start": 42.683,
+     "end": 49.767,
+     "text": "If the matching test then fails, we know that the test really can catch the original bug."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s02",
+   "chapterNum": 7,
+   "chapterTitle": "Who Checks the Checkers?",
+   "title": "Bug Injection: 27 Planted Bugs, 27 Caught",
+   "bullets": [
+    "One bug at a time: rebuild the model, rerun the tests",
+    "Example: remove one line, and max compares unsigned",
+    "Control: a comment-only change must be reported as not caught"
+   ],
+   "startFrame": 37237,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.517,
+     "text": "The next step is called bug injection."
+    },
+    {
+     "start": 3.517,
+     "end": 12.683,
+     "text": "You put one hand-picked bug into the RTL, rebuild the simulation model, run the tests, and see whether any of them notices."
+    },
+    {
+     "start": 12.683,
+     "end": 15.6,
+     "text": "Take the max bug from the beginning."
+    },
+    {
+     "start": 15.6,
+     "end": 20.183,
+     "text": "Remove one line, and the signed comparison becomes an unsigned one."
+    },
+    {
+     "start": 20.183,
+     "end": 24.35,
+     "text": "Compare minus one with one, and it picks minus one."
+    },
+    {
+     "start": 24.35,
+     "end": 34.35,
+     "text": "The project planted 27 bugs in units such as the ALU, the decoder, interrupts, address translation, and the caches, and all 27 were caught."
+    },
+    {
+     "start": 34.35,
+     "end": 36.433,
+     "text": "There is also a control."
+    },
+    {
+     "start": 36.433,
+     "end": 43.1,
+     "text": "One fake bug changes only a comment, and the result must be reported as not caught."
+    },
+    {
+     "start": 43.1,
+     "end": 48.517,
+     "text": "Otherwise a program that always says caught would get a perfect score too."
+    }
+   ]
+  },
+  {
+   "id": "ch07_s03",
+   "chapterNum": 7,
+   "chapterTitle": "Who Checks the Checkers?",
+   "title": "What 27 out of 27 Does Not Mean",
+   "bullets": [
+    "7 of the 27 were caught by a single test",
+    "Bugs were hand-picked, on one of the two configurations",
+    "It means: the tests catch these 27, not every possible bug"
+   ],
+   "startFrame": 38720,
+   "durationInFrames": 1495,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "Be clear about what 27 out of 27 means."
+    },
+    {
+     "start": 4.35,
+     "end": 8.1,
+     "text": "Seven of them were caught by just one test."
+    },
+    {
+     "start": 8.1,
+     "end": 11.017,
+     "text": "The max bug is one of those."
+    },
+    {
+     "start": 11.017,
+     "end": 16.433,
+     "text": "In the three sets of tests that ran, only one test noticed it."
+    },
+    {
+     "start": 16.433,
+     "end": 22.683,
+     "text": "If that test were ever removed, none of the three sets would catch the bug."
+    },
+    {
+     "start": 22.683,
+     "end": 25.6,
+     "text": "Also, a person picked these 27 bugs."
+    },
+    {
+     "start": 25.6,
+     "end": 34.767,
+     "text": "They were not generated in large numbers by a tool, and the experiment was done on only one of the two configurations."
+    },
+    {
+     "start": 34.767,
+     "end": 43.517,
+     "text": "So the right way to say it is that these tests catch these 27 bugs, not that they catch every bug."
+    },
+    {
+     "start": 43.517,
+     "end": 48.933,
+     "text": "Whenever you report a number like this, report its scope along with it."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s01",
+   "chapterNum": 8,
+   "chapterTitle": "Booting Linux in Step, and What Is Left",
+   "title": "472 Million Events, Checked While Linux Boots",
+   "bullets": [
+    "Tandem: Spike runs one step for each RTL step, stops at the first difference",
+    "Device reads: the RTL hands its value to Spike",
+    "471,563,393 events to the shell, all match, under 2 hours"
+   ],
+   "startFrame": 40215,
+   "durationInFrames": 1483,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "The biggest comparison is booting Linux on the RTL."
+    },
+    {
+     "start": 4.35,
+     "end": 6.85,
+     "text": "This time we don't compare afterwards."
+    },
+    {
+     "start": 6.85,
+     "end": 9.35,
+     "text": "Spike is linked into the simulation."
+    },
+    {
+     "start": 9.35,
+     "end": 18.1,
+     "text": "Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference."
+    },
+    {
+     "start": 18.1,
+     "end": 19.767,
+     "text": "That is called tandem."
+    },
+    {
+     "start": 19.767,
+     "end": 23.933,
+     "text": "But what about the UART running at a different speed?"
+    },
+    {
+     "start": 23.933,
+     "end": 32.683,
+     "text": "When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path."
+    },
+    {
+     "start": 32.683,
+     "end": 38.517,
+     "text": "The price is that this method can't tell whether the device's value was right."
+    },
+    {
+     "start": 38.517,
+     "end": 44.767,
+     "text": "From power-on to the shell, it compared about 472 million events: instructions, exceptions, and interrupts."
+    },
+    {
+     "start": 44.767,
+     "end": 48.517,
+     "text": "All of them matched, in just under two hours."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s02",
+   "chapterNum": 8,
+   "chapterTitle": "Booting Linux in Step, and What Is Left",
+   "title": "What Has Not Been Done Yet",
+   "bullets": [
+    "Not on an FPGA: no long runs at real speed",
+    "No tool check of clock-domain crossings (CDC)",
+    "No commercial simulator or sign-off tools",
+    "Own exit criteria: 2 met, 5 partly, 3 not met"
+   ],
+   "startFrame": 41698,
+   "durationInFrames": 1608,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 4.35,
+     "text": "So can we say it is all correct now?"
+    },
+    {
+     "start": 4.35,
+     "end": 5.183,
+     "text": "Not yet."
+    },
+    {
+     "start": 5.183,
+     "end": 9.35,
+     "text": "We should be clear about what has not been done."
+    },
+    {
+     "start": 9.35,
+     "end": 20.183,
+     "text": "First, the design has not run on an FPGA, a chip you can program with your own circuit, for long periods at close to real speed."
+    },
+    {
+     "start": 20.183,
+     "end": 27.683,
+     "text": "Second, signals that cross from one clock to another, called CDC, have not been checked with a tool."
+    },
+    {
+     "start": 27.683,
+     "end": 36.85,
+     "text": "Third, in this simulator a signal has only 0 and 1, so the unknown value of an uninitialized register never shows up."
+    },
+    {
+     "start": 36.85,
+     "end": 40.6,
+     "text": "Fourth, all of these results come from open-source tools."
+    },
+    {
+     "start": 40.6,
+     "end": 43.1,
+     "text": "No commercial tools have confirmed them."
+    },
+    {
+     "start": 43.1,
+     "end": 46.85,
+     "text": "For its open-source stage, the project set ten criteria."
+    },
+    {
+     "start": 46.85,
+     "end": 52.683,
+     "text": "So far two are met, five are partly met, and three are not met."
+    }
+   ]
+  },
+  {
+   "id": "ch08_s03",
+   "chapterNum": 8,
+   "chapterTitle": "Booting Linux in Step, and What Is Left",
+   "title": "No Failure Found Is Not the Same as No Bugs",
+   "bullets": [
+    "A right answer covers only the paths one program took",
+    "Reference model + coverage + formal + negative tests",
+    "Next, Ep. 5: from RTL to gates. Does one more stage make it faster?",
+    "CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW"
+   ],
+   "startFrame": 43306,
+   "durationInFrames": 1683,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 2.683,
+     "text": "Back to where we started."
+    },
+    {
+     "start": 2.683,
+     "end": 5.183,
+     "text": "The program got the right answer."
+    },
+    {
+     "start": 5.183,
+     "end": 8.517,
+     "text": "Does that mean the CPU has no bugs?"
+    },
+    {
+     "start": 8.517,
+     "end": 8.933,
+     "text": "No."
+    },
+    {
+     "start": 8.933,
+     "end": 16.433,
+     "text": "At most, it means that nothing went wrong on the paths this program took that changed the result."
+    },
+    {
+     "start": 16.433,
+     "end": 21.433,
+     "text": "To be more confident, you need an independent answer to compare against."
+    },
+    {
+     "start": 21.433,
+     "end": 30.6,
+     "text": "You need to measure which situations were tested, prove the critical blocks with formal, and confirm that the checks really catch errors."
+    },
+    {
+     "start": 30.6,
+     "end": 36.433,
+     "text": "And even after all that, you still have to say what was not checked."
+    },
+    {
+     "start": 36.433,
+     "end": 45.6,
+     "text": "Next time, we turn the RTL into real logic gates and see how fast it runs and how much area it takes."
+    },
+    {
+     "start": 45.6,
+     "end": 52.683,
+     "text": "If we cut the load path into one more pipeline stage, does it get faster or slower?"
+    },
+    {
+     "start": 52.683,
+     "end": 55.183,
+     "text": "See you in the next episode."
+    }
+   ]
+  }
+ ]
+}

@@ -26,14 +26,13 @@
 
 ## Chapter 1｜接回上一集：ld 算出位址之後（Back to the Load: What Happens After the Address）
 
-### `ch01_s01` — Fifteen Extra Cycles (`hybrid` · ZH ~41.0s / EN ~45.0s)
+### `ch01_s01` — Fifteen Extra Cycles (`diagram` · ZH ~41.0s / EN ~45.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：多出來的 15 個週期
 - **畫面中文重點字卡**：原本的版本，正常的一圈：5 個週期 / 每 8 圈有一圈：20 個週期 / 同一段程式跑第 2 遍：每一圈都是 5
 - **畫面英文標題（`MainVideoEn`）**：Fifteen Extra Cycles
 - **畫面英文重點字卡**：Original version, normal iteration: 5 cycles / One in every eight: 20 cycles / Second pass, same code: 5 every time
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left 40%: the illustration, dimmed. Right 60%: a bar chart, x axis 'iteration 1-24 / 第 1–24 圈', y axis 'cycles / 週期' 0-20. Bars for pass 1 of sum_a: iterations 1, 2, 4-7, 9-15, 17-23 = 5 (teal); iteration 3 = 10 (grey, small label 'branch mispredict, Ep. 1 / 分支預測錯誤，第 1 集'); iterations 8, 16, 24 = 20 (amber, label '+15'). Teal bars rise at 〔正常的一圈是 5 個週期｜A normal iteration takes 5 cycles〕; amber bars grow from 5 to 20 at 〔多了 15 個週期｜15 cycles more〕. At 〔再跑一遍｜run the same loop again〕 the chart is replaced by pass 2: all 24 bars = 5. At 〔處理器在做什麼｜what is the processor doing〕 a question mark sits on the ghost outline of the amber part of bar 8.
-- **AI 插畫提示詞**：`Dark blueprint-style cutaway of a processor core on the left with a single glowing teal data packet travelling along a long corridor toward a distant large memory array, deep navy background (#0B1020), calm darker area on the right for charts, crisp vector-editorial look, 16:9, strictly no text`
 
 **【中文旁白】**  
 上一集，我們用 4 條指令的迴圈，把 64 個數字加起來。這一集用的，是還沒對調的原本版本：正常的一圈是 5 個週期。但是第一次跑的時候，每 8 圈就有一圈變成 20 個週期，多了 15 個週期。可是同一個迴圈馬上再跑一遍，這些多出來的週期全部不見了。指令一條都沒改，答案也一樣。那 15 個週期，處理器在做什麼？為什麼第二遍就不用？這一集，我們跟著那條 ld 走進記憶體系統，把答案一個週期一個週期找出來。
@@ -489,14 +488,13 @@ Let's wrap up. The same load can take very different times to get its data. If t
 
 ---
 
-### `ch08_s02` — Next: The Request Leaves the Core (`hybrid` · ZH ~38.0s / EN ~49.2s)
+### `ch08_s02` — Next: The Request Leaves the Core (`diagram` · ZH ~38.0s / EN ~49.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：下一集：請求離開核心之後
 - **畫面中文重點字卡**：第 3 到第 14 週期：請求在 D-cache 外面 / 第 3 集：匯流排、中斷、除錯，開機到 Linux / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：Next: The Request Leaves the Core
 - **畫面英文重點字卡**：Cycles 3 to 14: the request is outside the D-cache / Episode 3: buses, interrupts, debug, booting Linux / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Top: the miss timeline of the D-cache chapter (cycles 0-17), dimmed; the span 3 to 14 is highlighted amber at 〔第 3 週期 D-cache 送出請求｜From cycle 3〕 and labelled '?'. At 〔鍵盤或網路這類周邊｜a keyboard or a network port〕 the span opens into a fork: one arrow to 'memory / 記憶體', one to 'devices / 周邊', with a question mark at the fork. At 〔下一集｜the next episode〕 a card 'Episode 3 / 第 3 集: From the Core to an SoC / 從核心到 SoC'. At 〔miss handler｜miss handler〕 the file name 'core/cache_subsystem/hpdcache/rtl/src/hpdcache_miss_handler.sv'. End card (stays 4 seconds): 'CVA6 is a trademark of the Eclipse Foundation. This video is not endorsed by the Eclipse Foundation or OpenHW. / CVA6 是 Eclipse Foundation 的商標，本影片未經 Eclipse Foundation 或 OpenHW 背書。'
-- **AI 插畫提示詞**：`Dark blueprint-style illustration of a glowing amber request packet leaving the edge of a processor core and entering a branching network of roads toward a large memory array and several small peripheral blocks in the distance, deep navy background (#0B1020), calm darker upper area for overlays, crisp vector-editorial look, 16:9, strictly no text`
 
 **【中文旁白】**  
 最後回頭看那次 miss。從第 3 週期 D-cache 送出請求，到第 14 週期最後一個 beat 回來，我們只說它經過匯流排。這條路上到底有什麼？請求怎麼知道要去記憶體，而不是去鍵盤或網路這類周邊？如果位址指到的不是記憶體，還可以放進 cache 嗎？下一集，我們跟著這個請求離開核心，看看還要加上哪些東西，才能啟動 Linux。想先自己找答案，可以從 D-cache 的 miss handler 開始讀，檔名在畫面上。我們下一集見。

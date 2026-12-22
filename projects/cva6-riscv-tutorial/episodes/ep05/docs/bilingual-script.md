@@ -26,14 +26,13 @@
 
 ## Chapter 1｜開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?）
 
-### `ch01_s01` — From RTL to Gates: Would One More Stage Help? (`hybrid` · ZH ~35.6s / EN ~45.8s)
+### `ch01_s01` — From RTL to Gates: Would One More Stage Help? (`diagram` · ZH ~35.6s / EN ~45.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：從 RTL 到邏輯閘：多切一級會變快嗎？
 - **畫面中文重點字卡**：前四集看的是 RTL：對硬體的描述 / 這一集：變成邏輯閘，看它能跑多快 / 問題：在 load 的路徑上加一級暫存器，變快還是變慢？
 - **畫面英文標題（`MainVideoEn`）**：From RTL to Gates: Would One More Stage Help?
 - **畫面英文重點字卡**：Episodes 1–4: RTL, a description of the hardware / Episode 5: turn it into gates and see how fast it runs / Question: add one register stage to the load path. Faster or slower?
 - **程式化動畫規格**：左側 40% 放標題，右側畫一條橫向的路徑：暫存器方塊 A → 一長條標「load 交回結果的電路 | load return path」→ 暫存器方塊 B。① 說到「變成邏輯閘」時，長條由 RTL 文字淡化成一排邏輯閘符號。② 說到「中間加一級暫存器」時，長條中央插入第三個暫存器 C，長條斷成兩段。③ 說到「變快，還是變慢」時，右下出現兩個選項框「變快 | Faster」「變慢 | Slower」，兩個都不標示答案。畫面角落保留系列名稱與「第 5 集 | Episode 5」。
-- **AI 插畫提示詞**：`Dark navy background (#0B1020), a close-up of a processor die whose left half is a glowing cyan circuit blueprint and whose right half turns into rows of tiny standard-cell blocks, one long bright path running across both halves, calm dark area on the left 40% for typography, 16:9 widescreen, strictly no text`
 
 **【中文旁白】**  
 前四集看的都是 RTL：ld 怎麼走過 pipeline、怎麼查 cache、請求怎麼走出核心，又怎麼驗證它是對的。但 RTL 只是一份描述，還不是電路。這一集，我們把它變成邏輯閘，看它能跑多快。先給你一個問題。假設分析工具說：load 交回結果的那段電路太長，拖慢了時脈。最直覺的做法，是在中間加一級暫存器，切成兩段。加完之後，程式會變快，還是變慢？先選一個答案，後面用實測來對。
@@ -591,14 +590,13 @@ Let's look back at this one load. In Episode 1 it went through six pipeline stag
 
 ---
 
-### `ch08_s03` — Three Habits to Take with You (`hybrid` · ZH ~38.5s / EN ~47.1s)
+### `ch08_s03` — Three Habits to Take with You (`diagram` · ZH ~38.5s / EN ~47.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：帶走三個習慣
 - **畫面中文重點字卡**：效能＝週期數 × 週期長度，兩邊都要量 / PASS 要有意義，測試得抓得到錯 / 看到數字先問：什麼製程、哪個 corner、跑什麼程式？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：Three Habits to Take with You
 - **畫面英文重點字卡**：Performance = cycles × period: measure both / A PASS counts only if the test can catch a bug / For any number, ask: which process, which corner, which program? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：左側 40% 依序出現三條習慣，每條配一個小圖示：① 乘號與兩個方塊；② 一隻被放大鏡照到的蟲；③ 問號與數字。說到「自己動手」時，右側出現一列工具名稱卡：Verilator（模擬 | Simulation）、Yosys（合成 | Synthesis）、OpenSTA（時序 | Timing）。說到商標那句時，畫面底部出現聲明字卡，停留至少 4 秒：「CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書 | CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW」最後淡出到系列名稱與品牌標誌。
-- **AI 插畫提示詞**：`Wide shot of a finished processor die on a deep navy (#0B1020) background, one thin glowing cyan path traced from the edge of the die into its core, warm light at the end of the path, calm dark area on the left 40% for typography, 16:9 widescreen, strictly no text`
 
 **【中文旁白】**  
 五集到這裡結束，請記得三件事。第一，效能是週期數乘上週期長度，兩邊都要量。第二，測試通過時，先問它抓不抓得到錯。第三，看到數字，先問條件：什麼製程、哪個 corner、跑什麼程式。接下來，換你自己動手。CVA6 的原始碼是公開的，模擬用的 Verilator、合成用的 Yosys、時序分析用的 OpenSTA，也都開源。從那條 ld 開始，挑一個 module 讀下去。最後說明，CVA6 是 Eclipse Foundation 的商標，這個系列沒有經過 Eclipse Foundation 或 OpenHW 的背書。謝謝收看。

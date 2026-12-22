@@ -26,14 +26,13 @@
 
 ## Chapter 1｜答案對，不等於 CPU 對（A Right Answer Is Not a Right CPU）
 
-### `ch01_s01` — The Program Got the Right Answer. Is the CPU Right? (`hybrid` · ZH ~39.3s / EN ~44.2s)
+### `ch01_s01` — The Program Got the Right Answer. Is the CPU Right? (`diagram` · ZH ~39.3s / EN ~44.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：程式算對了，CPU 就對了嗎？
 - **畫面中文重點字卡**：前三集：一條 load 走過 pipeline、cache、匯流排 / 這一集：怎麼知道設計是對的？ / 驗證：在晶片製造之前，把設計的錯誤找出來
 - **畫面英文標題（`MainVideoEn`）**：The Program Got the Right Answer. Is the CPU Right?
 - **畫面英文重點字卡**：Ep. 1-3: one load through the pipeline, cache and bus / This episode: how do we know the design is correct? / Verification: find design errors before the chip is made
 - **程式化動畫規格**：Left 40%: episode title card 'Ep. 4 / 第 4 集  怎麼知道它是對的：驗證 (How Do We Know It Is Right?)'. Right: a result card with '1 + 2 + … + 64 = 2080' (a caption: the program checks this sum but does not print it) and the program's real output line, a green 'PASS', appearing with [ZH「印出 PASS」 | EN "prints PASS"]. Then an arrow from the panel to a box 'CVA6 沒有錯？ / Is CVA6 correct?' with a large question mark, with [ZH「所以這顆 CPU 是對的嗎」 | EN "So is this CPU correct"]. Last, a three-box timeline 'RTL 設計 / RTL design' -> '驗證 / Verification' (highlighted) -> '製造晶片 / Fabrication', with [ZH「驗證」 | EN "verification"]; no other text.
-- **AI 插畫提示詞**：`Isometric 3D translucent processor die on a deep navy background (#0B1020) under a large inspection lens, faint electric-cyan pipelines glowing inside and one small amber spot hidden in a corner of the die, calm darker left 40% for typography, 16:9 widescreen, strictly no text`
 
 **【中文旁白】**  
 前三集，我們跟著一條 load 指令，走過 pipeline、cache、位址轉換和匯流排。那支把 1 加到 64 的程式，每次都算出正確答案 2,080，也印出 PASS。所以這顆 CPU 是對的嗎？這一集要回答的，就是這個問題。做晶片的人把這件事叫做驗證，英文是 verification：在晶片製造出來之前，用各種方法找出設計裡的錯誤。軟體有錯，可以更新；晶片做好之後才發現電路錯了，通常得改設計、重做一批。所以要在製造之前，盡量把錯誤找完。
@@ -505,14 +504,13 @@ So can we say it is all correct now? Not yet. We should be clear about what has 
 
 ---
 
-### `ch08_s03` — No Failure Found Is Not the Same as No Bugs (`hybrid` · ZH ~40.7s / EN ~54.6s)
+### `ch08_s03` — No Failure Found Is Not the Same as No Bugs (`diagram` · ZH ~40.7s / EN ~54.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：沒找到錯，不等於沒有錯
 - **畫面中文重點字卡**：答案正確，只涵蓋一支程式走過的路徑 / 參考模型＋coverage＋formal＋negative test / 下一集：從 RTL 到邏輯閘，多切一級會更快嗎？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：No Failure Found Is Not the Same as No Bugs
 - **畫面英文重點字卡**：A right answer covers only the paths one program took / Reference model + coverage + formal + negative tests / Next, Ep. 5: from RTL to gates. Does one more stage make it faster? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：Return to the picture of ch01_s01: result card '2080  PASS' and the question 'CVA6 沒有錯？ / Is CVA6 correct?'. With [ZH「不代表」 | EN "No"] the question mark is replaced by '走過的路徑，沒有出過影響答案的錯 / on the paths it took, no error changed the result'. Then the three cards of ch01_s03 return, each with its answer: card 1 '參考模型 / Reference model' with [ZH「獨立的標準答案」 | EN "independent answer"]; card 2 'Coverage、Formal' with [ZH「測過了哪些情況」 | EN "which situations were tested"]; card 3 'Negative test、植入錯誤 / bug injection' with [ZH「檢查真的抓得到錯」 | EN "the checks really catch errors"]. Last, end card with [ZH「下一集」 | EN "Next time"]: 'Ep. 5  從 RTL 到閘 / From RTL to Gates' with a small sketch of the load path cut by one extra register and '變快？變慢？ / faster? slower?'. Bottom of the end card, small but readable, the trademark sentence of the last bullet, held to the end.
-- **AI 插畫提示詞**：`Isometric 3D translucent processor die on a deep navy background (#0B1020), most regions lit in calm electric cyan, a few regions still in shadow at the edges, an inspection lens resting beside it, calm darker left 40% for typography, 16:9 widescreen, strictly no text`
 
 **【中文旁白】**  
 回到一開始的問題：程式算出正確答案，代表 CPU 沒有錯嗎？不代表。它最多只說明，這支程式走過的路徑，沒有出過影響答案的錯。要更有把握，就要有獨立的標準答案，要量出測過了哪些情況，要對關鍵的區塊做 formal 證明，還要確認檢查真的抓得到錯。就算都做了，也要說清楚哪些沒有檢查。下一集，我們把 RTL 變成真正的邏輯閘，看它能跑多快、佔多大面積。如果把 load 那一段多切一級，會變快，還是變慢？我們下一集見。
