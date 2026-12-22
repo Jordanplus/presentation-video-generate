@@ -139,13 +139,13 @@
     {
       "claim": "the two arrays start 4096 bytes apart: array_a",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "92",
+      "lines": "96",
       "quote": "array_a 0x100001000"
     },
     {
       "claim": "the two arrays start 4096 bytes apart: array_b",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "93",
+      "lines": "97",
       "quote": "array_b 0x100002000"
     },
     {
@@ -347,13 +347,13 @@
     {
       "claim": "eight ld then eight add: 54 cycles",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "46",
+      "lines": "48",
       "quote": "52 52 53 53 54; 54 cycles"
     },
     {
       "claim": "commit cycles drawn in the picture",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "46",
+      "lines": "48",
       "quote": "batch (eight ld, then eight add): 0 5 10 15 20 40 45 50 50 51 51 52 52 53 53 54"
     },
     {
@@ -367,6 +367,12 @@
       "path": "build/cva6/core/cache_subsystem/hpdcache/docs/source/architecture.rst",
       "lines": "687-688",
       "quote": "A high number of entries in the MSHR allows to overlap multiple accesses to the memory and hide its latency."
+    },
+    {
+      "claim": "requests and data of the eight overlapping loads, relative to the commit of the first ld",
+      "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
+      "lines": "49-50",
+      "quote": "requests of the eight ld: -17 -14 -11 -8 -5 23 26 29  data of the eight ld: -1 4 9 14 19 39 44 49"
     }
   ],
   "ch03_s05": [
@@ -441,7 +447,7 @@
     {
       "claim": "the array's physical address",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "92",
+      "lines": "96",
       "quote": "array_a 0x100001000"
     }
   ],
@@ -487,19 +493,19 @@
     {
       "claim": "read 1: root entry 1",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "74-77",
+      "lines": "78-81",
       "quote": "cycle  1  PTW read lvl=0 addr=00000100008008   cycle  3  PTW pte lvl=0 pte=0000000040001c01   cycle  4  PTW read lvl=1 addr=00000100007000   cycle 21"
     },
     {
       "claim": "read 2: level-1 entry 0",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "76-77",
+      "lines": "80-81",
       "quote": "cycle  4  PTW read lvl=1 addr=00000100007000   cycle 21  PTW pte lvl=1 pte=0000000040001801"
     },
     {
       "claim": "read 3: level-0 entry 0",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "78-79",
+      "lines": "82-83",
       "quote": "cycle 24  PTW read lvl=2 addr=00000100006000   cycle 41  PTW pte lvl=2 pte=00000000400014c7"
     },
     {
@@ -523,7 +529,7 @@
     {
       "claim": "the addresses of the four pages",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "72",
+      "lines": "76",
       "quote": "tables: root 0x100008000, l1 0x100007000, l0 0x100006000, page_a 0x100005000"
     }
   ],
@@ -555,7 +561,7 @@
     {
       "claim": "the third PTE: A = 0, and the load gets an exception",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "88-89",
+      "lines": "92-93",
       "quote": "cycle  9  PTW pte lvl=2 pte=0000000040001007   cycle 10  LU result va=0000000040001000 ex=1"
     },
     {
@@ -573,13 +579,13 @@
     {
       "claim": "the first PTE on screen, entry 1 of root",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "75",
+      "lines": "79",
       "quote": "cycle  3  PTW pte lvl=0 pte=0000000040001c01"
     },
     {
       "claim": "the second PTE on screen, entry 0 of l0",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "79",
+      "lines": "83",
       "quote": "cycle 41  PTW pte lvl=2 pte=00000000400014c7"
     },
     {
@@ -617,19 +623,19 @@
     {
       "claim": "walk from cycle 1",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "53",
+      "lines": "57",
       "quote": "cycle  1  PTW start va=0000000040000000 instr=0"
     },
     {
       "claim": "walk done in cycle 42; the load asks again in cycle 45 and has its data in cycle 61",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "60-63",
+      "lines": "64-67",
       "quote": "cycle 42  PTW update   cycle 45  LU req+gnt va=0000000040000000   cycle 46  LU tag paddr=00000100001000 kill=0   cycle 61  LU result va=0000000040000000 ex=0"
     },
     {
       "claim": "the first PTE read hits (2 to 4), the second and third miss (5 to 22, 25 to 42)",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "54-57",
+      "lines": "58-61",
       "quote": "cycle  2  PTW read lvl=0 addr=00000100007008   cycle  4  PTW pte lvl=0 pte=0000000040001801   cycle  5  PTW read lvl=1 addr=00000100006000   cycle 22  PTW pte lvl=1 pte=0000000040001401"
     }
   ],
@@ -649,13 +655,13 @@
     {
       "claim": "one walk for 128 loads",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "49",
+      "lines": "53",
       "quote": "page table walks for the array's page in 2 passes (128 loads): 1"
     },
     {
       "claim": "the translation: virtual page 0x4_0000 to physical page 0x10_0001",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "65-66",
+      "lines": "69-70",
       "quote": "cycle  0  LU req+gnt va=0000000040000008   cycle  1  LU tag paddr=00000100001008 kill=0"
     },
     {
@@ -679,7 +685,7 @@
     {
       "claim": "the permissions V R W A D of the entry (0xc7)",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "59",
+      "lines": "63",
       "quote": "cycle 42  PTW pte lvl=2 pte=00000000400004c7"
     },
     {
@@ -717,7 +723,7 @@
     {
       "claim": "index in cycle 0, tag in cycle 1, data in cycle 1, with translation on",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "66-67",
+      "lines": "70-71",
       "quote": "cycle  1  LU tag paddr=00000100001008 kill=0   cycle  1  LU result va=0000000040000008 ex=0"
     },
     {
@@ -893,7 +899,7 @@
     {
       "claim": "with translation on, TLB and cache hit: data in cycle 1",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "64-67",
+      "lines": "68-71",
       "quote": "the next ld (TLB hit, D-cache hit)   cycle  0  LU req+gnt va=0000000040000008   cycle  1  LU tag paddr=00000100001008 kill=0   cycle  1  LU result va=0000000040000008 ex=0"
     },
     {
@@ -1107,7 +1113,7 @@
     {
       "claim": "61 cycles for the first load with a TLB miss",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "63",
+      "lines": "67",
       "quote": "cycle 61  LU result va=0000000040000000 ex=0"
     },
     {
@@ -1119,7 +1125,7 @@
     {
       "claim": "the walk part ends in cycle 45, when the load asks again",
       "path": "tutorial:episodes/ep02/scripts/measurements/measurements.txt",
-      "lines": "61",
+      "lines": "65",
       "quote": "cycle 45  LU req+gnt va=0000000040000000"
     }
   ],

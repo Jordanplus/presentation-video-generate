@@ -42,12 +42,13 @@ for f, what in (("chain", "each ld followed by its add"), ("batch", "eight ld, t
     c = [t for t, pc in tr if pc in ins][16:]  # the first 16: the warm-up call
     assert len(ins) == len(c) == 16, (f, len(ins), len(c))
     print(f"{f} ({what}): {' '.join(str(t - c[0]) for t in c)}; {c[-1] - c[0]} cycles")
-    first = 0x100000000 + (0x1000 if f == "chain" else 0x2000)
+    # the same run in the model that prints: its cycles start elsewhere, so they are taken from its own commit of the first ld
     ev = evs("overlap/mon/sim.log")
+    z = [t for t, e in ev if e.startswith("COMMIT pc=") and int(e.split("=")[1], 16) in ins][16]
+    first = 0x100001000 if f == "chain" else 0x100002000
     for what, text in (("requests", "LU req+gnt"), ("data", "LU result")):
-        # the last time each line is touched: the first is the warm-up call
-        ts = [max(t for t, e in ev if t < c[-1] and e.startswith(f"{text} va={first + 64 * i:016x}")) for i in range(8)]
-        print(f"  {what} of the eight ld: {' '.join(str(t - c[0]) for t in ts)}")
+        ts = [min(t - z for t, e in ev if t > z - 30 and e.startswith(f"{text} va={first + 64 * i:016x}")) for i in range(8)]
+        print(f"  {what} of the eight ld: {' '.join(map(str, ts))}")
 print("\n== D. sum_a in S-mode with Sv39, the array in one 4 KiB page at virtual address 0x4000_0000 (sv39_loop.c)")
 ev = evs("sv39_loop/mon/sim.log")
 walks = sum(1 for t, e in ev if re.match(r"PTW start va=000000004000\w+ instr=0", e))

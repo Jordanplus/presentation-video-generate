@@ -43,7 +43,11 @@ n=20: iteration 8 takes 100 cycles, 95 more than a normal one (5); sum_a pass 1 
 
 == C. Eight loads of eight lines that are not in the cache (overlap.c). Commit cycles from the first ld on
 chain (each ld followed by its add): 0 1 20 21 40 41 60 61 80 81 100 101 120 121 140 141; 141 cycles
+  requests of the eight ld: -17 3 23 43 63 83 103 123
+  data of the eight ld: -1 19 39 59 79 99 119 139
 batch (eight ld, then eight add): 0 5 10 15 20 40 45 50 50 51 51 52 52 53 53 54; 54 cycles
+  requests of the eight ld: -17 -14 -11 -8 -5 23 26 29
+  data of the eight ld: -1 4 9 14 19 39 44 49
 
 == D. sum_a in S-mode with Sv39, the array in one 4 KiB page at virtual address 0x4000_0000 (sv39_loop.c)
 page table walks for the array's page in 2 passes (128 loads): 1
