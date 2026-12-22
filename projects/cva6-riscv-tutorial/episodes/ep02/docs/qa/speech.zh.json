@@ -1,0 +1,180 @@
+{
+ "review": "speech.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "d47c03d28e7a6e96f026",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「那條 ld」的 ld 的 L 沒有前面的「欸」音，辨識聽成「OD」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。"
+  },
+  "ch01_s02": {
+   "fingerprint": "ce0092c115d8af2da2ee",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；ld 的 L 沒有前面的「欸」音，辨識聽成「AUD」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。其餘相符，load store unit 正確。"
+  },
+  "ch01_s03": {
+   "fingerprint": "c6b9805ed1c113f34263",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；ld 的 L 沒有前面的「欸」音，辨識聽成「Audi」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。「在 cache 裡找到」的 cache 尾音變成 s，像 cass，建議 cache-裡。"
+  },
+  "ch02_s01": {
+   "fingerprint": "44bcd7336461901241be",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「7 次 ld」的 ld 的 L 沒有前面的「欸」音，辨識聽成「凹低」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。其餘數字都對。"
+  },
+  "ch02_s02": {
+   "fingerprint": "5ed2aaa45b20ecf4a65c",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；三處 set 都讀成 shet（像 shed），頻譜和英文版的 should 同類；換拼法沒有用，建議第一次之後改說「組」。"
+  },
+  "ch02_s03": {
+   "fingerprint": "a27b2bcfca1c4b326f2b",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；五處 set 都讀成 shet；「cache 裡」尾音變成 s；「6 個 bit 完全」的 bit 聽成「別」，建議 bit 加引號。"
+  },
+  "ch02_s04": {
+   "fingerprint": "f606520e8a5b05e63cd4",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；兩處 ld 的 L 沒有前面的「欸」音，辨識聽成「audit、OD」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。「cache 裡」尾音變成 s，建議 cache-裡；對帳的數字都對。"
+  },
+  "ch03_s01": {
+   "fingerprint": "aa4fa99e2203b270012c",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「64 byte 送」聽成六千四百，建議讀 64 個 byte；「一條 line」聽成「一條欄」，建議 line 加引號；兩處 ld 聽成奧迪、OD。"
+  },
+  "ch03_s02": {
+   "fingerprint": "1d7fe0afb3054208b1a0",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「已經在 cache 裡」的 cache 尾音變成 s，像 cass，建議 cache-裡；beat 單獨轉寫正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "34be1bd0bd8b2c02dd9a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；MSHR 逐字母，全名正確；「就得排隊」讀成「就要排隊」；數字都對。"
+  },
+  "ch03_s04": {
+   "fingerprint": "e135b1253f4f8923b8b8",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「不在 cache 裡的」的 cache 尾音變成 s，建議 cache-裡；第一處 ld 單獨轉寫聽成「凹地」，建議 L, D。"
+  },
+  "ch03_s05": {
+   "fingerprint": "16cbe6fa2f6aafced4d1",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「cache 裡」尾音變成 s，建議 cache-裡；第二個 write-through 糊成 rise-two，建議加引號。"
+  },
+  "ch04_s01": {
+   "fingerprint": "a2cbaab6c2b463d5e9a0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符，差異都是同音字；「對應」是四聲，「互相」正確。"
+  },
+  "ch04_s02": {
+   "fingerprint": "7d12d5bd51c08a82969c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；Sv39、4 KB、1 GB 和各個 bit 數都對；「切成」「轉換」都對。"
+  },
+  "ch04_s03": {
+   "fingerprint": "657e8978cd96282c40bf",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；satp 逐字母，各層編號和「得到」都對；「暫存器」是台灣讀音。"
+  },
+  "ch04_s04": {
+   "fingerprint": "d77ec968bd53bbda8103",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；逐字相符；PTE、V、R、W、X、U、A、D 逐字母，都沒有漏。"
+  },
+  "ch04_s05": {
+   "fingerprint": "e6db6a1b6397538c6574",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；第 1 個 ld 和「每一次 ld」的 ld 的 L 沒有前面的「欸」音，辨識聽成「奧迪」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。其餘數字都對。"
+  },
+  "ch05_s01": {
+   "fingerprint": "d0a8a73502b424b955d6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；TLB 有時聽成 TOB，但音的走向和英文版相同，是辨識的誤差，列入試聽；ld 聽得出 LD。"
+  },
+  "ch05_s02": {
+   "fingerprint": "a099608a389e4d4583b4",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「cache 的 set」聽成 casta-shed：cache 尾音變成 s，set 讀成 shet；ld 單獨轉寫聽成「奧迪」。"
+  },
+  "ch05_s03": {
+   "fingerprint": "a98809f42c931e7d5632",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對；way 單獨轉寫正確，只是和「位」同音；KB 的數字和「當成」都對。"
+  },
+  "ch06_s01": {
+   "fingerprint": "3b19d04e7209f06f74e1",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對；「重置」是ㄔㄨㄥˊ；ecall 聽成 equal，音很接近，列入試聽。"
+  },
+  "ch06_s02": {
+   "fingerprint": "38c0b82e0cd5ee670b2c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對，逐字相符；PMP 逐字母，「不准」「擋下來」都對。"
+  },
+  "ch06_s03": {
+   "fingerprint": "93bd0f7fcac08e01f74c",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；兩處 ld 的 L 沒有前面的「欸」音，辨識聽成「ODI、凹低」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。「再量一次」和另外合成的ㄌㄧㄤˊ對照相同，正確。"
+  },
+  "ch07_s01": {
+   "fingerprint": "fb3e967c6878800f308e",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「這條 ld」的 ld 的 L 沒有前面的「欸」音，辨識聽成「OD、奧迪」，和英文版同一個聲音的 ld 相比母音也不同；建議拼成 L, D。mcause 聽成 MQAS，列入試聽。"
+  },
+  "ch07_s02": {
+   "fingerprint": "ea7e63f9708f037b6fec",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「把 PTE 填好」的 E 聽不到，三次轉寫都是 PT，建議 PTE 加引號；「重做」是ㄔㄨㄥˊ，正確。"
+  },
+  "ch07_s03": {
+   "fingerprint": "d7f6ce0fdf596e5e1a36",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只在 RISC-V 的寫法和同音字；page fault、access fault、「當基礎」都對。"
+  },
+  "ch07_s04": {
+   "fingerprint": "73673271a89d96320a96",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；15 號、7 號、Spike、FAIL 都對；「抓得到」正確。"
+  },
+  "ch08_s01": {
+   "fingerprint": "decfb1aaa4dc8b06fb5e",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「TLB 都 miss」的「都」讀成英文 do，對照句改用「兜」就正確；「cache 和 TLB」的 cache 尾音變成 s，建議 cache-和。"
+  },
+  "ch08_s02": {
+   "fingerprint": "6e94800bc77e725e104c",
+   "result": "REVISE",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「放進 cache 嗎」糊成 casma，建議 cache-嗎；「網路」聽成「網絡」，對照句也一樣，是辨識的誤差。"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "review": "cover.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "319c8628f2b2c6f5fda8",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "原尺寸與 320 x 180 都看過：「Swap two, go faster?」、兩排指令交叉、5 cycles 對 4 cycles 在小圖仍讀得到，沒有裁切，右下角留空給片長，標題與目前的 Cover.tsx 一致。"
+  }
+ }
+}

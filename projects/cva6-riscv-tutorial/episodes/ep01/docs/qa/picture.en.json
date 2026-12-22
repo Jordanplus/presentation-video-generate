@@ -1,0 +1,186 @@
+{
+ "review": "picture.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "036a10106394a1d22377",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "四條指令逐列亮起，對調用兩條交叉箭頭表示，5 格與 4 格的週期、時脈上緣和最後少掉那格的問號都跟著旁白出現，沒有重疊或裁切。"
+  },
+  "ch01_s02": {
+   "fingerprint": "596f0e2fde38a2e6af46",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "左邊 RISC-V ISA 文件的「branch if not equal」放得下，沒有碰到紙張右緣；CVA6 標籤、開機三步、設定與兩個限制依旁白出現，結尾畫面完整。"
+  },
+  "ch01_s03": {
+   "fingerprint": "c583d7f6b7e1affb7e7f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "五集路線圖一站一站亮起，ld 標籤跟著移動，最後回到第 1 集；三項基礎（flip-flop、combinational logic、Verilog）在念到時出現，文字都在框內。"
+  },
+  "ch02_s01": {
+   "fingerprint": "27e6221e8e6121757807",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 7 個時間點：load、compute、store 三步與紅色禁止箭頭依旁白出現，四個暫存器的用途念到才填上，a4、a1 指標位置正確，沒有重疊或裁切。"
+  },
+  "ch02_s02": {
+   "fingerprint": "b2797343fd0dc2d0b819",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 10 個時間點：四條指令逐條亮起，a5、a0 變成 1、a4 移到第 2 個元素都跟著旁白，C 程式與「64 elements: 64 iterations」最後出現，文字都放得下。"
+  },
+  "ch02_s03": {
+   "fingerprint": "f26e444f808eedb6d663",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "四段機器碼的十六進位與二進位一致，2 byte 與 4 byte 依比例畫；改過的「bne crosses a 4-byte boundary」完整放得下，分界刻度位置正確。"
+  },
+  "ch03_s01": {
+   "fingerprint": "c33db40d5d9cf4a3d58f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "先演一次只做一條時硬體閒置，再插入 flip-flop，最後兩張圖正確顯示 24 與 9 個週期，單條都是 6 級；綠框的完成數 1 與 4 也對。"
+  },
+  "ch03_s02": {
+   "fingerprint": "3b472ea85a593e38cc4d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 7 個時間點：六級依序亮起，ld 標籤跟著念到的那一級移動，最後 Issue 加白框並標「The answer is here」，沒有重疊或裁切。"
+  },
+  "ch03_s03": {
+   "fingerprint": "f6091975182d5c350645",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 7 個時間點：模組名稱、正反器白框、RTL 兩行標示與右邊電路都在念到時出現，縮小後的上排文字仍清楚，沒有重疊。"
+  },
+  "ch03_s04": {
+   "fingerprint": "137477b2b1e399a306bf",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "對調版 4 格、原本版 4 格加一個 bubble，問號表示位置尚未揭曉；三張原因卡依序出現並指向第 4、5、6 章，沒有重疊。"
+  },
+  "ch04_s01": {
+   "fingerprint": "a073058c8be42df380c6",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 7 個時間點：三次取指令的藍框、bne 兩半接回、佇列與 Decode 停住都跟著旁白，長註腳放得下，沒有重疊或裁切。"
+  },
+  "ch04_s02": {
+   "fingerprint": "4f3ab9ada0d7437ba528",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "另外抽看念到猜錯的那一刻：改過的「where to fetch next?」、「not taken: fall through」、「wrong path」都放得下；三列比較與 BHT、BTB、RAS 的格數正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "1909d0ce7323ff974191",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "bne 位址的第 6 到 1 位元 100011 等於 35，與表格選中的格子一致；0 到 3 的狀態圖、箭頭方向與 1 位元、2 位元的比較都對，文字清楚。"
+  },
+  "ch04_s04": {
+   "fingerprint": "7f1a9ecebf4c4e21f79d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "第 1、2 圈用固定規則猜對，計數器 0 變 1 後第 3 圈猜錯，變 2 後猜對，第 64 圈因迴圈結束猜錯；「trusts the table」念到時表格規則才出現。"
+  },
+  "ch04_s05": {
+   "fingerprint": "7ea6d73d205c37b3f373",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "週期 4 到 8 的五個空格與五張步驟卡一一對齊；改長的「the instruction cache delivers the data」放得下，沒有碰到紅線或左邊文字。"
+  },
+  "ch05_s01": {
+   "fingerprint": "f70e41b302b2f9192f3e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 7 個時間點：a5 與 a4 的相依箭頭、addi 移到 add 前面、「same answer」與左側說明依旁白出現，箭頭沒有壓到文字。"
+  },
+  "ch05_s02": {
+   "fingerprint": "7b71c45998d097c10d1d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "8 格表格依序填入 ld、addi，addi 完成後顯示 new a4；比較線接到每一格的 rd，三種資料位置與「8 格都滿」的紅框都清楚。"
+  },
+  "ch05_s03": {
+   "fingerprint": "bbadb79f573e7e6e72e4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "ld 在週期 0 發出、17 有結果，addi 在 1 發出、2 有結果，相差 15 正確；add 等到 17、bne 在 18 發出，縮小後的時間軸仍好讀。"
+  },
+  "ch05_s04": {
+   "fingerprint": "d971672d406a3cbbe7cc",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 8 個時間點：先畫等提交的慢路，再畫 forwarding，RTL 標示行與念到的動作一致，addi 與 bne 在週期 4 對齊，文字都在框內。"
+  },
+  "ch05_s05": {
+   "fingerprint": "1a67bca744f00f29d749",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "ld、ALU 指令與 add 三列的週期都對，七行 RTL 與右邊說明逐行對齊；「this is the best case」在最後一句才出現，沒有碰到箭頭文字。"
+  },
+  "ch06_s01": {
+   "fingerprint": "c439b9e54d811fafb8c4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "ALU 四種運算、1 個週期的時脈、branch unit 的兩個輸入與猜錯訊號依旁白出現；add、addi 在 ALU，bne 兩邊都有，與旁白一致。"
+  },
+  "ch06_s02": {
+   "fingerprint": "71e11d310517113913ad",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "乘法 2 個週期與 2.24、除法 65 與 14 的長條比例正確，1920 ÷ 3 = 640 的二進位也對；右下角哪些指令不能發出說得清楚。"
+  },
+  "ch06_s03": {
+   "fingerprint": "90ec78827a59e3cc7415",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "三筆 load 每週期錯開一格；store 先進未提交區、提交後才寫 D-cache，接著示範前面指令出錯時被清掉，兩段動作分得清楚。"
+  },
+  "ch07_s01": {
+   "fingerprint": "e3a58436d2bdd5540845",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "最老的 ld 出錯後不提交並跳到作業系統，addi 的結果只在表格裡而被清掉，暫存器維持舊值；紅綠兩條箭頭分開，沒有交叉。"
+  },
+  "ch07_s02": {
+   "fingerprint": "6482c569b22ce0e638a2",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "兩個 port 的路徑與四個條件依旁白出現；ld 和 addi 在週期 2 得到結果、週期 3 一起提交，白框標示正確，右側問題沒有蓋住格子。"
+  },
+  "ch07_s03": {
+   "fingerprint": "c2baa6c83450db57b470",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "原本版 5 個週期、對調版 4 個週期，每格位置都對；結尾虛線從空格指到 addi，經過括號但沒有穿過文字。"
+  },
+  "ch07_s04": {
+   "fingerprint": "097d3efa5677f771661e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "兩份設定只差 2 與 1，數字 4／4、254／255、318／318 正確；改長的註腳與「the second port clears a pile-up sooner」都放得下。"
+  },
+  "ch08_s01": {
+   "fingerprint": "d8a451999b6ae7c76589",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "五行 trace 與腳本相同，欄位名稱對齊；念到相減時 1877 - 1873 = 4 才出現，結尾的 stall_raw 波形註明是原本順序，不會誤會。"
+  },
+  "ch08_s02": {
+   "fingerprint": "453c805c45393bd86c37",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 9 個時間點：四個檔案、問題與搜尋字依旁白出現，「And try this」之後四列先縮完，「Try this」卡片才淡入，沒有重疊，最長的「conditions for the second port: from line 330」也放得下。"
+  },
+  "ch08_s03": {
+   "fingerprint": "d59a5580a85ab05dd2a1",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "三張重點卡縮到上方後，長條圖在第 8、16、24 圈標 +15、第二遍全是 5；加長的下一集標題「Caches, Virtual Memory, and Protection」仍在框內，右邊有餘裕。"
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "review": "picture.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "93c155031f153f00710a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "四格依旁白依序出現：正常 5 週期、第 8、16、24 圈的 +15、第二遍全是 5，最後兩個問句與本集預告都清楚，沒有重疊。"
+  },
+  "ch01_s02": {
+   "fingerprint": "0c8896a3f81cb9a0bb2d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "6 級 pipeline、LSU 與兩個問題依旁白依序出現，收尾畫面標出第 2–3 章與第 4–7 章各回答哪一題，文字沒有超出方框。"
+  },
+  "ch01_s03": {
+   "fingerprint": "1ff1befb4c6eea41471c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "1 週期與 16 週期兩條路徑、時間軸與 hit／miss 標籤都正確；今天改的「data in external memory」分兩行放得下，沒有碰到時間格。"
+  },
+  "ch02_s01": {
+   "fingerprint": "64ea1b70f0924779881d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "整條 line 的外框在旁白講到「a whole block」時出現，8 條 line 各 1 miss、7 hits，計數器輸出 8 與預期相符。"
+  },
+  "ch02_s02": {
+   "fingerprint": "4463f4a864500bb631d5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "offset、index、tag 依旁白逐一出現（另抽 23.5 秒與 27.0 秒確認），位元範圍與數值 0x100001／1／0 正確，箭頭沒有穿過文字。"
+  },
+  "ch02_s03": {
+   "fingerprint": "2efba76ebf8915c5975d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "兩個陣列 index 相同、tag 不同，8 個 way 與 32 KiB 算式正確；格內 tag 字很滿，但放大後仍完整可讀。"
+  },
+  "ch02_s04": {
+   "fingerprint": "c859e9c6606bc92eee32",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "428 與 318 兩條長條、7 個 +15、1 個 +5 加起來是 110，計時開始前的第一次 miss 也另外標出，畫面清楚。"
+  },
+  "ch03_s01": {
+   "fingerprint": "7551d5fbf6d91eb06c2a",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "第 0 到 16 週期的每一格與旁白時間一致，四個 16 B 的斜箭頭對得上，15 個額外週期的括線從第 1 週期連到第 16 週期。"
+  },
+  "ch03_s02": {
+   "fingerprint": "f8810f0b89ece944ad29",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "四個 beat 到齊後才寫進 cache，表格 15→35、428→568、318 不變都正確，收尾畫面沒有重疊。"
+  },
+  "ch03_s03": {
+   "fingerprint": "c79daed97670ea741156",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "MSHR 從填第一筆、多筆同時等待到 8 筆全滿，ld 1 完成後由 ld 9 接用第 0 筆，欄位與箭頭都對齊。"
+  },
+  "ch03_s04": {
+   "fingerprint": "c4ab1e8b28038b250606",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "miss 長條與提交時間對照量測檔 C 段一致（141 與 54 週期）；今天改的「ld, add alternating」放得下，與旁邊的 cycle 沒有相碰。"
+  },
+  "ch03_s05": {
+   "fingerprint": "89bf74528dafe39b2262",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "write-through、line 在或不在 cache、8 筆 write buffer 與匯流排標示依旁白出現，收尾畫面完整可讀。"
+  },
+  "ch04_s01": {
+   "fingerprint": "27c1c01ab1c1d91e870e",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "先看到兩個程式直接用實體位址會互相碰到資料，再換成各自的對照表，同一個 0x4000_0000 指到不同位置，畫面清楚。"
+  },
+  "ch04_s02": {
+   "fingerprint": "2a9b83f6f01565e50726",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "page 對應、39 = 27 + 12 位元、一張大表 1 GiB、三層表各 4 KiB 都正確，換圖時沒有殘留前一步的內容。"
+  },
+  "ch04_s03": {
+   "fingerprint": "969343a47de26c565237",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "三次讀取的位址、PTE 數值與下一張表的箭頭都正確，最後得到 0x1_0000_5000；上方 RTL simulation 標示也在旁白說到時出現。"
+  },
+  "ch04_s04": {
+   "fingerprint": "d0a51ac9289a4f26ac24",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "三筆真實 PTE 的位元值解得正確，A、D 為 0 時的例外與軟體處理框清楚；U 與 X 下方的說明靠得近，但沒有相碰。"
+  },
+  "ch04_s05": {
+   "fingerprint": "f6e00b932d3d5e8713a3",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "第 42 週期查完、第 61 週期拿到資料，時間軸與量測檔 D 段一致，收尾的「a walk on every load: far slower」放得下。"
+  },
+  "ch05_s01": {
+   "fingerprint": "d560748153effbc3e28d",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "兩個 TLB 各 16 筆、128 次 ld 只查 1 次 page table，舊內容變紅後由 sfence.vma 清掉，順序與旁白一致。"
+  },
+  "ch05_s02": {
+   "fingerprint": "7267a336e2332670bed4",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "index 6 + offset 6 對齊最低 12 個 bit，第 0、1 週期分欄清楚，RTL 中 vaddr 與 paddr_i 的標記正確；15.2 秒的疊字只是約 0.5 秒的淡入淡出。"
+  },
+  "ch05_s03": {
+   "fingerprint": "6489b43d272e0dd84199",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "bit 12 越過虛線、不在 tag 裡也沒有比對的說明清楚；「larger, more ways」卡片在旁白說到 add ways 時出現（另抽 36.9 秒確認）。"
+  },
+  "ch06_s01": {
+   "fingerprint": "8f2881dc6da773b89d06",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "U、S、M 三層依旁白出現，sfence.vma 被擋、ecall 與返回箭頭、M 模式的 trace 都正確，改過的觸發時間沒有太早或太晚。"
+  },
+  "ch06_s02": {
+   "fingerprint": "43e290ea3f1b147692e5",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "PMP 8 筆設定、第一筆符合就決定、都不符合時「S, U: denied」與下方路徑圖都清楚，文字都在框內。"
+  },
+  "ch06_s03": {
+   "fingerprint": "dc28bcad5ecd9835fdad",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "四項檢查與例外編號 4、13、5、5 正確，收尾畫面縮小後文字仍在框內，第 0、1 週期的時間圖可單獨看懂。"
+  },
+  "ch07_s01": {
+   "fingerprint": "09a78dbef0e03f862160",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "page fault 與 access fault 分別接到對應步驟，新的「cause code」在旁白說到時出現且放得下，終端機輸出的 mcause 5 標示正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "8355236ec4106871469c",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "看了 8 個時間點：「first write to this page」縮小後離方框右緣約 30 px，不再碰到邊線，其餘步驟都跟著旁白出現；只有它換成「had not committed」的 0.35 秒淡入淡出中兩行字短暫交疊，不影響閱讀。"
+  },
+  "ch07_s03": {
+   "fingerprint": "475b57b3e412b7e16946",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "15 被 PMP 改寫成 7 的路徑、規格的優先順序與標示為 inference 的推論都清楚，今天改的「address permissions」放得下。"
+  },
+  "ch07_s04": {
+   "fingerprint": "b42276f2165d4a2ef3a8",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "修正前後的程式差異完整沒有切到，表格 15／15 PASS、7／15 FAIL 正確，最後圈出 FAIL 說明測試抓得到這個錯誤。"
+  },
+  "ch08_s01": {
+   "fingerprint": "a55a0b032a1d8dd3ce5b",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "1、16、61 週期三條長條比例正確，下方三張重點卡片都放得下，收尾畫面可單獨看懂。"
+  },
+  "ch08_s02": {
+   "fingerprint": "9666c78ff2fde4ab3ffe",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "第 3 到 14 週期的問號、記憶體與周邊的岔路依旁白出現，「and Booting Linux」、檔名與商標聲明都完整顯示。"
+  }
+ }
+}

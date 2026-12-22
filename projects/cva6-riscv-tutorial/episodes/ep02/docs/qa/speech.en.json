@@ -1,0 +1,180 @@
+{
+ "review": "speech.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "1ed210158715b9ee39e6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；use 被寫成 used 是連音（use the），音素是動詞 use；Stranger still 沒有多出 s，正確。"
+  },
+  "ch01_s02": {
+   "fingerprint": "b8ff5e7c5cebfecc2ded",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；開頭的「A」只有約 0.03 秒，兩個辨識器都沒聽到，不影響意思，列入試聽；LSU 逐字母、reads 與 read 正確。"
+  },
+  "ch01_s03": {
+   "fingerprint": "8f8056510c98d62028e6",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子一致；DRAM 念 D-RAM，used、16 cycles 正確。"
+  },
+  "ch02_s01": {
+   "fingerprint": "2738ba68048a1823b65b",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字與 CVA6 寫法；misses、64 bytes 正確，停頓正常。"
+  },
+  "ch02_s02": {
+   "fingerprint": "f5ce01737618e79cf813",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 dcache，音素是字母 D；index、tag、offset 正確。"
+  },
+  "ch02_s03": {
+   "fingerprint": "029aba9d2ba27917308d",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；4096 念四千零九十六、KiB 念 kibi-bytes、D-cache 是字母 D，皆正確。"
+  },
+  "ch02_s04": {
+   "fingerprint": "746b70826496cd87b9b2",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；428、318、110、105 正確，沒有漏字。"
+  },
+  "ch03_s01": {
+   "fingerprint": "bd0d0e92167f3ae4574c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 decache，音素是字母 D；read request 念 reed，週期數正確。"
+  },
+  "ch03_s02": {
+   "fingerprint": "f3b653d1274686a56f3f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；D-cache 是字母 D，increase 念名詞，35、318 正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "fe229c1e8b4f56989dbb",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；MSHRs 逐字母，records 念動詞；D-cache 的差異是辨識器的寫法。"
+  },
+  "ch03_s04": {
+   "fingerprint": "f49e92b88b53d3f1365a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；add 被聽成 ad 是同音；uses 念動詞、141 與 54 正確；each read 念 reed，文意可通，列入試聽。"
+  },
+  "ch03_s05": {
+   "fingerprint": "8cf23b4f9109380ecb33",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；CVA6 D-cache、write-through 正確；reads、writes 念名詞複數正確，單字句「No.」有念出。"
+  },
+  "ch04_s01": {
+   "fingerprint": "cc0f1d78d924ee9aed2f",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；兩處 program uses 念動詞，allowed to read 念 reed。"
+  },
+  "ch04_s02": {
+   "fingerprint": "178327ccb8d60f5c6bb7",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；KiB 念 kibi-bytes、Sv39 念 S-V-thirty-nine、nobody uses 念動詞，正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "aa9aecfbe3aa008658c5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；satp 逐字母，memory reads 念 reeds，9-bit 正確。"
+  },
+  "ch04_s04": {
+   "fingerprint": "22d325d083b328de969a",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；PTE 逐字母，V、R、W、X、U、A、D 都念字母，A means、A bit 沒有念成冠詞。"
+  },
+  "ch04_s05": {
+   "fingerprint": "bdbd3ebda8548b352f44",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；PTEs 被寫成 CPTEs 是辨識器的問題，音素是 P-T-E-s；reads、PTE、D-cache 正確。"
+  },
+  "ch05_s01": {
+   "fingerprint": "74396df3f063de7605f3",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；TLB 逐字母，sfence.vma 念 S-fence V-M-A，contents 念名詞，used 正確。"
+  },
+  "ch05_s02": {
+   "fingerprint": "0d0f39335a87fc746fa4",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；TLB、LSU、VIPT 逐字母，uses 念動詞。"
+  },
+  "ch05_s03": {
+   "fingerprint": "24e978573f3f0eba3a48",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；kibibytes 的寫法差異是辨識器的問題，4、8、32、64 KiB 正確；would read 念 reed。"
+  },
+  "ch06_s01": {
+   "fingerprint": "073a8c77d1d3a5f1aec7",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；sfence.vma、ecall、M-mode、S-mode、U-mode 都念出字母，RISC-V 正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "bf742e51809a844ef105",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；PMP 逐字母；may be read 念 red、the reads 念 reeds，都正確；M-mode 沒有漏 M。"
+  },
+  "ch06_s03": {
+   "fingerprint": "976eb6832b662ef898ad",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；to read 念 reed、being read 念 red，TLB、PMP 逐字母。"
+  },
+  "ch07_s01": {
+   "fingerprint": "66085245536afe97386c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；mcause 被寫成 MCOS 是辨識器的問題，音素是 M-cause；mtval、PMP、U-mode 正確。"
+  },
+  "ch07_s02": {
+   "fingerprint": "8bd78cb3fbad4d451fda",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；sfence.vma 的差異是寫法；PTE 逐字母，停頓正常。"
+  },
+  "ch07_s03": {
+   "fingerprint": "fa28f99b6bcbd6df8ba5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；read-only 念 reed，PMP、RTL 逐字母，沒有漏字。"
+  },
+  "ch07_s04": {
+   "fingerprint": "5b6ab1c18a016cfa0438",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「exactly this situation」的 this 音很弱、被聽成 the，屬連音，列入試聽；FAILs 念 fails，RTL 正確。"
+  },
+  "ch08_s01": {
+   "fingerprint": "e494177f71d17f97f463",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；TLB、TLBs 逐字母；close at hand 念形容詞，data read 念 reed，正確。"
+  },
+  "ch08_s02": {
+   "fingerprint": "15e612d0dee232308fc5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「miss handler」被聽成 mishandler 是辨識器的寫法；D-cache 是字母 D，停頓正常。"
+  }
+ }
+}

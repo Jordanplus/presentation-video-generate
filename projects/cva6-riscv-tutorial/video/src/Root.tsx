@@ -27,5 +27,9 @@ export const RemotionRoot: React.FC = () => (
     )}
     <Still id="CoverEp01Zh" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep01", lang: "zh" }} />
     <Still id="CoverEp01En" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep01", lang: "en" }} />
+    <Still id="CoverEp02Zh" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep02", lang: "zh" }} />
+    <Still id="CoverEp02En" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep02", lang: "en" }} />
+    <Still id="CoverEp03Zh" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep03", lang: "zh" }} />
+    <Still id="CoverEp03En" component={Cover} width={1280} height={720} defaultProps={{ ep: "ep03", lang: "en" }} />
   </>
 );

@@ -69,6 +69,85 @@ const SwapPicture: React.FC<{ lang: Lang }> = ({ lang }) => (
   </g>
 );
 
+/* ---- Episode 2: iterations 8 to 24 of the first pass, one bar each, its height the cycles it takes (demo-results.md). ---- */
+const FIRST = 8;
+const LAST = 24;
+const BASE = 612;
+const PER_CYCLE = 21.6;
+const PITCH = (1228 - LEFT + 14) / (LAST - FIRST + 1);
+const barX = (n: number) => LEFT + (n - FIRST) * PITCH;
+const cyclesOf = (n: number) => (n % 8 === 0 ? 20 : 5);
+
+const EveryEighthPicture: React.FC<{ lang: Lang }> = ({ lang }) => (
+  <g>
+    {Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i).map((n) => {
+      const h = cyclesOf(n) * PER_CYCLE;
+      const slow = cyclesOf(n) === 20;
+      return (
+        <g key={n}>
+          <rect x={barX(n)} y={BASE - h} width={PITCH - 14} height={h} rx={10} fill={slow ? THEME.amber : THEME.cyan} />
+          {slow ? (
+            <Txt x={barX(n) + (PITCH - 14) / 2} y={BASE - 18} size={34} color={THEME.bgDeep} anchor="middle">
+              {n}
+            </Txt>
+          ) : null}
+        </g>
+      );
+    })}
+    {[
+      { cycles: 20, x: barX(9) + 8, y: 348, size: 234, color: THEME.amber },
+      { cycles: 5, x: barX(17) + 8, y: 474, size: 186, color: THEME.cyan },
+    ].map(({ cycles, x, y, size, color }) => (
+      <text key={cycles} x={x} y={y} fontSize={size} fontWeight={800} fontFamily={FONT} fill={color}>
+        {cycles}
+        <tspan dx={14} dy={lang === "zh" ? -5 : 0} fontSize={lang === "zh" ? 70 : 48} fontWeight={700}>
+          {lang === "zh" ? "週期" : "cycles"}
+        </tspan>
+      </text>
+    ))}
+  </g>
+);
+
+/* ---- Episode 3: the CPU and the five empty places around it (the five empty boxes of ch01_s01), then the Linux prompt
+ * of the boot log (demo/captures/linux_on_qbox.json). ---- */
+const CELL = { w: 206, h: 134, gap: 15 };
+const cellX = (c: number) => LEFT + c * (CELL.w + CELL.gap);
+const cellY = (r: number) => 180 + r * (CELL.h + CELL.gap);
+const EMPTY = [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
+const TERM = { x: 818, y: 180, w: 410, h: 432, bar: 48 };
+
+const MissingPartsPicture: React.FC<{ lang: Lang }> = () => {
+  const cpu = { w: 2 * CELL.w + CELL.gap, h: 2 * CELL.h + CELL.gap };
+  return (
+    <g>
+      <rect x={LEFT} y={180} width={cpu.w} height={cpu.h} rx={10} fill={THEME.cyan} />
+      <Txt x={LEFT + cpu.w / 2} y={180 + cpu.h / 2 + 68} size={188} color={THEME.bgDeep} anchor="middle">
+        CPU
+      </Txt>
+      {EMPTY.map(([c, r]) => (
+        <g key={`${c}${r}`}>
+          <rect x={cellX(c) + 3} y={cellY(r) + 3} width={CELL.w - 6} height={CELL.h - 6} rx={9} fill={THEME.amber} fillOpacity={0.13} stroke={THEME.amber} strokeWidth={6} strokeDasharray="24 13" />
+          <Txt x={cellX(c) + CELL.w / 2} y={cellY(r) + CELL.h / 2 + 38} size={106} color={THEME.amber} anchor="middle">
+            ?
+          </Txt>
+        </g>
+      ))}
+      <path d="M718,376 h28 v-34 l54,54 l-54,54 v-34 h-28 z" fill={THEME.textPrimary} />
+      <rect x={TERM.x} y={TERM.y} width={TERM.w} height={TERM.h} rx={16} fill={THEME.emerald} />
+      <rect x={TERM.x + 6} y={TERM.y + TERM.bar} width={TERM.w - 12} height={TERM.h - TERM.bar - 6} rx={10} fill={THEME.bgDeep} />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={TERM.x + 32 + i * 32} cy={TERM.y + TERM.bar / 2} r={9} fill={THEME.bgDeep} />
+      ))}
+      {["~", "#"].map((ch, i) => (
+        <Txt key={ch} x={TERM.x + 88 + i * 122} y={472} size={164} color={THEME.emerald} font={THEME.fontMono} anchor="middle">
+          {ch}
+        </Txt>
+      ))}
+      <rect x={TERM.x + 278} y={344} width={84} height={136} fill={THEME.emerald} />
+    </g>
+  );
+};
+
 /* ---- The series. A new episode is one entry here and two Stills in Root.tsx. ---- */
 interface CoverSpec {
   question: Record<Lang, string>;
@@ -76,7 +155,9 @@ interface CoverSpec {
 }
 
 const COVERS = {
-  ep01: { question: { zh: "對調兩條，為什麼變快？", en: "Swap two. Why faster?" }, Picture: SwapPicture },
+  ep01: { question: { zh: "對調兩條，為什麼變快？", en: "Swap two, go faster?" }, Picture: SwapPicture },
+  ep02: { question: { zh: "為什麼每 8 圈就卡一次？", en: "Why is every 8th slow?" }, Picture: EveryEighthPicture },
+  ep03: { question: { zh: "要開 Linux，還缺什麼？", en: "What does Linux need?" }, Picture: MissingPartsPicture },
 } satisfies Record<string, CoverSpec>;
 
 export type CoverProps = { ep: keyof typeof COVERS; lang: Lang };

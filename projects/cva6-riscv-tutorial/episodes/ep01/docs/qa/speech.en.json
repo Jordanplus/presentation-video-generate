@@ -1,0 +1,186 @@
+{
+ "review": "speech.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "ch01_s01": {
+   "fingerprint": "0ad29501cfdbd4eb1181",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；全文與稿子一致，CVA6 逐字母念，冒號與句間停頓正常。"
+  },
+  "ch01_s02": {
+   "fingerprint": "331c01d5199883124a03",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；全文一致，RISC-V 念 RISC-five、RTL 逐字母、64-bit 正確；caveat 音素略含糊，列入試聽。"
+  },
+  "ch01_s03": {
+   "fingerprint": "072bd9346b0a9c160420",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；lives 念動詞、reads 念現在式，RTL 逐字母正確。"
+  },
+  "ch02_s01": {
+   "fingerprint": "2ee991c90d9faa63b9e4",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；just read 的 read 音素是 red（過去式），已改對；a0、a4、a5、a1 句首都念字母 A，沒有漏字或怪停頓。"
+  },
+  "ch02_s02": {
+   "fingerprint": "f7b009cf5e963aacce7c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「total in a0」的 a0 音素是字母 A（eɪ），已改對；add 後的停頓與冒號相符，沒有漏字。"
+  },
+  "ch02_s03": {
+   "fingerprint": "4f844ac6188807cea0a7",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；ld、addi、bne 逐字母正確，separate 念形容詞，停頓正常。"
+  },
+  "ch03_s01": {
+   "fingerprint": "8486e648baff2382b6ed",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；four 被寫成 for 是同音，辨識器的寫法；數字與停頓正確。"
+  },
+  "ch03_s02": {
+   "fingerprint": "957230d04273daaac744",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；開頭 CVA6's 念成 C-V-A sixes，不再逐字母拼 S-I-X-S，後面 pipeline 接得順，六級名稱齊全、停頓正常。"
+  },
+  "ch03_s03": {
+   "fingerprint": "581bb65bf59e74c664c5",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「Open CVA6's」念成 C-V-A sixes，已改對；id_stage、ex_stage、issue_q 仍正確，全文與稿子一致。"
+  },
+  "ch03_s04": {
+   "fingerprint": "ddb5c0c0f951d0afee55",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異是同音字（too／two）與 CVA6 寫法，念法正確。"
+  },
+  "ch04_s01": {
+   "fingerprint": "eb14d0bea625fc0bf5d0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「CVA6's front end」念成 C-V-A sixes，已改對；bne、realign、queue 仍正確，全文與稿子一致。"
+  },
+  "ch04_s02": {
+   "fingerprint": "4aafe52a72456ec46b34",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；BHT、BTB、RAS 逐字母，records 念動詞，a4、a1 是字母 A，皆正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "52f2f76612330599ef63",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；BHT 逐字母，two-bit、not-takens 正確，停頓正常。"
+  },
+  "ch04_s04": {
+   "fingerprint": "19d492c44bd856e20da0",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；bne 逐字母三處都正確，沒有漏字。"
+  },
+  "ch04_s05": {
+   "fingerprint": "4cbb1a6847739d85d6bd",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；One 到 Five 的列舉與停頓正常，bne、ld 正確。"
+  },
+  "ch05_s01": {
+   "fingerprint": "55f53cc671829c1a1d6c",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「or a0」的音素辨識結果不一致（五次有三次像冠詞），但母音共振峰是字母 A 的滑音、長度與 ch02_s02 的 a0 相近，判為改對，列入試聽；其餘沒有漏字。"
+  },
+  "ch05_s02": {
+   "fingerprint": "538ce601fbe7bd67b048",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；records 念動詞、used 正確，停頓正常。"
+  },
+  "ch05_s03": {
+   "fingerprint": "ffa568878d05aa62ece9",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；write-back 被寫成 right back 是同音；reads 念現在式，a5、addi 正確。"
+  },
+  "ch05_s04": {
+   "fingerprint": "b85ae1ec83c8a3acb429",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「CVA6 uses」的 uses 念成動詞（z 音），已改對；6 後面加的逗號沒有造成明顯停頓，records、a4、bne 仍正確。"
+  },
+  "ch05_s05": {
+   "fingerprint": "d6bc28f63f164ff77416",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「add right」「assert」被聽錯是辨識器的問題，音素正確；LSU、ALU 逐字母，load-use 的 use 念名詞，合乎慣用。"
+  },
+  "ch06_s01": {
+   "fingerprint": "66f9e1eb9e3bf93c8182",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；add、addi 的差異是辨識器的寫法；ALU 逐字母，uses 念動詞，正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "9bdf452d1d2fb132ba0e",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；2.24、65、62、14、11 正確，no ALU 另剪短段複查正確。"
+  },
+  "ch06_s03": {
+   "fingerprint": "162dafe2128ab8fea9b2",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；LSU 逐字母，load-store、executes 正確，停頓正常。"
+  },
+  "ch07_s01": {
+   "fingerprint": "2851007e5f652ca83220",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；addi 的差異是辨識器的寫法；ld、uses 正確，停頓正常。"
+  },
+  "ch07_s02": {
+   "fingerprint": "6bc1088110d3e2656a78",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；「addi's」被聽成 ADD's 是辨識器的問題，音素是 add-eye's；CVA6 沒有拆錯。"
+  },
+  "ch07_s03": {
+   "fingerprint": "fc8d364d2a9411a5d733",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；add、addi、bne 與週期數逐一核對，差異都是辨識器的寫法，念法正確。"
+  },
+  "ch07_s04": {
+   "fingerprint": "52c0efbb03bf5a3ceaef",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；254、255、318 正確，停頓正常。"
+  },
+  "ch08_s01": {
+   "fingerprint": "0b14030e706a1fa370c9",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；addi 的差異是辨識器的寫法；Verilator、CVA6 正確，沒有漏字。"
+  },
+  "ch08_s02": {
+   "fingerprint": "a02c570fde933b79d708",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；issue_read_operands 的 read 念 reed，stall_raw 的 raw 念成單字，350 正確。"
+  },
+  "ch08_s03": {
+   "fingerprint": "d19cae95b234f0273bec",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-22",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字與 CVA6 寫法；ALU's、ld、eighth 正確，停頓正常。"
+  }
+ }
+}

@@ -118,7 +118,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
         );
       })}
 
-      <Appear at={exercise}>
+      <Appear at={exercise + 0.35}>
         <Box x={0} y={EX_Y} w={1808} h={184} color={THEME.textPrimary} strokeWidth={3} />
         <Lines x={28} y={EX_Y + 92} lines={zh ? ["動手", "試試"] : ["Try", "this"]} size={36} weight={700} anchor="start" />
       </Appear>

@@ -285,6 +285,31 @@
    "display": "binary 1000",
    "tts": "binary one zero zero zero",
    "note": "bits; was \"one thousand\""
+  },
+  {
+   "display": "CVA6's",
+   "tts": "C-V-A sixes",
+   "note": "\"6's\" was spelled out: S-I-X-S (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "just read",
+   "tts": "just red",
+   "note": "past tense (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "CVA6 uses",
+   "tts": "C-V-A 6, uses",
+   "note": "the verb, not the noun (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "in a0",
+   "tts": "in A-0",
+   "note": "the letter A, not the article (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "or a0",
+   "tts": "or A-0",
+   "note": "the letter A, not the article (independent audio review 2026-12-22)"
   }
  ]
 }

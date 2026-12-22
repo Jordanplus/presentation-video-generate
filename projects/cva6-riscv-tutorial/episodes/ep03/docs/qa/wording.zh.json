@@ -1,0 +1,192 @@
+{
+ "review": "wording.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "35178d1f8168f1605158",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "集名與八個章名依序是 AXI4、位址表、中斷、除錯、開機、三個平台、整合錯誤；第六章改成「開機流程」後，和畫面上的小標一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "9bae8dc6495c4ee21916",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用模擬的 CVA6 RTL 上的 Linux 命令列開場，問核心還缺什麼；旁白的五個需求和畫面的五格清單逐項對得上。"
+  },
+  "ch01_s02": {
+   "fingerprint": "f4ab867e7183b793777c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "接回第 2 集的 miss：平常 5 個週期、這次 20 個，多 15 個；畫面的整數編號和 64 byte 都與旁白相符。"
+  },
+  "ch01_s03": {
+   "fingerprint": "1747901bdc5da594d1f5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改成「這個系列介紹的專案」後句子通順，也和第 4 集的說法一致；core complex 的內容與兩個 port 在圖上都有標出。"
+  },
+  "ch02_s01": {
+   "fingerprint": "dee4cd11a69661d12858",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用 valid、ready 說明交握，第 2 週期拉高、第 4 週期傳完的例子正確；畫面「傳完之前不能改、不能收回」與旁白相同。"
+  },
+  "ch02_s02": {
+   "fingerprint": "6f74a3299af4e194047e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "五個 channel 的分工正確；重點改成「同時在路上（outstanding）」後，和旁白、畫面的「同時在路上：最多 8 筆」一致。"
+  },
+  "ch02_s03": {
+   "fingerprint": "ac3c11dd80d7dc51abdc",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "128 bit 等於 16 byte、64 byte 分 4 個 beat、len 寫 3 代表 4，算得正確；畫面的欄位說明聽完旁白就看得懂。"
+  },
+  "ch02_s04": {
+   "fingerprint": "0e465d40045548eb3551",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「提交的那一刻」和「比上一集多 3」改完更清楚；第 6、9、10～13、14～17、20 週期核對過實測紀錄與第 2 集，全部相符。"
+  },
+  "ch03_s01": {
+   "fingerprint": "4854e51814b34537059a",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說明裝置也用 load、store 存取，只差在位址；畫面的位址表、DECERR 與旁白的 access fault 前後連得起來。"
+  },
+  "ch03_s02": {
+   "fingerprint": "018ac8b5ebbd3ac87822",
+   "result": "REVISE",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "REVISE（重點第 3 條）：「Idempotent：讀取會不會改變裝置的狀態」→「Idempotent：讀取是不是沒有副作用」。Idempotent 的意思是沒有副作用，原句答「會」時反而不是 idempotent，和畫面表頭「讀取沒有副作用：是／否」相反；旁白與畫面文字不用改。"
+  },
+  "ch03_s03": {
+   "fingerprint": "ea28c707e57ccd0f811a",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "用 PLIC 的 claim 解釋讀取的副作用，畫面以「中斷 2」示範領走後再讀得到 0，和旁白的說法相同。"
+  },
+  "ch03_s04": {
+   "fingerprint": "d7d23220e4b4df918d9c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "RTL 三行各問什麼，畫面註解和旁白逐句對應；「等：還不是最老的」和代價的說明都正確易懂。"
+  },
+  "ch04_s01": {
+   "fingerprint": "81f3a729a79370dc265c",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "輪詢和中斷的差別講得白話，計時器中斷讓作業系統拿回控制權；畫面時間圖的用字與旁白一致。"
+  },
+  "ch04_s02": {
+   "fingerprint": "5dc35ecd56e752cce43d",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「中斷線才會回到 0」取代原本的「放下」，主詞清楚，也和畫面「改寫成 108，中斷線回到 0」一致；100、104、108 的例子正確。"
+  },
+  "ch04_s03": {
+   "fingerprint": "4133c65678e832bb6788",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "mepc、mcause、關中斷、跳到 mtvec 四個動作的順序和畫面四張卡片相同，也講明硬體不存一般暫存器。"
+  },
+  "ch04_s04": {
+   "fingerprint": "cb69bc312c2c37d8f3fa",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「中斷線就回到 0」和上一段用詞相同；存 31 個暫存器、改 mtimecmp、還原、mret 的步驟與畫面一致。"
+  },
+  "ch04_s05": {
+   "fingerprint": "2bae3f7557492b324bf1",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "PLIC 的 claim 與 complete 四步講得完整，30 個來源、UART 是 1 號與資料相符；畫面多寫的優先權 1 到 7 也正確。"
+  },
+  "ch05_s01": {
+   "fingerprint": "290cf40a56311e4dc2e5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "JTAG、Debug Module 和直接通到匯流排的路都有白話說明；沒有身分驗證的提醒在旁白、重點、畫面三處相同。"
+  },
+  "ch05_s02": {
+   "fingerprint": "9d5472f8e957016cd937",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "說清楚 halt 不是停時脈，而是改跑 ROM 裡的程式；畫面的三個問句和 dpc 的來回與旁白相符。"
+  },
+  "ch05_s03": {
+   "fingerprint": "3d9de3b82825e92539ce",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "單步後 dpc 前進 4 或 2 個 byte、51 支測試通過都與資料相符，也如實說 GDB 還沒有驗證。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5c5763234397c9c9ebe8",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "重置後的狀態和五條 boot ROM 指令與畫面逐條對應；沒畫出的 nop 有註明，第 5 集的簽章預告也對。"
+  },
+  "ch06_s02": {
+   "fingerprint": "e58e42fb6d64d8e125f8",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "OpenSBI 在 M 模式、kernel 在 S 模式的分工清楚；rdtime 由例外接手的四步，畫面與旁白順序相同。"
+  },
+  "ch06_s03": {
+   "fingerprint": "168781a4e493171d4bb6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "device tree 的型號、位址、中斷編號三項都在畫面標出；「RTL 的位址表」由同一份定義產生的說法前後一致。"
+  },
+  "ch06_s04": {
+   "fingerprint": "e204d46f405bcde70da6",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "「處理了 5,825 次中斷」取代「受理」後是自然說法，重點與畫面也同樣寫「處理」；7 號、5 號、9 號中斷都正確。"
+  },
+  "ch06_s05": {
+   "fingerprint": "45e339861d3c2a75f346",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐行解說 kernel 找到 PLIC、UART 再執行 init 的紀錄，畫面標註簡短正確，並接回開場的命令列。"
+  },
+  "ch07_s01": {
+   "fingerprint": "a16c9ac533392656e73e",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "重點改成「照規格執行指令」和「開到命令列」要多久後，和旁白一致；5.1 秒、1.4 秒、6,874 秒與資料相符。"
+  },
+  "ch07_s02": {
+   "fingerprint": "493334e0114465e89ab0",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "QBox 上的開機、指令集和中斷編號 5 與 1 都和前面章節接得上，也講明 CPU 是 QEMU，看不出週期與 cache。"
+  },
+  "ch07_s03": {
+   "fingerprint": "8cbd85863f4a56fbbe49",
+   "result": "REVISE",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "REVISE（重點第 3 條）：「每條指令、每次 trap 與中斷都和 Spike 比對：全部一致」→「每條指令、每次例外與中斷都和 Spike 比對：全部一致」。這一集第 4 章說中斷的處理過程就叫 trap，不能再和中斷並列；旁白、畫面標籤和第 4 集都說「例外」。旁白「6 億 7 千萬個週期」通順，不用改。"
+  },
+  "ch08_s01": {
+   "fingerprint": "6222edcf22c9d70b62a5",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "claim 被提早讀走的經過，旁白和畫面時間圖一致；配置長度填 0、正確答案是 2、不用改 RTL 都與 errata 相符。"
+  },
+  "ch08_s02": {
+   "fingerprint": "6bd3ff482a284b030888",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "56 減 39 等於 17 個高位元被丟掉，用 1000 變 000 的小例子聽得懂；畫面的修正做法與旁白一致。"
+  },
+  "ch08_s03": {
+   "fingerprint": "10c5208256cb00d45b3b",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "逐項回答開場的問題，畫面清單沿用第一段的五個名稱再加上除錯；商標聲明和其他集相同。"
+  }
+ }
+}

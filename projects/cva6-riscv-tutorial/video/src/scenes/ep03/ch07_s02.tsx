@@ -80,6 +80,7 @@ export const Ch07S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const counts = zh ? both : at("", "The counts don't matter");
   const caution = at("注意，", "One caution");
   const qemu = at("這裡的處理器", "The processor inside");
+  const notRtl = at("不是 CVA6 的 RTL", "It isn't the CVA6 RTL");
   const runs = at("它會執行指令", "It runs the same");
   const blind = at("但是看不出", "but it can't tell");
   const cannot = [
@@ -102,8 +103,8 @@ export const Ch07S02: React.FC<SceneProps> = ({ scene, lang }) => {
   ];
 
   const groups = [
-    { from: banner, to: cpuinfo, name: zh ? "開機鏈" : "Boot chain", sum: "OpenSBI → Linux → shell" },
-    { from: cpuinfo, to: irq, name: zh ? "指令集與虛擬記憶體" : "Instruction set and MMU", sum: "RV64IMAC, Sv39" },
+    { from: banner, to: cpuinfo, name: zh ? "開機流程" : "Boot chain", sum: "OpenSBI → Linux → shell" },
+    { from: cpuinfo, to: irq, name: zh ? "指令集與虛擬記憶體" : "Instructions, virtual memory", sum: "RV64IMAC, Sv39" },
     { from: irq, to: 1e9, name: zh ? "兩條中斷路線" : "Two interrupt paths", sum: "" },
   ];
 
@@ -378,10 +379,12 @@ export const Ch07S02: React.FC<SceneProps> = ({ scene, lang }) => {
       {/* what this platform can show */}
       <Appear at={qemu}>
         <Box x={PX} y={0} w={PW} h={692} color={THEME.textPrimary} />
-        {(zh ? ["QBox 的 CPU＝設定成 CVA6", "樣子的 QEMU，", "不是 CVA6 的 RTL"] : ["The CPU in QBox is QEMU,", "set up to look like CVA6,", "not the CVA6 RTL"]).map((l, i) => (
-          <T key={l} x={PX + 32} y={48 + i * 46} size={34} weight={700} color={i === 2 ? THEME.red : THEME.textPrimary}>
-            {l}
-          </T>
+        {(zh ? ["QBox 的 CPU＝設定成 CVA6", "樣子的 QEMU", "不是 CVA6 的 RTL"] : ["The CPU in QBox is QEMU,", "set up to look like CVA6.", "It is not the CVA6 RTL."]).map((l, i) => (
+          <Appear key={l} at={i === 2 ? notRtl : -1}>
+            <T x={PX + 32} y={48 + i * 46} size={34} weight={700} color={i === 2 ? THEME.red : THEME.textPrimary}>
+              {l}
+            </T>
+          </Appear>
         ))}
         <Appear at={runs}>
           <line x1={PX + 32} x2={PX + PW - 32} y1={192} y2={192} stroke={THEME.borderSubtle} strokeWidth={2} />

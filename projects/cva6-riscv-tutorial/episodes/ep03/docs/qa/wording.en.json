@@ -1,0 +1,192 @@
+{
+ "review": "wording.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "titles": {
+   "fingerprint": "83425e8de7186ea7b6b6",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "影片標題、tagline 與八章標題都是自然的英文，The Boot Chain、AXI4 用法正確，標題格式也和其他四集一致。"
+  },
+  "ch01_s01": {
+   "fingerprint": "2f369f12195f9756266d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "開場是跑在 CVA6 RTL 模擬上的 Linux 命令列；旁白缺的五樣東西和畫面清單、條列對得上，沒有把模擬說成晶片。"
+  },
+  "ch01_s02": {
+   "fingerprint": "204f77729177aa747e4c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "複習第 9 個整數 cache miss：5 週期變 20、多 15，一條 line 64 bytes 放 8 個整數，旁白、條列、圖上的數字相同。"
+  },
+  "ch01_s03": {
+   "fingerprint": "ea655a50555380f9bf19",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "core complex 的內容、CLINT／PLIC／Debug Module 的分工和兩個 port 說得清楚，圖上的 main crossbar、bus error unit 在後面幾幕也用同一個名稱。"
+  },
+  "ch02_s01": {
+   "fingerprint": "c65a93de556eb2a6635a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改後的 drop valid 和前面的 raises valid 成對，畫面 valid must stay 1 意思相同；第 2、第 4 週期的例子沒有動。"
+  },
+  "ch02_s02": {
+   "fingerprint": "cb8ca19f60589fd67c41",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "AR、R、AW、W、B 五個 channel 的說明正確，in flight 是業界用語，最多 8 筆讀取在旁白、條列、畫面一致。"
+  },
+  "ch02_s03": {
+   "fingerprint": "99bedfbb7f16d9d6f754",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "128 bits = 16 bytes、4 個 beat、len = 3 代表 4 個 beat 都正確，burst、INCR 用法標準。"
+  },
+  "ch02_s04": {
+   "fingerprint": "1be501b28f54927983d0",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "第 6、9、10–13、14–17、20 週期和量測紀錄相符，也講明是模擬用記憶體；load 9 asks 較口語，但看得懂，不必改。"
+  },
+  "ch03_s01": {
+   "fingerprint": "3d814c57308463a79e96",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "memory-mapped I/O、DECERR、access fault 用語正確，畫面位址表和旁白「讀到沒有裝置的位址就回報錯誤」一致。"
+  },
+  "ch03_s02": {
+   "fingerprint": "45c25d8dbbf4f3f85837",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "改後的 We'll get to that next 接得上下一句，畫面也已改成 coming up next；三種 PMA 屬性的名稱與 yes/no 表格方向正確。"
+  },
+  "ch03_s03": {
+   "fingerprint": "b64d411449820b2cfbc2",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（narration_en）原文「because any instruction can be cancelled before it commits. If an ordinary load goes out early and gets cancelled, no harm done.」→ 改成「because any instruction can be canceled before it commits. If an ordinary load goes out early and gets canceled, no harm done.」：條列和畫面都已改成美式拼法 canceled，只有旁白還是 cancelled，字幕和圖會同時出現兩種拼法；念法不變。ch03_s03.tsx 第 55 行用來對時間的 \"and gets cancelled\" 要一起改。"
+  },
+  "ch03_s04": {
+   "fingerprint": "f7184602cb07614876b5",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（narration_en）原文「so nothing ahead of it can get it cancelled.」→ 改成「so nothing ahead of it can get it canceled.」：和 ch03_s03 的條列、畫面以及 ch08_s01 的畫面統一成美式拼法 canceled；念法不變，只有字幕不同。"
+  },
+  "ch04_s01": {
+   "fingerprint": "47fa4dd17305a6083d8e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "drives a wire high 在旁白與條列一致，畫面的 device's wire、timer's wire 也接得上；polling 和 interrupt 的對比清楚。"
+  },
+  "ch04_s02": {
+   "fingerprint": "376bb6859de5651be8a2",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "mtime ≥ mtimecmp 時中斷線為 1，每秒 32,768 下、100／104／108 的例子和畫面、RTL 節錄都相符。"
+  },
+  "ch04_s03": {
+   "fingerprint": "17f7590ebf26f5126462",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "trap 的四個動作 mepc、mcause = 7、關中斷、跳到 mtvec 順序和畫面卡片相同，也說明硬體不存一般暫存器。"
+  },
+  "ch04_s04": {
+   "fingerprint": "257360c64e591ff83cef",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（on screen: video/src/scenes/ep03/ch04_s04.tsx:98）原文「next time into mtimecmp」→ 改成「write the next time to mtimecmp」：五個步驟的標題裡，這一條少了動詞，next time 還會被讀成「下次」；旁白說的是 writes the next time to mtimecmp。只改 mtimecmp 前面的字，估計放得下。"
+  },
+  "ch04_s05": {
+   "fingerprint": "8f89ecccddece8e7fbfc",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列改成 highest-priority interrupt 後和旁白、畫面 pick the highest priority 一致；30 個來源、UART 是 source 1、claim／complete 都正確。"
+  },
+  "ch05_s01": {
+   "fingerprint": "2af3f69d00754accaa65",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（on screen: video/src/scenes/ep03/ch05_s01.tsx:192）原文「anyone on JTAG controls the core」→ 改成「anyone with JTAG access controls the core」：旁白已改成 Anyone with JTAG access，畫面還留著同一個不自然的舊說法 on JTAG；估計放得下，不會碰到右邊的箭頭。"
+  },
+  "ch05_s02": {
+   "fingerprint": "b6efb10a0883414b8f89",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "halt 時核心改跑 Debug Module 裡的 ROM，dpc、Debug Mode、resume 的說法和畫面三個方塊的迴圈對得上。"
+  },
+  "ch05_s03": {
+   "fingerprint": "8d50cb48c1b6a9312164",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "dcsr 的 step 位元、前進 4 或 2 bytes、51 支 JTAG 測試都和畫面相符，GDB 尚未驗證也有如實說明。"
+  },
+  "ch06_s01": {
+   "fingerprint": "b6e85b372ae5cabe74c3",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（narration_en）原文「That's in episode 5.」→ 改成「That's in Episode 5.」：全系列都寫 Episode N（大寫），只有這一幕是小寫；念法不變，只有字幕不同。；（on screen: video/src/scenes/ep03/ch06_s01.tsx:222）原文「(episode 5)」→ 改成「(Episode 5)」：同一集其他畫面寫的是 see Episode 5、Episode 4，大小寫要一致。"
+  },
+  "ch06_s02": {
+   "fingerprint": "69ae3640f36e4e1f04b3",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "OpenSBI 在 M mode、kernel 在 S mode，rdtime 例外後由 OpenSBI 讀 mtime 的四個步驟，旁白和畫面順序相同。"
+  },
+  "ch06_s03": {
+   "fingerprint": "50fc36779e049d72287a",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "device tree 的 compatible、reg、interrupts 三欄和旁白三點對應，DTB、firmware image、單一位址定義的用詞一致。"
+  },
+  "ch06_s04": {
+   "fingerprint": "cae3215c9fe6e7a101cf",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（on screen: video/src/scenes/ep03/ch06_s04.tsx:124）原文「schedules / the next one」→ 改成「sets the next / timer interrupt」：旁白已把 schedule the next one 改掉，因為會誤解成 OpenSBI 在排下一個程式；畫面還是舊說法，正上方又是 which program runs next?，誤解更明顯。"
+  },
+  "ch06_s05": {
+   "fingerprint": "d41f990c33fc9e36762e",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列改成 identifies the machine, then finds… 符合開機紀錄的順序；30 個中斷、10.78 秒、init 與 BusyBox 的說明正確。"
+  },
+  "ch07_s01": {
+   "fingerprint": "46db4b7776e996c63d4c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "條列改成 an instruction set simulator 後和旁白、畫面一致；QBox 的 CPU 來自 QEMU，seconds 與 1.9 hours 的對比無誤。"
+  },
+  "ch07_s02": {
+   "fingerprint": "6896d5e5db67ca16a2c6",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "RV64IMAC、Sv39、計時器 5 號、UART 是 PLIC source 1 都和畫面的主控台輸出相符，也提醒 QEMU 不是 CVA6 RTL。"
+  },
+  "ch07_s03": {
+   "fingerprint": "6f1d5e7667d3a39a3ad4",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "6.71 億週期、4.72 億指令、50 MHz 約 13 秒、慢約五百倍算得起來；畫面 all equal 和第 4 集 all equal 的寫法相同。"
+  },
+  "ch08_s01": {
+   "fingerprint": "11bc83b037f82a7a740c",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "logic 與 no load ever had to wait its turn 改得正確，畫面 length 0: no load waits、canceled 也跟上；claim 讀到 0、應該是 2 沒有動。"
+  },
+  "ch08_s02": {
+   "fingerprint": "b6917298b0f3a78cb09a",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（on screen: video/src/scenes/ep03/ch08_s02.tsx:174）原文「each side made sense on its own; the agreement between them didn't match」→ 改成「each side made sense on its own; the agreement between them was broken」：旁白已改成 What was broken was the agreement；畫面還留著 the agreement didn't match，約定不會用 match。"
+  },
+  "ch08_s03": {
+   "fingerprint": "f6f0bc27c61cd4a615ae",
+   "result": "REVISE",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
+   "note": "（on screen: video/src/scenes/ep03/ch08_s03.tsx:54）原文「the agreements between them / have to match too」→ 改成「these pieces have to / agree with each other」：旁白已改成 all these pieces have to agree with each other；畫面還是舊的 agreements have to match。字變短，第 53 行箭頭的起點可以跟著左移。"
+  }
+ }
+}

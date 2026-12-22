@@ -1,0 +1,12 @@
+{
+ "review": "cover.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "d1978f88ac74caa75929",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "原尺寸與 320 x 180 都看過：「對調兩條，為什麼變快？」、兩排指令交叉、5 週期對 4 週期在小圖仍讀得到，右下角留空給片長；與用現在的 Cover.tsx 重新產生的圖一致。"
+  }
+ }
+}

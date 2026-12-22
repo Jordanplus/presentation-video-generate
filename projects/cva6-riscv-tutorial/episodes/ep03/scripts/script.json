@@ -76,7 +76,7 @@
           ],
           "diagram_spec": "Block diagram, revealed from inside to outside. Large rounded box 'core complex (cva6_cc)'. Inside, left: 'CVA6 core' with 'I-cache 32 KiB' and 'D-cache 32 KiB' attached. Below the core: a horizontal bar 'main crossbar' with two exits: left exit goes down to a port 'memory port, 128-bit AXI4'; right exit goes to a second bar 'I/O crossbar', from which hang three boxes 'CLINT - time', 'PLIC - interrupts', 'Debug Module - debugger', and a second port 'device port (MMIO), 64-bit AXI4'. Outside: the memory port connects to 'SRAM' and 'DRAM'; the device port connects to 'boot ROM' and 'UART'. A dashed outer frame 'SoC' surrounds everything. [ZH sentence 1: 「核心外面還有一層電路，叫 c…」] core complex frame. [ZH sentences 2-3: 「裡面有核心和兩個 cache…」 to 「這些名字後面會一個一個解釋」] caches, then the three helpers one per clause. [ZH sentences 4-5: 「Core complex 對…」 to 「匯流排，就是一組照著共同約定…」] the two ports light up. [ZH sentence 6: 「再往外，加上記憶體、開機用的…」] outside boxes and the SoC frame. [ZH sentence 7: 「專案附了一個接好的範例…」] the SoC frame gets the label \"reference SoC / 參考 SoC\". The path core -> D-cache -> main crossbar -> memory port -> DRAM is highlighted cyan at the end (this is our load). Keep this layout; later scenes reuse it as a map. Small print: 'bus error unit, JTAG pins and register slices not drawn'.",
           "illustration_prompt": null,
-          "narration_zh": "核心外面還有一層電路，叫 core complex；這個系列跟著的專案，在開源的 CVA6 上修正錯誤、再加上驗證，交付的就是這一整塊。裡面有核心和兩個 cache，再加上三個幫手：CLINT 管時間，PLIC 管中斷，Debug Module 給除錯器用。這些名字後面會一個一個解釋。Core complex 對外有兩個匯流排的 port，一個接記憶體，一個接其他裝置。匯流排，就是一組照著共同約定傳資料的連線。再往外，加上記憶體、開機用的 ROM，還有收送文字的序列埠 UART，就成了一個完整的系統，叫 SoC。專案附了一個接好的範例，叫參考 SoC，後面都用它來看。",
+          "narration_zh": "核心外面還有一層電路，叫 core complex；這個系列介紹的專案，在開源的 CVA6 上修正錯誤、再加上驗證，交付的就是這一整塊。裡面有核心和兩個 cache，再加上三個幫手：CLINT 管時間，PLIC 管中斷，Debug Module 給除錯器用。這些名字後面會一個一個解釋。Core complex 對外有兩個匯流排的 port，一個接記憶體，一個接其他裝置。匯流排，就是一組照著共同約定傳資料的連線。再往外，加上記憶體、開機用的 ROM，還有收送文字的序列埠 UART，就成了一個完整的系統，叫 SoC。專案附了一個接好的範例，叫參考 SoC，後面都用它來看。",
           "narration_en": "Around the core there's another layer, called the core complex. The project we follow in this series adds bug fixes and verification to the open-source CVA6, and this is the unit it delivers. It holds the core and its two caches, plus three helpers. The CLINT keeps time, the PLIC manages interrupts, and the Debug Module serves the debugger. We'll explain each one as we get to it. The core complex has two bus ports: one for memory, one for other devices. A bus is a set of wires that move data by agreed rules. Add memory, a boot ROM, and a UART, the serial port that sends and receives text, and you have a complete system: an SoC. The project includes a working example, the reference SoC, and we use it from here on."
         }
       ]
@@ -104,7 +104,7 @@
           "diagram_spec": "Timing diagram, 5 clock cycles numbered 1-5. Rows: clk, valid (low in 1, high in 2-4, low in 5), data (value 'A' held through 2-4, hatched elsewhere), ready (low in 1-3, high in 4, low in 5). Above it two boxes 'sender' and 'receiver' joined by three wires: valid ->, data ->, <- ready. [ZH sentences 1-3: 「核心這邊和記憶體那邊，忙的時…」 to 「最基本的規則只看兩條線」] boxes and wires. [ZH sentence 4: 「送的一方有東西要送，就把 v…」] valid row. [ZH sentence 5: 「收的一方可以收，就把 rea…」] ready row. [ZH sentences 6-7: 「時脈上升緣的時候，兩條線都是…」 to 「例如 valid 從第 2…」] a vertical orange line at the rising edge that ends cycle 4, label 'transfer'. [ZH sentence 8: 「等待的時候，送的一方不能改內…」] cycles 2-4 of valid and data get a bracket 'must not change'. This is a constructed example: small print 'illustrative waveform'.",
           "illustration_prompt": null,
           "narration_zh": "核心這邊和記憶體那邊，忙的時間不一樣，所以要先約定：怎樣才算真的傳到？這兩個 port 用的約定叫 AXI4，是 Arm 定義的匯流排協定。最基本的規則只看兩條線。送的一方有東西要送，就把 valid 拉高。收的一方可以收，就把 ready 拉高。時脈上升緣的時候，兩條線都是 1，這一筆才算傳完，這叫交握。例如 valid 從第 2 個週期開始是 1，ready 到第 4 個週期才是 1，那就在第 4 個週期傳完。等待的時候，送的一方不能改內容，也不能把 valid 收回去。",
-          "narration_en": "The core side and the memory side are busy at different times, so they have to agree: when does a transfer really count? Both ports use a protocol called AXI4, defined by Arm. The basic rule involves two wires. When the sender has something to send, it raises valid. When the receiver can take it, it raises ready. If both are high at a rising clock edge, the transfer is done. That's a handshake. Say valid goes high in cycle 2, but ready only in cycle 4. The transfer happens in cycle 4. While it waits, the sender can't change the data or take valid back."
+          "narration_en": "The core side and the memory side are busy at different times, so they have to agree: when does a transfer really count? Both ports use a protocol called AXI4, defined by Arm. The basic rule involves two wires. When the sender has something to send, it raises valid. When the receiver can take it, it raises ready. If both are high at a rising clock edge, the transfer is done. That's a handshake. Say valid goes high in cycle 2, but ready only in cycle 4. The transfer happens in cycle 4. While it waits, the sender can't change the data or drop valid."
         },
         {
           "id": "ch02_s02",
@@ -121,7 +121,7 @@
             "讀取：AR 送位址，R 送回資料",
             "寫入：AW 送位址、W 送資料，B 回報結果",
             "每個 channel 各有自己的 valid 與 ready",
-            "CVA6：最多 8 筆記憶體讀取同時在途"
+            "CVA6：最多 8 筆記憶體讀取同時在路上（outstanding）"
           ],
           "diagram_spec": "Two tall boxes: 'core complex' (left) and 'memory' (right). Between them five horizontal lanes with direction arrows, top to bottom: 'AR read address ->', '<- R read data', a gap, 'AW write address ->', 'W write data ->', '<- B write response'. [ZH sentences 1-2: 「AXI4 把存取記憶體的工作…」 to 「每個 channel 是一組…」] five empty lanes. [ZH sentence 3: 「讀取用兩個：AR 送出要讀的…」] AR and R light up. [ZH sentence 4: 「寫入用三個：AW 送位址，W…」] AW, W, B light up one per clause. [ZH sentences 5-7: 「為什麼要拆開」 to 「拆開以後，前一筆資料還在路上…」] animation on the read lanes: three address tokens A1, A2, A3 leave on AR one after another before the first data token D1 comes back on R. [ZH sentence 8: 「這顆 core comple…」] counter 'reads in flight: max 8' next to the AR lane.",
           "illustration_prompt": null,
@@ -167,7 +167,7 @@
           ],
           "diagram_spec": "Waterfall chart, x axis = cycle 0 to 20, cycle 0 = commit of load 8. Four rows. Row 'commit': markers at 0 (ld #8), 1 (add), 2 (addi), 3 (bne), 20 (ld #9); a ghost marker at 5 'normal position of ld #9'. Row 'core <-> crossbar': block at 6 'AR', blocks at 14, 15, 16, 17 'beat 1..4'. Row 'memory port': block at 9 'AR', blocks at 10, 11, 12, 13 with contents '9,10' '11,12' '13,14' '15,16'. Small print at the axis: 'cycle 0 here = 3 cycles before cycle 0 of Episode 2 / 這裡的第 0 週期，比第 2 集的早 3 個週期'. Row 'path': arrow 6->9 labelled '3 cycles', arrow 10->14 labelled '4 cycles'. [ZH sentences 3-8: 「把第 8 條 ld 提交，當…」 to 「第 20 個週期，下一條 l…」] each marker appears with the sentence that names its cycle. [ZH sentence 9: 「平常它在第 5 個週期就提交…」] the span 5->20 is shaded orange with '15 extra cycles'. [ZH sentence 10: 「這裡的記憶體是模擬用的模型…」] small print: 'sum_a, first pass; the same pattern at all 7 line crossings; testbench memory model'. Second small print under the arrow 6->9: 'three register stages on the way, placed there for a faster clock (more in Episode 5)'.",
           "illustration_prompt": null,
-          "narration_zh": "現在看實測。我們在 core complex 的邊界加了一小段程式，只負責印出每一次交握，再跑同一個迴圈。把第 8 條 ld 提交，當作第 0 個週期；上一集是從第 9 條 ld 送出請求開始算，所以同一件事，這裡的數字會多 3。第 6 個週期，讀取請求離開 cache。第 9 個週期，請求出現在記憶體 port。第 10 到 13 個週期，4 個 beat 連續回來，每個帶兩個整數。第 14 到 17 個週期，資料回到核心這邊。第 20 個週期，下一條 ld 提交。平常它在第 5 個週期就提交了，多出來的 15 個週期，就是在等這一趟來回。這裡的記憶體是模擬用的模型，下一個週期就回應，不能當成真正 DRAM 的數字。",
+          "narration_zh": "現在看實測。我們在 core complex 的邊界加了一小段程式，只負責印出每一次交握，再跑同一個迴圈。把第 8 條 ld 提交的那一刻，當作第 0 個週期；上一集是從第 9 條 ld 送出請求開始算，所以同一件事，這裡的數字比上一集多 3。第 6 個週期，讀取請求離開 cache。第 9 個週期，請求出現在記憶體 port。第 10 到 13 個週期，4 個 beat 連續回來，每個帶兩個整數。第 14 到 17 個週期，資料回到核心這邊。第 20 個週期，下一條 ld 提交。平常它在第 5 個週期就提交了，多出來的 15 個週期，就是在等這一趟來回。這裡的記憶體是模擬用的模型，下一個週期就回應，不能當成真正 DRAM 的數字。",
           "narration_en": "Now the measurement. We attached a small probe at the edge of the core complex that only prints every handshake, and ran the same loop. Call the commit of load number 8 cycle 0. Last episode we counted from the moment load number 9 sent its request, so the same event is 3 cycles later on this scale. In cycle 6, the read request leaves the cache. In cycle 9, it shows up at the memory port. In cycles 10 through 13, four beats come back, two integers in each. In cycles 14 through 17, the data reaches the core side. In cycle 20, the next load commits. Normally that would be cycle 5. The 15 extra cycles are the wait for this round trip. Keep in mind that this memory is a simulation model that answers in the very next cycle. It's not a real DRAM number."
         }
       ]
@@ -214,12 +214,12 @@
             "可執行：能不能從這裡抓指令",
             "可快取：資料能不能留在 cache",
             "Idempotent：讀取會不會改變裝置的狀態",
-            "可不可快取，也決定走哪個 port，兩者一定一致"
+            "能不能快取，也決定走哪個 port，兩者一定一致"
           ],
           "diagram_spec": "Table with 5 rows and 3 yes/no columns 'executable', 'cacheable', 'idempotent (reading changes nothing)'. Rows: DRAM yes/yes/yes; boot ROM yes/no/yes; UART no/no/no; CLINT no/no/no; PLIC no/no/no. [ZH sentences 2-3: 「CVA6 有一份參數設定，叫…」 to 「RISC-V 規格叫它 PM…」] title chip: 'PMA = Physical Memory Attributes'. [ZH sentences 5-7: 「第一，能不能執行：從 UAR…」 to 「第三，讀取會不會有副作用，下…」] one column per sentence, in the order executable, cacheable, idempotent. With the cacheable column a small loop icon at the UART row: 'cached status = old status'. [ZH sentences 8-9: 「Core complex 還…」 to 「兩件事用同一組規則，就不會互…」] the cacheable column feeds a two-way switch: 'yes -> memory port', 'no -> device side'; our load's path to DRAM highlighted cyan. Values from the reference SoC.",
           "illustration_prompt": null,
-          "narration_zh": "不同的位址，規矩也不一樣。CVA6 有一份參數設定，叫配置，裡面替每一段位址寫好屬性。RISC-V 規格叫它 PMA，意思是實體記憶體屬性。這裡看三個。第一，能不能執行：從 UART 抓指令一定是錯的，直接擋下來。第二，能不能快取：UART 的狀態隨時會變，如果存進 cache，就會繼續讀到舊的狀態。第三，讀取會不會有副作用，下一幕專門講。Core complex 還用第二個屬性來分路：可以快取的位址，走記憶體 port；其他的，走裝置那一邊。兩件事用同一組規則，就不會互相矛盾。",
-          "narration_en": "Different addresses come with different rules. CVA6 has a set of parameters called its configuration, and it gives each range of addresses its attributes. RISC-V calls these PMAs: physical memory attributes. Here are three. First, is it executable? Fetching instructions from the UART is always a mistake, so it gets blocked. Second, is it cacheable? The UART's status keeps changing. Put it in the cache, and you'd keep reading the old status. Third, does reading it have side effects? That's the next scene. The core complex also uses the second attribute for routing. Cacheable addresses go to the memory port, and the rest go to the device side. One set of rules, so the two can't disagree."
+          "narration_zh": "不同的位址，規矩也不一樣。CVA6 有一份參數設定，叫配置，裡面替每一段位址寫好屬性。RISC-V 規格叫它 PMA，意思是實體記憶體屬性。這裡看三個。第一，能不能執行：從 UART 抓指令一定是錯的，直接擋下來。第二，能不能快取：UART 的狀態隨時會變，如果存進 cache，就會繼續讀到舊的狀態。第三，讀取會不會有副作用，下一段專門講。Core complex 還用第二個屬性來分路：可以快取的位址，走記憶體 port；其他的，走裝置那一邊。兩件事用同一組規則，就不會互相矛盾。",
+          "narration_en": "Different addresses come with different rules. CVA6 has a set of parameters called its configuration, and it gives each range of addresses its attributes. RISC-V calls these PMAs: physical memory attributes. Here are three. First, is it executable? Fetching instructions from the UART is always a mistake, so it gets blocked. Second, is it cacheable? The UART's status keeps changing. Put it in the cache, and you'd keep reading the old status. Third, does reading it have side effects? We'll get to that next. The core complex also uses the second attribute for routing. Cacheable addresses go to the memory port, and the rest go to the device side. One set of rules, so the two can't disagree."
         },
         {
           "id": "ch03_s03",
@@ -229,7 +229,7 @@
           "on_screen_bullets": [
             "Memory: read it 100 times, same answer",
             "PLIC claim register: reading it takes the interrupt",
-            "A load sent early, then cancelled: the interrupt is lost"
+            "A load sent early, then canceled: the interrupt is lost"
           ],
           "on_screen_bullets_zh": [
             "一般記憶體：讀一百次，結果都一樣",
@@ -277,7 +277,7 @@
           "on_screen_title_zh": "一直問，還是等通知？",
           "on_screen_bullets": [
             "Polling: the program keeps reading the status register",
-            "Interrupt: the device raises a wire, the core stops and handles it",
+            "Interrupt: the device drives a wire high, the core stops and handles it",
             "Timer interrupt: gives control back to the operating system"
           ],
           "on_screen_bullets_zh": [
@@ -288,7 +288,7 @@
           "diagram_spec": "Two horizontal timelines. Top 'polling': the core row is filled with repeated small blocks 'ready?' 'ready?' 'ready?' and finally 'send'. Next to it the real code from the example's console driver, title `sw/examples/bsp/bsp.c`: `while (!(REG32(UART_LSR) & UART_LSR_THRE)) ;` / `REG32(UART_THR) = (uint8_t)c;`. Bottom 'interrupt': the core row shows 'loop' blocks, the device row raises a line, the core row shows 'handler', then 'loop' again. [ZH sentences 2-4: 「最簡單的方法是一直問，叫輪詢…」 to 「這段時間，核心什麼正事也沒做」] top. [ZH sentences 5-6: 「另一個方法反過來：核心先做自…」 to 「核心停下手上的程式，處理完再…」] bottom. [ZH sentences 7-8: 「作業系統特別需要計時器中斷」 to 「如果某個程式一直佔住核心，時…」] the device label changes to 'timer', the core row shows 'program A' -> 'OS' -> 'program B'. Illustrative timelines, not to scale.",
           "illustration_prompt": null,
           "narration_zh": "裝置有事要告訴核心，該怎麼做？最簡單的方法是一直問，叫輪詢，英文是 polling。我們的示範程式印字就是這樣：它一直讀 UART 的狀態，直到 UART 說，可以再收一個字元。這段時間，核心什麼正事也沒做。另一個方法反過來：核心先做自己的事，裝置需要處理的時候，拉起一條線，這叫中斷。核心停下手上的程式，處理完再接著做。作業系統特別需要計時器中斷。如果某個程式一直佔住核心，時間到了，計時器中斷會讓作業系統拿回控制權。",
-          "narration_en": "How does a device get the core's attention? The simplest way is for the core to keep asking. That's polling. Our demo program prints text this way: it reads the UART's status over and over until the UART can take another character. Meanwhile, the core gets nothing useful done. The other way turns it around. The core does its own work, and when a device needs something, it raises a wire. That's an interrupt. The core pauses the program, handles it, and picks up where it left off. An operating system especially needs the timer interrupt. If some program hogs the core, the timer gives control back to the operating system."
+          "narration_en": "How does a device get the core's attention? The simplest way is for the core to keep asking. That's polling. Our demo program prints text this way: it reads the UART's status over and over until the UART can take another character. Meanwhile, the core gets nothing useful done. The other way turns it around. The core does its own work, and when a device needs something, it drives a wire high. That's an interrupt. The core pauses the program, handles it, and picks up where it left off. An operating system especially needs the timer interrupt. If some program hogs the core, the timer gives control back to the operating system."
         },
         {
           "id": "ch04_s02",
@@ -309,7 +309,7 @@
           ],
           "diagram_spec": "Left: two 64-bit registers 'mtime' and 'mtimecmp' feeding a comparator '>=' whose output is the wire 'timer interrupt -> core'; a small input arrow 'rtc_i tick' into mtime. Right: RTL excerpt, title `corev_apu/clint/clint.sv`: `if (mtime_q >= mtimecmp_q[i]) begin` / `  timer_irq_o[i] = 1'b1;` / `end else begin` / `  timer_irq_o[i] = 1'b0;` / `end`. Bottom: number line 100, 101, 102, 103, 104, 105, 106: a flag 'mtimecmp = 104'; the wire below is 0 up to 103 and 1 from 104. [ZH sentences 1-2: 「計時器放在 CLINT 裡…」 to 「第一個叫 mtime，它一直…」] mtime. [ZH sentence 3: 「第二個叫 mtimecmp…」] mtimecmp. [ZH sentences 4-5: 「只要 mtime 大於或等於…」 to 「看 RTL，真的就只是一個比…」] comparator and RTL. [ZH sentences 6-7: 「舉例來說，現在數到 100…」 to 「條件成立的期間，它會一直是…」] number line animates. [ZH sentence 8: 「軟體要寫入更晚的時間，例如…」] the flag moves to 108 and the wire drops to 0. The numbers 100-108 are an example.",
           "illustration_prompt": null,
-          "narration_zh": "計時器放在 CLINT 裡，靠兩個 64 位元的暫存器工作。第一個叫 mtime，它一直往上數，在這個參考 SoC 裡，每秒數 32,768 下。第二個叫 mtimecmp，由軟體寫入，代表下一次中斷的時間。只要 mtime 大於或等於 mtimecmp，中斷線就是 1。看 RTL，真的就只是一個比較器。舉例來說，現在數到 100，軟體寫入 104，再數 4 下，中斷線就拉起來。條件成立的期間，它會一直是 1。軟體要寫入更晚的時間，例如 108，它才會放下。",
+          "narration_zh": "計時器放在 CLINT 裡，靠兩個 64 位元的暫存器工作。第一個叫 mtime，它一直往上數，在這個參考 SoC 裡，每秒數 32,768 下。第二個叫 mtimecmp，由軟體寫入，代表下一次中斷的時間。只要 mtime 大於或等於 mtimecmp，中斷線就是 1。看 RTL，真的就只是一個比較器。舉例來說，現在數到 100，軟體寫入 104，再數 4 下，中斷線就拉起來。條件成立的期間，它會一直是 1。軟體要寫入更晚的時間，例如 108，中斷線才會回到 0。",
           "narration_en": "The timer lives in the CLINT, and it uses two 64-bit registers. The first, mtime, just keeps counting up, 32,768 times per second in this reference SoC. The second, mtimecmp, is written by software and holds the time of the next interrupt. Whenever mtime is greater than or equal to mtimecmp, the interrupt line is 1. Look at the RTL: it really is just a comparator. Say the count is 100, and software writes 104. Four ticks later, the line goes high. It stays at 1 as long as the condition holds, until software writes a later time, say 108."
         },
         {
@@ -353,7 +353,7 @@
           ],
           "diagram_spec": "Continues the previous picture. [ZH sentences 2-5: 「處理程式一開始，先把 31…」 to 「Mret 在這裡做兩件事：跳…」] vertical flow, step by step, in the 'handler code' box: '1 save x1-x31 to the stack' -> '2 mcause = 7 -> timer handler' -> '3 mtimecmp = mtime + 4' -> '4 restore x1-x31' -> '5 mret'. Beside step 3 the real code, title `sw/examples/03_timer/main.c`: `REG64(CLINT_MTIMECMP) = REG64(CLINT_MTIME) + TICKS;`. [ZH sentence 6: 「於是 addi 接著執行，加…」] an arrow from mret goes back to `addi a4,a4,8` in the loop, which now gets its green tick; next to it 'interrupts back on'. [ZH sentence 7: 「專案裡有一支範例程式，就這樣…」] a terminal card with the example's checked output: `timer: 3 interrupts` / `software interrupt: 1, msip now 0` / `PASS`.",
           "illustration_prompt": null,
-          "narration_zh": "接下來輪到軟體。處理程式一開始，先把 31 個整數暫存器全部存到記憶體。接著讀 mcause，知道原因是計時器，就把下一次的時間寫進 mtimecmp，中斷線就放下了。然後把暫存器還原，最後執行一條特別的指令，叫 mret。Mret 在這裡做兩件事：跳回 mepc 記下的位址，同時把中斷的總開關恢復成原來的樣子。於是 addi 接著執行，加總的結果不受影響，迴圈根本不知道自己被打斷過。專案裡有一支範例程式，就這樣連續處理 3 次計時器中斷，在 RTL 上執行，輸出也檢查過。",
+          "narration_zh": "接下來輪到軟體。處理程式一開始，先把 31 個整數暫存器全部存到記憶體。接著讀 mcause，知道原因是計時器，就把下一次的時間寫進 mtimecmp，中斷線就回到 0。然後把暫存器還原，最後執行一條特別的指令，叫 mret。Mret 在這裡做兩件事：跳回 mepc 記下的位址，同時把中斷的總開關恢復成原來的樣子。於是 addi 接著執行，加總的結果不受影響，迴圈根本不知道自己被打斷過。專案裡有一支範例程式，就這樣連續處理 3 次計時器中斷，在 RTL 上執行，輸出也檢查過。",
           "narration_en": "The rest is up to software. The handler starts by saving all 31 integer registers to memory. Then it reads mcause, sees that it was the timer, and writes the next time to mtimecmp, so the interrupt line drops. It restores the registers, and finally executes a special instruction called mret. Here, mret does two things: it jumps back to the address in mepc, and it puts the interrupt switch back the way it was. So the addi runs next, the sum comes out the same, and the loop never knows it was interrupted. The project has an example program that handles three timer interrupts this way. It runs on the RTL, and its output is checked."
         },
         {
@@ -364,7 +364,7 @@
           "on_screen_bullets": [
             "30 interrupt sources, each with a priority",
             "Reference SoC: the UART is source 1",
-            "Claim: read the number of the most important interrupt",
+            "Claim: read the number of the highest-priority interrupt",
             "Complete: write the number back when done"
           ],
           "on_screen_bullets_zh": [
@@ -405,7 +405,7 @@
           "diagram_spec": "Left to right: 'debugger (on a PC)' -> four thin wires labelled TCK, TMS, TDI, TDO -> 'Debug Module' inside the core complex map from ch01_s03 -> two arrows: one to 'CVA6 core' labelled 'halt / resume / registers', one to 'main crossbar' labelled 'memory and devices, without the core'. [ZH sentence 1: 「假設程式卡住了，一個字都沒印…」] a terminal with no output and a question mark over 'a0 = ?'. [ZH sentences 3-5: 「外面的除錯器透過 JTAG…」 to 「它在晶片裡接到 Debug…」] wires, bits moving one at a time. [ZH sentence 6: 「Debug Module 收…」] arrow to the core. [ZH sentence 7: 「它還有一條自己的路通到匯流排…」] arrow to the crossbar. [ZH sentences 8-9: 「不過這個設計沒有身分驗證，接…」 to 「所以做成產品時，SoC 要自…」] an open padlock on the JTAG pins, caption 'product: disable or restrict'. Small print: 'optional reset pin TRST not drawn'.",
           "illustration_prompt": null,
           "narration_zh": "假設程式卡住了，一個字都沒印出來，你要怎麼知道 a0 現在是多少？這就要靠除錯的硬體。外面的除錯器透過 JTAG 連進來。JTAG 是一種串列介面，只用幾根腳位，一次傳一個位元。它在晶片裡接到 Debug Module。Debug Module 收到命令，可以叫核心停下、繼續，也可以讀寫暫存器。它還有一條自己的路通到匯流排，不必停下核心，就能讀寫記憶體。不過這個設計沒有身分驗證，接上 JTAG 就能控制整顆核心。所以做成產品時，SoC 要自己關掉它，或是加上限制。",
-          "narration_en": "Suppose your program hangs without printing a thing. How do you find out what's in a0? That's what the debug hardware is for. A debugger on the outside connects through JTAG, a serial interface that uses just a few pins and moves one bit at a time. Inside the chip, it leads to the Debug Module, which takes commands: stop the core, resume it, read or write its registers. It also has its own path to the bus, so it can access memory without stopping the core. But there's no authentication in this design. Anyone on JTAG can control the whole core. So in a real product, the SoC has to disable or restrict it."
+          "narration_en": "Suppose your program hangs without printing a thing. How do you find out what's in a0? That's what the debug hardware is for. A debugger on the outside connects through JTAG, a serial interface that uses just a few pins and moves one bit at a time. Inside the chip, it leads to the Debug Module, which takes commands: stop the core, resume it, read or write its registers. It also has its own path to the bus, so it can access memory without stopping the core. But there's no authentication in this design. Anyone with JTAG access can control the whole core. So in a real product, the SoC has to disable or restrict it."
         },
         {
           "id": "ch05_s02",
@@ -456,7 +456,7 @@
     {
       "chapter_num": 6,
       "title_en": "The Boot Chain: From Reset to a Shell",
-      "title_zh": "開機鏈：從重置到命令列",
+      "title_zh": "開機流程：從重置到命令列",
       "scenes": [
         {
           "id": "ch06_s01",
@@ -539,12 +539,12 @@
             "CLINT 的計時器中斷，一定先到 M 模式",
             "OpenSBI 設定 STIP 位元：S 模式的計時器中斷",
             "UART 的中斷可以直接送到 S 模式",
-            "RTL 上從重置到命令列：受理 5,825 次中斷"
+            "RTL 上從重置到命令列：處理 5,825 次中斷"
           ],
           "diagram_spec": "Three horizontal lanes: 'S mode: Linux kernel', 'M mode: OpenSBI', 'hardware: CLINT / PLIC'. Path 1 (orange), [ZH sentences 2-5: 「CLINT 的計時器中斷只能…」 to 「回到 S 模式，kernel…」] arrow by arrow: CLINT 'mtime >= mtimecmp' -> up to OpenSBI 'machine timer interrupt' -> small box 'set STIP = 1' -> up to Linux 'supervisor timer interrupt' -> box 'scheduler' -> arrow back down 'ecall: next time'. Path 2 (cyan), [ZH sentence 6: 「UART 的中斷就比較直接…」] PLIC 'UART, source 1' -> directly up to Linux, passing OpenSBI's lane without stopping. [ZH sentence 7: 「從重置到出現命令列，RTL…」] counter card '5,825 interrupts, reset to shell'. ",
           "illustration_prompt": null,
-          "narration_zh": "計時器中斷，在 Linux 底下的路線多轉了一手。CLINT 的計時器中斷只能送到 M 模式，所以先接到的是 OpenSBI。但是真正需要它的是 Linux。於是 OpenSBI 去設定一個位元，叫 STIP，意思是：S 模式的計時器中斷來了。回到 S 模式，kernel 就收到這個中斷，決定接下來換哪個程式執行，再用 ecall 請 OpenSBI 約好下一次的時間。UART 的中斷就比較直接：PLIC 有一條線專門通知 S 模式，不必經過 OpenSBI。從重置到出現命令列，RTL 上一共受理了 5,825 次中斷。",
-          "narration_en": "Under Linux, the timer interrupt takes one extra hop. The CLINT's timer interrupt can only go to M mode, so OpenSBI gets it first. But Linux is the one that needs it. So OpenSBI sets a bit called STIP, which means: there's a timer interrupt for S mode. Back in S mode, the kernel receives it, decides which program runs next, and uses ecall to ask OpenSBI to schedule the next one. The UART's interrupt is more direct. The PLIC has a separate line for S mode, so it skips OpenSBI. From reset to the command prompt, the RTL took 5,825 interrupts in all."
+          "narration_zh": "計時器中斷，在 Linux 底下的路線多轉了一手。CLINT 的計時器中斷只能送到 M 模式，所以先接到的是 OpenSBI。但是真正需要它的是 Linux。於是 OpenSBI 去設定一個位元，叫 STIP，意思是：S 模式的計時器中斷來了。回到 S 模式，kernel 就收到這個中斷，決定接下來換哪個程式執行，再用 ecall 請 OpenSBI 約好下一次的時間。UART 的中斷就比較直接：PLIC 有一條線專門通知 S 模式，不必經過 OpenSBI。從重置到出現命令列，RTL 上一共處理了 5,825 次中斷。",
+          "narration_en": "Under Linux, the timer interrupt takes one extra hop. The CLINT's timer interrupt can only go to M mode, so OpenSBI gets it first. But Linux is the one that needs it. So OpenSBI sets a bit called STIP, which means: there's a timer interrupt for S mode. Back in S mode, the kernel receives it, decides which program runs next, and uses ecall to ask OpenSBI to set the next timer interrupt. The UART's interrupt is more direct. The PLIC has a separate line for S mode, so it skips OpenSBI. From reset to the command prompt, the RTL took 5,825 interrupts in all."
         },
         {
           "id": "ch06_s05",
@@ -552,7 +552,7 @@
           "on_screen_title": "Linux Comes Up",
           "on_screen_title_zh": "Linux 開起來了",
           "on_screen_bullets": [
-            "Kernel finds the machine, the PLIC and the UART",
+            "Kernel identifies the machine, then finds the PLIC and the UART",
             "Kernel time 10.78 s: runs init, the first user program",
             "BusyBox provides the shell",
             "All of it is the real log of the RTL run"
@@ -581,16 +581,16 @@
           "on_screen_title": "Spike, QBox, RTL: What Each One Is For",
           "on_screen_title_zh": "Spike、QBox、RTL：各自用來做什麼",
           "on_screen_bullets": [
-            "Spike: executes the instruction set, no pipeline - the reference",
+            "Spike: an instruction set simulator, no pipeline - the reference",
             "QBox: an independent virtual platform for cross-checking",
             "RTL: the actual design, simulated cycle by cycle",
             "Seconds, seconds, and 1.9 hours"
           ],
           "on_screen_bullets_zh": [
-            "Spike：只執行指令集、不模擬 pipeline，當參考模型",
+            "Spike：只照規格執行指令、不模擬 pipeline，當參考模型",
             "QBox：另一套獨立的虛擬平台，用來交叉比對",
             "RTL：真正的設計，一個週期一個週期模擬",
-            "幾秒、幾秒，以及 1.9 小時"
+            "開到命令列：Spike、QBox 各要幾秒，RTL 要 1.9 小時"
           ],
           "diagram_spec": "Top: one box 'firmware image: OpenSBI + Linux + BusyBox + DTB', three arrows down to three columns. Column 1 'Spike': 'RISC-V instruction set simulator', 'to the boot marker: 5.1 s'. Column 2 'QBox': 'SystemC platform, CPU from QEMU', '1.4 s'. Column 3 'CVA6 RTL (Verilator)': 'every clock cycle', '6,874 s'. [ZH sentences 2-6: 「第一個是 Spike，RIS…」 to 「第三個才是 CVA6 的 R…」] column by column: Spike, QBox, RTL. [ZH sentence 5: 「它和 Spike 各自獨立，…」] between columns 1 and 2 a double arrow 'same result?'. [ZH sentences 7-8: 「前兩個幾秒就開到命令列，R…」 to 「先用快的平台確認軟體，再跑…」] the times light up, then a left-to-right arrow under the columns 'check the software first -> then the hardware'. Small print: 'host seconds on one development machine; recorded on different days, image builds differ in one comment line; the RTL time includes the step-by-step comparison with Spike'.",
           "illustration_prompt": null,
@@ -638,7 +638,7 @@
           ],
           "diagram_spec": "[ZH sentence 2: 「那 1.9 小時，它模擬了…」] Left: counters roll up to '671,239,117 cycles' and '471,517,122 instructions'. [ZH sentence 3: 「照參考 SoC 的 50 M…」] a formula card '671,239,117 cycles / 50 MHz = 13.4 s' next to '6,932 s simulated on a computer', bar lengths 1 : 516. [ZH sentence 4: 「慢，但有價值：每條提交的指令…」] two parallel tapes 'CVA6 RTL' and 'Spike' advancing in step, an '=' between each pair of entries, counter '471,563,393 events, all equal'. [ZH sentence 5: 「比了什麼、比不到什麼，下一集…」] tag 'Episode 4'. [ZH sentence 6: 「這是模擬，還沒有在 FPG…」] a grey card 'FPGA: not started'. Small print: 'cycle count with the testbench memory model, not a real DRAM'; 'device reads and counter values are handed from the RTL to Spike, not compared'.",
           "illustration_prompt": null,
-          "narration_zh": "回到 RTL。那 1.9 小時，它模擬了大約 6 億 7 千萬週期，提交 4 億 7 千萬條指令。照參考 SoC 的 50 MHz 換算，同樣的週期數只要約 13 秒，模擬慢了大約五百倍。慢，但有價值：每條提交的指令、每次例外和中斷都當場和 Spike 比對，從重置到命令列，全部一致。比了什麼、比不到什麼，下一集講。這是模擬，還沒有在 FPGA 上開過機。",
+          "narration_zh": "回到 RTL。那 1.9 小時，它模擬了大約 6 億 7 千萬個週期，提交 4 億 7 千萬條指令。照參考 SoC 的 50 MHz 換算，同樣的週期數只要約 13 秒，模擬慢了大約五百倍。慢，但有價值：每條提交的指令、每次例外和中斷都當場和 Spike 比對，從重置到命令列，全部一致。比了什麼、比不到什麼，下一集講。這是模擬，還沒有在 FPGA 上開過機。",
           "narration_en": "Back to the RTL. What happened in those 1.9 hours? The simulation ran about 671 million cycles and committed about 472 million instructions. The reference SoC is specified at 50 megahertz. At that speed, the same number of cycles would take about 13 seconds, so the simulation is roughly five hundred times slower. But it buys us something. Every committed instruction, every exception, and every interrupt was compared with Spike on the spot, from reset to the prompt, and all of them matched. What gets compared, and what can't be, is the topic of the next episode. Just remember that this is simulation. The design hasn't been booted on an FPGA yet."
         }
       ]
@@ -655,7 +655,7 @@
           "on_screen_title_zh": "錯誤一：消失的中斷",
           "on_screen_bullets": [
             "The rule was in the RTL, but no region was declared",
-            "Length 0: no address ever had to wait",
+            "Length 0: no load ever had to wait its turn",
             "Claim was read early, then the older load trapped",
             "Fix: fill in the device region - no RTL change"
           ],
@@ -668,7 +668,7 @@
           "diagram_spec": "Top left: configuration before and after, title 'CPU configuration': before `NonIdempotentLength: {64'b0, 64'b0}` (red), after `NonIdempotentLength: {64'b0, 64'h7E00_0000}` (green). Next to it the address map with the range 0x0200_0000 - 0x8000_0000 shaded after the fix. Bottom: the real test sequence, title `speculative_claim.S`: `ld t6, 1(t0)   # misaligned: traps at commit` / `lw t4, 0(s1)   # claim`. Timeline with three marks: 'claim read reaches the PLIC, interrupt 2 taken' -> 'ld traps' -> 'handler returns, claim read again: 0 (expected 2)'. [ZH sentences 4-5: 「這個電路 RTL 裡本來就有」 to 「問題出在配置：有副作用的位址…」] configuration. [ZH sentences 6-8: 「測試是這樣寫的：先放一條位址…」 to 「等例外處理完，再讀一次 cl…」] timeline mark by mark. [ZH sentence 9: 「修正不用改 RTL，把裝置的…」] fix, timeline replays with the claim read held back, result 2. Small print: 'errata AE0024'.",
           "illustration_prompt": null,
           "narration_zh": "最後看兩個整合時真的踩到的錯誤。第一個：中斷不見了。前面說過，讀 claim 的 load 要等到自己最老，才能送出去。這個電路 RTL 裡本來就有。問題出在配置：有副作用的位址範圍，長度填的是 0，等於沒有任何位址需要等。測試是這樣寫的：先放一條位址沒有對齊的 ld，也就是位址不是 8 的倍數，它會產生例外；後面緊跟著一條讀 claim 的 load。結果，例外還沒處理，claim 已經送出去，把中斷領走了。等例外處理完，再讀一次 claim，拿到的是 0，正確答案是 2，也就是那個中斷的編號。修正不用改 RTL，把裝置的位址範圍填進配置就好。",
-          "narration_en": "Let's finish with two bugs that really came up during integration. Bug one: the interrupt that disappeared. Earlier, we said a load from claim has to wait until it's the oldest instruction. The circuit for that was already in the RTL. The problem was the configuration. The region with side effects had a length of zero, so no address ever had to wait. In the test, an 8-byte load from an address that isn't a multiple of 8 raises an exception, and right behind it is a load from claim. Before the exception was handled, the claim read had already gone out and taken the interrupt. Afterward, the program read claim again and got 0. The right answer was 2, the number of that interrupt. The fix didn't touch the RTL. It just filled in the devices' address range."
+          "narration_en": "Let's finish with two bugs that really came up during integration. Bug one: the interrupt that disappeared. Earlier, we said a load from claim has to wait until it's the oldest instruction. The logic for that was already in the RTL. The problem was the configuration. The region with side effects had a length of zero, so no load ever had to wait its turn. In the test, an 8-byte load from an address that isn't a multiple of 8 raises an exception, and right behind it is a load from claim. Before the exception was handled, the claim read had already gone out and taken the interrupt. Afterward, the program read claim again and got 0. The right answer was 2, the number of that interrupt. The fix didn't touch the RTL. It just filled in the devices' address range."
         },
         {
           "id": "ch08_s02",
@@ -678,7 +678,7 @@
           "on_screen_bullets": [
             "Physical address: 56 bits; AXI address in the configuration: 39",
             "The upper 17 bits were dropped, with no error",
-            "A load from an empty address read the boot ROM instead",
+            "A load from an address with no device read the boot ROM instead",
             "Fix: carry 64 bits, check the range, return an error"
           ],
           "on_screen_bullets_zh": [
@@ -690,7 +690,7 @@
           "diagram_spec": "Top, [ZH sentences 2-3: 「核心算出來的實體位址有 56…」 to 「多出來的高位元，就這樣被丟掉…」] a 56-bit bar 'physical address' feeding a narrower 39-bit bar 'AXI address'; the upper 17 bits fall off in red. [ZH sentence 4: 「用小一點的數字想：你送出二進…」] inset: a 4-bit value `1000` going into three wires, received as `000`. Middle, [ZH sentence 5: 「所以程式讀一個根本沒有裝置的…」] example `0x80_0000_0000` (bit 39 set) -> after truncation `0x00_0000_0000` -> arrow into the address map, landing on 'boot ROM' (red) while the real position is an empty area marked 'no device'. [ZH sentence 6: 「用 store 就更糟，會寫…」] a store arrow following the same wrong path. [ZH sentence 7: 「修正是把核心這一端加寬到 6…」] the fixed path: 64-bit bar -> check box 'bits 63..39 = 0?' -> no -> 'DECERR -> access fault'. [ZH sentence 8: 「這兩個錯誤很像：每個模組單獨…」] both bugs side by side with the caption 'each side fine alone; the agreement was wrong'. Small print: 'errata AE0042'.",
           "illustration_prompt": null,
           "narration_zh": "第二個錯誤：讀到別的裝置。核心算出來的實體位址有 56 個位元，可是配置裡，核心接到 AXI 的位址只有 39 個位元。多出來的高位元，就這樣被丟掉了。用小一點的數字想：你送出二進位的 1000，但是線只接了三條，對方收到的就是 000。所以程式讀一個根本沒有裝置的高位址，沒有得到錯誤，反而讀到 boot ROM 的內容。用 store 就更糟，會寫到別的地方去。修正是把核心這一端加寬到 64 個位元，先檢查範圍，超出就回報錯誤。這兩個錯誤很像：每個模組單獨看都沒問題，錯在兩邊的約定沒有對上。",
-          "narration_en": "Bug two: reading the wrong device. The core computes a 56-bit physical address, but in the configuration, the AXI address coming out of it was only 39 bits wide. The upper bits were simply dropped. Think of smaller numbers. You send binary 1000, but only three wires are connected, so the other side receives 000. So when a program read a high address with no device behind it, it didn't get an error. It got the contents of the boot ROM. A store was even worse: it would write to the wrong place. The fix widens the core's side to 64 bits, checks the range, and returns an error if the address is too high. In both bugs, each module made sense on its own. What didn't match was the agreement between them."
+          "narration_en": "Bug two: reading the wrong device. The core computes a 56-bit physical address, but in the configuration, the AXI address coming out of it was only 39 bits wide. The upper bits were simply dropped. Think of smaller numbers. You send binary 1000, but only three wires are connected, so the other side receives 000. So when a program read a high address with no device behind it, it didn't get an error. It got the contents of the boot ROM. A store was even worse: it would write to the wrong place. The fix widens the core's side to 64 bits, checks the range, and returns an error if the address is too high. In both bugs, each module made sense on its own. What was broken was the agreement between them."
         },
         {
           "id": "ch08_s03",
@@ -712,7 +712,7 @@
           "diagram_spec": "Same backdrop as ch01_s01, sockets now lit. The five checklist boxes from the opening get their ticks one per phrase, [ZH sentence 2: 「一條通往記憶體的匯流排，一張…」] 'memory path: AXI4', 'address map: PMA', 'timer + interrupts: CLINT, PLIC', 'serial port: UART', 'boot code: boot ROM, OpenSBI, device tree'; a sixth dashed box 'debug: JTAG' appears, [ZH sentence 3: 「另外還要留一條除錯的路，卡住…」]. The terminal `~ #` returns on the right. [ZH sentence 5: 「下一集換一個問題：Linux…」] the question of episode 4 in large type. [ZH sentence 6: 「CVA6 是 Eclipse…」] full-width text card with the trademark statement (fourth bullet), stays at least 3 seconds.",
           "illustration_prompt": null,
           "narration_zh": "回到開頭的問題：一顆 CPU 要加上哪些東西，才開得了 Linux？一條通往記憶體的匯流排，一張寫清楚規矩的位址表，計時器和中斷控制器，一個序列埠，還有從 boot ROM、OpenSBI 到 kernel，一段接一段的開機程式。另外還要留一條除錯的路，卡住的時候才看得進去。這些東西之間的約定，也要對得上。下一集換一個問題：Linux 開起來了，程式的答案也對，這樣就能說 CPU 沒有錯嗎？CVA6 是 Eclipse Foundation 的商標，這部影片沒有經過 OpenHW 或 Eclipse Foundation 背書。",
-          "narration_en": "Back to our question: what do you have to add to a CPU before it can boot Linux? A bus to memory. An address map with clear rules. A timer and an interrupt controller. A serial port. And a chain of boot code, from the boot ROM to OpenSBI to the kernel. You also want a debug path, so you can look inside when something hangs. And the agreements between all these pieces have to match. Next time: Linux boots, and the program gets the right answer. Does that mean the CPU is correct? CVA6 is a trademark of the Eclipse Foundation, and this video is not endorsed by OpenHW or the Eclipse Foundation."
+          "narration_en": "Back to our question: what do you have to add to a CPU before it can boot Linux? A bus to memory. An address map with clear rules. A timer and an interrupt controller. A serial port. And a chain of boot code, from the boot ROM to OpenSBI to the kernel. You also want a debug path, so you can look inside when something hangs. And all these pieces have to agree with each other. Next time: Linux boots, and the program gets the right answer. Does that mean the CPU is correct? CVA6 is a trademark of the Eclipse Foundation, and this video is not endorsed by OpenHW or the Eclipse Foundation."
         }
       ]
     }

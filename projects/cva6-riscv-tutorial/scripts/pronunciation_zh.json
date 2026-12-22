@@ -380,6 +380,166 @@
    "display": "CLINT 的計",
    "tts": "\"clint,\" 的計",
    "note": "sounded like clean"
+  },
+  {
+   "display": "ld",
+   "tts": "L, D",
+   "note": "the L lost its first sound: heard as Audi (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "條 ld",
+   "tts": "條 欸樓 D",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "條 ld 開",
+   "tts": "條 欸樓 滴 開",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "下一條 ld",
+   "tts": "下一條 L, D",
+   "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
+  },
+  {
+   "display": "條 ld 隔",
+   "tts": "條 L, D 隔",
+   "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
+  },
+  {
+   "display": "這條 ld。",
+   "tts": "這條 L, D。",
+   "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
+  },
+  {
+   "display": "條 ld 讀",
+   "tts": "條 欸摟 D，讀",
+   "note": "heard right only with a short pause after the word (2026-12-23)"
+  },
+  {
+   "display": "7 次 ld",
+   "tts": "7 次 欸樓 D",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "8 次 ld",
+   "tts": "8 次 欸摟 D",
+   "note": "L, D was heard as O D here; 欸摟: third tone was heard better here (2026-12-23)"
+  },
+  {
+   "display": "給 ld",
+   "tts": "給 欸樓 D",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "8 個 ld",
+   "tts": "8 個 欸樓 滴",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "把 ld",
+   "tts": "把 欸摟 D",
+   "note": "L, D was heard as O D here; 欸摟: third tone was heard better here (2026-12-23)"
+  },
+  {
+   "display": "設 ld",
+   "tts": "設 欸樓 D",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "在 ld 之",
+   "tts": "在 欸樓 D 之",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "在 ld 後",
+   "tts": "在 L、D 後",
+   "note": "heard as O D with L, D and as A-lou-D with 欸樓 D; the mark 、 was heard right (2026-12-23)"
+  },
+  {
+   "display": "以 ld",
+   "tts": "以 欸樓 D",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "是 ld",
+   "tts": "是 欸摟 D",
+   "note": "L, D was heard as O D here; 欸摟: third tone was heard better here (2026-12-23)"
+  },
+  {
+   "display": "一個 ld 到",
+   "tts": "一個 欸樓 低 到",
+   "note": "L, D was still heard as O D here; 欸樓 is the letter L as said in Taiwan, no pause (recogniser check of every ld, 2026-12-23)"
+  },
+  {
+   "display": "holding",
+   "tts": "holding",
+   "note": "keeps the entry ld out of this word (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "cache 裡",
+   "tts": "cache-裡",
+   "note": "cache ended in s (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "cache 的",
+   "tts": "cache-的",
+   "note": "cache ended in s (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "cache 和",
+   "tts": "cache-和",
+   "note": "cache ended in s (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "cache 嗎",
+   "tts": "cache-嗎",
+   "note": "cache ended in s (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "bit 完全",
+   "tts": "\"bit\" 完全",
+   "note": "heard as 別 (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "64 byte 送",
+   "tts": "64 個 byte 送",
+   "note": "heard as 六千四百 (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "line 進來",
+   "tts": "\"line\" 進來",
+   "note": "heard as 欄 (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "write-through 的",
+   "tts": "\"write-through\" 的",
+   "note": "heard as rise-two (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "PTE 填",
+   "tts": "\"PTE\" 填",
+   "note": "the E was lost (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "TLB 都 miss",
+   "tts": "TLB 兜 miss",
+   "note": "都 was read as English do (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "add 一停",
+   "tts": "add, 一停",
+   "note": "一 stuck to add (independent audio review 2026-12-22)"
+  },
+  {
+   "display": "回答不了",
+   "tts": "回答不蓼",
+   "note": "了 liǎo, as in 開不了"
+  },
+  {
+   "display": "改不了",
+   "tts": "改不蓼",
+   "note": "了 liǎo, as in 開不了"
   }
  ]
 }

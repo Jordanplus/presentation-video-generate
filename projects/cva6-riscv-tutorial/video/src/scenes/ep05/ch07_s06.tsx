@@ -62,7 +62,7 @@ export const Ch07S06: React.FC<SceneProps> = ({ scene, lang }) => {
   const flow = [
     { t: inputs, lines: zh ? ["映像檔 + OTP"] : ["image + OTP"] },
     { t: expected, lines: zh ? ["checker 自己算出", "預期結果"] : ["checker derives", "the expected result"] },
-    { t: compare, lines: zh ? ["比對", "執行紀錄"] : ["compare with", "the run record"] },
+    { t: compare, lines: zh ? ["比對", "執行紀錄"] : ["compare with", "the execution log"] },
   ];
 
   return (
@@ -190,7 +190,7 @@ export const Ch07S06: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={none}>
         <Source>
-          {zh ? "「0 條」在 Spike 的執行紀錄裡數的；RTL 逐條和 Spike 比對一致" : "Instructions counted in Spike's log; the RTL matched Spike instruction by instruction"}
+          {zh ? "「0 條」是從 Spike 的執行紀錄數出來的；RTL 和 Spike 逐條比對一致" : "Instructions counted in Spike's log; the RTL matched Spike instruction by instruction"}
         </Source>
       </Appear>
     </Stage>

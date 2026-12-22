@@ -102,7 +102,7 @@ export const Ch07S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={touch}>
         <Num x={134} y={SD} n={1} color={THEME.textPrimary} />
-        <T x={164} y={SD} size={26} weight={600}>
+        <T x={164} y={SD} size={zh ? 26 : 23} weight={600}>
           {zh ? "第一次寫這個 page" : "first write to this page"}
         </T>
       </Appear>

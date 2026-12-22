@@ -1,0 +1,12 @@
+{
+ "review": "cover.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "cover": {
+   "fingerprint": "e956d7e41779f71115a0",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-22",
+   "note": "原尺寸和 320 × 180 都看過：「為什麼每 8 圈就卡一次？」、20 週期和 5 週期縮小後仍清楚，右下角片長區留空，重新算圖比對和目前的 Cover.tsx 一致。"
+  }
+ }
+}
