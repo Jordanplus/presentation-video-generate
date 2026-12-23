@@ -9,10 +9,10 @@
    "note": "語音辨識與聲學比對，審查員沒有實聽；辨識結果與稿子逐字相同；CVA6 念 C-V-A 6、RISC-V 念 RISC-five、64-bit 正確；can read 的母音是現在式的長 i；沒有漏字，句間停頓約 0.4 秒，沒有異常長的靜音；字幕與稿子一致。"
   },
   "ch01_s04": {
-   "fingerprint": "f5f64fbb57032108e716",
+   "fingerprint": "ca6ac3a8df0aefacfe20",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識與聲學比對，審查員沒有實聽；與稿子的差異只有集數寫成 1～5；新的結尾「which starts with a small experiment: a loop whose first instruction is our load」整幕和剪短段辨識都完整，冒號處停頓約 0.8 秒，load 尾音下降，沒有被切掉；lives 的母音共振峰是短 i（動詞），reads 是長 i，RTL 逐字母、剪短段辨識正確；caches、virtual memory、flip-flops、Verilog 正確；沒有漏字，最長靜音 0.78 秒，都在標點處；字幕第 6～19 條與稿子一致。聲學掃描上揚最多的是 all the way（片中約 0:40.7），列入試聽。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽。整幕辨識結果與稿子的差異只有集數寫成 1～5，沒有漏字或多字；另剪 12 個短段重新辨識，內容也相符（只有一段因剪點切在 five 中間，開頭多出殘音，不是錄音的問題）。新句「It ends with secure boot: how the chip checks that the program it loads really is the vendor's.」完整：前面停 0.48 秒、冒號處停 0.71 秒、句尾停 0.47 秒，句中沒有不當斷開；secure boot 尾音下降 5.2 個半音，vendor's 下降 2.7 個半音，都是正常收尾。其他詞：load 兩處尾音都下降，pipeline 下降 5.8 個半音，Linux 持平，Verilog 下降 4.4 個半音；RTL 逐字母念，尾端上揚 2.0 個半音，是句中未完的語氣。平均每分鐘約 157 字，最長停頓 0.78 秒，都在標點處；音檔結尾沒有切掉 load。小意見（不影響通過）：「RTL, the code that describes the circuit, into gates」的逗號停頓很短（RTL 後約 0.03 秒、circuit 後約 0.15 秒），整句偏趕，但辨識完整。建議使用者試聽（音檔時間／片中約略時間）：secure boot 0:34.5／0:53.3；vendor's 0:38.7／0:57.6；RTL 到 into gates 0:28.2～0:31.2／0:47.0～0:50.0；all the way to booting Linux 0:21.8／0:40.6（掃描上揚最多的地方）；結尾 our load 0:53.9／1:12.8。"
   },
   "ch01_s01": {
    "fingerprint": "34e9075e0bb1443ecc54",

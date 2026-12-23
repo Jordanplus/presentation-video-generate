@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "e956d7e41779f71115a0",
+   "fingerprint": "6963a92e38887d1f83cd",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "原尺寸和 320 × 180 都看過：「為什麼每 8 圈就卡一次？」、20 週期和 5 週期縮小後仍清楚，右下角片長區留空，重新算圖比對和目前的 Cover.tsx 一致。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "看過 1280x720 原尺寸、320x180、168x94 與無字底圖的放大圖。大方塊頂面放大 5 倍並調亮檢查：沒有殘留刻印，也看不出修補痕跡，只有玻璃的折射與反光；其他地方沒有假字、數字、商標或浮水印。標題「為什麼每 8 圈就卡一次？」無錯字、無裁切、沒有被擋住，168x94 仍讀得到，大小方塊的對比也看得出來。標籤「5 → 20 週期」對應 ch01_s01「正常的一圈是 5 個週期」「每 8 圈就有一圈變成 20 個週期」，數字相符；標籤只講現象，沒有講出答案（ch03_s01 的搬一條 cache line）。大方塊卡在一排小方塊中間，和「卡一次」對得上。右下角 x>1070、y>625 沒有字或 logo（該區最大亮度 12）。和 ep03、ep05 像同一個系列。"
   }
  }
 }

@@ -9,10 +9,10 @@
    "note": "看了 11 個時間點，含蓋子滑開的中間：念到 we open up a real one 時蓋子才往兩側滑開並淡出，露出涵蓋五集的全景圖；CVA6、open source、64-bit、RISC-V core 依旁白出現，都在框內且沒有碰到上方標題或 core 外框；ld、addi、add、bne 由左往右依序前進，pipeline 六格與 CVA6 相符；快取和位址轉換在核心內、記憶體和周邊接在匯流排上，沒有技術錯誤；最低的 Illustration 在字幕區上方，字幕區淨空。"
   },
   "ch01_s04": {
-   "fingerprint": "4de45e8ffa621eac8589",
+   "fingerprint": "f5e5c152cfee950f9eab",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 31 個時間點，含 ld 標籤六次移動的中間：五個區塊依 Episode one 到 five 的旁白依序點亮，標題與各集實際主題相符；ld 停留時不碰標題、問句或圖，移動時沒有蓋住任何集數標題，只在一瞬間經過 cache、memory、devices 字樣，第 4、5 集改走兩排中間的空隙；結尾回到第 1 集，this episode 標籤與 ld、Pipeline 都有間距；三項基礎依旁白出現並放得下，框底約在 y=936，字幕區淨空。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "看了 25 張英文靜態圖：指定的 10 個時間點，加上 ld 膠囊移動途中的 15 張，並對照時間軸。五格依序在旁白講到該集時亮起（8.3／14.3／19.1／24.3／27.8 秒），標題和問句約 0.65 秒後出現。「secure boot」標籤在 34.5 秒隨「It ends with secure boot」淡入，位於第 5 格內，與左邊問句、右邊 RTL 方塊各隔約 14 px，與上方 ld 膠囊隔約 20 px，沒有重疊或超框，24 px 粗體看得清楚。flip-flops、combinational logic、a little Verilog 依旁白逐項出現；48.9 秒「this episode」標示和 ld 回到第 1 格。停留位置都不蓋字。不影響通過的觀察：ld 從第 2 格移到第 3 格途中，約 0.2 秒會蓋到「devices」上緣（ch01_s04_en 約 19.5 秒），隨即離開，觀眾不會漏看內容；想更乾淨可讓這一段也改走兩列之間的空隙。只看靜態圖，沒有播放影片。"
   },
   "ch01_s01": {
    "fingerprint": "d135621600a18da24649",

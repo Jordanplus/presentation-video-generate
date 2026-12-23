@@ -15,10 +15,10 @@
    "note": "看了旁白、標題、條列和畫面文字（主標「Reading a Processor Through One Load Instruction」、三個標籤、Illustration）。「open up a real one and look」口語自然；「open-source, 64-bit RISC-V core」是標準說法，後面的 so anyone can read the code 因果正確，CVA6 有當場解釋。主標和系列名稱一致。"
   },
   "ch01_s04": {
-   "fingerprint": "5fb7214746b4fba692bd",
+   "fingerprint": "4cefd680e1547a1356e9",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
-   "note": "看了旁白、標題、條列，以及畫面上的五張字卡、每集的問句和「What you need」一列。新的結尾「which starts with a small experiment: a loop whose first instruction is our load」文法正確、念起來自然；our load 指的就是開頭介紹的「the load, which reads data from memory」，下一幕「This loop adds up an array」直接接上。works on several instructions at once、booting Linux、combinational logic、speed, area, and power 都是業界說法，RTL 有當場解釋。條列和字卡的五集名稱用同一個說法（Ep.3 都是 From the bus to Linux），和各集內容相符。自動用詞檢查 0 ERROR、0 WARN。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "看了整段英文旁白、標題、四條字卡，以及 ch01_s04.tsx 的畫面字；自動用詞掃描 0 ERROR、0 WARN。新句「It ends with secure boot: how the chip checks that the program it loads really is the vendor's.」文法正確，It 接上一句的 Episode five，指代清楚；冒號後用一句白話解釋 secure boot，初學者聽得懂。「really is the vendor's」與第 5 集第 7 章標題「Is the Loaded Program Really the Vendor's?」及 ch07_s01 的「Is the program it loads at boot really the vendor's?」用詞一致。第 5 集之後只剩 ch08 收尾回顧，ch07_s01 也說「Our last topic is security」，所以 It ends with 成立。字卡「Ep.5 From RTL to gates, and secure boot」、畫面標籤「secure boot」（句中小寫）、問句改成「Speed, area, power?」都自然。個人喜好，不必改：可寫成「really came from the vendor」，句尾少一個所有格，聽起來更順；現在的寫法與第 5 集一致，保留即可。這裡只看文字，沒有看算出來的畫面，也沒有聽配音。"
   },
   "ch01_s01": {
    "fingerprint": "109bc8ed1f255158433c",

@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "4251cf4c114d8d1f288a",
+   "fingerprint": "3dcb7111d495e05f4492",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "全尺寸與 320 x 180 都看過：「要開 Linux，還缺什麼？」、CPU 與五個問號、命令列提示字元在小圖仍清楚，文字與 Cover.tsx 一致，右下角留給片長的位置是空的。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "標題通順，沒有錯字、裁切或遮擋。~ # 與腳本 ch01_s01、ch06_s05 的命令列相符；晶片周圍剛好五個空插槽（一個被晶片擋住一半、一個在企鵝腳下），對得上 ch01_s01 的五項：記憶體、位址表、計時器與中斷、序列埠、開機程式。標題只問缺什麼，沒有講出答案。無字底圖放大看，沒有假字或商標；企鵝的頭、喙、兩翅、兩腳、尾巴都正常。320x180 與 168x94 標題、企鵝、發亮的晶片都認得出來；右下角只有電路板走線，沒有字或 logo。不影響結果的意見：~ # 對沒用過命令列的人不好懂，但有游標方塊，標題也有 Linux，不會誤解。"
   }
  }
 }

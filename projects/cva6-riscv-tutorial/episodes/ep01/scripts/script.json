@@ -47,19 +47,19 @@
           "on_screen_bullets": [
             "Ep.1 Pipeline: several instructions at once",
             "Ep.2 Caches & virtual memory / Ep.3 From the bus to Linux",
-            "Ep.4 Verification / Ep.5 From RTL to gates",
+            "Ep.4 Verification / Ep.5 From RTL to gates, and secure boot",
             "You need: flip-flops, combinational logic, a little Verilog"
           ],
           "on_screen_bullets_zh": [
             "第 1 集 Pipeline：好幾條指令同時進行",
             "第 2 集 快取與虛擬記憶體／第 3 集 從匯流排到 Linux",
-            "第 4 集 驗證／第 5 集 從 RTL 到邏輯閘",
+            "第 4 集 驗證／第 5 集 從 RTL 到邏輯閘，以及安全開機",
             "需要的基礎：正反器、組合邏輯、簡單的 Verilog"
           ],
-          "diagram_spec": "The map of the first scene stays: core with a six-slot pipeline, cache and address translation beside it, bus / memory / devices / Linux outside, and below it two strips, CVA6 =? reference and RTL to gates. A cyan capsule 'ld' starts at the top and goes to each part as it is named; the part lights up and gets its episode number, title and one-line question: 1 Pipeline, 2 Caches and virtual memory／快取與虛擬記憶體, 3 From the bus to Linux／從匯流排到 Linux, 4 Verification／驗證, 5 From RTL to gates／從 RTL 到邏輯閘. Cue (ZH '你只需要懂數位邏輯'): a box at the bottom with a flip-flop, an AND gate and one line of Verilog, 'what you need／需要的基礎'. Last cue (ZH '現在進入第一集'): the load returns to part 1, tag 'this episode／本集'.",
+          "diagram_spec": "The map of the first scene stays: core with a six-slot pipeline, cache and address translation beside it, bus / memory / devices / Linux outside, and below it two strips, CVA6 =? reference and RTL to gates. A cyan capsule 'ld' starts at the top and goes to each part as it is named; the part lights up and gets its episode number, title and one-line question: 1 Pipeline, 2 Caches and virtual memory／快取與虛擬記憶體, 3 From the bus to Linux／從匯流排到 Linux, 4 Verification／驗證, 5 From RTL to gates／從 RTL 到邏輯閘. Cue (ZH '最後看安全開機'): a green tag, 'secure boot／安全開機', in part 5. Cue (ZH '你只需要懂數位邏輯'): a box at the bottom with a flip-flop, an AND gate and one line of Verilog, 'what you need／需要的基礎'. Last cue (ZH '現在進入第一集'): the load returns to part 1, tag 'this episode／本集'.",
           "illustration_prompt": null,
-          "narration_zh": "整個系列有五集，都跟著同一條指令走：load，從記憶體讀資料。第一集看 pipeline，也就是處理器怎麼讓好幾條指令同時進行。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL，也就是用程式碼寫的電路，變成邏輯閘，看速度、面積和功耗。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。現在進入第一集，先看一個小實驗，裡面的第一條指令，就是 load。",
-          "narration_en": "The series has five episodes, and each one follows the same instruction: the load, which reads data from memory. Episode one is about the pipeline: how a processor works on several instructions at once. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL, the code that describes the circuit, into gates, and looks at speed, area, and power. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest. Now for episode one, which starts with a small experiment: a loop whose first instruction is our load."
+          "narration_zh": "整個系列有五集，都跟著同一條指令走：load，從記憶體讀資料。第一集看 pipeline，也就是處理器怎麼讓好幾條指令同時進行。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL，也就是用程式碼寫的電路，變成邏輯閘，看速度、面積和功耗。最後看安全開機，也就是怎麼確認開機載入的程式，真的是原廠的。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。現在進入第一集，先看一個小實驗，裡面的第一條指令，就是 load。",
+          "narration_en": "The series has five episodes, and each one follows the same instruction: the load, which reads data from memory. Episode one is about the pipeline: how a processor works on several instructions at once. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL, the code that describes the circuit, into gates, and looks at speed, area, and power. It ends with secure boot: how the chip checks that the program it loads really is the vendor's. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest. Now for episode one, which starts with a small experiment: a loop whose first instruction is our load."
         },
         {
           "id": "ch01_s01",

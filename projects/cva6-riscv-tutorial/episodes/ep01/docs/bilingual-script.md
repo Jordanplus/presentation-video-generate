@@ -7,13 +7,13 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 31 幕
-- **預估總時長**：中文約 `20:42`、英文約 `22:18`；兩種語言各自成片
+- **預估總時長**：中文約 `20:49`、英文約 `22:25`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 開場：五集導覽與第一個實驗（Opening: Five Episodes and a First Experiment） | 4 | 02:29 | 02:42 |
+| Ch 1 | 開場：五集導覽與第一個實驗（Opening: Five Episodes and a First Experiment） | 4 | 02:36 | 02:50 |
 | Ch 2 | 夠用的 RISC-V（Just Enough RISC-V） | 3 | 02:03 | 02:08 |
 | Ch 3 | 為什麼要 pipeline：CVA6 的六級（Why a Pipeline, and CVA6's Six Stages） | 4 | 02:35 | 02:42 |
 | Ch 4 | 前端：取指令，還要會猜（The Front End: Fetching and Guessing） | 5 | 03:27 | 03:42 |
@@ -42,19 +42,19 @@ You use processors every day. But what actually happens inside one? In this seri
 
 ---
 
-### `ch01_s04` — Five Episodes, One Instruction (`diagram` · ZH ~47.6s / EN ~52.1s)
+### `ch01_s04` — Five Episodes, One Instruction (`diagram` · ZH ~54.1s / EN ~59.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：五集，跟著同一條指令走
-- **畫面中文重點字卡**：第 1 集 Pipeline：好幾條指令同時進行 / 第 2 集 快取與虛擬記憶體／第 3 集 從匯流排到 Linux / 第 4 集 驗證／第 5 集 從 RTL 到邏輯閘 / 需要的基礎：正反器、組合邏輯、簡單的 Verilog
+- **畫面中文重點字卡**：第 1 集 Pipeline：好幾條指令同時進行 / 第 2 集 快取與虛擬記憶體／第 3 集 從匯流排到 Linux / 第 4 集 驗證／第 5 集 從 RTL 到邏輯閘，以及安全開機 / 需要的基礎：正反器、組合邏輯、簡單的 Verilog
 - **畫面英文標題（`MainVideoEn`）**：Five Episodes, One Instruction
-- **畫面英文重點字卡**：Ep.1 Pipeline: several instructions at once / Ep.2 Caches & virtual memory / Ep.3 From the bus to Linux / Ep.4 Verification / Ep.5 From RTL to gates / You need: flip-flops, combinational logic, a little Verilog
-- **程式化動畫規格**：The map of the first scene stays: core with a six-slot pipeline, cache and address translation beside it, bus / memory / devices / Linux outside, and below it two strips, CVA6 =? reference and RTL to gates. A cyan capsule 'ld' starts at the top and goes to each part as it is named; the part lights up and gets its episode number, title and one-line question: 1 Pipeline, 2 Caches and virtual memory／快取與虛擬記憶體, 3 From the bus to Linux／從匯流排到 Linux, 4 Verification／驗證, 5 From RTL to gates／從 RTL 到邏輯閘. Cue (ZH '你只需要懂數位邏輯'): a box at the bottom with a flip-flop, an AND gate and one line of Verilog, 'what you need／需要的基礎'. Last cue (ZH '現在進入第一集'): the load returns to part 1, tag 'this episode／本集'.
+- **畫面英文重點字卡**：Ep.1 Pipeline: several instructions at once / Ep.2 Caches & virtual memory / Ep.3 From the bus to Linux / Ep.4 Verification / Ep.5 From RTL to gates, and secure boot / You need: flip-flops, combinational logic, a little Verilog
+- **程式化動畫規格**：The map of the first scene stays: core with a six-slot pipeline, cache and address translation beside it, bus / memory / devices / Linux outside, and below it two strips, CVA6 =? reference and RTL to gates. A cyan capsule 'ld' starts at the top and goes to each part as it is named; the part lights up and gets its episode number, title and one-line question: 1 Pipeline, 2 Caches and virtual memory／快取與虛擬記憶體, 3 From the bus to Linux／從匯流排到 Linux, 4 Verification／驗證, 5 From RTL to gates／從 RTL 到邏輯閘. Cue (ZH '最後看安全開機'): a green tag, 'secure boot／安全開機', in part 5. Cue (ZH '你只需要懂數位邏輯'): a box at the bottom with a flip-flop, an AND gate and one line of Verilog, 'what you need／需要的基礎'. Last cue (ZH '現在進入第一集'): the load returns to part 1, tag 'this episode／本集'.
 
 **【中文旁白】**  
-整個系列有五集，都跟著同一條指令走：load，從記憶體讀資料。第一集看 pipeline，也就是處理器怎麼讓好幾條指令同時進行。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL，也就是用程式碼寫的電路，變成邏輯閘，看速度、面積和功耗。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。現在進入第一集，先看一個小實驗，裡面的第一條指令，就是 load。
+整個系列有五集，都跟著同一條指令走：load，從記憶體讀資料。第一集看 pipeline，也就是處理器怎麼讓好幾條指令同時進行。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL，也就是用程式碼寫的電路，變成邏輯閘，看速度、面積和功耗。最後看安全開機，也就是怎麼確認開機載入的程式，真的是原廠的。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。現在進入第一集，先看一個小實驗，裡面的第一條指令，就是 load。
 
 **【English Narration】**  
-The series has five episodes, and each one follows the same instruction: the load, which reads data from memory. Episode one is about the pipeline: how a processor works on several instructions at once. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL, the code that describes the circuit, into gates, and looks at speed, area, and power. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest. Now for episode one, which starts with a small experiment: a loop whose first instruction is our load.
+The series has five episodes, and each one follows the same instruction: the load, which reads data from memory. Episode one is about the pipeline: how a processor works on several instructions at once. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL, the code that describes the circuit, into gates, and looks at speed, area, and power. It ends with secure boot: how the chip checks that the program it loads really is the vendor's. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest. Now for episode one, which starts with a small experiment: a loop whose first instruction is our load.
 
 ---
 

@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "f626d0b9340b1b96b53d",
+   "fingerprint": "b37afcf6753897a750ec",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "原尺寸與 320 x 180 都看過：「Why is every 8th slow?」、20 與 5 cycles、第 8、16、24 圈的長條都清楚，右下角片長區留空，文字與目前的 Cover.tsx 一致。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "看過原尺寸 1280x720、自己縮的 320x180 與 168x94、無字底圖放大局部。右下角 x>1070、y>625 沒有字或 logo。標題「Why is every 8th loop slow?」沒有錯字、裁切或被擋住，小圖讀得到，輸送帶上的大方塊認得出來。「5 → 20 cycles」與 ch01_s01 相符（A normal iteration takes 5 cycles；one iteration in every eight takes 20）；一排小方塊中間卡一個大方塊，與主題對應，標題沒有先講出答案（cache miss）。上一版大方塊頂面的刻印已經沒有了：底圖 x 846-910、y 166-194 放大看只有玻璃反光，沒有殘留的字或看得出來的修補邊界。其他地方沒有假字、商標或浮水印。和 ep03、ep05 像同一個系列。文字建議，不必改：腳本用的詞是 iteration，嚴格說 8th loop 是口語，封面上這樣說看得懂；變慢只發生在第一次執行，封面沒寫，影片 ch01_s01 有說明。"
   }
  }
 }

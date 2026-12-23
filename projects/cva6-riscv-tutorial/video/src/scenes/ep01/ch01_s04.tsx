@@ -35,7 +35,7 @@ export const Ch01S04: React.FC<SceneProps> = ({ scene, lang }) => {
     [at("第二集看資料", "Episode two asks"), zh ? "快取與虛擬記憶體" : "Caches & virtual memory", zh ? "資料放在哪裡？" : "Where does the data live?"],
     [at("第三集離開核心", "Episode three leaves"), zh ? "從匯流排到 Linux" : "From the bus to Linux", zh ? "開 Linux 還缺什麼？" : "What else does Linux need?"],
     [at("第四集要問", "Episode four asks"), zh ? "驗證" : "Verification", zh ? "怎麼知道它沒有做錯？" : "How do we know it is right?"],
-    [at("第五集把 RTL", "Episode five turns"), zh ? "從 RTL 到邏輯閘" : "From RTL to gates", zh ? "多快、多大、多耗電？" : "Speed, area, and power?"],
+    [at("第五集把 RTL", "Episode five turns"), zh ? "從 RTL 到邏輯閘" : "From RTL to gates", zh ? "多快、多大、多耗電？" : "Speed, area, power?"],
   ];
   const lit = stops.map(([t]) => useAppear(t));
   const need = at("你只需要懂數位邏輯", "All you need is basic");
@@ -58,6 +58,14 @@ export const Ch01S04: React.FC<SceneProps> = ({ scene, lang }) => {
   return (
     <Stage scene={scene}>
       <SeriesMap zh={zh} flow={-6} parts={stops.map(([t, title, ask], i) => ({ at: t + MOVE - 0.15, lit: lit[i], title, ask }))} />
+
+      {/* the last topic of part 5, beside its question */}
+      <Appear at={at("最後看安全開機", "It ends with secure boot")}>
+        <rect x={PARTS[4].x + (zh ? 304 : 290)} y={PARTS[4].y + 82} width={zh ? 128 : 162} height={44} rx={10} fill={THEME.bgDeep} stroke={THEME.emerald} strokeWidth={3} />
+        <T x={PARTS[4].x + (zh ? 368 : 371)} y={PARTS[4].y + 104} size={24} weight={700} anchor="middle">
+          {zh ? "安全開機" : "secure boot"}
+        </T>
+      </Appear>
 
       <Appear at={-1} until={stops[0][0] - 0.4}>
         <T x={116} y={34} size={30} weight={600} color={THEME.textSecondary}>

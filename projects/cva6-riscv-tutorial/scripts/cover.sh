@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # YouTube covers, 1280 x 720 JPG: cover.sh [ep01 ...] -> output/<ep>/<ep>_cover_<zh|en>.jpg, at most 2 MB each.
-# An episode needs its entry in video/src/Cover.tsx and the Stills Cover<Ep>Zh and Cover<Ep>En in video/src/Root.tsx.
+# An episode needs its photograph video/public/assets/covers/<ep>.jpg (scripts/cover_art.py), its entry in video/src/Cover.tsx and the Stills Cover<Ep>Zh and Cover<Ep>En in video/src/Root.tsx.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD

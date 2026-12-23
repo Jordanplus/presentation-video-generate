@@ -45,7 +45,7 @@ python3 scripts/stills.py ep01 ch07_s03          # 輸出一幕的中英靜態�
 .venv/bin/python scripts/build_audio.py ep01     # 配音、字幕、時間軸（旁白會送到 Microsoft Edge TTS）
 .venv/bin/python scripts/check_speech.py ep01 zh # 用本機 Whisper 把配音轉回文字，和腳本比對
 python3 scripts/render.py ep01 zh                # 算圖與封裝；只重算有改動的幕
-scripts/cover.sh ep01                            # 中英封面
+scripts/cover.sh ep01                            # 中英封面；底圖 video/public/assets/covers/ 由 scripts/cover_art.py 用 Image-gen 的本機模型產生
 ```
 
 - 引句檢查會讀 `~/claude_prjs/open-riscv-cva6`（可用 `CVA6_ROOT` 指定），包含它的 `build/` 產物；也會讀 `output/demo/`，

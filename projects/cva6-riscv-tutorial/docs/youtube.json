@@ -1,0 +1,43 @@
+{
+ "ids": {
+  "ep01": {"zh": "", "en": ""},
+  "ep02": {"zh": "", "en": ""},
+  "ep03": {"zh": "", "en": ""},
+  "ep04": {"zh": "", "en": ""},
+  "ep05": {"zh": "", "en": ""}
+ },
+ "playlists": {"zh": "", "en": ""},
+ "playlist_titles": {"zh": "深入了解 RISC-V CPU 的設計與運作（CVA6，共 5 集）", "en": "Inside a RISC-V CPU: Design and How It Works (CVA6, 5 Episodes)"},
+ "episodes": {
+  "ep01": {
+   "title_zh": "深入了解 RISC-V CPU（第 1 集）：Pipeline，對調兩條指令為什麼變快？",
+   "title_en": "Inside a RISC-V CPU, Ep. 1: The Pipeline, and Why Swapping Two Instructions Is Faster",
+   "text_zh": "處理器天天都在用，它裡面到底怎麼運作？這個系列打開一顆真正的處理器來看：CVA6，開源的 64 位元 RISC-V 核心。五集都跟著同一條 load 指令走，從 pipeline、快取與虛擬記憶體、Linux 開機、驗證，一路看到邏輯閘與安全開機（secure boot）。\n\n第 1 集從一個小實驗開始：迴圈裡只對調兩條指令，答案完全相同，每一圈卻從 5 個週期變成 4 個。時間是從哪裡省下來的？",
+   "text_en": "You use processors every day, but what actually happens inside one? This series opens up a real one: CVA6, an open-source 64-bit RISC-V core. All five episodes follow the same load instruction, from the pipeline, caches, and virtual memory to booting Linux, verification, logic gates, and secure boot.\n\nEpisode 1 starts with a small experiment. Swap two instructions in a loop: the answer is identical, but each iteration drops from 5 cycles to 4. Where did that time come from?"
+  },
+  "ep02": {
+   "title_zh": "深入了解 RISC-V CPU（第 2 集）：Cache 與虛擬記憶體，為什麼每 8 圈就卡一次？",
+   "title_en": "Inside a RISC-V CPU, Ep. 2: Caches and Virtual Memory, and Why Every 8th Loop Is Slow",
+   "text_zh": "同一個迴圈，大部分的圈只要 5 個週期，可是每 8 圈就有一圈要 20 個週期。多出來的時間花在哪裡？\n\n這一集跟著 load 去找資料：cache 怎麼運作、虛擬位址怎麼轉換成實體位址，以及處理器怎麼決定一個程式可不可以讀某個位址。",
+   "text_en": "In the same loop, most iterations take 5 cycles, but every 8th one takes 20. Where does the extra time go?\n\nThis episode follows the load to its data: how the cache works, how a virtual address becomes a physical one, and how the processor decides whether a program may read an address at all."
+  },
+  "ep03": {
+   "title_zh": "深入了解 RISC-V CPU（第 3 集）：從匯流排到 Linux，開機還缺什麼？",
+   "title_en": "Inside a RISC-V CPU, Ep. 3: From the Bus to Linux, and What It Takes to Boot",
+   "text_zh": "只有 CPU 還開不了 Linux。還缺什麼？\n\n這一集離開核心，看 AXI4 匯流排、位址表、中斷與除錯，再從重置一路走到 Linux 的命令列，最後看兩個整合時真的踩到的錯誤。",
+   "text_en": "A CPU alone can't boot Linux. What else does it need?\n\nThis episode leaves the core for the AXI4 bus, the address map, interrupts, and debug, then goes from reset all the way to a Linux prompt. It ends with two real bugs found during integration."
+  },
+  "ep04": {
+   "title_zh": "深入了解 RISC-V CPU（第 4 集）：驗證，答案對，CPU 就沒錯嗎？",
+   "title_en": "Inside a RISC-V CPU, Ep. 4: Verification, or Why the Right Answer Isn't Enough",
+   "text_zh": "程式印出正確答案，就代表 CPU 沒有錯嗎？\n\n這一集看怎麼驗證一顆處理器：和參考模型逐條比對、指令集測試、隨機測試、coverage 與 formal，還有一個常被忽略的問題：誰來檢查 checker？",
+   "text_en": "A program prints the right answer. Does that mean the CPU is right?\n\nThis episode shows how to verify a processor: comparing it with a reference model instruction by instruction, instruction set tests, random tests, coverage, and formal. It also asks a question that is easy to miss: who checks the checker?"
+  },
+  "ep05": {
+   "title_zh": "深入了解 RISC-V CPU（第 5 集）：時序、PPA 與 Secure Boot，多切一級會變快嗎？",
+   "title_en": "Inside a RISC-V CPU, Ep. 5: Timing, PPA, and Secure Boot. Does One More Stage Help?",
+   "text_zh": "把 load 的路徑多切一級，程式會變快，還是變慢？\n\n這一集把 RTL 變成邏輯閘，用合成、時序分析、面積與功耗的數字來回答。接著看安全開機（secure boot）的案例：晶片怎麼用數位簽章確認載入的程式真的是原廠的，並實際模擬五次開機，看哪些映像檔會被拒絕。",
+   "text_en": "Cut the load path in two with one more pipeline stage. Does the program get faster or slower?\n\nThis episode turns RTL into logic gates and answers with numbers from synthesis, timing analysis, area, and power. Then comes a secure boot case study: how a chip uses a digital signature to check that the program it loads really is the vendor's, with five simulated boots that show which images are rejected."
+  }
+ }
+}

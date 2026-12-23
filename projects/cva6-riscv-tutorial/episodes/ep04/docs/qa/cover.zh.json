@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "6919e65809ed98ddfead",
+   "fingerprint": "d78b48c2bee4a3e3cbfb",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "原尺寸與 320 × 180 都看過：問題、PASS 標籤和露出一半的蟲在小圖仍看得清楚，右下角片長位置留空；用目前的 Cover.tsx 重新產生一張比對，文字與畫面一致。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "看了 1280x720 原圖、320x180、168x94，並把無字底圖的瓢蟲放大 3 到 4 倍、調亮檢查。瓢蟲看得到的腳沒有超過六隻，沒有多腳或接錯；頭部黑底白斑、觸角、翅鞘中線和斑點都正常；反光旁有一小塊深色痕跡，原尺寸不明顯。底圖沒有假字或商標。「答案對，CPU 就沒錯嗎？」與綠色 PASS 沒有錯字、沒有裁切，也沒有壓到瓢蟲；縮到 168x94 主標與 PASS 仍讀得到。右下角 x > 1070、y > 625 沒有字，Arvinsa 標誌在 x 1035 左右結束。內容符合第 4 集「怎麼知道它沒有做錯」的主題，版型、字級、色彩與第 1、2、3 集是同一系列。"
   }
  }
 }

@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "319c8628f2b2c6f5fda8",
+   "fingerprint": "29c142a26289cc92d875",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "原尺寸與 320 x 180 都看過：「Swap two, go faster?」、兩排指令交叉、5 cycles 對 4 cycles 在小圖仍讀得到，沒有裁切，右下角留空給片長，標題與目前的 Cover.tsx 一致。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "看過原尺寸 1280x720、自己縮的 320x180 與 168x94、無字底圖放大局部。右下角 x>1070、y>625 沒有字或 logo。標題「RISC-V CPU design and how it works」沒有錯字、裁切或被擋住，小圖讀得到，打開成一層一層的晶片也認得出來。「5-part deep dive」與 ch01_s00（A five-part series）、ch01_s04（The series has five episodes）相符；畫面把晶片一層層打開，對應 ch01_s00 的「we open up a real one」。底圖沒有假字、數字、商標或浮水印；最下層金色接點靠近前角處有幾條擠在一起（底圖約 x 800-840、y 515-545），放大才看得到，讀不成字。和 ep03、ep05 的字體、配色、版面一致；標題三行、不是問句，是總括封面的設計意圖。文字建議，不必改：it 指 CPU 還是 design 有點含糊，design 和 how it works 也不是對稱的寫法，但意思看得懂；想更像美國工程師的說法，可改成「How a RISC-V CPU / is designed / and how it works」或「Inside a / RISC-V CPU: / how it works」。"
   }
  }
 }

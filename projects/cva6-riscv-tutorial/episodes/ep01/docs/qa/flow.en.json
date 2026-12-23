@@ -15,16 +15,16 @@
    "note": "全集第一幕。先問「what actually happens inside one?」，下一句就說這個系列要打開一顆真正的處理器來看，再交代它叫 CVA6、開源、64 位元、RISC-V，第一次看的觀眾知道系列在做什麼。標題、字卡和旁白一致；字卡第三點說五集都跟著一條 load，下一幕馬上說明。"
   },
   "ch01_s04": {
-   "fingerprint": "88c26eb41e2e1182ab70",
+   "fingerprint": "f8799b4560e1e7024c2b",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接 ch01_s00「In this series, we open up a real one」，第一句「The series has five episodes」說明這個系列怎麼分集，並講清楚五集都跟著 load。五集的說法和第 2 到 5 集開場對得上。新的結尾「Now for episode one, which starts with a small experiment: a loop whose first instruction is our load.」說出接下來是第 1 集的小實驗，也說明實驗和 load 的關係，沒有先講出週期數或答案。標題、字卡、diagram_spec 與旁白一致；字卡「From the bus to Linux」和場景檔的標籤相同；場景檔對時間用的英文片語都還在旁白裡。"
+   "note": "讀了 ch01_s00 到 ch01_s02、第 5 集第 7、8 章，並和改動前比對。前一句講第 5 集的「speed, area, and power」，新句「It ends with secure boot」的 It 指得到第 5 集，ends with 也說清楚這是同一集的最後一個主題，不會像突然換題目；冒號後面馬上用一句話解釋 secure boot，沒聽過的觀眾也跟得上。內容相符：第 5 集 ch07_s01 說「Our last topic is security」，問「Is the program it loads at boot really the vendor's?」，第 8 章是還缺什麼和回顧，所以說 ends with 沒有錯；第 1 到 4 集的說法沒有動，仍和各集開場對得上。後一句「All you need is basic digital logic」加上「We'll explain the rest」講的是整個系列，畫面同時出現「What you need」，不會聽成只有 secure boot 需要。標題、字卡、diagram_spec、畫面標籤「secure boot」與旁白一致，對時間用的英文片語都還在旁白裡。輕微、可不改：這一幕的 load 一直是指那條指令，新句的「the program it loads」是另一個意思，也沒說是開機時；可改成「It ends with secure boot: how the chip checks, before it runs a program at startup, that the program really is the vendor's.」"
   },
   "ch01_s01": {
-   "fingerprint": "0b839c28c456f73a1f98",
+   "fingerprint": "67e904a0e0141092c42d",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "前一幕最後一句是「a small experiment: a loop whose first instruction is our load」，這一幕第一句「This loop adds up an array」的 This loop 指得到，四個動作的第一個「read a number from memory」就是前面說的 load，不會讓人停下來想為什麼突然講迴圈。「Now make one change」就是實驗的內容。結尾「That's the question for this episode」說清楚是這一集的問題，和 ch01_s00 問整個系列的問題分得開；下一幕「Before we answer that」有接住，ch07_s03 有回答。場景檔對時間用的英文片語都在旁白裡。"
+   "note": "這一幕的旁白沒有改；前一幕只在中段多了 secure boot 一句，最後一句仍是「a small experiment: a loop whose first instruction is our load」，所以第一句「This loop adds up an array」的 This loop 仍然指得到，「read a number from memory」就是前面說的 load。secure boot 和這一幕之間隔著需要的基礎和「Now for episode one」，觀眾不會以為實驗和安全開機有關。「That's the question for this episode」問的是第 1 集的問題，下一幕「Before we answer that」有接住。對時間用的英文片語都在旁白裡。"
   },
   "ch01_s02": {
    "fingerprint": "fcf532a32c131c518fc6",

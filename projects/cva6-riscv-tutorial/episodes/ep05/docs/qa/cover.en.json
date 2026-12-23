@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "8fb7d3d331007d60553d",
+   "fingerprint": "dd40fce23df570a2f0e7",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 1280×720 原圖和 320×180 縮圖：標題 Add a stage: faster? 與 Cover.tsx 相同，load 被橘色暫存器切開、儀表指在中間，縮小後仍讀得清楚，右下角片長標籤的位置是空的。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "看了原尺寸、320x180、168x94 和無字底圖。「Add a stage: faster? / Timing + Secure Boot / Ep. 5 / CVA6 RISC-V」拼字正確。對照第 5 集腳本：標題就是 ch01_s01 的問題，ch05_s01 到 s04 用實測回答；Timing 對應 ch03 的 STA、ch04 和 ch05 的時序修改；Secure Boot 對應 ch07_s01 到 s07（簽章、boot ROM 與 OTP、三道檢查、PMP 鎖定、五次開機、防護範圍），標籤相符，沒有誇大。標籤右緣約 x 867，沒有碰到橘色方塊（約 x 907 起），也沒有裁切；青色標籤疊在青色光柱上，深色字仍清楚。底圖沒有假字、商標或變形，左側漸層接得自然。x > 1070 且 y > 625 沒有字（標誌止於約 x 1035）。168x94 時標題和標籤仍可讀。版型、字型、配色與 ep01、ep02、ep03 是同一系列。"
   }
  }
 }

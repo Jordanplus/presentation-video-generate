@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "d1978f88ac74caa75929",
+   "fingerprint": "aee3cd3ff47ea79b053f",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "原尺寸與 320 x 180 都看過：「對調兩條，為什麼變快？」、兩排指令交叉、5 週期對 4 週期在小圖仍讀得到，右下角留空給片長；與用現在的 Cover.tsx 重新產生的圖一致。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "看過 1280x720 原尺寸、320x180、168x94 與無字底圖的放大圖（上蓋、玻璃層、底板各一張並調亮）。標題「深入了解 RISC-V CPU 的設計與運作」無錯字、無裁切，和主體沒有重疊，168x94 仍讀得到，也認得出是拆開的晶片。底圖沒有假字、數字、商標或浮水印；玻璃層的線路有幾處斷頭，放大才看得到。標籤「5 集完整教學」對應 ch01_s04「整個系列有五集」；拆開的處理器對應 ch01_s00「打開一顆真正的處理器」。封面是系列總括，不是問句，沒有先講出答案的問題。右下角 x>1070、y>625 沒有字或 logo（該區最大亮度 16）。字型、琥珀色末行、標籤與底列和 ep03、ep05 一致。個人喜好，不必改：標題已有 RISC-V，底列又出現一次。"
   }
  }
 }

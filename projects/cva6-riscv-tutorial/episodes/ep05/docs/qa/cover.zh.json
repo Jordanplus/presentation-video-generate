@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "8b8436caef9c31d9cb27",
+   "fingerprint": "edfc77ad6e88e497512c",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 1280×720 原圖和 320×180 縮圖：標題「多切一級，是快還是慢？」、「第 5 集」與 Cover.tsx 的文字一致，load 被橘色暫存器切開和儀表的問號在縮圖仍清楚，右下角留空。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "看了 1280x720 原圖、320x180、168x94 與無字底圖。標籤「時序 + Secure Boot」與第 5 集腳本相符：第 3 到 5 章講時序與多切一級的實驗，ch07_s01 到 ch07_s07 講安全開機（簽章、boot ROM 與 OTP、三項檢查、上鎖、五次開機示範、防不住什麼）；主標「多切一級，是快還是慢？」就是 ch01_s01 的問題，答案沒有先說破。沒有錯字、假字、商標或裁切，標籤沒有碰到橘色方塊；縮到 168x94 主標與標籤仍讀得到。右下角 x > 1070、y > 625 沒有字。與第 1、2、3 集是同一系列。小意見（不必改）：標籤裡「時序」的筆畫比 Secure Boot 細一點；標籤右緣和背景光管同是青色，邊界較不明顯，但不影響讀字。"
   }
  }
 }

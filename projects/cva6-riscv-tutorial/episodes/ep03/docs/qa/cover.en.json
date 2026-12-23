@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "62a298088d73e99ad0f5",
+   "fingerprint": "c21194a639d93e5ecacc",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看過 1280×720 原圖與 320×180 縮圖：標題「What does Linux need?」與 Cover.tsx 現在的文字相同，CPU、五個問號、終端機在小圖仍清楚，右下角片長標籤的位置沒有放字。"
+   "by": "cover reviewer (independent agent), 2026-12-23",
+   "note": "看過原尺寸 1280x720、自己縮的 320x180 與 168x94、無字底圖放大局部。右下角 x>1070、y>625 沒有字或 logo。標題「What does Linux need?」通順，沒有錯字、裁切或被擋住；小圖上企鵝與晶片認得出來。「~ #」與游標和 ch01_s01、ch06_s05 畫面上的 shell 提示符一致。琥珀色空插槽共五個（一個被晶片擋住一部分，一個被企鵝的腳擋住一部分），對應 ch01_s01 要補的五樣：通往記憶體的路、位址對映、計時器與中斷、序列埠、開機程式。標題沒有先講出答案。企鵝的頭、喙、鰭、兩隻腳和尾巴正常。不必改：電路板圓形焊點（封面約 x 998、y 549）裡有約 12 像素寬的雜紋，放大 6 倍才看得到，讀不成字；以後重畫底圖時可順便去掉。"
   }
  }
 }

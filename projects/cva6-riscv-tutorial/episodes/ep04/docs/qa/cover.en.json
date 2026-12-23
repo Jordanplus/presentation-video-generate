@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "cover": {
-   "fingerprint": "a8077ae579aaf4de5cfe",
+   "fingerprint": "5f7e3472f808a339dd26",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "原尺寸與 320×180 都看過：標題 Right answer, no bugs? 與 Cover.tsx 現在的文字相同，綠色 PASS 標籤蓋住晶片上半隻紅色甲蟲，縮小後仍一眼看懂，右下角片長位置留空。"
+   "by": "reviewer (independent agent), 2026-12-23",
+   "note": "看了原尺寸、320x180、168x94，並把底圖放大、調亮檢查。瓢蟲：頭、前胸白斑、鞘翅中線都接得合理；看得到的腳都從身體下方伸出，沒有多出來或接錯的腳，後側的腳在暗處看不清楚；斑點大致正常。放大 4 倍才看得到中線旁有一小撮黑色碎點、反光邊緣略毛，原尺寸不明顯，不算瑕疵。沒有假字，除了 Arvinsa 標誌沒有其他商標。「Right answer, no bugs? / PASS / Ep. 4 / CVA6 RISC-V」拼字正確，和第 4 集「答案對不代表沒有錯」的主題一致，瓢蟲也對得上 bug。標題的逗號緊鄰瓢蟲殼左緣，但沒有疊到，仍可讀。沒有裁切；x > 1070 且 y > 625 沒有字（標誌止於約 x 1035）。168x94 時標題和 PASS 仍可讀。版型、字型、配色與 ep01、ep02、ep03 是同一系列。"
   }
  }
 }
