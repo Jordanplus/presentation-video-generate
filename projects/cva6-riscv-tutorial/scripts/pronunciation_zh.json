@@ -32,11 +32,6 @@
    "note": "the l was lost (ep02), recogniser, 2026-12-23"
   },
   {
-   "display": "那 UART 快慢",
-   "tts": "那 U-A-R-T 快慢",
-   "note": "the T was lost (ep04), recogniser, 2026-12-23"
-  },
-  {
    "display": "反相做",
    "tts": "反向做",
    "note": "相 went towards the first tone (ep05, audio review, 2026-12-23)"
@@ -52,11 +47,6 @@
    "note": "heard as 11 (ep03), audio review, recogniser, 2026-12-23"
   },
   {
-   "display": "就知道是 UART",
-   "tts": "就知道是 U-A-R-T",
-   "note": "the T was lost (ep03), audio review, recogniser, 2026-12-23"
-  },
-  {
    "display": "做 OR",
    "tts": "做 or",
    "note": "spelled out, heard as O2 (ep05), audio review, recogniser, 2026-12-23"
@@ -68,8 +58,8 @@
   },
   {
    "display": "叫一個 set",
-   "tts": "叫一個 \"zet\"",
-   "note": "set before a comma was heard as shet or se (ep02, audio review, recogniser, 2026-12-23)"
+   "tts": "叫一個 sett",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "重置",
@@ -677,11 +667,6 @@
    "note": "read as risk; the test names riscv-tests, riscv-arch-test (ep04, recogniser, 2026-12-23)"
   },
   {
-   "display": "是 formal，",
-   "tts": "是 formel，",
-   "note": "the l was lost (ep04, recogniser, 2026-12-23)"
-  },
-  {
    "display": "EQY",
    "tts": "E Q Y",
    "note": "heard as E-Q-I (ep04, recogniser, 2026-12-23)"
@@ -717,11 +702,6 @@
    "note": "the d of load was lost (ep05, recogniser, 2026-12-23); starts after load so that a subtitle may break after 的"
   },
   {
-   "display": "開 load store",
-   "tts": "開 loadd store",
-   "note": "the d of load was lost, with quotation marks as well (ep05, audio review, recogniser, 2026-12-23)"
-  },
-  {
    "display": "load 多",
    "tts": "load-多",
    "note": "the d of load was lost (ep05, recogniser, 2026-12-23)"
@@ -747,24 +727,14 @@
    "note": "MW was heard; like megahertz (ep05, recogniser, 2026-12-23)"
   },
   {
-   "display": "叫 setup",
-   "tts": "叫、sedup",
-   "note": "heard as shut up: the s became sh after 叫 (ep05, sound of the s measured, 2026-12-23)"
-  },
-  {
    "display": "setup 是",
-   "tts": "sset up 是",
-   "note": "heard as shut up (ep05, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "扣掉 setup",
-   "tts": "扣掉、sedup",
-   "note": "heard as shut up: the s became sh after 掉 (ep05, sound of the s measured, 2026-12-23)"
+   "tts": "\"setup\" 是",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "slack 是",
-   "tts": "zlack, 是",
-   "note": "heard as shlack, with \"slack, 是\" as well (ep05, audio review, recogniser, 2026-12-23)"
+   "tts": "\"slack\" 是",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "slack 不",
@@ -793,18 +763,13 @@
   },
   {
    "display": "、AND 和",
-   "tts": "、ANT 和",
-   "note": "AND was lost; ANT is heard as AND here (ep05, recogniser, 2026-12-23)"
+   "tts": ", and, 和",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "CSR 出",
    "tts": "C S R, 出",
    "note": "the R was heard as er4, two (ep05, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 這類",
-   "tts": "U art, 這類",
-   "note": "the T was lost (ep05, recogniser, 2026-12-23)"
   },
   {
    "display": "beat 送",
@@ -882,64 +847,9 @@
    "note": "add ran into 緊 (ep05, recogniser, 2026-12-23)"
   },
   {
-   "display": "UART 的某",
-   "tts": "U-A-R-T 的某",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 抓",
-   "tts": "U-A-R-T 抓",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 說",
-   "tts": "U-A-R-T 說",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
    "display": "UART 是",
-   "tts": "U-A-R-T 是",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 收",
-   "tts": "U-A-R-T 收",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 拉",
-   "tts": "U-A-R-T 拉",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 放",
-   "tts": "U-A-R-T 放",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 這一",
-   "tts": "U-A-R-T 這一",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 的中",
-   "tts": "U-A-R-T 的中",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "UART 走",
-   "tts": "U-A-R-T 走",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "：UART 的狀",
-   "tts": "：U-A-R-T 的狀",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
-  },
-  {
-   "display": "一直讀 UART",
-   "tts": "一直讀 U-A-R-T",
-   "note": "the T was lost: UR, U2 (audio review, recogniser, 2026-12-23)"
+   "tts": "U-ART 是",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "PLIC",
@@ -988,8 +898,8 @@
   },
   {
    "display": "叫 slack",
-   "tts": "叫 zlack",
-   "note": "first mention; heard as shlack (ep05, audio review, recogniser, 2026-12-23)"
+   "tts": "叫 \"slack\"",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
    "display": "隔了一條 addi",
@@ -1012,14 +922,34 @@
    "note": "read yi4, should be yi1 (ep05, audio review, recogniser, 2026-12-23)"
   },
   {
-   "display": "換一條 cache line",
-   "tts": "換一條 cache- line",
-   "note": "heard as cast line (ep05, audio review, recogniser, 2026-12-23)"
+   "display": "module 讀",
+   "tts": "\"module\" 讀",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   },
   {
-   "display": "module 讀",
-   "tts": "modual 讀",
-   "note": "the l was lost (ep05, audio review, recogniser, 2026-12-23)"
+   "display": "UART",
+   "tts": "U-ART",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
+  },
+  {
+   "display": "cache line",
+   "tts": "cacheline",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
+  },
+  {
+   "display": "Debug Module",
+   "tts": "debug-module",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
+  },
+  {
+   "display": "叫 setup time",
+   "tts": "叫 \"setup time\"",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
+  },
+  {
+   "display": "開 load store unit",
+   "tts": "開 \"load store unit\"",
+   "note": "chosen by the user from recorded versions, 2026-12-23"
   }
  ]
 }
