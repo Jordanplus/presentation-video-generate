@@ -2,11 +2,11 @@
  "date": "2026-12-23",
  "files": {
   "ep04_en.mp4": {
-   "hash": "62cf13503bd0ee24885e",
-   "snapshot": "5c693a9481381b5cf0ba"
+   "hash": "fd1b8194e7a9abe09fbc",
+   "snapshot": "878ad90577dd0c183564"
   }
  },
- "seconds": 1345.5,
+ "seconds": 1344.83,
  "LUFS": -16.0,
  "problems": []
 }

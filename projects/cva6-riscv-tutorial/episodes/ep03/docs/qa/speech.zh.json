@@ -9,16 +9,16 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；「開不了」「開得了」讀 liǎo，CVA6、RTL 逐字母，沒有漏字或多餘停頓。"
   },
   "ch01_s02": {
-   "fingerprint": "b89e678cdc8b4927b491",
+   "fingerprint": "6fd093ac83bd620ceaac",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；「這條 ld 隔了」整幕聽成 L 低，放寬前後剪出時有幾次像 O 低，cache line 剪出時像 cast line，前後文都聽得懂，兩處已列入試聽。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；使用者已實聽該句（一條 cache line 有 64 個 byte，選版本 C）。整幕與原稿逐句相符，64、8、9、20、15 等數字都對。接音處（幕內 15.72～16.5 秒）看波形：前後沒有靜音缺口或爆音，cache line 平均 -22.2 dB，前面「一條」-21.0、後面「有」-20.9，沒有音量突變；鼻音收尾 160 ms、-6 dB，尾音下降。「這條 ld」的 L 偏弱，多數剪法辨識為 L、少數為 O，共振峰走勢是 L 不是 O，列入試聽（約 1:05）。「裡面」辨識成「理念」，判斷是辨識器受前文「核心」影響，沒有聽覺確認。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch01_s03": {
-   "fingerprint": "fc33b5fd1d067ece917f",
+   "fingerprint": "c67247976cd8cbbf3859",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；CLINT、PLIC、Debug Module、port、ROM、UART、SoC 都對，PLIC 念成一個詞；ROM 後面停 0.31 秒，沒有異常停頓。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿逐句相符；core complex、兩個 cache、CLINT、PLIC、Debug Module、port、ROM、UART、SoC 都辨識得到，PLIC 只是寫成 Plik；沒有不在標點處的停頓。UART 和 Debug Module 是使用者實聽選定的念法，本句沒有紀錄顯示使用者單獨聽過。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch02_s01": {
    "fingerprint": "4de90fbcb06e8890ba1e",
@@ -45,16 +45,16 @@
    "note": "語音辨識比對，沒有人實聽；三處 ld 都辨識為 LD，beat 單獨剪出來正確，各個週期數字都對；「當作」「當成」是四聲。"
   },
   "ch03_s01": {
-   "fingerprint": "b6b3c634c7c70719ca50",
+   "fingerprint": "af6d6c7e9df6dc8e0423",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；load、store、DRAM、ROM、兩處 UART、memory-mapped I/O、access fault 都對，「差別」是一聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕逐字相符（比對 1.000）；load、store、DRAM、ROM、兩處 UART、memory-mapped I/O、access fault 都對；第二個 UART 尾端上揚 4.1 半音，辨識正確，和使用者聽過可接受的程度相近。UART 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch03_s02": {
-   "fingerprint": "af1f5b42a92aeabea68d",
+   "fingerprint": "ae8f9bb8bcd46f5b1ae3",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；兩處 UART 逐字母清楚，T 沒有漏；PMA、port、core complex 都對；RISC-V 和 cache 只是辨識的寫法不同。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符，只有寫法差異（RISC-V 寫成 Risk5、cache 寫成 cash）。兩處 UART 辨識成 U2 或 UR，念法是使用者實聽選定的 U-ART，只是這裡念得較快（約 0.3 秒），T 較輕；波形上兩處都有字尾收音，列入試聽（約 6:15、6:21）。PMA、port、core complex 都對。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch03_s03": {
    "fingerprint": "bde2ee552f6c73d1ad44",
@@ -69,10 +69,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；「這幾行」和同音字「航」比對是 háng，「重疊」是 chóng，「再害它」是四聲；stall、store 正確。"
   },
   "ch04_s01": {
-   "fingerprint": "620ebaa894c73ecd9b78",
+   "fingerprint": "5125902d090eb591b65e",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；兩個 UART 都聽得到 T，polling 正確，沒有多餘停頓。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符，polling 正確，沒有多餘停頓。兩處 UART 辨識成 U2 或 UR，念法是使用者實聽選定的 U-ART；「UART 說」的 T 接著「說」，波形上幾乎沒有收音，前後文聽得懂，列入試聽（約 8:26、8:28）。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch04_s02": {
    "fingerprint": "41cc1d5f31c552935012",
@@ -93,22 +93,22 @@
    "note": "語音辨識比對，沒有人實聽；mcause、mtimecmp、mret、mepc 都對，「還原」讀 huán，數字 31、3 正確。"
   },
   "ch04_s05": {
-   "fingerprint": "c2a20d3367dd2b6cf2eb",
+   "fingerprint": "f24f410a62b3a438ea73",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「是 1 號」在整句中都辨識為一號（只有剪到剩兩三個字時會變成 11 號）、「把 1 寫回去」的 1 清楚、「就知道是 UART」的 T 沒有掉，PLIC 依業界習慣連讀成一個詞，字幕是原文。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符；30 個、1 號、編號 1、把 1 寫回去都對，claim、complete、PLIC 正確。四處 UART 中前三處辨識成 UR 或 U2，第四處正確；念法是使用者實聽選定的 U-ART，「UART 是 1 號」「UART 收到」的 T 較輕，列入試聽（約 11:35、11:37、11:41）。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch05_s01": {
-   "fingerprint": "3d1588fa63995db19166",
+   "fingerprint": "e0c4362523f26f6cef77",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；改錄後「知道 a0」剪出來都辨識為 A0，整幕辨識漏掉的「Debug Module 收到命令，可以叫核心停下、繼續，也可以讀寫暫存器」剪出來確認完整念了一次，前一句句尾的 Module 尾音較輕，單獨剪出來辨識不穩，但整幕辨識正確，字幕與原文相符，請使用者試聽約 12:21 的 a0 和約 12:36 的 Debug Module。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕逐字相符（比對 1.000）；a0、JTAG、兩處 Debug Module、SoC 都對，「Debug Module 收到命令，可以叫核心停下、繼續，也可以讀寫暫存器」完整念了一次，沒有漏句或重複。Debug Module 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch05_s02": {
-   "fingerprint": "08b746244f39599faec1",
+   "fingerprint": "55cf3676cfac1a4dff74",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；halt、dpc、Debug Mode、ROM 都對；「時脈」「繞圈」讀音正確；ROM 後面沒有多餘停頓。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符；halt、dpc、Debug Mode、Debug Module、ROM、兩處 a0 都對。「暫存器」辨識成「佔存器」，是台灣讀音 ㄓㄢˋ，不是念錯；沒有不在標點處的停頓。Debug Module 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch05_s03": {
    "fingerprint": "e312b289e54e2a65862c",
@@ -129,22 +129,22 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；OpenSBI、SBI、rdtime、CLINT、mtime、environment call、kernel 剪出來都正確。"
   },
   "ch06_s03": {
-   "fingerprint": "6a43b3076b3b4d9c947c",
-   "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；兩處 UART、兩處 device tree、PLIC、RTL 都對；DTB 有一段寫成 DTV，整幕和單獨剪出來都是 DTB，列入試聽。"
-  },
-  "ch06_s04": {
-   "fingerprint": "fbad96954aa2a91dc5a3",
+   "fingerprint": "3cb7188d4b5deb98fe4b",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；CLINT、STIP、PLIC、UART、5,825 都對，「多轉了」照發音表處理，辨識正確；ecall 念成 E、call 兩段，聽得懂，已列入試聽。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符；兩處 UART、兩處 device tree、kernel、PLIC、DTB、OpenSBI、RTL 都對，「映像檔」只是辨識寫成同音字。最後的 device 尾端上揚 5.5 半音，辨識正確，列入試聽（約 16:45）。UART 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
+  },
+  "ch06_s04": {
+   "fingerprint": "384d47934ee596cae4fd",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符；5,825 次念成五千八百二十五次，CLINT、STIP、OpenSBI、PLIC、RTL 都對，「多轉了」正確。整幕辨識最後多出的「字幕志願者」是辨識器自己加的，剪出 41 秒到幕尾重跑就沒有，配音沒有多字。ecall 念成 E、call 兩段（約 17:21），UART 辨識成 UR、尾端上揚 4.5 半音（約 17:25），聽得懂，列入試聽；U-ART 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch06_s05": {
-   "fingerprint": "85e7a876cfba4d8ec790",
+   "fingerprint": "26ded75440a469430242",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；PLIC、UART、兩處 init、兩處 BusyBox 都對，「第一行」是二聲 háng，「當成」是四聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與原稿相符；RTL、device tree、PLIC、30 個中斷、UART、kernel、兩處 init、兩處 BusyBox 都對，「第一行」「當成」辨識正確；停頓最長 0.28 秒，不突兀。UART 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch07_s01": {
    "fingerprint": "2abc0041d67a064bf10e",
@@ -153,10 +153,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；RTL 五處都聽得到 L，Spike、QBox、QEMU、1.9 小時正確。"
   },
   "ch07_s02": {
-   "fingerprint": "c64c77614486263adfe6",
+   "fingerprint": "2ed4d389423a952a9da7",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；RV64IMAC、atomic、Sv39、STIP、UART、PLIC、init 都對；「CVA6 的 RTL」後面停 0.63 秒，剛好在句尾，不突兀。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；使用者已實聽該句（「接著 kernel 啟動」，kernel 尾端上揚 7.3 半音，可接受）。整幕與原稿相符；RV64IMAC、64 位元、Sv39、第 2 集、編號 5、編號 1、STIP、PLIC、QEMU 都對。atomic 尾端上揚 5.9 半音（約 19:50）、UART 辨識成 UR（約 20:07），列入試聽；U-ART 是使用者實聽選定的念法。字幕與腳本原文一致，沒有混進替代字。"
   },
   "ch07_s03": {
    "fingerprint": "949732fe4d722e1c8117",

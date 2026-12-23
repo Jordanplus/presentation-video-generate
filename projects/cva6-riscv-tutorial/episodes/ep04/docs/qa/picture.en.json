@@ -141,10 +141,10 @@
    "note": "假設的界線移動讓真的錯誤先被忽略、後來被找到，#3757 的說明正確；標題已改為「Contradictory assumptions」，cover 的圖意清楚。"
   },
   "ch06_s04": {
-   "fingerprint": "7c742a4cadc7175aeaee",
+   "fingerprint": "6371089b785c67cac976",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "77 格分成 71 與 6，修正前 +1、修正後 +2，只有「next counter value」標成不同，並註明小塊數量是示意，文字沒有重疊。"
+   "note": "看了 7 個時間點（0.15、0.35、0.55、0.61、0.75、0.885、0.98）。方格逐格取色計數：共 78 個，72 藍、6 橘；「78 changes」「72: compared with EQY」「6: ...」和旁白一致，畫面上沒有殘留的 77、71。17 個英文提示語在新時間軸都找得到且順序正確：78 changes 5.6 秒、72 were compared 42.95 秒、The other 6 45.2 秒、最後一項 49.45 秒，早於本幕結束的 52.7 秒。文字沒有截斷或超出邊界，最低的來源註記在 y≈940，沒有進入底部保留給字幕的 132 px。31.9 秒切成小塊時，舊文字和小塊有 0.35 秒的淡入淡出交疊，屬正常轉場。"
   },
   "ch07_s01": {
    "fingerprint": "a99eea7c104f087fc98f",

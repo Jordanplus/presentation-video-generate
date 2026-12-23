@@ -141,10 +141,10 @@
    "note": "語音辨識比對，沒有人實聽；與稿子完全一致；三處 real 的音素與母音共振峰都是 reel，沒有念成 rayal；executable、contradict 正確。"
   },
   "ch06_s04": {
-   "fingerprint": "f330b47706a2d3f1785b",
+   "fingerprint": "0b3a8604717d1fae982a",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；EQY 逐字母念出，77、71、6 正確，upstream、open-source 正確，停頓正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與旁白逐句相符，唯一差異是 6 寫成 six；另剪 6 段短句重新辨識，兩處 78 changes 與 72 were compared 都正確，沒有漏字、多字或重複。EQY 逐字母念、語調平，CVA6、upstream、open-source 正確。句間停頓 0.35～0.72 秒，音量 -20.5 LUFS，與前後幕（-20.4、-20.7）一致，沒有爆音；本幕沒有接音。整集音軌裡的這一段與單幕音檔相同，字幕與原文逐字相符，沒有混進念法替代字。建議試聽：本幕 5.0 秒與 41.1～43.1 秒的 78、72。"
   },
   "ch07_s01": {
    "fingerprint": "33d14ed12b8bef127499",

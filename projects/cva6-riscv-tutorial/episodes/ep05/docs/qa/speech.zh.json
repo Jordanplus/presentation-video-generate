@@ -21,10 +21,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；三處 RTL、netlist、placement、tape-out、pre-layout、PPA 都辨識正確，「量到」音高先降後升是二聲，字幕是原文。"
   },
   "ch02_s01": {
-   "fingerprint": "17ab65e7a45b65cc15ab",
+   "fingerprint": "d99d8c90f7a75e974245",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；單獨剪出再辨識，兩處「反相」都是「反向」的音、音高下降符合第四聲，「把 OR、AND 和反相做在一起」和「35 萬 8 千個元件」（辨識為 358000）都對，字幕是原文；請試聽 2:28、2:46、2:47、2:57。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符，沒有漏字、多字；「哪些閘」整幕辨識成「雜」，剪出片段後是「閘」；「35 萬 8 千個」辨識為 358000，正確；「把 OR、AND 和反相」在片段中 OR、AND 都在，整幕連讀時寫成 BARAND；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（OR、and 的念法由使用者選定，core complex 聽過沒問題，02:56、03:00）。"
   },
   "ch02_s02": {
    "fingerprint": "8ba22cff5329bc97d2cc",
@@ -39,16 +39,16 @@
    "note": "語音辨識比對，沒有人實聽；fakeram 整幕和剪短片段都聽成 fake RAM；SRAM、memory compiler、32 KiB、154.5 ps 正確，cache 被寫成同音的 cash。"
   },
   "ch03_s01": {
-   "fingerprint": "0eea17ddac85420e1c04",
-   "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；兩個 slack 在整幕和片段都聽成 slack，不再是 shlack；setup time 正確，「setup 是 30 ps」的 setup 念得很快，偶爾聽成 situp，但聽得懂，已列入試聽；數字和字幕正確。"
-  },
-  "ch03_s02": {
-   "fingerprint": "c7de77021e65a781e307",
+   "fingerprint": "e260df2b4732f1b709b7",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；1,364、1,268.2、1,267.6 在整幕和剪出的片段都正確，slack 在較長片段正確，剪短時偶爾聽成 shlack；「再扣掉 setup」的 setup 剪短後常被寫成 stop，但單獨剪出這個字是 setup，舊版配音用同樣方法辨識也是一樣，不是這次重錄變差，已列入試聽 5:55；字幕是原文。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；1,000、30、970、900、70 ps 都正確；setup 整幕與片段常寫成 shutup、shedup，slack 片段多為 Slack、有時 Shlack，尾音都下降，是使用者選定的念法，不要求改；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（setup time、setup、slack，04:44～05:18）。"
+  },
+  "ch03_s02": {
+   "fingerprint": "683b0f6a1ce90db245c9",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；1,364、5%、1,268.2、1,267.6、1 ps 整幕與片段都正確，slack 辨識正確，「跟週期比」句尾較輕但辨識得出；「再扣掉 setup」（05:54）辨識成 shitup／shut up，和 03-01 使用者選定的 setup 音高走向相同（尾端下降 5.3 半音），不要求改；這一處的寫法沒有加引號，無法確認使用者聽過這一句；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。"
   },
   "ch03_s03": {
    "fingerprint": "1f2fa6b0420bf3022e61",
@@ -63,10 +63,10 @@
    "note": "語音辨識比對，沒有人實聽；新數字 519 MHz 在整幕和三個片段都辨識正確，1,383 ps、723、909 MHz、tt、ss、ff、corner、「頻率」也都正確，沒有漏字或怪停頓，字幕是原文；請試聽 7:27。"
   },
   "ch04_s01": {
-   "fingerprint": "ceae1dce9dafe7351522",
+   "fingerprint": "bf0df3ae1b3a8c2a269a",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「之後量的」整幕和片段都沒有再辨識成「亮的」，音高由低往上，是二聲 liáng，load 的尾音 d、1,323、1,364、1,581 和 UART 都辨識正確，字幕仍是原文「之後量的」，請使用者試聽 07:53 的「量」。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；1,323、1,364、1,581 ps、128 bit、64 bit 正確；「之後量的」片段辨識為「涼」，是二聲；UART（08:31）辨識成 UR，字尾 T 很輕，是使用者選定的 U-ART 念法，不要求改；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。UART 念法使用者已實聽選定；core、CPU 尾音上揚，使用者聽過同詞認為沒問題。"
   },
   "ch04_s02": {
    "fingerprint": "93e7093f20ed56722d3f",
@@ -87,10 +87,10 @@
    "note": "語音辨識比對，沒有人實聽；atomic、CoreMark、1,381、1,383、12.6% 正確；「重跑」讀 chóng，「兩處」讀 chù，「幾乎」讀一聲。"
   },
   "ch05_s01": {
-   "fingerprint": "2d7cc964f098de1cf8cd",
+   "fingerprint": "2ff46b289703edcaad6e",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；load store unit 的 load 已聽得出尾音 d，不再是 low；上次一閃而過的字幕已併入整句，這一幕最短的一條顯示 1.5 秒；1,365 和其他內容正確，字幕與原文相符。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；1,365 條、第 4 集、設成 0、改成 1 都正確；load store unit 整幕辨識正確，單剪片段時 load 寫成 low；「暫存器」讀 zhàn 是台灣讀音，「級數」被寫成近音的「急速」，不是漏字；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（load store unit，11:23）。"
   },
   "ch05_s02": {
    "fingerprint": "756c9ace171a9ab5d7c0",
@@ -123,10 +123,10 @@
    "note": "語音辨識比對，沒有人實聽；新數字 62,458 和 68,420 在整幕和剪出的片段都辨識正確，比對程式列出的差異只是大數字的寫法不同；0.25 毫米、36%、5%、SRAM、cache、buffer 正確，字幕是原文；請試聽 15:12、15:23、15:50。"
   },
   "ch06_s02": {
-   "fingerprint": "88afde12360ef3ef4bd7",
+   "fingerprint": "01949f23f62a26031e6c",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；netlist、Dhrystone、mW、皮焦耳正確；way 的發音正確，但和「位」同音，第 2 集介紹過 8 個 way，聽得懂，已列入試聽。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；22.8、19.8 mW、31.3、31.5 皮焦耳正確，netlist 片段正確；「8 個 way」句尾音高下降 5.6～5.8 半音，不再上揚，辨識為「位」；「案例一修改之前」的「一」音高持平，是一聲，辨識成「益」是同音誤寫；字幕仍寫 way；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（way，16:36）。"
   },
   "ch06_s03": {
    "fingerprint": "4922c9a02de62ffab161",
@@ -183,16 +183,16 @@
    "note": "語音辨識比對，沒有人實聽；逐字相符；tape-out、DFT、CDC、JTAG、FPGA、netlist 剪短後仍正確，「差多遠」「相同」讀音正確。"
   },
   "ch08_s02": {
-   "fingerprint": "8c3cfc6fd8ef0e54be44",
+   "fingerprint": "be5b1f126f0384b056ee",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；cache line 在整幕和片段都聽成 cash line，不再是 cast line，中間只有很短的停頓；ld、add、beat、AXI 正確；「C 程式」聽起來接近「西程式」，前後文聽得懂，已列入試聽；字幕與原文相符。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符；6 級、5 變 4、8 圈、15 個週期、4 個 beat、1,365 條都正確，miss、AXI、TLB、PMP 正確；cacheline（23:11）中文辨識寫成 castline、英文辨識為 cashline，鼻音收尾 130 ms、-8 dB，尾音持平；「C 程式」（23:37）辨識成「西城市」，C 的音接近「西」，前後文聽得懂；這一幕沒有接音；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（cache line）。"
   },
   "ch08_s03": {
-   "fingerprint": "61271f2be93c36e26832",
+   "fingerprint": "6056d088be44ca51ecff",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「挑一個 module」在整幕和帶前後文的片段都聽成 module，尾音已出來，只剪這個詞時仍聽不清楚，已列入試聽；新改的「執行時間」、ld、Verilator、Yosys、OpenSTA 正確，字幕與原文相符。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與腳本相符，沒有漏字；「兩邊都要量」是二聲，ld、corner、Verilator、Yosys、OpenSTA、Eclipse Foundation、OpenHW 辨識正確或只是拼法不同；module（24:17）整幕正確，單剪片段辨識不穩，尾音下降，是使用者選定的念法；字幕與原文逐字相符，沒有混進替代字；音量平穩、沒有過長的停頓。使用者已實聽該句（module）。"
   }
  }
 }

@@ -21,22 +21,22 @@
    "note": "語音辨識比對，沒有人實聽；整幕只有「得等」照發音表念成同義的「要等」，其餘與原稿相符；ld、DRAM、cache、hit、miss 剪出來都正確。"
   },
   "ch02_s01": {
-   "fingerprint": "821a224fa0dec7134735",
+   "fingerprint": "21192bcb9608991c5b12",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「7 次 ld」辨識為 LD，「量到」讀 liáng，「占 8 條」是四聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿逐字相符，8、64、7 次、第 9 個、8 條、8 次都對；7.57 秒的 cache line 是接音，辨識為 Cache Line，尾音下降 4.3 半音，n 收尾 165 ms、-7 dB；接點前後以 20 ms 音量逐格檢查，沒有斷裂或突然變大，其餘部分與原錄音一致；「量到」是二聲；字幕顯示 cache line、CVA6、ld 原文。使用者已實聽該句（cache line 選版本 C）。"
   },
   "ch02_s02": {
-   "fingerprint": "82e8df11a6d3d46b0d8c",
+   "fingerprint": "daa930861b8aa0ecc01c",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕比對只有「就得把」照發音表念成同義的「就要把」，其餘與原稿相符；「叫一個 set」整幕辨識為 set，單獨剪出的短片段有時辨識成 swit 或 suit，但頻譜看得到清楚的 s 和短母音 e，判斷不影響理解，字幕仍是原文 set；請使用者試聽這個字。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識只有「就得把」照發音表念成同義的「就要把」，64、6 個 bit、64 byte 都對，沒有漏字或重複；整幕把 byte 寫成 bit，剪出來辨識為 bite，正確；set 被辨識成 shed，是使用者選定的念法；字幕是原文 set、「就得把」。使用者已實聽該句（set）。"
   },
   "ch02_s03": {
-   "fingerprint": "8785fdc3722b3442ae1c",
+   "fingerprint": "f7a41f51656141122d56",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；三個 way 整幕都被辨識成 V，單獨剪出來是 Away、Wei，發音是 way 沒錯，只是和「位」同音，前面剛說過「每一組有 8 個位置」，聽得懂，已列入試聽；「相差」是一聲 chā，32 KiB 念成 32 K-B，正確。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，4096、6 個、8 組、64 組、32 KiB（念 K-B）都對；三處 way 念成「位」，尾音分別下降 6.3、下降 6.9、持平，沒有上揚；「相差」是一聲、「對調」是四聲；字幕顯示 way、KiB 原文。使用者已實聽該句（way）。"
   },
   "ch02_s04": {
    "fingerprint": "52c40c01cde7c2cf1b29",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕轉文字與講稿相符，ld、LSU、offset、index、tag、VIPT 和各句數字單獨剪出再辨識都對，三處 TLB 中第二、三處的 L 偏弱（有時辨識成 TOB），但前文已清楚念過 TLB，不會誤會，字幕是原文；請試聽 13:22、13:24、13:46。"
   },
   "ch05_s03": {
-   "fingerprint": "27186a54c4e63c5c100c",
+   "fingerprint": "f6094ffa0be9b38840cb",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；way 和「位」同音，前一章定義過，聽得懂；K-B 的數字和「當成」正確；「cache 的」剪出來正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，4、64、8、16、32 K-B 都對；七處 way 念成「位」，尾音全部下降（2.7～8.5 個半音）；VIPT 剪出來正確，「當成」是四聲；字幕顯示 way、KiB、當成原文。使用者已實聽 way 這個念法（實聽的不一定是這一幕的句子）。"
   },
   "ch06_s01": {
    "fingerprint": "575fd2c49bea614550e4",

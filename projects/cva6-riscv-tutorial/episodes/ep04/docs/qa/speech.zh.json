@@ -15,10 +15,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕與原稿相符，1,365、192、166、2,080 和 max 都對；「負 1 當成」的 1 音高走勢接近「移」，像「一」在四聲前的變調，仍聽得懂是負一，已列入試聽。"
   },
   "ch01_s03": {
-   "fingerprint": "8d540df762e1af5f5a39",
+   "fingerprint": "ec8a3f204ebf262345d4",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；全文相符；「量得出來」「量出」的音高走勢是二聲 liáng；整幕辨識聽到 formal。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿逐音節相符，沒有漏字或重複；「量得出來」「量出」的音高先低後升，是二聲；coverage 正確；整幕辨識聽到 formal，單獨剪出來寫成 FOMO，尾音 l 偏輕，是使用者選定的念法；字幕是原文。使用者已實聽該句（formal）。"
   },
   "ch02_s01": {
    "fingerprint": "9829e7d4b1388dbc37ca",
@@ -39,16 +39,16 @@
    "note": "語音辨識比對，沒有人實聽；「數的是」「數不出來」都是三聲 shǔ；cache 被寫成同音的 cash，「不印字」的「印」被寫成「硬」，都不是念錯。"
   },
   "ch02_s04": {
-   "fingerprint": "113f539e19b9439e5d38",
+   "fingerprint": "30a03434c827a8d202b4",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；三處「行」都讀 háng，「黏」、UART、字母 R、FAIL 都辨識正確，沒有漏字。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，545 正確；UART 念 U-ART，整幕和剪出來都辨識為 UART，尾音下降；四處「行」都以「航」的音合成，辨識也寫成「行」，字母 R、Spike、FAIL 正確；字幕顯示 UART、「這一行」原文。UART 採用使用者實聽選定的念法。"
   },
   "ch02_s05": {
-   "fingerprint": "2dd4a352f73e7082fdac",
+   "fingerprint": "2a4c0b0e9107153623e3",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；數字 551、176、1,410 和 UART、Spike 都正確；全文沒有漏字或重複。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，551、176、1,410 都對；「1,410 次」剪短後曾被寫成 1414，看頻譜「百」之後只有一、十、次三個音節，沒有多念「四」；三處 UART 整幕都辨識為 UART，第一處（約 5:14）較短、T 很輕，剪出來寫成 U2，列入建議試聽；字幕是原文。UART 採用使用者實聽選定的念法。"
   },
   "ch02_s06": {
    "fingerprint": "b61a6cdee145e4d1239e",
@@ -141,10 +141,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕辨識與旁白完全相符，load、page、cover 都聽得出來；開頭 formal 的尾音 l 偏弱，前兩幕剛講過這個詞，聽得懂，已列入試聽；字幕與原文相符。"
   },
   "ch06_s04": {
-   "fingerprint": "2306c8bc450e966610f4",
+   "fingerprint": "1212bef6f42440537250",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；EQY、上游、77、71 都正確；開頭的 formal 尾音 l 偏弱，前一幕剛講過，聽得懂，已列入試聽。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，新數字 78（兩處）和 72、6 都對，剪出來也對；EQY 正確；開頭的 formal 尾音 l 很輕，寫成 FORMO，用的是使用者選定的寫法，列入建議試聽（約 16:48）；字幕顯示 78 個、72 個，沒有舊數字。formal 採用使用者實聽選定的念法（實聽的是 ch01_s03 那一句）。"
   },
   "ch07_s01": {
    "fingerprint": "b736ed670e1a4a43104d",
@@ -165,10 +165,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕辨識與稿子完全相符；「大量」讀四聲 liàng，max 正確，沒有異常停頓。"
   },
   "ch08_s01": {
-   "fingerprint": "727e38b702192433cfe6",
+   "fingerprint": "1155102d502d1cfe29db",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；UART 聽得到 T，RTL、Spike、tandem 和 4 億 7,156 萬都正確。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕辨識與原稿相符，4 億 7,156 萬正確，tandem、Spike、Linux 正確；「那 UART 快慢不同」（約 20:07）的 T 沒有爆破音，只看得到約 60 ms 的停頓，辨識寫成 UR，前面已定義過 UART，字幕也有原文，聽得懂，列入建議試聽；字幕是原文。UART 採用使用者實聽選定的念法。"
   },
   "ch08_s02": {
    "fingerprint": "a6ed1d9b141852214c75",

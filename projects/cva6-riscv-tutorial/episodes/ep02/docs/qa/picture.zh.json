@@ -21,22 +21,22 @@
    "note": "新加的「資料本來就放在記憶體裡」說出來時，核心裡的 LSU 和右邊放著 1 到 64 的記憶體已經在畫面上，之後 1 週期與 16 週期的時間軸、cache、hit 與 miss 都對得上旁白，沒有重疊。"
   },
   "ch02_s01": {
-   "fingerprint": "843de609af11b0a8b8f4",
+   "fingerprint": "8845cc80adc2bfa269fd",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "一次搬 8 byte 先打叉，再框出 64 byte 的 line；讀到第 9 個時第二條被框起來，結尾 8 條各 1 miss、7 hit，和計數器輸出 8 一致。"
+   "note": "看了 0.105 到 0.98 共 11 個時間點，14 個提示語都找得到、順序正確：先是「一次 8 byte」打叉，再框出一整條、標出 cache line 與 64 byte，第 1 個 miss、7 個 hit、第 9 個又 miss，最後 8 條各 1 miss 7 hit，計數器 8 與旁白相同，沒有重疊或截斷，最下面的字在字幕區上方。小提醒（不必改）：「1 miss」比旁白的 miss 早約 0.8 秒出現，重錄前就是這樣。"
   },
   "ch02_s02": {
-   "fingerprint": "9ea8b0fdae5747a969c9",
+   "fingerprint": "5a309104af7c404047dd",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：位址 0x1_0000_1040 依序拆成 offset 0、index 1、tag 0x100001，位元範圍 5–0、11–6、55–12 正確；旁白改說「哪一組」後，畫面仍標 set 0 到 set 63，和前面「每一組叫一個 set」對得上，箭頭與 hit 都沒有壓到字。"
+   "note": "看了 8 個時間點，15 個提示語都找得到、順序正確：「都可以放」「每一格都要比」說完就收掉，換成 64 個 set；offset、index、tag 由低到高依序填入，0x1_0000_1040 切成 tag 0x100001、index 1、offset 0 正確，箭頭指到 set 1，比對後才出現 hit，沒有重疊或截斷。"
   },
   "ch02_s03": {
-   "fingerprint": "902888ff1f953900bfbd",
+   "fingerprint": "3cd543967194901a2f48",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "說到兩個陣列、對調前後各用一個時，array_a 與 array_b 的位址和指向 set 0 的箭頭都已出現，之後 8 個 way、兩種 tag、32 KiB 與換掉一條的示意都正確，沒有重疊。"
+   "note": "看了 8 個時間點，18 個提示語都找得到，畫面依旁白順序出現：兩個陣列相差 4096、index 相同、一組只放一條時互相擠出，說到 8 個位置時格子展開，說到 way 時標出 way 0 到 7；64 × 8 × 64 byte = 32 KiB 正確，結尾選一個換掉的箭頭對準 way 5，文字沒有重疊或超出邊界。"
   },
   "ch02_s04": {
    "fingerprint": "d6bcba3581c6d874134b",
@@ -117,10 +117,10 @@
    "note": "逐段看過 6 張圖：位址切成 page 編號與最低 12 bit、index 6 + offset 6 對齊、第 0 與第 1 週期的先後、RTL 內容與 vaddr／paddr_i 標示都正確，並跟旁白同步，文字沒有重疊。"
   },
   "ch05_s03": {
-   "fingerprint": "dd7227d625d1ef1f5e7b",
+   "fingerprint": "475540bfab7fe84ac52a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "bit 12 落在會變的那一側並標紅，兩個實體位址的 tag 都是 0x8_0000 所以被當成同一條 line，三張卡片的 4、8、4 KiB 和打勾打叉都正確。"
+   "note": "看了 8 個時間點，17 個提示語都找得到、順序正確：32 KiB、64 KiB 兩列與 4 KiB、8 KiB 的長條跟著旁白出現，bit 12 的四句說明逐句加上；page 與 way 的比較先淡出才換成兩個實體位址，tag 都是 0x8_0000、bit 12 為 0 與 1 驗算正確，三張卡片的除法正確，沒有重疊或截斷。"
   },
   "ch06_s01": {
    "fingerprint": "a089a454e25581e2f043",
