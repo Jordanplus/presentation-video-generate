@@ -29,7 +29,7 @@
   {
    "claim": "The period used is the minimum tt clock period of the core complex",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "469",
+   "lines": "472",
    "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
   },
   {
@@ -61,19 +61,19 @@
   {
    "claim": "The project does no placement or routing",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "240",
+   "lines": "243",
    "quote": "全程不做 placement、不繞線：線長視為 0"
   },
   {
    "claim": "The project's flow is synthesis, STA and power",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "238",
+   "lines": "241",
    "quote": "| 8. 功耗 | Verilator、OpenSTA |"
   },
   {
    "claim": "All numbers are pre-layout estimates",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "463",
+   "lines": "466",
    "quote": "全部是 pre-layout：理想時脈、理想 `rst_ni`、線長 0、ASAP7、fakeram。"
   },
   {
@@ -117,7 +117,7 @@
   {
    "claim": "Yosys does the synthesis",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "232",
+   "lines": "235",
    "quote": "| 2. 合成 | Yosys 0.62＋yosys-slang |"
   },
   {
@@ -155,7 +155,7 @@
   {
    "claim": "ASAP7 is an academic predictive PDK, not a foundry library",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "732",
+   "lines": "750",
    "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library"
   },
   {
@@ -167,7 +167,7 @@
   {
    "claim": "Cells come in several threshold voltages",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "284",
+   "lines": "287",
    "quote": "**multi-Vt**：Yosys 只映射到 RVT；三步 OpenROAD 讀 RVT、LVT、SLVT"
   },
   {
@@ -241,43 +241,43 @@
   {
    "claim": "I-cache is 32 KiB",
    "path": "docs/ip/zh/product-brief.md",
-   "lines": "52",
+   "lines": "54",
    "quote": "| I-cache | 32 KiB、8 way、64 byte line |"
   },
   {
    "claim": "D-cache is 32 KiB",
    "path": "docs/ip/zh/product-brief.md",
-   "lines": "53",
+   "lines": "55",
    "quote": "| D-cache | HPDcache 32 KiB、8 way、64 byte line"
   },
   {
    "claim": "Without the replacement the memories become flip-flop arrays",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "107",
+   "lines": "110",
    "quote": "合成時要換掉，否則記憶體會被合成成 flip-flop 陣列"
   },
   {
    "claim": "No public memory compiler; fakeram is written by the project",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "439",
+   "lines": "442",
    "quote": "ASAP7 沒有公開的 memory compiler，fakeram 是本專案自行撰寫的產生器所產生的 black box 與估計時序模型"
   },
   {
    "claim": "The numbers come from one thesis",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "440",
+   "lines": "443",
    "quote": "Vashishtha 2019 博士論文"
   },
   {
    "claim": "32 macros",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "396",
+   "lines": "399",
    "quote": "每種 8 個，共 32 個"
   },
   {
    "claim": "Clock to read data at tt",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "451",
+   "lines": "454",
    "quote": "| tt | 154.5 ps | 11.5 ps |"
   },
   {
@@ -295,31 +295,31 @@
   {
    "claim": "How 154.5 ps is derived from the dissertation",
    "path": "synth/fakeram/gen_fakeram.py",
-   "lines": "35",
+   "lines": "34",
    "quote": "166 - 11.5 = 154.5 ps [V19]"
   },
   {
    "claim": "I-cache tag: 8 macros of 64 x 45",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "400",
+   "lines": "403",
    "quote": "I-cache tag＋valid | 64 × 45"
   },
   {
    "claim": "I-cache data: 8 macros of 64 x 512",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "401",
+   "lines": "404",
    "quote": "I-cache data | 64 × 512"
   },
   {
    "claim": "D-cache directory: 8 macros of 64 x 48",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "402",
+   "lines": "405",
    "quote": "D-cache directory | 64 × 48"
   },
   {
    "claim": "D-cache data: 8 macros of 256 x 128",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "403",
+   "lines": "406",
    "quote": "D-cache data | 256 × 128"
   }
  ],
@@ -341,7 +341,7 @@
   {
    "claim": "5% of the period is reserved as setup uncertainty",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "163",
+   "lines": "166",
    "quote": "| setup uncertainty | 週期的 5%（兩個時脈都是） |"
   },
   {
@@ -371,7 +371,7 @@
   {
    "claim": "Minimum period of the core alone",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "471",
+   "lines": "474",
    "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
   },
   {
@@ -391,7 +391,7 @@
   {
    "claim": "Modules on the worst tt path of the nofd core and their delays",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "678",
+   "lines": "683",
    "quote": "CSR → MMU → 資料端 PMP 約 215 ps → load unit → HPDcache 約 126 ps → load unit 約 149 ps → issue 讀運算元 → scoreboard"
   },
   {
@@ -459,7 +459,7 @@
   {
    "claim": "Corner conditions",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "732",
+   "lines": "750",
    "quote": "corner：tt 0.70 V／25°C、ss 0.63 V／100°C、ff 0.77 V／0°C"
   },
   {
@@ -503,31 +503,31 @@
   {
    "claim": "The I/O branch goes from 128 to 64 bits",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "145",
+   "lines": "148",
    "quote": "I/O 分支的 128 → 64 bit"
   },
   {
    "claim": "Cacheable addresses go to the memory port, others to the I/O path",
    "path": "docs/ip/zh/hardware-user-guide.md",
-   "lines": "463",
+   "lines": "466",
    "quote": "位址落在配置的可快取規則內走 0，其他走 1"
   },
   {
    "claim": "One system clock",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "745",
+   "lines": "763",
    "quote": "`clk_i` 是唯一的系統時脈"
   },
   {
    "claim": "the core alone went from 1,323 to 1,364 ps in the later RTL",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "677",
+   "lines": "682",
    "quote": "核心：nofd tt 1,323 → 1,364"
   },
   {
    "claim": "how much of the slowdown comes from which cause was not checked",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "681",
+   "lines": "686",
    "quote": "變慢的部分有多少來自這些 patch、多少來自時序修復在不同 netlist 上的結果不同，沒有查"
   }
  ],
@@ -535,7 +535,7 @@
   {
    "claim": "Experiment e2: cuts before and after the downsizer give 1,983 ps",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "617",
+   "lines": "620",
    "quote": "| e2 | e1，加上 downsizer 前後各一個 `axi_cut` | 1,983 ps：起點移進 downsizer 內部，那段本身就超過 1,200 ps；不採用 |"
   },
   {
@@ -547,7 +547,7 @@
   {
    "claim": "Timing repair works through cell sizes, VT and buffers",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "240",
+   "lines": "243",
    "quote": "時序修復只靠 cell 尺寸、VT 與 buffer"
   }
  ],
@@ -567,7 +567,7 @@
   {
    "claim": "It contains a beat counter",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "267",
+   "lines": "270",
    "quote": "beat 計數器被變成 OR3 鏈"
   },
   {
@@ -585,19 +585,19 @@
   {
    "claim": "A register slice follows the lane selection",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "609",
+   "lines": "612",
    "quote": "lane 選擇與 I/O crossbar 之間 64 bit 的 `axi_cut`"
   },
   {
    "claim": "Bursts and wider accesses get an error response",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "608",
+   "lines": "611",
    "quote": "改由 `i_io_high_err` 回 DECERR"
   },
   {
    "claim": "Experiment e3: 1,504 ps",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "618",
+   "lines": "621",
    "quote": "| e3 | 以 lane 選擇與 `i_io_cut` 取代 `axi_dw_converter`；atomics 同 e1 | 1,504 ps"
   },
   {
@@ -609,7 +609,7 @@
   {
    "claim": "The experiment also changed which modules get the fast synthesis script",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "611",
+   "lines": "614",
    "quote": "`ABC_FAST_CC` 由 `axi_dw_downsizer` 改成 `axi_riscv_amos axi_riscv_amos_alu axi_riscv_lrsc`"
   }
  ],
@@ -617,25 +617,25 @@
   {
    "claim": "The next worst path went through the atomics",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "531",
+   "lines": "534",
    "quote": "成為 core complex 最差的路徑，於是採用 `N_AXI_CUT 1`"
   },
   {
    "claim": "Experiment e4: 1,381 ps",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "619",
+   "lines": "622",
    "quote": "| e4（採用） | e3，加上 `N_AXI_CUT 1`，時序修復跑兩次 | 1,381 ps |"
   },
   {
    "claim": "Each memory access takes one more cycle each way",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "610",
+   "lines": "613",
    "quote": "`axi_riscv_amos` 與 `axi_riscv_lrsc` 之間一級 register slice（`rtl/cc/cva6_cc.sv:585-605`）：每次記憶體存取去、回各多 1 個週期。"
   },
   {
    "claim": "Full regression result",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "669",
+   "lines": "674",
    "quote": "nofd core complex tt 1,581 → 1,383 ps（−12.5%）"
   },
   {
@@ -647,19 +647,19 @@
   {
    "claim": "CoreMark cycles after the full regression",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "631",
+   "lines": "634",
    "quote": "| 718,572（−0.039%） | 27,153（+0.396%） |"
   },
   {
    "claim": "CoreMark cycles before",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "628",
+   "lines": "631",
    "quote": "| rc3 | 718,855 | 27,046 |"
   },
   {
    "claim": "Execution time 12.6% shorter",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "633",
+   "lines": "636",
    "quote": "執行時間短 12.6%、12.2%"
   },
   {
@@ -671,7 +671,7 @@
   {
    "claim": "The 1,381 ps version already contains patches 0060-0069, the last one 0060-0077",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "621",
+   "lines": "625",
    "quote": "e4 是 0001–0069）；完整 regression 是 0001–0077"
   }
  ],
@@ -875,13 +875,13 @@
   {
    "claim": "The core alone needs 1,364 ps in the current RTL",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "677",
+   "lines": "682",
    "quote": "核心：nofd tt 1,323 → 1,364"
   },
   {
    "claim": "Why it got slower has not been traced",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "681",
+   "lines": "686",
    "quote": "多少來自時序修復在不同 netlist 上的結果不同，沒有查（推論）。"
   }
  ],
@@ -913,7 +913,7 @@
   {
    "claim": "Current RTL without it: 718,572 cycles",
    "path": "docs/ip/zh/hardware-user-guide.md",
-   "lines": "781",
+   "lines": "785",
    "quote": "| CoreMark | 718,572 cycle、570,395 條指令、IPC 0.794 |"
   },
   {
@@ -1105,25 +1105,25 @@
   {
    "claim": "Power from the switching activity of a gate-level simulation of Dhrystone",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "714",
+   "lines": "732",
    "quote": "netlist 換進 SoC testbench 做 zero-delay gate-level 模擬，跑 Dhrystone"
   },
   {
    "claim": "22.8 mW (at 1,383 ps: 31.5 pJ per cycle)",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "719",
+   "lines": "737",
    "quote": "| nofd core complex | 22.8 mW |"
   },
   {
    "claim": "Before and after",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "688",
+   "lines": "693",
    "quote": "nofd core complex 19.8 → 22.8 mW（每週期 31.3 → 31.5 pJ）"
   },
   {
    "claim": "The increase comes mainly from the frequency",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "689",
+   "lines": "694",
    "quote": "core complex 的功耗主要隨頻率提高而增加，每週期的能量只多約 1%"
   },
   {
@@ -1135,13 +1135,13 @@
   {
    "claim": "The I-cache reads 8 ways per fetch",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "725",
+   "lines": "743",
    "quote": "I-cache 每次取指讀 8 個 way"
   },
   {
    "claim": "723 MHz after Case 1",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "469",
+   "lines": "472",
    "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
   },
   {
@@ -1153,13 +1153,13 @@
   {
    "claim": "Glitches, clock tree and wires are not included",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "736",
+   "lines": "754",
    "quote": "zero-delay（不含 glitch）、沒有時脈樹功耗、沒有繞線負載"
   },
   {
    "claim": "SRAM energy is an estimate",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "734",
+   "lines": "752",
    "quote": "SRAM 的時序、面積與能量是推算值"
   }
  ],
@@ -1167,13 +1167,13 @@
   {
    "claim": "No placement or routing, ideal clock and reset; the period gets longer after placement",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "733",
+   "lines": "751",
    "quote": "沒有 placement、繞線；時脈與 `rst_ni` 是理想網路，placement 後週期會變長。"
   },
   {
    "claim": "SRAM numbers are derived estimates",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "734",
+   "lines": "752",
    "quote": "SRAM 的時序、面積與能量是推算值"
   },
   {
@@ -1185,19 +1185,19 @@
   {
    "claim": "1,383 ps",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "469",
+   "lines": "472",
    "quote": "| nofd core complex | 1,383 ps（723 MHz） |"
   },
   {
    "claim": "22.8 mW",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "719",
+   "lines": "737",
    "quote": "| nofd core complex | 22.8 mW |"
   },
   {
    "claim": "Case 1: execution time 12.6% shorter",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "633",
+   "lines": "636",
    "quote": "（執行時間短 12.6%、12.2%）"
   },
   {
@@ -1209,7 +1209,7 @@
   {
    "claim": "ASAP7 is an academic PDK",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "732",
+   "lines": "750",
    "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library"
   }
  ],
@@ -1229,7 +1229,7 @@
   {
    "claim": "OTP and secure boot ROM are not part of the delivered IP",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "697",
+   "lines": "714",
    "quote": "OTP 與 secure boot ROM 屬於客戶 SoC，不在交付的 core complex 內"
   },
   {
@@ -1391,7 +1391,7 @@
   {
    "claim": "The data-side PMP takes about 215 ps on the core's worst path",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "678",
+   "lines": "683",
    "quote": "CSR → MMU → 資料端 PMP 約 215 ps"
   },
   {
@@ -1659,7 +1659,7 @@
   {
    "claim": "5 scenarios on 2 platforms, 42/42",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "708",
+   "lines": "725",
    "quote": "5 個情境 × 2 個平台，`make secure-boot` 42/42 PASS"
   },
   {
@@ -1671,7 +1671,7 @@
   {
    "claim": "All 10 negative tests behave as required",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "709",
+   "lines": "726",
    "quote": "`neg-secure-boot` 10/10：ROM 不驗簽章"
   },
   {
@@ -1697,7 +1697,7 @@
   {
    "claim": "Not tested: the demo has these five scenarios only, none changes memory after the check, uses an older image or JTAG",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "705",
+   "lines": "722",
    "quote": "provision（空白晶片，燒錄程式寫入公鑰雜湊與啟用位元，鎖定後再燒錄被拒絕）、good（正確簽章）、tampered（簽章後改 1 byte，錯誤碼 0x12）、wrong_key（另一把金鑰，0x11）、unsigned（沒有 header，0x10）"
   },
   {
@@ -1757,13 +1757,13 @@
   {
    "claim": "JTAG has no authentication; the demo does not cover it",
    "path": "docs/ip/zh/integration-guide.md",
-   "lines": "449",
+   "lines": "451",
    "quote": "沒有 debug 認證：接上 JTAG 就能完整控制 hart 與匯流排"
   },
   {
    "claim": "The demo SoC is the reference SoC plus an OTP controller and another boot ROM: nothing in it restricts JTAG",
    "path": "demo/secure_boot/README.md",
-   "lines": "28",
+   "lines": "30",
    "quote": "只做兩項改動：加上 OTP 區域；boot ROM 內容換成 secure boot ROM"
   }
  ],
@@ -1771,55 +1771,55 @@
   {
    "claim": "Physical design is out of scope",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "870",
+   "lines": "888",
    "quote": "| placement、繞線、時脈樹、重置樹 | 不在本專案範圍 |"
   },
   {
    "claim": "DFT not started",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "876",
+   "lines": "894",
    "quote": "| DFT（scan、test mode、MBIST） | 未開始 |"
   },
   {
    "claim": "CDC not started; the simulation cannot show metastability",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "944",
+   "lines": "964",
    "quote": "功能模擬是 cycle-based，看不到 metastability"
   },
   {
    "claim": "JTAG and the system clock are different domains",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "174",
+   "lines": "177",
    "quote": "`core_clk`（`clk_i`）與 `jtag_clk`（`jtag_tck_i`）兩個時脈"
   },
   {
    "claim": "LEC not started",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "873",
+   "lines": "891",
    "quote": "| LEC（RTL 對 netlist） | 未開始；只有 patch 層級的 EQY |"
   },
   {
    "claim": "No sign-off",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "874",
+   "lines": "892",
    "quote": "| sign-off（OCV、SI、繞線負載、foundry library） | 沒有 |"
   },
   {
    "claim": "FPGA not started",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "950",
+   "lines": "970",
    "quote": "| FPGA（Genesys 2） | 未開始 |"
   },
   {
    "claim": "The SRAM wrapper is still to be done",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "877",
+   "lines": "895",
    "quote": "| SRAM wrapper、clock／reset wrapper | 未開始 |"
   },
   {
    "claim": "fakeram is an estimate, not a real macro",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "439",
+   "lines": "442",
    "quote": "fakeram 是本專案自行撰寫的產生器所產生的 black box 與估計時序模型"
   }
  ],
@@ -1827,7 +1827,7 @@
   {
    "claim": "6-stage pipeline",
    "path": "docs/ip/zh/product-brief.md",
-   "lines": "49",
+   "lines": "51",
    "quote": "| Pipeline | 6 級、single-issue"
   },
   {
@@ -1851,7 +1851,7 @@
   {
    "claim": "Refill in 4 beats",
    "path": "docs/ip/zh/hardware-user-guide.md",
-   "lines": "349",
+   "lines": "352",
    "quote": "| refill | 4 beat 的 AXI 讀取 |"
   },
   {
@@ -1869,7 +1869,7 @@
   {
    "claim": "The core's clock period is 1,364 ps",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "471",
+   "lines": "474",
    "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
   },
   {
@@ -1889,7 +1889,7 @@
   {
    "claim": "CVA6 source is public on GitHub",
    "path": "docs/ip/zh/license-inventory.md",
-   "lines": "52",
+   "lines": "54",
    "quote": "| CVA6 | https://github.com/openhwfoundation/cva6"
   },
   {
@@ -1907,7 +1907,7 @@
   {
    "claim": "Verilator is used for the RTL simulations",
    "path": "docs/ip/zh/acceptance-procedure.md",
-   "lines": "115",
+   "lines": "118",
    "quote": "lint 與所有 RTL 模擬"
   },
   {
@@ -1931,19 +1931,19 @@
   {
    "claim": "22.8 mW",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "719",
+   "lines": "737",
    "quote": "| nofd core complex | 22.8 mW |"
   },
   {
    "claim": "The program is Dhrystone",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "714",
+   "lines": "732",
    "quote": "跑 Dhrystone（27,153 個週期"
   },
   {
    "claim": "ASAP7 is academic; tt is 0.70 V, 25°C",
    "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "732",
+   "lines": "750",
    "quote": "ASAP7 是學術用的預測型 PDK，不是 foundry library；corner：tt 0.70 V／25°C"
   }
  ]

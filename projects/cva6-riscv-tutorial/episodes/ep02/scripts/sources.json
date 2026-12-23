@@ -29,13 +29,13 @@
     {
       "claim": "6-stage, single-issue pipeline; in-order issue and commit",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "233",
+      "lines": "236",
       "quote": "CVA6 是 6 級、single-issue 的 pipeline：依序發出，執行與寫回可以亂序，依序提交"
     },
     {
       "claim": "the LSU holds the load unit, store unit, MMU and PMP",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "268",
+      "lines": "271",
       "quote": "| LSU | load unit（load buffer 8 entry）、store unit（store buffer：推測 4、已提交 4）、MMU、PMP |"
     },
     {
@@ -69,7 +69,7 @@
     {
       "claim": "line size 512 bits = 64 bytes",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "342",
+      "lines": "345",
       "quote": "| 大小、way、line | 32 KiB、8 way、512 bit |"
     },
     {
@@ -107,7 +107,7 @@
     {
       "claim": "the D-cache has 64 sets",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "343",
+      "lines": "346",
       "quote": "| set 數 | 64 | `core/include/build_config_pkg.sv:171`"
     },
     {
@@ -151,7 +151,7 @@
     {
       "claim": "32 KiB, 8 ways",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "342",
+      "lines": "345",
       "quote": "| 大小、way、line | 32 KiB、8 way、512 bit |"
     },
     {
@@ -265,7 +265,7 @@
     {
       "claim": "a refill is a 4-beat read",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "349",
+      "lines": "352",
       "quote": "| refill | 4 beat 的 AXI 讀取 | `core/cache_subsystem/hpdcache/rtl/src/hpdcache_miss_handler.sv:281` |"
     },
     {
@@ -315,7 +315,7 @@
     {
       "claim": "8 entries in this configuration",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "345",
+      "lines": "348",
       "quote": "| MSHR | 8（1 set × 8 way，由 `NrLoadBufEntries` = 8 推得） |"
     },
     {
@@ -359,7 +359,7 @@
     {
       "claim": "instructions issue in order",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "233",
+      "lines": "236",
       "quote": "CVA6 是 6 級、single-issue 的 pipeline：依序發出，執行與寫回可以亂序，依序提交"
     },
     {
@@ -379,7 +379,7 @@
     {
       "claim": "write-through; a write miss allocates no line",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "341",
+      "lines": "344",
       "quote": "HPDcache，write-through；write miss 不配置 line（write non-allocate）"
     },
     {
@@ -397,7 +397,7 @@
     {
       "claim": "the write buffer has 8 entries of one 64-bit word",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "346",
+      "lines": "349",
       "quote": "| write buffer | 8 entry，每 entry 1 個 64 bit word |"
     },
     {
@@ -409,7 +409,7 @@
     {
       "claim": "write-through has no dirty line",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1011",
+      "lines": "1022",
       "quote": "`fence` 不 flush D-cache（write-through 沒有 dirty line）"
     },
     {
@@ -461,7 +461,7 @@
     {
       "claim": "Sv39 with 3 levels in this core",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "289",
+      "lines": "292",
       "quote": "| 位址轉換模式 | Sv39，3 層 page table |"
     },
     {
@@ -511,7 +511,7 @@
     {
       "claim": "satp holds the root table's page number and the mode",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "134",
+      "lines": "136",
       "quote": "`satp` 的 MODE = 8（Sv39）、PPN = root 的實體位址 >> 12"
     },
     {
@@ -555,7 +555,7 @@
     {
       "claim": "this IP leaves A and D to software: page fault, no hardware update",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "201",
+      "lines": "202",
       "quote": "| A、D 位元 | 由軟體管理：leaf PTE 的 A = 0，或 store 時 D = 0，產生 page fault，硬體不更新 PTE |"
     },
     {
@@ -611,7 +611,7 @@
     {
       "claim": "the walker reads PTEs through the D-cache's requester port 0",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "295",
+      "lines": "298",
       "quote": "| Page table walker | 經 HPDcache 的第 0 個 requester 讀 PTE |"
     },
     {
@@ -643,13 +643,13 @@
     {
       "claim": "two TLBs, 16 entries, fully associative",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "291",
+      "lines": "294",
       "quote": "| ITLB | 16 entry，fully associative，PLRU 替換 |"
     },
     {
       "claim": "the data TLB is the same",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "292",
+      "lines": "295",
       "quote": "| DTLB | 16 entry，同上 |"
     },
     {
@@ -667,7 +667,7 @@
     {
       "claim": "sfence.vma after changing the page table",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "205",
+      "lines": "206",
       "quote": "| `sfence.vma` | 更動 page table 或 `satp` 之後要執行"
     },
     {
@@ -699,7 +699,7 @@
     {
       "claim": "both caches index with the virtual address and compare the physical tag (VIPT)",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "396",
+      "lines": "399",
       "quote": "兩個 cache 都用虛擬位址取 index、用實體位址比 tag（VIPT）"
     },
     {
@@ -743,25 +743,25 @@
     {
       "claim": "at most 4 KiB per way; why; two physical addresses taken for one line",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "396",
+      "lines": "399",
       "quote": "index 超過 12 bit 時，實體位址第 12 bit 到 index 最高位之間的 bit 不會被比對，兩個不同的實體位址會被當成同一條 line"
     },
     {
       "claim": "64 KiB with 16 ways fits, 64 KiB with 8 ways does not",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "402",
+      "lines": "405",
       "quote": "64 KiB／8 way 每個 way 是 8 KiB，不符合限制。"
     },
     {
       "claim": "the allowed combinations",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "401",
+      "lines": "404",
       "quote": "例如 16 KiB／4 way、32 KiB／8 way（交付值）、64 KiB／16 way"
     },
     {
       "claim": "only the delivered configuration is verified",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "389",
+      "lines": "392",
       "quote": "修改欄位後，RTL 仍會產生對應大小的 cache。但**修改後的設計沒有經過驗證**"
     },
     {
@@ -775,7 +775,7 @@
     {
       "claim": "three modes; reset starts in M",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "124",
+      "lines": "125",
       "quote": "| M | 3 | 重置、沒有委派的 trap、`mret` 到 M | 重置後在 M"
     },
     {
@@ -787,13 +787,13 @@
     {
       "claim": "sfence.vma in U-mode is an illegal instruction",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "136",
+      "lines": "137",
       "quote": "| `sfence.vma` | 在 U；rd 不為 0；在 S 且 `mstatus.TVM` = 1 |"
     },
     {
       "claim": "ecall raises an exception",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "961",
+      "lines": "962",
       "quote": "| 8、9、11 | `ecall`（U、S、M） |"
     },
     {
@@ -807,13 +807,13 @@
     {
       "claim": "8 entries",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "301",
+      "lines": "304",
       "quote": "| entry 數 | 8 | `rtl/config/cv64a60ax_nofd_config_pkg.sv:85` |"
     },
     {
       "claim": "the lowest-numbered matching entry decides; M-mode without a match is allowed",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "219",
+      "lines": "220",
       "quote": "| 比對優先序 | 編號最小、而且 match 的 entry 決定結果；M 模式下沒有 match 的存取一律允許"
     },
     {
@@ -831,37 +831,37 @@
     {
       "claim": "the three places that check",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "306",
+      "lines": "309",
       "quote": "| 檢查點 | 3 個：取指、load／store、page table walk |"
     },
     {
       "claim": "the entries of the example in the picture",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "123",
+      "lines": "125",
       "quote": "| 2 | NAPOT | SRAM 的前 4 KiB | R |"
     },
     {
       "claim": "entry 0 is off and only the lower bound of entry 1",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "122",
+      "lines": "123",
       "quote": "| 0 | OFF | `pmpaddr0` = DRAM base：TOR 的下界 | — |"
     },
     {
       "claim": "entry 1: from the DRAM base to the end of the program, R W X",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "123",
+      "lines": "124",
       "quote": "| 1 | TOR | DRAM base 到 `_end`（程式與堆疊） | R、W、X |"
     },
     {
       "claim": "the SRAM starts at 0x8000_0000",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "484",
+      "lines": "486",
       "quote": "| SRAM（SoC） | `0x8000_0000` 起 64 KiB"
     },
     {
       "claim": "the DRAM starts at 0x1_0000_0000",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "485",
+      "lines": "487",
       "quote": "| DRAM（SoC） | `0x1_0000_0000` 起"
     },
     {
@@ -875,19 +875,19 @@
     {
       "claim": "a misaligned load is cause 4",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "957",
+      "lines": "958",
       "quote": "| 4 | load address misaligned | 未對齊的 load 或 LR |"
     },
     {
       "claim": "load access fault: PMP or a bus error",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "958",
+      "lines": "959",
       "quote": "| 5 | load access fault | PMP 拒絕、load 收到匯流排錯誤"
     },
     {
       "claim": "page faults: Sv39 permissions, A/D, non-canonical addresses",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "962",
+      "lines": "963",
       "quote": "| 12、13、15 | page fault（取指、load、store／AMO） | Sv39 的權限、A／D 位元、不是 canonical 的位址"
     },
     {
@@ -925,13 +925,13 @@
     {
       "claim": "cause 5: load access fault",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "958",
+      "lines": "959",
       "quote": "| 5 | load access fault | PMP 拒絕、load 收到匯流排錯誤"
     },
     {
       "claim": "causes 12, 13, 15: page faults",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "962",
+      "lines": "963",
       "quote": "| 12、13、15 | page fault（取指、load、store／AMO） |"
     },
     {
@@ -967,7 +967,7 @@
     {
       "claim": "delegated exceptions go to S-mode",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "966",
+      "lines": "967",
       "quote": "在 S、U 發生、且 `medeleg`／`mideleg` 委派的進 S"
     }
   ],
@@ -987,7 +987,7 @@
     {
       "claim": "demand paging in the software guide",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "136",
+      "lines": "138",
       "quote": "| demand paging | 沒有映射的頁面產生 page fault；handler 填入 PTE、`sfence.vma`，返回原指令 |"
     },
     {
@@ -999,7 +999,7 @@
     {
       "claim": "in-order commit",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "244",
+      "lines": "247",
       "quote": "| Commit | `commit_stage`（`core/cva6.sv:1157`） | 依序提交，寫暫存器、執行 CSR 指令、處理例外與中斷 |"
     },
     {
@@ -1031,13 +1031,13 @@
     {
       "claim": "the bug: the PMP check rewrote the MMU's exception; the spec gives the page fault priority",
       "path": "docs/ip/zh/errata.md",
-      "lines": "927",
+      "lines": "950",
       "quote": "CVA6 資料存取的 PMP 檢查在 PMP 拒絕實體位址時，會把 MMU 已經報出的例外改寫成 load／store access fault，只保留位址未對齊"
     },
     {
       "claim": "the example: a store to a read-only page reports 7 instead of 15",
       "path": "docs/ip/zh/errata.md",
-      "lines": "927",
+      "lines": "950",
       "quote": "例如 DTLB 命中時寫唯讀頁面、SUM=0 時讀 U 頁面，若 PMP 也拒絕該實體位址，報 cause 7、5，而不是 15、13"
     },
     {
@@ -1049,13 +1049,13 @@
     {
       "claim": "the consequence is an inference",
       "path": "docs/ip/zh/errata.md",
-      "lines": "931",
+      "lines": "954",
       "quote": "作業系統不會走 page fault 的處理流程（例如 demand paging 補頁），可能把它當成存取錯誤而終止程式（推論）"
     },
     {
       "claim": "reported upstream",
       "path": "docs/ip/zh/errata.md",
-      "lines": "924",
+      "lines": "947",
       "quote": "| 來源 | 上游 issue [#3694](https://github.com/openhwfoundation/cva6/issues/3694)"
     },
     {
@@ -1069,7 +1069,7 @@
     {
       "claim": "the fix: an access fault only if the MMU raised no exception",
       "path": "docs/ip/zh/errata.md",
-      "lines": "933",
+      "lines": "956",
       "quote": "**修正**：資料存取的 PMP 檢查只在 MMU 沒有報例外時才報 access fault。"
     },
     {
@@ -1087,13 +1087,13 @@
     {
       "claim": "the fetch path keeps page faults, the data path did not",
       "path": "docs/ip/zh/errata.md",
-      "lines": "927",
+      "lines": "950",
       "quote": "取指路徑有保留 page fault，資料路徑沒有"
     },
     {
       "claim": "without the fix the test FAILs: cause 7, Spike 15",
       "path": "docs/ip/zh/errata.md",
-      "lines": "935",
+      "lines": "958",
       "quote": "拿掉修正時 test 3 FAIL：報 cause 7，Spike 報 15"
     },
     {
@@ -1145,7 +1145,7 @@
     {
       "claim": "the reference SoC boots Linux on the RTL",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "169",
+      "lines": "171",
       "quote": "參考 SoC 以 OpenSBI v1.9（generic 平台）啟動 Linux 6.18.63，在 RTL 上開到 shell"
     },
     {

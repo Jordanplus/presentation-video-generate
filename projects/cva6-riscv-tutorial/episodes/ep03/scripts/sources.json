@@ -3,7 +3,7 @@
     {
       "claim": "RTL simulation boots Linux to a shell",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "99",
+      "lines": "102",
       "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
     },
     {
@@ -15,13 +15,13 @@
     {
       "claim": "The core has M/S/U modes and an Sv39 MMU and can run Linux",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "79",
+      "lines": "81",
       "quote": "可以跑 Linux（M／S／U 三種特權模式、"
     },
     {
       "claim": "Memory, boot ROM and UART are not part of the core complex",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "98",
+      "lines": "100",
       "quote": "記憶體（SRAM、DRAM 控制器）、boot ROM、UART 等周邊"
     },
     {
@@ -39,7 +39,7 @@
     {
       "claim": "The simulator is Verilator",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "840",
+      "lines": "857",
       "quote": "Verilator RTL 開到 shell 且與 Spike 一致"
     }
   ],
@@ -73,7 +73,7 @@
     {
       "claim": "What the core complex contains and its two ports",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "80",
+      "lines": "82",
       "quote": "加上 CLINT、PLIC、Debug Module 與 JTAG，對外只有兩個 AXI4"
     },
     {
@@ -85,7 +85,7 @@
     {
       "claim": "Two ports: memory and other I/O",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "81",
+      "lines": "83",
       "quote": "manager port：一個接記憶體，一個接其他 I/O"
     },
     {
@@ -97,7 +97,7 @@
     {
       "claim": "Cache sizes",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "97",
+      "lines": "99",
       "quote": "| I-cache 32 KiB、D-cache（HPDcache）32 KiB |"
     },
     {
@@ -109,7 +109,7 @@
     {
       "claim": "the reference SoC is a complete wiring example that comes with the project",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "97",
+      "lines": "99",
       "quote": "| 完整的接法範例（§10） |"
     },
     {
@@ -127,7 +127,7 @@
     {
       "claim": "Port widths 128 and 64 bit",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "247",
+      "lines": "249",
       "quote": "| 資料寬度 | 128 bit | 64 bit |"
     }
   ],
@@ -135,7 +135,7 @@
     {
       "claim": "Handshake rule",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "289",
+      "lines": "291",
       "quote": "valid／ready 依 AXI4 規則：valid 與 ready 同時為 1 的上升緣完成一次傳輸"
     },
     {
@@ -161,25 +161,25 @@
     {
       "claim": "Channels and fields",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "215",
+      "lines": "217",
       "quote": "| AR | `id` 5、`addr` 39、`len` 8、`size` 3、`burst` 2"
     },
     {
       "claim": "B carries the response",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "214",
+      "lines": "216",
       "quote": "| B | `id` 5、`resp` 2、`user` 12 |"
     },
     {
       "claim": "Each channel has a valid and a ready",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "207",
+      "lines": "209",
       "quote": "`aw`、`aw_valid`、`w`、`w_valid`、`b_ready`、`ar`、`ar_valid`、`r_ready`"
     },
     {
       "claim": "Up to 8 reads outstanding",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "250",
+      "lines": "252",
       "quote": "| 讀取 outstanding 上限 | 8 筆（同一 ID 也可以 8 筆）"
     }
   ],
@@ -187,13 +187,13 @@
     {
       "claim": "Refill: len 3, size 4",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "296",
+      "lines": "298",
       "quote": "`ar` 的內容為位址 A、`len`=3、`size`=4"
     },
     {
       "claim": "Cache line 4 beats of 16 bytes",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "228",
+      "lines": "230",
       "quote": "讀：cache line 4 beat × 16 byte，其他 1 beat；寫：每筆 1 beat"
     },
     {
@@ -205,13 +205,13 @@
     {
       "claim": "INCR bursts",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "227",
+      "lines": "229",
       "quote": "| `burst` | 一律 INCR |"
     },
     {
       "claim": "Data width 128 bits",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "422",
+      "lines": "424",
       "quote": "| 資料 | 128 bit | 128 bit | 64 bit |"
     }
   ],
@@ -249,7 +249,7 @@
     {
       "claim": "Three register stages between the core and the memory port",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "520",
+      "lines": "522",
       "quote": "記憶體存取 3 個（主 crossbar、atomics 轉接、記憶體 port）"
     },
     {
@@ -287,13 +287,13 @@
     {
       "claim": "Address map: boot ROM, UART",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "482",
+      "lines": "484",
       "quote": "| UART（SoC） | `0x1000_0000` 起 4 KiB | MMIO port |"
     },
     {
       "claim": "DRAM region",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "158",
+      "lines": "159",
       "quote": "| DRAM（SoC） | `0x1_0000_0000` 起 256 MiB（規則涵蓋 8 GiB）"
     },
     {
@@ -305,43 +305,43 @@
     {
       "claim": "No device: DECERR, access fault",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "491",
+      "lines": "493",
       "quote": "沒有裝置回應的位址，SoC 必須回 DECERR"
     },
     {
       "claim": "The core turns it into an access fault",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "492",
+      "lines": "494",
       "quote": "核心會轉成 access fault（`rtl/cc/cva6_cc.sv:21-24`）"
     },
     {
       "claim": "Boot ROM and CLINT",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "477-478",
+      "lines": "479-480",
       "quote": "| boot ROM（SoC） | `0x0000_0000` 起 64 KiB | MMIO port | 否 | 是 | 是 |\n| CLINT | `0x0200_0000` 起 768 KiB | 內部 |"
     },
     {
       "claim": "Debug Module, and the bus error unit that is not drawn",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "479-480",
+      "lines": "481-482",
       "quote": "| Debug Module | `0x0300_0000` 起 4 KiB | 內部 | 否 | 是（debug ROM 在此） | 否 |\n| 錯誤記錄單元 | `0x0400_0000` 起 4 KiB |"
     },
     {
       "claim": "PLIC",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "481",
+      "lines": "483",
       "quote": "| PLIC | `0x0C00_0000` 起 64 MiB |"
     },
     {
       "claim": "No device at 0x2000_0000",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "483",
+      "lines": "485",
       "quote": "| 未使用的可執行區 | `0x2000_0000` 起 512 MiB | MMIO port |"
     },
     {
       "claim": "SRAM",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "484",
+      "lines": "486",
       "quote": "| SRAM（SoC） | `0x8000_0000` 起 64 KiB | 記憶體 port |"
     }
   ],
@@ -349,19 +349,19 @@
     {
       "claim": "Attributes of the UART",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "482",
+      "lines": "484",
       "quote": "| UART（SoC） | `0x1000_0000` 起 4 KiB | MMIO port | 否 | 否 | 否 |"
     },
     {
       "claim": "Attributes of DRAM",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "485",
+      "lines": "487",
       "quote": "| DRAM（SoC） | `0x1_0000_0000` 起，規則涵蓋 8 GiB | 記憶體 port | 是 | 是 | 是 |"
     },
     {
       "claim": "Fetch outside the executable rules faults",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "491",
+      "lines": "493",
       "quote": "可執行規則外的取指得到 instruction access fault"
     },
     {
@@ -379,13 +379,13 @@
     {
       "claim": "Attributes of the boot ROM and the CLINT",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "477-478",
+      "lines": "479-480",
       "quote": "| boot ROM（SoC） | `0x0000_0000` 起 64 KiB | MMIO port | 否 | 是 | 是 |\n| CLINT | `0x0200_0000` 起 768 KiB | 內部 | 否 | 否 | 否 |"
     },
     {
       "claim": "Attributes of the PLIC",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "481",
+      "lines": "483",
       "quote": "| PLIC | `0x0C00_0000` 起 64 MiB | 內部 | 否 | 否 | 否 |"
     }
   ],
@@ -393,19 +393,19 @@
     {
       "claim": "Claim register semantics",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "923",
+      "lines": "924",
       "quote": "讀：領走最高優先權的 pending ID（沒有時 0）；寫：完成該 ID"
     },
     {
       "claim": "A speculative read of claim loses the interrupt",
       "path": "docs/ip/zh/errata.md",
-      "lines": "196",
+      "lines": "200",
       "quote": "推測送出的讀取把 PLIC 的中斷 claim 走，軟體再讀 claim 只拿到 0"
     },
     {
       "claim": "The read is off the correct path but its side effect has happened",
       "path": "docs/ip/zh/errata.md",
-      "lines": "201",
+      "lines": "205",
       "quote": "這筆讀取不在正確的執行路徑上，卻已經在匯流排上發生，讀取的副作用也已經發生"
     },
     {
@@ -431,13 +431,13 @@
     {
       "claim": "Load waits until it is the oldest",
       "path": "docs/ip/zh/errata.md",
-      "lines": "201",
+      "lines": "205",
       "quote": "CVA6 對 non-idempotent 區的 load 會等到它成為最老的指令才送出"
     },
     {
       "claim": "Cost",
       "path": "docs/ip/zh/errata.md",
-      "lines": "207",
+      "lines": "211",
       "quote": "代價：這個範圍的 load 不會和前面的指令重疊執行"
     },
     {
@@ -475,7 +475,7 @@
     {
       "claim": "Interrupt inputs of the core",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "545",
+      "lines": "547",
       "quote": "核心有 5 條中斷與 debug 請求輸入，全部在 core complex 內接好"
     },
     {
@@ -495,25 +495,25 @@
     {
       "claim": "mtime counts rtc_i edges, 32768 Hz",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "906",
+      "lines": "907",
       "quote": "每個上升緣加 1；參考 SoC 是 32768 Hz"
     },
     {
       "claim": "mtimecmp 64 bit, MTIP while mtime >= mtimecmp",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "905",
+      "lines": "906",
       "quote": "| `0x4000` | `mtimecmp` | 64 bit | `mtime >= mtimecmp` 時 MTIP 成立"
     },
     {
       "claim": "The line stays high until a later time is written",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "878",
+      "lines": "879",
       "quote": "| 7 | MTI | CLINT `mtime >= mtimecmp` | 寫更大的 `mtimecmp` |"
     },
     {
       "claim": "There is only one core",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "899",
+      "lines": "900",
       "quote": "基底 `0x0200_0000`（參數 `ClintBase`），1 個 hart"
     }
   ],
@@ -551,7 +551,7 @@
     {
       "claim": "Software saves the integer registers",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "62",
+      "lines": "63",
       "quote": "M 模式的 trap 入口：把 31 個整數暫存器與 `mepc`、`mcause`、`mtval`、`mstatus` 存成"
     }
   ],
@@ -615,19 +615,19 @@
     {
       "claim": "30 sources, priorities, 2 targets",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "913",
+      "lines": "914",
       "quote": "30 個 source（ID 1–30）、2 個 target、優先權 1–7（0 表示不中斷）"
     },
     {
       "claim": "UART is source 1",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "928",
+      "lines": "929",
       "quote": "參考 SoC 的 UART 是 source 1"
     },
     {
       "claim": "Claim and complete",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "923",
+      "lines": "924",
       "quote": "讀：領走最高優先權的 pending ID（沒有時 0）；寫：完成該 ID"
     },
     {
@@ -639,19 +639,19 @@
     {
       "claim": "PLIC sources are level triggered: the UART's wire must drop before complete",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "913",
+      "lines": "914",
       "quote": "全部 level 觸發"
     },
     {
       "claim": "Source 2 is the bus error unit",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "928",
+      "lines": "929",
       "quote": "source 2 保留給錯誤記錄單元"
     },
     {
       "claim": "The larger priority number wins",
       "path": "build/cva6/corev_apu/rv_plic/rtl/rv_plic_target.sv",
-      "lines": "55-56",
+      "lines": "56-57",
       "quote": "prio[i] >= max_prio) begin\n        max_prio = prio[i];"
     },
     {
@@ -671,13 +671,13 @@
     {
       "claim": "Debug Module functions",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "176",
+      "lines": "179",
       "quote": "Debug Module：halt／resume、abstract command、program buffer、SBA"
     },
     {
       "claim": "SBA reaches memory, MMIO and internal peripherals",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "607",
+      "lines": "610",
       "quote": "可存取記憶體 port、MMIO port 與內部周邊"
     },
     {
@@ -689,7 +689,7 @@
     {
       "claim": "No authentication",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "449",
+      "lines": "451",
       "quote": "沒有 debug 認證：接上 JTAG 就能完整控制 hart 與匯流排；量產晶片要用 SoC 的機制（例如 fuse）關閉或限制 JTAG"
     },
     {
@@ -721,7 +721,7 @@
     {
       "claim": "Entry address",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "603",
+      "lines": "606",
       "quote": "進入 debug mode 跳到 `DmBaseAddress + 0x800`"
     },
     {
@@ -783,8 +783,8 @@
     {
       "claim": "51 JTAG tests pass",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "264",
-      "quote": "51 支 JTAG 測試 × 兩種配置，106/106（2026-12-13）"
+      "lines": "267",
+      "quote": "51 支 JTAG 測試 × 兩種配置，106/106（2026-12-23）"
     },
     {
       "claim": "Own driver, no OpenOCD/GDB",
@@ -795,7 +795,7 @@
     {
       "claim": "OpenOCD/GDB not verified",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "452",
+      "lines": "454",
       "quote": "經 OpenOCD／GDB 連線尚未驗證"
     },
     {
@@ -813,7 +813,7 @@
     {
       "claim": "OpenOCD/GDB moved to the FPGA phase",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "268",
+      "lines": "271",
       "quote": "OpenOCD／GDB 移到 FPGA 階段"
     }
   ],
@@ -821,19 +821,19 @@
     {
       "claim": "Reset state",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1090",
+      "lines": "1101",
       "quote": "| 特權模式 | M | `core/csr_regfile.sv:2919` |"
     },
     {
       "claim": "Interrupts off after reset",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1092",
+      "lines": "1103",
       "quote": "（MIE = 0，中斷關閉；"
     },
     {
       "claim": "First fetch at boot_addr_i",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1089",
+      "lines": "1100",
       "quote": "| 第一個取指位址 | `boot_addr_i`"
     },
     {
@@ -845,7 +845,7 @@
     {
       "claim": "Jump to the DRAM base",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1106",
+      "lines": "1117",
       "quote": "設 `a0 = mhartid`、`a1 = 0`，跳到 DRAM base `0x1_0000_0000`"
     },
     {
@@ -857,7 +857,7 @@
     {
       "claim": "Own boot ROM may add secure boot",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "732",
+      "lines": "736",
       "quote": "自己的 boot ROM（例如加上 secure boot）放在 `boot_addr_i`"
     },
     {
@@ -875,7 +875,7 @@
     {
       "claim": "The boot ROM is at address 0",
       "path": "rtl/soc/cva6_soc_pkg.sv",
-      "lines": "13",
+      "lines": "12",
       "quote": "BootromBase = 64'h0000_0000_0000_0000;"
     }
   ],
@@ -883,19 +883,19 @@
     {
       "claim": "OpenSBI at the DRAM base starts Linux",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "1107",
+      "lines": "1118",
       "quote": "之後由 OpenSBI（generic 平台，`FW_TEXT_START` = DRAM base）啟動 Linux"
     },
     {
       "claim": "Version and platform",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "169",
+      "lines": "171",
       "quote": "參考 SoC 以 OpenSBI v1.9（generic 平台）啟動 Linux 6.18.63，在 RTL 上開到 shell"
     },
     {
       "claim": "rdtime is emulated",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "736",
+      "lines": "740",
       "quote": "CVA6 沒有 `time` CSR，`rdtime` 產生非法指令例外，由 OpenSBI 讀 CLINT 的 `mtime` 模擬"
     },
     {
@@ -907,7 +907,7 @@
     {
       "claim": "ecall from S mode is not delegated: it goes to M mode",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "313",
+      "lines": "314",
       "quote": "cause 9（S 模式 `ecall`）與 11 不可委派"
     },
     {
@@ -931,7 +931,7 @@
     {
       "claim": "Console line: timer device",
       "path": "build/rtl_linux/console.log",
-      "lines": "124",
+      "lines": "125",
       "quote": "Platform Timer Device       : aclint-mtimer @ 32768Hz"
     }
   ],
@@ -983,19 +983,19 @@
     {
       "claim": "Machine timer interrupt cannot be delegated",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "314",
+      "lines": "315",
       "quote": "可委派 SSI、STI、SEI（值 `0x222`）；M 模式的中斷不可委派"
     },
     {
       "claim": "STI is set by OpenSBI through mip.STIP",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "877",
+      "lines": "878",
       "quote": "| 5 | STI | 軟體（通常是 OpenSBI）寫 `mip.STIP`；沒有 Sstc | 軟體清 STIP |"
     },
     {
       "claim": "PLIC target 1 is the S-mode external interrupt",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "568",
+      "lines": "571",
       "quote": "target 1 → S 模式外部中斷（SEIP）"
     },
     {
@@ -1006,26 +1006,26 @@
     },
     {
       "claim": "5,825 interrupts",
-      "path": "docs/ip/zh/verification-report.md",
-      "lines": "276",
-      "quote": "retire 的指令 471,517,122、trap 40,446、中斷 5,825"
+      "path": "tutorial:episodes/ep04/scripts/evidence/p5_rtl_linux_2026-12-13.json",
+      "lines": "136-139",
+      "quote": "\"events\": 471563393, \"retired\": 471517122, \"traps\": 40446, \"interrupts\": 5825,"
     },
     {
       "claim": "Interrupt 7: CLINT compares mtime with mtimecmp; writing a larger mtimecmp sets the next one",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "878",
+      "lines": "879",
       "quote": "| 7 | MTI | CLINT `mtime >= mtimecmp` | 寫更大的 `mtimecmp` |"
     },
     {
       "claim": "Interrupt 9: PLIC target 1",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "879",
+      "lines": "880",
       "quote": "| 9 | SEI | PLIC target 1"
     },
     {
       "claim": "OpenSBI's timer is the CLINT, so its next-timer service writes mtimecmp (inferred: only M mode can reach the CLINT, and there is no Sstc)",
       "path": "build/rtl_linux/console.log",
-      "lines": "124",
+      "lines": "125",
       "quote": "Platform Timer Device       : aclint-mtimer @ 32768Hz"
     }
   ],
@@ -1075,7 +1075,7 @@
     {
       "claim": "Kernel and BusyBox versions, shell on RTL",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "737",
+      "lines": "741",
       "quote": "Linux 6.18.63、BusyBox 1.36.1，RTL 開到 shell，與 Spike 逐條比對"
     },
     {
@@ -1131,7 +1131,7 @@
     {
       "claim": "Spike and QBox are independent platforms",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "168",
+      "lines": "171",
       "quote": "Spike 與 QBox 是兩個獨立的 virtual platform"
     },
     {
@@ -1167,7 +1167,7 @@
     {
       "claim": "Check on Spike before the RTL",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "739",
+      "lines": "743",
       "quote": "在 Spike 上先確認 `make boot-spike`，再在 RTL 上 `make rtl-linux`"
     },
     {
@@ -1295,7 +1295,7 @@
     {
       "claim": "Number 5 is the S-mode timer interrupt, set by OpenSBI through STIP",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "877",
+      "lines": "878",
       "quote": "| 5 | STI | 軟體（通常是 OpenSBI）寫 `mip.STIP`；沒有 Sstc | 軟體清 STIP |"
     },
     {
@@ -1331,19 +1331,19 @@
     {
       "claim": "QBox contains no RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "162",
+      "lines": "165",
       "quote": "Linux 開機的 console | 不含 RTL |"
     },
     {
       "claim": "QBox starts at the DRAM base, not in the boot ROM",
       "path": "vp/qbox/cva6_soc.lua",
-      "lines": "7-8",
+      "lines": "6-7",
       "quote": "The hart starts at the\n-- DRAM base, where fw_payload.elf is loaded and enters"
     },
     {
       "claim": "The PLIC inputs are level-triggered",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "913",
+      "lines": "914",
       "quote": "優先權 1–7（0 表示不中斷）、全部 level 觸發"
     },
     {
@@ -1362,38 +1362,38 @@
     },
     {
       "claim": "Instructions and events",
-      "path": "docs/ip/zh/verification-report.md",
-      "lines": "276",
-      "quote": "471,563,393 個事件與 Spike 一致：retire 的指令 471,517,122"
+      "path": "tutorial:episodes/ep04/scripts/evidence/p5_rtl_linux_2026-12-13.json",
+      "lines": "136-139",
+      "quote": "\"events\": 471563393, \"retired\": 471517122, \"traps\": 40446, \"interrupts\": 5825,"
     },
     {
       "claim": "Time",
-      "path": "docs/ip/zh/verification-report.md",
-      "lines": "277",
-      "quote": "| 時間 | 6,932 秒 |"
+      "path": "tutorial:episodes/ep04/scripts/evidence/p5_rtl_linux_2026-12-13.json",
+      "lines": "13",
+      "quote": "\"elapsed_s\": 6932.2"
     },
     {
       "claim": "50 MHz (671,239,117 / 50 MHz = 13.4 s; 6,932 / 13.4 = 516, computed)",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "625",
+      "lines": "628",
       "quote": "參考 SoC 的設計頻率記為 50 MHz"
     },
     {
       "claim": "What Spike gets from the RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "160",
+      "lines": "163",
       "quote": "的讀值、計數器、`mip`／`sip` 的讀值由 RTL 提供給 Spike"
     },
     {
       "claim": "FPGA not started",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "280",
+      "lines": "283",
       "quote": "FPGA 上的開機與 72 小時壓力測試未開始"
     },
     {
       "claim": "The memory behind the RTL is a model",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "150",
+      "lines": "153",
       "quote": "多筆 outstanding 的 DRAM 模型"
     }
   ],
@@ -1401,25 +1401,25 @@
     {
       "claim": "Cause: both rules had length 0",
       "path": "docs/ip/zh/errata.md",
-      "lines": "201",
+      "lines": "205",
       "quote": "的兩條 non-idempotent 規則長度都是 0，沒有宣告任何區域"
     },
     {
       "claim": "Trigger: a load behind an instruction that traps at commit",
       "path": "docs/ip/zh/errata.md",
-      "lines": "203",
+      "lines": "207",
       "quote": "的 load，緊跟在一條會在 commit 時 trap 的指令後面，例如未對齊的 `ld`"
     },
     {
       "claim": "Without the fix claim reads 0, reference 2",
       "path": "docs/ip/zh/errata.md",
-      "lines": "209",
+      "lines": "213",
       "quote": "test 2 的 claim 讀到 0、Spike 讀到 2，FAIL"
     },
     {
       "claim": "Fix is configuration only",
       "path": "docs/ip/zh/errata.md",
-      "lines": "199",
+      "lines": "203",
       "quote": "配置參數，產生 `rtl/config/cv64a60ax_nofd_config_pkg.sv` 與 `rtl/config/cv64a60ax_nofd_xif_config_pkg.sv`；不改 CVA6 RTL"
     },
     {
@@ -1437,7 +1437,7 @@
     {
       "claim": "Misaligned accesses always trap",
       "path": "docs/ip/zh/architecture-reference.md",
-      "lines": "100",
+      "lines": "101",
       "quote": "一律產生 address misaligned 例外（cause 4 或 6）"
     },
     {
@@ -1449,7 +1449,7 @@
     {
       "claim": "the claimed interrupt is PLIC source 2, so the right answer is 2",
       "path": "docs/ip/zh/errata.md",
-      "lines": "209",
+      "lines": "213",
       "quote": "讓 PLIC 來源 2 pending，test 2 在未對齊的 `ld` 之後讀 claim，應讀到 2"
     },
     {
@@ -1461,13 +1461,13 @@
     {
       "claim": "The range and what lies in it",
       "path": "docs/ip/zh/errata.md",
-      "lines": "207",
+      "lines": "211",
       "quote": "涵蓋 `0x0200_0000`–`0x8000_0000`（CLINT、Debug Module、錯誤記錄單元、PLIC、UART"
     },
     {
       "claim": "The rule in the load unit",
       "path": "docs/ip/zh/errata.md",
-      "lines": "201",
+      "lines": "205",
       "quote": "等到它成為最老的指令才送出（`core/load_unit.sv` 的 `stall_ni`）"
     },
     {
@@ -1481,31 +1481,31 @@
     {
       "claim": "39-bit AXI address, 56-bit physical address, bits 55..39 dropped",
       "path": "docs/ip/zh/errata.md",
-      "lines": "505",
+      "lines": "509",
       "quote": "是 39，而核心的實體位址是 56 bit（PLEN）。HPDcache 與 I-cache 的 AXI 轉接把 56 bit 位址直接指定給 39 bit 的 AXI 位址，bit 55..39 被丟掉"
     },
     {
       "claim": "Load reads the boot ROM, store writes",
       "path": "docs/ip/zh/errata.md",
-      "lines": "505",
+      "lines": "509",
       "quote": "例如 load `0x80_0000_0000` 讀到 boot ROM（`0x0`）的內容，store 寫進 boot ROM 的位址"
     },
     {
       "claim": "No fault is raised",
       "path": "docs/ip/zh/errata.md",
-      "lines": "500",
+      "lines": "504",
       "quote": "load 讀到、store 寫到另一個裝置，沒有 fault"
     },
     {
       "claim": "Fix",
       "path": "docs/ip/zh/errata.md",
-      "lines": "511",
+      "lines": "515",
       "quote": "核心端的 AXI 位址改成 64 bit（`CVA6ConfigAxiAddrWidth` 64，與上游其他配置相同）"
     },
     {
       "claim": "High addresses get DECERR",
       "path": "docs/ip/zh/errata.md",
-      "lines": "511",
+      "lines": "515",
       "quote": "bit 63..39 不為 0 的存取由 `i_io_high_demux` 送到 `i_io_high_err` 回 DECERR"
     },
     {
@@ -1517,7 +1517,7 @@
     {
       "claim": "After the fix the load gets an access fault",
       "path": "docs/ip/zh/errata.md",
-      "lines": "511",
+      "lines": "515",
       "quote": "load、取指令、page table walk 得到 access fault"
     }
   ],
@@ -1531,13 +1531,13 @@
     {
       "claim": "Boot chain",
       "path": "docs/ip/zh/integration-guide.md",
-      "lines": "728",
+      "lines": "732",
       "quote": "### 10.5 軟體 bring-up：boot ROM → OpenSBI → Linux"
     },
     {
       "claim": "Linux to a shell on RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "99",
+      "lines": "102",
       "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
     },
     {

@@ -1,0 +1,145 @@
+{
+  "schema": "cva6.status",
+  "schema_version": "0.1.0",
+  "check": "p5_rtl_linux",
+  "verdict": "PASS",
+  "generated_at": "2026-12-13T23:57:36Z",
+  "inputs": {
+    "repo_commit": "45b8fd51c0f3cf2d0c56a0d7a3fb1834a646b6da",
+    "repo_dirty": false,
+    "memory_map": "soc/memory_map.json",
+    "out": "build/rtl_linux",
+    "variant": "cv64a60ax_nofd",
+    "elapsed_s": 6932.2
+  },
+  "items": [
+    {
+      "id": "model",
+      "status": "PASS",
+      "expected": "current tandem model of cv64a60ax_nofd, used by the run",
+      "detected": {
+        "build_info": "build/rtl_sim_tandem/cv64a60ax_nofd/BUILD_INFO"
+      },
+      "reason": null
+    },
+    {
+      "id": "image_checked",
+      "status": "PASS",
+      "expected": "fw_payload.elf of build/sw, image-check PASS on it",
+      "detected": {
+        "fw_sha256": "ce1e1d2025123c1eeb1bad0f2185c525d9ae601a760f84be46417909b335c886",
+        "image_check": "PASS"
+      },
+      "reason": null
+    },
+    {
+      "id": "dram_file",
+      "status": "PASS",
+      "expected": "rtl/tb/elf2hex.py of the firmware",
+      "detected": {
+        "dram_hex": {
+          "path": "build/rtl_linux/fw_payload.hex",
+          "sha256": "4352270030fbd296251b92db26ee4bceeeca507f32ac6835194b98cadbe7d255"
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "tandem_config",
+      "status": "PASS",
+      "expected": "dv/linux/tandem_config.py of the firmware and the memory map",
+      "detected": {
+        "tandem_cfg": {
+          "path": "build/rtl_linux/tandem.cfg",
+          "sha256": "afedf48b62ed8e1221e02c9442632619749a8fe3c5373d59f7284ed5d19ae7d9"
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "m2_opensbi",
+      "status": "PASS",
+      "expected": "OpenSBI banner, Platform Name CVA6 reference SoC (CV64A60AX without F/D)",
+      "detected": {
+        "platform_name": "CVA6 reference SoC (CV64A60AX without F/D)"
+      },
+      "reason": null
+    },
+    {
+      "id": "m3_run_init",
+      "status": "PASS",
+      "expected": "Run /init as init process",
+      "detected": {
+        "line": "Run /init as init process"
+      },
+      "reason": null
+    },
+    {
+      "id": "m4_shell",
+      "status": "PASS",
+      "expected": {
+        "marker": "CVA6-SOC-BOOT-OK",
+        "hart_lines": {
+          "CVA6-ISA": "rv64imac_zicbom_zicntr_zicond_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcb_zba_zbb_zbc_zbs",
+          "CVA6-MMU": "sv39",
+          "CVA6-MEM-KB": "220272",
+          "CVA6-KERNEL": "6.18.63"
+        }
+      },
+      "detected": {
+        "hart_lines": {
+          "CVA6-ISA": "rv64imac_zicbom_zicntr_zicond_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcb_zba_zbb_zbc_zbs",
+          "CVA6-MMU": "sv39",
+          "CVA6-MEM-KB": "220272",
+          "CVA6-KERNEL": "6.18.63"
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "no_panic",
+      "status": "PASS",
+      "expected": "no panic, oops, BUG or call trace",
+      "detected": {
+        "lines": []
+      },
+      "reason": null
+    },
+    {
+      "id": "no_tb_error",
+      "status": "PASS",
+      "expected": "no line with DRAM-ACCESS-OUT-OF-RANGE, UART-FRAMING-ERROR, %Error, %Warning, Assertion, TB-ERROR",
+      "detected": {
+        "lines": []
+      },
+      "reason": null
+    },
+    {
+      "id": "final_output",
+      "status": "PASS",
+      "expected": "the model's SIM-END line in the console, when vp/boot_run.py stopped it",
+      "detected": {
+        "stop_reason": "marker",
+        "sim_end": {
+          "cycles": 671239117,
+          "reason": "sigterm"
+        },
+        "ni_reads": 904296
+      },
+      "reason": null
+    },
+    {
+      "id": "tandem",
+      "status": "PASS",
+      "expected": "every RVFI event equal to Spike's, up to the shell prompt",
+      "detected": {
+        "events": 471563393,
+        "retired": 471517122,
+        "traps": 40446,
+        "interrupts": 5825,
+        "rest": "injected counter/ip reads 61, peripheral loads 904296, peripheral stores 20669, failed SC 5198, debug halts 0"
+      },
+      "reason": null
+    }
+  ]
+}

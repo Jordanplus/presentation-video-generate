@@ -13,7 +13,7 @@
 
 中文版與英文版是兩支獨立的影片。第 3、5 集各有一段實機 demo，用 `demo/captures/` 裡錄下的真實輸出重播。
 
-第 4 集的 coverage、植入錯誤與第 5 集的 PPA 數字，都已用含 patch 0078 的 RTL 重測。第 4 集說的「78 個修改、72 個做了比較」也包含 patch 0078，它還在 CVA6 的分支上，**合併到 main 之後再公開影片**，並更新 `episodes/*/scripts/sources.json` 的引文與行號。成片在 `output/<ep>/`（不進 git）。
+第 4 集的 coverage、植入錯誤與第 5 集的 PPA 數字，都已用含 patch 0078 的 RTL 重測。patch 0078 已在 2026-12-23 合併到 CVA6 的 `main`（`a88d019`），`episodes/*/scripts/sources.json` 的引文與行號也依它更新。成片在 `output/<ep>/`（不進 git）。
 
 ## 檔案
 
