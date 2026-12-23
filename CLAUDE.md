@@ -1,6 +1,6 @@
 # 製作影片或投影片前必讀
 
-這個 repo 的影片和投影片，**每一項檢查都做完才能輸出和交付**。各 skill 的功能與完整流程見 [README.md](README.md) 的「五個 skill」與「檢查沒做完就不能出片」兩節；動手做影片或投影片之前先讀完這兩節。
+這個 repo 的影片和投影片，**每一項檢查都做完才能輸出和交付**。各 skill 的功能與完整流程見 [README.md](README.md) 的「六個 skill」與「檢查沒做完就不能出片」兩節；動手做影片或投影片之前先讀完這兩節。
 
 **Claude Code 一定要從 repo 根目錄啟動。** 從子資料夾啟動時，`.claude/settings.json` 不會載入：使用者的核准不會記錄，傳送檔案前也不會檢查。發現是這種情況，先告訴使用者重新從根目錄啟動。
 
@@ -10,6 +10,7 @@
 
    | 步驟 | skill | 影片 | 投影片 |
    |---|---|---|---|
+   | 故事連貫檢查（`flow`）：文字稿一編輯完就先做，通過才審用詞 | `story-coherence-flow-check` | 要 | 要 |
    | 用詞審稿（`wording`） | `srt-wording-qa-skill` | 要 | 要 |
    | 配音檢查（`speech`） | `audio-readout-qa-skill` | 要 | 有配音才要 |
    | 圖片檢查（`images`） | `image-gen-skill` | 有用到圖片才要 | 有用到圖片才要 |

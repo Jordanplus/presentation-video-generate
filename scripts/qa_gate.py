@@ -13,11 +13,12 @@ A project describes its works in projects/<slug>/qa.json: {"works": [{"kind": "v
 {unit}, {lang} and {scene} in a path are filled in. projects/cva6-riscv-tutorial/qa.json is the example for a video: one mp4 per language.
 
 Reviews (independent agents that change nothing but the form), one form per language, one entry per scene or slide:
+  flow     story-coherence-flow-check: does every scene follow from the one before; comes first, `template` gives no wording form before it is done
   wording  srt-wording-qa-skill: the text                      picture  video-storyboard-render-qa-skill: every scene looked at
   speech   audio-readout-qa-skill: the voice, if there is any  images   image-gen-skill: the pictures used, if there are any
   cover    image-gen-skill: the YouTube cover (video)
 An entry holds the fingerprint of what was reviewed, taken when the form was written, that is before the review. When the scene
-changes afterwards the entry no longer counts, and only that scene has to be reviewed again.
+changes afterwards the entry no longer counts, and only that scene has to be reviewed again (flow: also the scene after it).
 Approvals (docs/qa/approvals.json) are the user's: a line 「核准 ep01 用詞」 or 「核准 ep01 成品」 (several units, 中文 or 英文 allowed) in a
 message of the user is recorded by the hook; the hook refuses `approve` as a command of Claude Code. In a terminal the user can run it.
 
@@ -47,7 +48,7 @@ LEGACY = {
 }
 PICTURES, SOUNDS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}, {".mp3", ".wav", ".m4a"}
 STAGES = ("render", "deliver", "release")
-REVIEWS = {"wording": "用詞審稿", "speech": "配音檢查", "picture": "畫面檢查", "images": "AI 圖片檢查", "cover": "封面檢查"}
+REVIEWS = {"flow": "故事連貫檢查", "wording": "用詞審稿", "speech": "配音檢查", "picture": "畫面檢查", "images": "AI 圖片檢查", "cover": "封面檢查"}
 APPROVALS = {"wording": "用詞定稿", "film": "成品"}
 MEDIA = {".mp4", ".mkv", ".mov", ".webm", ".pptx", ".pdf", ".html", ".srt"}
 ENGLISH_KEYS = {"on_screen_title", "on_screen_bullets", "tagline"}  # script.json: no suffix means English
@@ -142,7 +143,7 @@ class Work:
         self.root = REPO / "projects" / project
         self.name, self.kind, self.langs = f"{project}/{unit}", cfg["kind"], cfg.get("langs", ["zh", "en"])
         self.qa = self.path("evidence")
-        self.reviews = ("wording", "speech", "picture", "images", "cover") if self.kind == "video" else ("wording", "speech", "images", "picture")
+        self.reviews = ("flow", "wording", "speech", "picture", "images", "cover") if self.kind == "video" else ("flow", "wording", "speech", "images", "picture")
 
     def path(self, key: str, **kw) -> Path:
         if key not in self.cfg:
@@ -157,8 +158,8 @@ class Work:
         got = [sc for ch in s["chapters"] for sc in ch["scenes"]] if self.kind == "video" else s["slides"]
         if not got:
             raise Missing(f"{rel(self.path('script'))} 裡沒有任何一幕或一頁")
-        if {"titles", "deck"} & {sc["id"] for sc in got}:
-            raise Missing(f"{rel(self.path('script'))} 不能有名叫 titles 或 deck 的幕或頁：審查表已經用了這兩個名稱")
+        if {"whole", "titles", "deck"} & {sc["id"] for sc in got}:
+            raise Missing(f"{rel(self.path('script'))} 不能有名叫 whole、titles 或 deck 的幕或頁：審查表已經用了這些名稱")
         return got
 
     def order(self) -> list:
@@ -172,6 +173,14 @@ class Work:
 
     def items(self, review: str, lang: str) -> dict:
         return getattr(self, "_" + review)(lang)
+
+    def _flow(self, lang):
+        """whole: the order and all titles, the thread of the work; every scene: its text and the text it has to follow from."""
+        said = self._wording(lang)
+        heads = [texts({k: v for k, v in sc.items() if "title" in k}, lang) for sc in self.scenes()]
+        ids = self.order()
+        return {"whole": sha(said["titles"], json.dumps([ids, heads], ensure_ascii=False)),
+                **{k: sha(said[before] if before else "", said[k]) for before, k in zip([None, *ids], ids)}}
 
     def _wording(self, lang):
         s = self.script()
@@ -478,7 +487,7 @@ class Work:
 
     def problems(self, stage: str, lang: str) -> list:
         steps = [lambda: self.automatic(stage, lang)]
-        before_build = ("wording", "speech", "images") if self.kind == "deck" else ("wording", "speech", "picture", "images")
+        before_build = ("flow", "wording", "speech", "images") if self.kind == "deck" else ("flow", "wording", "speech", "picture", "images")
         steps += [lambda r=r: self.review_problems(r, lang) for r in before_build]
         steps.append(lambda: self.approval_problems("wording", lang))
         if stage != "render":
@@ -629,6 +638,8 @@ def cmd_template(a) -> int:
     form = w.form(review, lang)
     if w.kind == "deck" and review == "picture" and w.media_problems(lang):
         raise Missing("投影片要先輸出成品，才能逐頁看：\n" + "\n".join(f"  - {p}" for p in w.media_problems(lang)))
+    if review == "wording" and w.review_problems("flow", lang):
+        raise Missing("先檢查故事連貫，再審用詞（story-coherence-flow-check）：\n" + "\n".join(f"  - {p}" for p in w.review_problems("flow", lang)))
     old = load(form)["items"] if form.is_file() else {}
     items = {k: old[k] if fp and old.get(k, {}).get("fingerprint") == fp else {"fingerprint": fp, "result": "", "by": "", "note": ""}
              for k, fp in w.items(review, lang).items()}
@@ -644,7 +655,7 @@ def cmd_template(a) -> int:
 
 
 def approve(w: Work, what: str, lang: str, words: str) -> str:
-    before = w.problems("deliver", lang) if what == "film" else w.review_problems("wording", lang)
+    before = w.problems("deliver", lang) if what == "film" else w.review_problems("flow", lang) + w.review_problems("wording", lang)
     if before:
         raise Missing(f"{w.name}（{lang}）核准之前，這些要先完成：\n" + "\n".join(f"  - {p}" for p in before))
     if not words.strip():

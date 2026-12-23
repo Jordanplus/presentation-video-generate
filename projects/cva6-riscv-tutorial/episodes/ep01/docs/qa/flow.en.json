@@ -1,0 +1,192 @@
+{
+ "review": "flow.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "1b1c998bebe453542f41",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從頭讀一次，再逐一看交接處。開場問「對調後少的那個週期從哪裡來」；第 2、3 章補基本知識，並把問題縮小成「原本的迴圈每圈浪費一個週期」，列出三種原因；第 4、5、6 章依序講這三種原因；第 7 章逐週期回答開場的問題，再用只留一個提交埠的實驗確認；第 8 章教觀眾自己驗證，並留下第 2 集的問題。主線一致，開場的問題有回答，三種原因都有講到。沒有會讓觀眾停下來想的地方；有三處輕微建議，寫在 ch01_s03、ch05_s01、ch06_s01。"
+  },
+  "ch01_s01": {
+   "fingerprint": "ab707c6ef2f4ab711dc0",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一幕，前面沒有內容。直接用實驗開場，最後清楚提出今天的問題。"
+  },
+  "ch01_s02": {
+   "fingerprint": "e048ae0795604d083024",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕提到的處理器 CVA6，介紹它是什麼。開場的問題先放著，但前一幕已說是「today's question」，觀眾知道之後會回答。"
+  },
+  "ch01_s03": {
+   "fingerprint": "0ced7a99770d1cd46c43",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「this series」，說明五集各講什麼，並把迴圈裡的第一條指令 load 定為主角。第一位審稿提過一條輕微建議（這一集「帶 load 走過每一站」和開場的問題沒有連起來），第二位複查後不採用：說到「This episode takes」時，畫面同時出現「Why do 5 cycles become 4?」，觀眾看得到兩件事的關係；原建議句的「where that cycle went」又把「省下的週期」說成「不見的週期」，和開場問的方向相反。"
+  },
+  "ch02_s01": {
+   "fingerprint": "c46666f9480ec0662e0f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕結尾的「We'll explain the rest」，開始補基本知識：暫存器和記憶體，再回到迴圈用的四個暫存器。"
+  },
+  "ch02_s02": {
+   "fingerprint": "1535c318c257ecc6e93f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕交代的四個暫存器角色，逐條讀迴圈的四條指令。"
+  },
+  "ch02_s03": {
+   "fingerprint": "d4ff9e3139bf97bd8d3a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕讀完的四條指令文字，說明處理器實際看到的是機器碼，以及 2 位元組的壓縮指令。結尾預告的抓取問題，在 ch04_s01 有講到。"
+  },
+  "ch03_s01": {
+   "fingerprint": "e88440e3b101a8170b83",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "換章，從指令本身轉到處理器怎麼執行一條指令；第一句列出一條指令要做的幾件事，前一幕也剛提到抓取和解碼，跟得上。"
+  },
+  "ch03_s02": {
+   "fingerprint": "e310f5fb7daefdccbfe3",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「切成幾級」和六級的例子，逐一介紹 CVA6 的六級；結尾提醒今天的答案在第四級 Issue。"
+  },
+  "ch03_s03": {
+   "fingerprint": "e5424fa48525dccd2975",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的六級，在 RTL 裡找到「these stages」對應的模組。"
+  },
+  "ch03_s04": {
+   "fingerprint": "241a202a775de0c1e40d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前面的六級和重疊執行，回到開場的問題，把它縮小成「原本的迴圈每圈浪費一個週期」，並列出三種原因。"
+  },
+  "ch04_s01": {
+   "fingerprint": "9d23aa5c59638e010cdb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「one at a time」，開始講第一種原因：指令還沒抓到；也回應了 ch02_s03 預告的抓取問題。"
+  },
+  "ch04_s02": {
+   "fingerprint": "203c3c51f74ff84e753b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕「前端可以一直往前抓」，說明遇到 bne 時還不知道該抓哪裡，只能先猜。"
+  },
+  "ch04_s03": {
+   "fingerprint": "1a4d764898b501fc50cc",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕最後一句「Our loop relies on the BHT」，說明 BHT 怎麼記錄和預測。"
+  },
+  "ch04_s04": {
+   "fingerprint": "c478c6ee9e63f56e92ea",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的兩位元計數器，用「this table」指回 BHT，看模擬中第 3 圈為什麼猜錯。"
+  },
+  "ch04_s05": {
+   "fingerprint": "f1141fe921a40ac5d463",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕第 3 圈猜錯，回答猜錯一次要付出多少週期。"
+  },
+  "ch05_s01": {
+   "fingerprint": "4a5c05b25ec5a9d3dc38",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 ch03_s04 列出的三種原因，換到第二種，並說明是今天的重點。輕微建議：第一種原因講了五幕，沒有說它是不是每圈浪費的那個週期；可在開頭補「Wrong guesses are rare in this loop, so they can't cost a cycle every time around.」"
+  },
+  "ch05_s02": {
+   "fingerprint": "c94eeec2b0acfa26e898",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的資料相依，說明處理器用 scoreboard 判斷資料準備好了沒有。"
+  },
+  "ch05_s03": {
+   "fingerprint": "1f63512012dda069973f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的 scoreboard 依序使用，說明指令依序發出，結果卻可能先後不同地寫回各自那一格。"
+  },
+  "ch05_s04": {
+   "fingerprint": "0862f13a49844be1a589",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕「結果先寫進 scoreboard」，說明這還不等於寫進暫存器，所以需要 forwarding。"
+  },
+  "ch05_s05": {
+   "fingerprint": "7dda92d18a4c99d4b6ec",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕 addi 的結果當週期就能用，用「What about a load?」對照 load 晚一個週期，得出那個空格。"
+  },
+  "ch06_s01": {
+   "fingerprint": "262c77af6e5a64b026ee",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 ch03_s04 列出的第三種原因：運算單元正在忙。第一位審稿提過一條輕微建議（說明為什麼還要往下看），第二位複查後不採用：ch03_s04 已答應三種原因一種一種看，這裡也明說是第三種，觀眾跟得上；原建議句「Before we settle on that bubble」等於先說答案就是那個空格，而第 6 章多半在講這個迴圈沒用到的乘法和除法，也不是在做這項確認。"
+  },
+  "ch06_s02": {
+   "fingerprint": "267b4a100f0f5c4a4dd6",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕最快的 ALU，往下看較慢的乘法和除法，結尾回到「單元正在忙造成的空格」。"
+  },
+  "ch06_s03": {
+   "fingerprint": "42f52e669691e2967fa8",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前兩幕的運算單元，用「Last comes the LSU」講最後一個；結尾用 store 要等提交才寫入，帶到 commit。"
+  },
+  "ch07_s01": {
+   "fingerprint": "4b7b1c5114bb75dcaa34",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕最後的「the last stage: commit」，說明為什麼要依序提交。"
+  },
+  "ch07_s02": {
+   "fingerprint": "91c9add6951500c49373",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的依序提交，說明一個週期最多提交兩條，並提出疑問：少的週期是不是因為這個？"
+  },
+  "ch07_s03": {
+   "fingerprint": "dc18df5858ed8ea66d69",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「Let's lay it out cycle by cycle」，逐週期排出兩個版本，回答開場的問題。"
+  },
+  "ch07_s04": {
+   "fingerprint": "f801074bb665d869aa20",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 ch07_s02 留下的疑問，點名「those two commit ports」，用只留一個提交埠的實驗排除這個可能。"
+  },
+  "ch08_s01": {
+   "fingerprint": "ef099e383791de31ed7a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的量測結果，用「check these numbers yourself」教觀眾從 commit trace 自己算出每圈幾個週期。"
+  },
+  "ch08_s02": {
+   "fingerprint": "c0ffc0a5a47b37fadfdb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕「要知道為什麼停住，得看 issue stage 的波形」，建議 RTL 的閱讀順序，並指出今天那個空格的來源訊號。"
+  },
+  "ch08_s03": {
+   "fingerprint": "8678795636436740e3b3",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接整集內容，回顧三個重點，都在前面講過；再用第一次跑陣列多花的 15 個週期，帶到第 2 集的快取和虛擬記憶體。"
+  }
+ }
+}

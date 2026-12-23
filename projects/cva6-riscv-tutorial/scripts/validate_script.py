@@ -49,7 +49,17 @@ VALID_VISUAL_TYPES = {"ai_illustration", "diagram", "hybrid"}
 # Approximate natural speaking speeds for duration estimation
 ZH_CHARS_PER_SEC = 4.1
 EN_WORDS_PER_SEC = 2.4
-MINUTES = {"ZH": (14, 22), "EN": (14, 25)}  # the two languages are published as separate videos
+# Length of a film, one language each: measured on the voice once it is recorded, estimated from the text before that (the
+# estimate is about 9 % too long in English and 8 % too short in Chinese). Limit 25 minutes in both, user decision 2026-12-23.
+MINUTES = {"ZH": (14, 25), "EN": (14, 25)}
+
+
+def recorded_seconds(ep: str, lang: str) -> float | None:
+    path = SERIES_ROOT / "video" / "src" / "data" / f"timeline_{ep}_{lang.lower()}.json"
+    if not path.is_file():
+        return None
+    tl = json.loads(path.read_text(encoding="utf-8"))
+    return None if tl.get("estimated") else tl["totalFrames"] / tl["fps"]
 
 
 def count_zh_units(text: str) -> int:
@@ -234,8 +244,12 @@ def validate(ep: str) -> int:
         total_en_sec += ch_en_sec
 
     source_count = check_sources(ep_root, [sc.get("id", "") for ch in chapters for sc in ch.get("scenes", [])], errors)
+    lengths: list[str] = []
     for lang, seconds in (("ZH", total_zh_sec), ("EN", total_en_sec)):
         low, high = MINUTES[lang]
+        real = recorded_seconds(ep, lang)
+        seconds = seconds if real is None else real
+        lengths.append(f"{lang} length: {format_mmss(seconds)} ({'estimated from the text' if real is None else 'measured, recorded voice'})")
         if not low * 60 <= seconds <= high * 60:
             warnings.append(f"{lang} length {format_mmss(seconds)} is outside {low}:00-{high}:00")
 
@@ -303,6 +317,7 @@ def validate(ep: str) -> int:
     print(f"Scenes   : {total_scenes}")
     print(f"ZH est   : {format_mmss(total_zh_sec)} ({total_zh_sec:.1f}s)")
     print(f"EN est   : {format_mmss(total_en_sec)} ({total_en_sec:.1f}s)")
+    print("\n".join(lengths))
     print(f"Output   : {OUTPUT_DOC}")
 
     if warnings:

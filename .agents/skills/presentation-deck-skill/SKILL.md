@@ -31,7 +31,8 @@ description: >-
    - 產出後請將 `title_zh`、`subtitle_zh`、`bullets_zh` 與 `visual` 圖解物件本地化為道地台灣繁體中文與簡潔精準的美式工程英文。
 2. **從零建立新簡報主題**：
    - 複製起始範本 [slides.template.json](./templates/slides.template.json) 為 `scripts/slides.json`（或指定檔名），依 [deck-schema-and-design.md](./references/deck-schema-and-design.md) 填入 7 種 `layout` 與 5 種 `visual.kind` 圖解結構。
-3. **用語與公開邊界檢查**：
+3. **故事連貫檢查（先做）**：文字稿編輯完，先跑 [story-coherence-flow-check](../story-coherence-flow-check/SKILL.md)，確認每一頁都從前一頁接得過來；通過之後才審用詞。
+4. **用語與公開邊界檢查**：
    - 串接 [srt-wording-qa-skill](../srt-wording-qa-skill/SKILL.md) 規範，嚴格區分台灣 `zh-TW`（`投片`、`死結`、`序列`、`平行`、`對應`、`地端部署`、`數位分身`、`平台`）與美國 `en-US` 工程用語，並維持 0 機密禁詞。
 
 ---
