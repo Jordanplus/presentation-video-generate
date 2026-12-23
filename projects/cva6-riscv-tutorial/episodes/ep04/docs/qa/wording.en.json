@@ -147,10 +147,10 @@
    "note": "pitfalls、considers every input、not marked executable 都正確，也沒有把 formal 說成逐一嘗試。（字卡外提醒：diagram_spec 的提示詞仍是 not allowed to execute。）"
   },
   "ch06_s04": {
-   "fingerprint": "5ec7dd66e6f3b8a73d66",
+   "fingerprint": "1fa84d5855ea39eeccd7",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "EQY 比對修改前後的電路；71 加 6 等於 77，covered by other evidence 旁白與重點一致。"
+   "by": "us-semi-wording-reviewer（獨立審稿代理），2026-12-23",
+   "note": "旁白、重點字卡、場景圖（ch06_s04.tsx 的文字與方格數）三處都是 78、72、6，78 = 72 + 6 對得起來；全集 31 項的英文沒有殘留 77 或 71，也沒有矛盾的說法。已對照 CVA6 的 ae0055 工作樹：patches/cva6 有 78 個 patch，verification-report.md 第 106 行寫 72 個有 EQY、6 個用替代證據。計數器的例子是 patch 0058，不受這次修改影響。changes on top of upstream、were compared this way、covered by other evidence 都是自然的工程英文；check_wording.py 0 個 ERROR、0 個 WARN。"
   },
   "ch07_s01": {
    "fingerprint": "67df14d34b699f6d5614",

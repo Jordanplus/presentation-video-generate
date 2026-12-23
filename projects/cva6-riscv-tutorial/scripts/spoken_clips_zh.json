@@ -1,0 +1,23 @@
+{
+ "description": "zh: recorded words put into the narration (scripts/spoken_clips.py), where no spelling makes the voice say them right.",
+ "clips": [
+  {
+   "episode": "ep02",
+   "scene": "ch02_s01",
+   "word": "cache line",
+   "nth": 1,
+   "clip": "assets/voice/ep02_ch02_s01_cache-line.wav",
+   "fade": 0.03,
+   "note": "chosen by the user by ear, 2026-12-23: in a Chinese sentence the [n] at the end of line was too weak (heard as 賴); taken from \"This block is called a cache line, not a word.\""
+  },
+  {
+   "episode": "ep03",
+   "scene": "ch01_s02",
+   "word": "cache line",
+   "nth": 1,
+   "clip": "assets/voice/ep03_ch01_s02_cache-line.wav",
+   "fade": 0.015,
+   "note": "chosen by the user by ear, 2026-12-23: in a Chinese sentence the [n] at the end of line was too weak (heard as 賴); taken from \"One cache line never moves.\""
+  }
+ ]
+}

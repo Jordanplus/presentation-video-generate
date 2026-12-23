@@ -17,7 +17,7 @@
 | ch03_s03 | 「官方測試」沒有 PMP、Sv39、控制暫存器 | 說清楚是 riscv-arch-test 這一組沒有。riscv-tests 有控制暫存器測試，也有開 Sv39 的版本，原句會讓人以為兩組都沒有 | `docs/ip/zh/verification-report.md:205-206、212`；`third_party/riscv-tests/isa/rv64mi/Makefrag:8-9` |
 | ch04_s04（圖） | 兩邊跳到「handler A」「handler B」 | 改成「位址 A」「位址 B」。mtvec 全是 1 時算出來的位址，不是軟體放處理程式的地方 | `build/cva6/core/csr_regfile.sv:1771-1778、2762-2784` |
 | ch06_s02 | PMP 的證明涵蓋「任何設定」 | 「任何暫存器存得進去的設定」；圖上加註前提：存取已對齊 | `formal/pmp/fv_pmp.sv:124-138`（證明的假設） |
-| ch06_s04 | 在上游之上加了 77 個修正 | 77 個修改，大多是修正錯誤。有幾個只改時序、換授權乾淨的寫法或加聲明 | `docs/errata.md:142-152` |
+| ch06_s04 | 在上游之上加了 77 個修正 | 78 個修改（第 78 個是 AE0055 的修正），大多是修正錯誤。有幾個只改時序、換授權乾淨的寫法或加聲明 | `docs/errata.md:142-152` |
 | ch07_s03 | 唯一抓到 max 錯誤的測試被拿掉後，錯誤就會溜過去，沒有人抓到 | 改成「這三組就都抓不到」。實驗只跑三組測試；regression 裡的隨機指令測試也會產生 max 並和 Spike 比對，不能說沒有人抓得到 | `docs/ip/zh/verification-report.md:438`；`dv/bug_injection/run.py:39`；`dv/random_isa/gen.py:70` |
 | ch08_s01（英文、圖） | 471 million | about 472 million。471,563,393 四捨五入是 4.72 億；第 3 集英文說提交了 472 million 條指令，事件數不能比指令數少 | `flow/status/p5_rtl_linux.json:136`；`build/regression/rtl-linux.log:89` |
 

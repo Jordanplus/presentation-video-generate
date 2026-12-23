@@ -1,4 +1,5 @@
 edge-tts
 mlx-whisper
+numpy
 opencc-python-reimplemented
 pypinyin

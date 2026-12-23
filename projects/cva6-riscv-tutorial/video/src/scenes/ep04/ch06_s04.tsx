@@ -6,7 +6,7 @@ import { Mark } from "../ep01/ch04_s02";
 import { Lines } from "../ep01/ch06_s01";
 import { COVERED } from "./ch06_s01";
 
-/* The 77 changes, one square each. */
+/* The 78 changes, one square each. */
 const GX = 400;
 const GY = 34;
 const G = 32;
@@ -28,7 +28,7 @@ export const Ch06S04: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const up = at("CVA6 的原始開源版本", "This project adds");
-  const n77 = at("77 個修改", "77 changes");
+  const n78 = at("78 個修改", "78 changes");
   const fixes = at("大多是修正錯誤", "Most are bug fixes");
   const other = at("有沒有不小心", "did it change anything else");
   const perf = at("例如效能計數器", "Take the performance counters");
@@ -39,12 +39,12 @@ export const Ch06S04: React.FC<SceneProps> = ({ scene, lang }) => {
   const cut = at("切成小塊", "into small pieces");
   const only = at("只有計數器的下一個值不同", "only the next counter value differs");
   const proved = at("而且證明", "it proved");
-  const n71 = at("71 個", "71 were compared");
+  const n72 = at("72 個", "72 were compared");
   const n6 = at("另外 6 個", "The other 6");
   const whole = at("有的是換掉整塊", "either replace a whole block");
   const outside = at("有的改在核心外面", "or sit outside the core");
   const rest = at("就用其他證據", "other evidence covers");
-  const s71 = useAppear(n71);
+  const s72 = useAppear(n72);
   const s6 = useAppear(n6);
   const cutIn = useAppear(cut);
 
@@ -99,11 +99,11 @@ export const Ch06S04: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={150} y={GY + 42} size={34} weight={700} anchor="middle">CVA6</T>
         <T x={150} y={GY + 84} size={26} weight={600} color={THEME.textSecondary} anchor="middle">{zh ? "上游：原始開源版本" : "upstream, the original"}</T>
       </Appear>
-      <Appear at={n77}>
+      <Appear at={n78}>
         <T x={350} y={GY + 62} size={48} weight={700} anchor="middle">+</T>
-        {Array.from({ length: 77 }, (_, i) => {
-          const six = i >= 71;
-          const v = six ? s6 : s71;
+        {Array.from({ length: 78 }, (_, i) => {
+          const six = i >= 72;
+          const v = six ? s6 : s72;
           const c = six ? THEME.amber : COVERED;
           return (
             <g key={i}>
@@ -113,15 +113,15 @@ export const Ch06S04: React.FC<SceneProps> = ({ scene, lang }) => {
           );
         })}
       </Appear>
-      <Appear at={n77}>
-        <T x={1080} y={GY + 6} size={34} weight={700}>{zh ? "77 個修改" : "77 changes"}</T>
+      <Appear at={n78}>
+        <T x={1080} y={GY + 6} size={34} weight={700}>{zh ? "78 個修改" : "78 changes"}</T>
       </Appear>
       <Appear at={fixes}>
         <T x={zh ? 1250 : 1290} y={GY + 6} size={28} weight={600} color={THEME.textSecondary}>{zh ? "大多是修正錯誤" : "mostly bug fixes"}</T>
       </Appear>
-      <Appear at={n71}>
+      <Appear at={n72}>
         <rect x={1080} y={GY + 39} width={26} height={26} rx={4} fill={COVERED} fillOpacity={0.85} />
-        <T x={1122} y={GY + 52} size={28} weight={700}>{zh ? "71 個：用 EQY 比較" : "71: compared with EQY"}</T>
+        <T x={1122} y={GY + 52} size={28} weight={700}>{zh ? "72 個：用 EQY 比較" : "72: compared with EQY"}</T>
       </Appear>
       <Appear at={n6}>
         <rect x={1080} y={GY + 81} width={26} height={26} rx={4} fill={THEME.amber} fillOpacity={0.85} />

@@ -147,16 +147,16 @@
    "note": "前一幕講證明的成果，這一幕第一句說 formal 也有陷阱，用專案裡的實例說明。"
   },
   "ch06_s04": {
-   "fingerprint": "fd5ce5f368341bc0358f",
+   "fingerprint": "53563b5275f831b875cf",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "第一句說 formal 還能比較修改前後的電路，換到另一種用途，關係清楚。"
+   "note": "前一幕結尾講 cover，這一幕第一句 \"Formal can also compare a circuit before and after a change\" 換到 formal 的另一種用途，接得上。旁白、字卡、動畫規格和場景檔的數字一致：78 changes、72 compared、另外 6 個，72 + 6 = 78；場景檔畫 78 個方格，第 73 個起標成 6 個。全集英文稿和場景檔沒有殘留 77／71。計數器的例子（同一週期提交兩條只算一次）沒有因為多一個修改而改變，仍然成立。"
   },
   "ch07_s01": {
-   "fingerprint": "0c9b9a3b72b1b01a525f",
+   "fingerprint": "5bcdf130fe51ea5dd01c",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "點名回到第三個問題，並馬上說明是「檢查的程式本身可能壞掉」，不必回想第 1 章也聽得懂。"
+   "note": "前一幕最後改成 \"Of the 78 changes, 72 were compared this way\"，這一幕仍以 \"Now back to the third question\" 點名換題，並馬上說明是檢查的程式本身可能壞掉，不必回想第 1 章也聽得懂。\"every fix has a case where it is taken out\" 說的是拿掉修正再測，和前一幕「6 個用其他證據」說的 EQY 比較是兩件事，不矛盾；74 項、38 項和 78 個修改是不同的計數，第 78 個修改的測試加在原有的檢查項裡，沒有增加項數。"
   },
   "ch07_s02": {
    "fingerprint": "d45d3b423cf521b5d0a3",

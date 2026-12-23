@@ -950,6 +950,11 @@
    "display": "開 load store unit",
    "tts": "開 \"load store unit\"",
    "note": "chosen by the user from recorded versions, 2026-12-23"
+  },
+  {
+   "display": "way",
+   "tts": "位",
+   "note": "chosen by the user from recorded versions, 2026-12-23: way ended with a rising pitch (heard as 威)"
   }
  ]
 }

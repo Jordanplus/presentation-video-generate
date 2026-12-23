@@ -20,7 +20,7 @@ Reviews (independent agents that change nothing but the form), one form per lang
 An entry holds the fingerprint of what was reviewed, taken when the form was written, that is before the review. When the scene
 changes afterwards the entry no longer counts, and only that scene has to be reviewed again (flow: also the scene after it).
 Approvals (docs/qa/approvals.json) are the user's: a line 「核准 ep01 用詞」 or 「核准 ep01 成品」 (several units, 中文 or 英文 allowed) in a
-message of the user is recorded by the hook; the hook refuses `approve` as a command of Claude Code. In a terminal the user can run it.
+message of the user, or an option with exactly these words that the user picks in a menu (AskUserQuestion), is recorded by the hook; the hook refuses `approve` as a command of Claude Code. In a terminal the user can run it.
 
 What this cannot do: tell whether a reviewer looked carefully, or stop someone who copies a file elsewhere by hand.
 Python standard library only. Tests: scripts/test_qa_gate.py
@@ -779,7 +779,15 @@ def judge_file(path: Path) -> tuple:
     return ("deny", report(f"{w.name}（{'、'.join(langs)}）", missing)) if missing else (None, "")
 
 
+def picked(answer) -> str:
+    """The options the user picked in a menu, one per line. Only the tool's own result counts, never what Claude wrote into the call."""
+    answers = answer.get("answers") if isinstance(answer, dict) else None
+    return "\n".join(v for v in answers.values() if isinstance(v, str)) if isinstance(answers, dict) else ""
+
+
 def judge(tool: str, given: dict, cwd: str) -> tuple:
+    if tool == "AskUserQuestion":
+        return ("deny", "選單的答案只能由使用者點選，不能先填好。") if given.get("answers") else (None, "")
     if tool == "Bash":
         cmd = given.get("command", "")
         runs = re.sub(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", "\n", cmd, flags=re.S)  # without the text of heredocs
@@ -808,10 +816,11 @@ def judge(tool: str, given: dict, cwd: str) -> tuple:
 
 def cmd_hook(a) -> int:
     given = json.load(sys.stdin)
-    if given.get("hook_event_name") == "UserPromptSubmit":
-        said = heard(given.get("prompt", ""))
+    event = given.get("hook_event_name")
+    if event in ("UserPromptSubmit", "PostToolUse"):
+        said = heard(given.get("prompt", "") if event == "UserPromptSubmit" else picked(given.get("tool_response")) if given.get("tool_name") == "AskUserQuestion" else "")
         if said:
-            print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": said}}, ensure_ascii=False))
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": said}}, ensure_ascii=False))
         return 0
     tool = given.get("tool_name", "")
     try:

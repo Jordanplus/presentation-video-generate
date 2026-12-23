@@ -147,16 +147,16 @@
    "note": "證明成功之後說「formal 也有陷阱」，用真實例子說明假設寫錯的後果。"
   },
   "ch06_s04": {
-   "fingerprint": "ffd3b58933da87c7911b",
+   "fingerprint": "3dccba1237a955edee32",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "用「還可以」帶出 formal 的另一種用途：比較修改前後的電路，並用計數器當例子。"
+   "note": "從 ch06_s03 接過來：前一幕講假設寫錯與 cover，這一幕第一句「formal 還可以比較修改前後的電路」換到 formal 的另一種用途，關係清楚。本幕先說 78 個修改、提出「有沒有不小心改到別的地方」，用計數器舉例，最後交代 72 個做了比較、另外 6 個用其他證據，問題有回答。旁白、條列字卡、場景檔的方格（共 78 格、第 73 格起為另外 6 個）與圖上文字都是 78／72／6，72＋6＝78；全集中文旁白、標題、字卡沒有殘留 77 或 71。"
   },
   "ch07_s01": {
-   "fingerprint": "6da9fde53803acad04a3",
+   "fingerprint": "2cbfba24176d150b60d1",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "明說「回到第三個問題」並馬上講出內容，前面全部 PASS 正好引出誰來檢查 checker。"
+   "note": "從 ch06_s04 接過來：前一幕以「72 個做了這種比較；另外 6 個用其他證據說明」收尾，數字改了，結尾的意思不變。這一幕換章，明說「現在回到第三個問題」，並馬上說出內容是 checker 本身可能寫壞，不必回想第 1 章也聽得懂。後面「每一個修正，都要試著把它拿掉」和前一幕的 78 個修改不矛盾；regression 74 項、其中 38 項 negative test 不受這次修改影響。"
   },
   "ch07_s02": {
    "fingerprint": "5dd11052fe4831a9fcce",

@@ -7,7 +7,8 @@ The narration text goes to Microsoft's Edge TTS service. A scene whose text and 
 Out, under output/<ep>/: audio/<scene>_<lang>.mp3 and .words.json (the service's word times), <ep>_<lang>.wav (the whole
 track), <ep>.<lang>.srt; and video/src/data/timeline_<ep>_<lang>.json, which the pictures follow.
 Pronunciation: scripts/pronunciation_<lang>.json (all episodes): "display" is what subtitles show, "tts" what is spoken; longer
-entries win. Subtitles are cut from the display text and timed through the word times, so no spelling can leak into them.
+entries win. Where no spelling helps, a recorded word is put in: scripts/spoken_clips_<lang>.json (spoken_clips.py).
+Subtitles are cut from the display text and timed through the word times, so no spelling can leak into them.
 Adapted from projects/nsysu-csie-ai-system-design/scripts/build_audio.py.
 """
 import argparse
@@ -20,6 +21,8 @@ import subprocess
 from pathlib import Path
 
 import edge_tts
+
+import spoken_clips
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS, RATE = 30, 48000
@@ -139,11 +142,18 @@ def build(ep: str, lang: str, only: list[str]) -> None:
     scenes = [(ch, sc) for ch in script["chapters"] for sc in ch["scenes"] if not only or sc["id"] in only]
     texts = {sc["id"]: re.sub(r"\s+", " ", sc[f"narration_{lang}"].strip()) for _, sc in scenes}
 
+    clips = spoken_clips.clips_of(ep, lang)
+    (out / "audio" / "raw").mkdir(exist_ok=True)
+
+    def stem(sid: str) -> Path:  # a scene with recorded words is synthesised apart, then put together
+        return out / "audio" / ("raw" if sid in clips else "") / f"{sid}_{lang}"
+
     async def all_scenes():
         sem = asyncio.Semaphore(6)
-        return await asyncio.gather(*(synth(sem, out / "audio" / f"{sid}_{lang}", speller.spell(t)[0], script["meta"]["voices"][lang], SPEED[lang]) for sid, t in texts.items()))
+        return await asyncio.gather(*(synth(sem, stem(sid), speller.spell(t)[0], script["meta"]["voices"][lang], SPEED[lang]) for sid, t in texts.items()))
 
     metas = dict(zip(texts, asyncio.run(all_scenes())))
+    metas |= {sid: spoken_clips.put_in(stem(sid), out / "audio" / f"{sid}_{lang}", clips[sid]) for sid in texts if sid in clips}
     if only:
         return
 

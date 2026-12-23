@@ -526,21 +526,21 @@
           "on_screen_title": "EQY: Did the Fix Change Only What It Should?",
           "on_screen_title_zh": "EQY：修正有沒有改到別的地方？",
           "on_screen_bullets": [
-            "77 changes on top of upstream CVA6, mostly bug fixes",
+            "78 changes on top of upstream CVA6, mostly bug fixes",
             "EQY compares the circuit before and after a change",
             "Example: event counter, two commits in a cycle counted as one",
-            "71 changes compared this way, 6 covered by other evidence"
+            "72 changes compared this way, 6 covered by other evidence"
           ],
           "on_screen_bullets_zh": [
-            "上游 CVA6 之上，加了 77 個修改，大多是修正錯誤",
+            "上游 CVA6 之上，加了 78 個修改，大多是修正錯誤",
             "EQY：比較修改前後的電路",
             "例：同一週期提交兩條，計數器只加 1",
-            "71 個做了比較，6 個用其他證據說明"
+            "72 個做了比較，6 個用其他證據說明"
           ],
-          "diagram_spec": "Top: 'CVA6 上游 / upstream CVA6' + '77 個修改 / 77 changes', with [ZH「77 個修改」 | EN \"77 changes\"]. Middle: two copies of a block 'perf_counters', left '修正前 / before', right '修正後 / after', each cut into small tiles; all tiles get green equals signs except one amber tile '計數器的下一個值 / next counter value', with [ZH「只有計數器的下一個值不同」 | EN \"only the next counter value differs\"]. Beside it a mini table for one cycle: commit port 0 'ld', commit port 1 'ld'; '修正前 +1 / before +1', '修正後 +2 / after +2', with [ZH「卻只算一次」 | EN \"counted them as one\"]; and a condition label '只在兩條同時提交時不同，已證明 / differs only when both commit together (proved)', with [ZH「而且證明」 | EN \"it proved\"]. Bottom: bar split '71' and '6', with [ZH「71 個」 | EN \"71 were compared\"]. Tool name 'EQY' in the title bar.",
+          "diagram_spec": "Top: 'CVA6 上游 / upstream CVA6' + '78 個修改 / 78 changes', with [ZH「78 個修改」 | EN \"78 changes\"]. Middle: two copies of a block 'perf_counters', left '修正前 / before', right '修正後 / after', each cut into small tiles; all tiles get green equals signs except one amber tile '計數器的下一個值 / next counter value', with [ZH「只有計數器的下一個值不同」 | EN \"only the next counter value differs\"]. Beside it a mini table for one cycle: commit port 0 'ld', commit port 1 'ld'; '修正前 +1 / before +1', '修正後 +2 / after +2', with [ZH「卻只算一次」 | EN \"counted them as one\"]; and a condition label '只在兩條同時提交時不同，已證明 / differs only when both commit together (proved)', with [ZH「而且證明」 | EN \"it proved\"]. Bottom: bar split '72' and '6', with [ZH「72 個」 | EN \"72 were compared\"]. Tool name 'EQY' in the title bar.",
           "illustration_prompt": null,
-          "narration_zh": "formal 還可以比較修改前後的電路。CVA6 的原始開源版本叫做上游，這個專案在上面加了 77 個修改，大多是修正錯誤。每次修改都要問：有沒有不小心改到別的地方？例如效能計數器。CVA6 一個週期最多提交兩條指令，但是兩條同類的指令同時提交，原本卻只算一次。EQY 這個工具，把修正前後的電路切成小塊逐一比較，結果只有計數器的下一個值不同，而且證明只在兩條同時提交時才不同。77 個修改裡，71 個做了這種比較；另外 6 個，有的是換掉整塊設計，有的改在核心外面，就用其他證據說明。",
-          "narration_en": "Formal can also compare a circuit before and after a change. This project adds 77 changes on top of upstream, the original open-source CVA6. Most are bug fixes. For every change you have to ask: did it change anything else by accident? Take the performance counters. CVA6 can commit up to two instructions per cycle. When two instructions of the same kind committed together, the original counted them as one. A tool called EQY cuts the old and new circuits into small pieces and compares them. Here only the next counter value differs, and it proved that the difference appears only when two instructions commit together. Of the 77 changes, 71 were compared this way. The other 6 either replace a whole block or sit outside the core, so other evidence covers them."
+          "narration_zh": "formal 還可以比較修改前後的電路。CVA6 的原始開源版本叫做上游，這個專案在上面加了 78 個修改，大多是修正錯誤。每次修改都要問：有沒有不小心改到別的地方？例如效能計數器。CVA6 一個週期最多提交兩條指令，但是兩條同類的指令同時提交，原本卻只算一次。EQY 這個工具，把修正前後的電路切成小塊逐一比較，結果只有計數器的下一個值不同，而且證明只在兩條同時提交時才不同。78 個修改裡，72 個做了這種比較；另外 6 個，有的是換掉整塊設計，有的改在核心外面，就用其他證據說明。",
+          "narration_en": "Formal can also compare a circuit before and after a change. This project adds 78 changes on top of upstream, the original open-source CVA6. Most are bug fixes. For every change you have to ask: did it change anything else by accident? Take the performance counters. CVA6 can commit up to two instructions per cycle. When two instructions of the same kind committed together, the original counted them as one. A tool called EQY cuts the old and new circuits into small pieces and compares them. Here only the next counter value differs, and it proved that the difference appears only when two instructions commit together. Of the 78 changes, 72 were compared this way. The other 6 either replace a whole block or sit outside the core, so other evidence covers them."
         }
       ]
     },
