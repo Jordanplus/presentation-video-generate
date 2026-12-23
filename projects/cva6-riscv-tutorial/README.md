@@ -11,7 +11,7 @@
 | 4 | 驗證 | 答案算對，就代表 CPU 沒有錯嗎？ | 已公開（2026-12-24）：[中文](https://youtu.be/9svkN4UW6vg)、[英文](https://youtu.be/S9i0T7mrQ0g) |
 | 5 | 合成、時序、功耗、安全開機 | load 多切一級，會變快還是變慢？ | 已公開（2026-12-24）：[中文](https://youtu.be/aPjcuhYlqcc)、[英文](https://youtu.be/VVhrW0yvVFM) |
 
-中文版與英文版是兩支獨立的影片。第 3、5 集各有一段實機 demo，用 `demo/captures/` 裡錄下的真實輸出重播。
+中文版與英文版是兩支獨立的影片。播放清單：[中文](https://www.youtube.com/playlist?list=PLCAqn_oG3NA8)、[英文](https://www.youtube.com/playlist?list=PLO7s2W8wWdeg)。第 3、5 集各有一段實機 demo，用 `demo/captures/` 裡錄下的真實輸出重播。
 
 第 4 集的 coverage、植入錯誤與第 5 集的 PPA 數字，都已用含 patch 0078 的 RTL 重測。patch 0078 已在 2026-12-23 合併到 CVA6 的 `main`（`a88d019`），`episodes/*/scripts/sources.json` 的引文與行號對應 `main` 的 `df66849`。成片在 `output/<ep>/`（不進 git）。
 
