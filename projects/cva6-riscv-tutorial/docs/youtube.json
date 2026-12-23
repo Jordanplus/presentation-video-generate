@@ -1,10 +1,10 @@
 {
  "ids": {
-  "ep01": {"zh": "", "en": ""},
-  "ep02": {"zh": "", "en": ""},
-  "ep03": {"zh": "", "en": ""},
-  "ep04": {"zh": "", "en": ""},
-  "ep05": {"zh": "", "en": ""}
+  "ep01": {"zh": "-MAg3xvkYMc", "en": "2hvs6z_6LxU"},
+  "ep02": {"zh": "yTJN1Sh61bY", "en": "xPTi6mlp3xQ"},
+  "ep03": {"zh": "hwlTygAPjNI", "en": "4H7DMO3nKSo"},
+  "ep04": {"zh": "9svkN4UW6vg", "en": "S9i0T7mrQ0g"},
+  "ep05": {"zh": "aPjcuhYlqcc", "en": "VVhrW0yvVFM"}
  },
  "playlists": {"zh": "", "en": ""},
  "playlist_titles": {"zh": "深入了解 RISC-V CPU 的設計與運作（CVA6，共 5 集）", "en": "Inside a RISC-V CPU: Design and How It Works (CVA6, 5 Episodes)"},

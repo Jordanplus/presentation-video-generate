@@ -5,11 +5,11 @@
 
 | 集 | 主題 | 開場的問題 | 狀態 |
 |---|---|---|---|
-| 1 | pipeline | 同樣四條指令，只對調兩條，為什麼一圈從 5 週期變 4 週期？ | 中英文成品完成，使用者已核准（2026-12-23） |
-| 2 | cache、虛擬記憶體、權限 | 為什麼每 8 圈就有一圈多 15 週期？ | 中英文成品完成，使用者已核准（2026-12-23） |
-| 3 | 匯流排、中斷、除錯、Linux 開機 | 一顆 CPU 還缺什麼，才開得了 Linux？ | 中英文成品完成，使用者已核准（2026-12-23） |
-| 4 | 驗證 | 答案算對，就代表 CPU 沒有錯嗎？ | 中英文成品完成，使用者已核准（2026-12-23） |
-| 5 | 合成、時序、功耗、安全開機 | load 多切一級，會變快還是變慢？ | 中英文成品完成，使用者已核准（2026-12-23） |
+| 1 | pipeline | 同樣四條指令，只對調兩條，為什麼一圈從 5 週期變 4 週期？ | 已公開（2026-12-24）：[中文](https://youtu.be/-MAg3xvkYMc)、[英文](https://youtu.be/2hvs6z_6LxU) |
+| 2 | cache、虛擬記憶體、權限 | 為什麼每 8 圈就有一圈多 15 週期？ | 已公開（2026-12-24）：[中文](https://youtu.be/yTJN1Sh61bY)、[英文](https://youtu.be/xPTi6mlp3xQ) |
+| 3 | 匯流排、中斷、除錯、Linux 開機 | 一顆 CPU 還缺什麼，才開得了 Linux？ | 已公開（2026-12-24）：[中文](https://youtu.be/hwlTygAPjNI)、[英文](https://youtu.be/4H7DMO3nKSo) |
+| 4 | 驗證 | 答案算對，就代表 CPU 沒有錯嗎？ | 已公開（2026-12-24）：[中文](https://youtu.be/9svkN4UW6vg)、[英文](https://youtu.be/S9i0T7mrQ0g) |
+| 5 | 合成、時序、功耗、安全開機 | load 多切一級，會變快還是變慢？ | 已公開（2026-12-24）：[中文](https://youtu.be/aPjcuhYlqcc)、[英文](https://youtu.be/VVhrW0yvVFM) |
 
 中文版與英文版是兩支獨立的影片。第 3、5 集各有一段實機 demo，用 `demo/captures/` 裡錄下的真實輸出重播。
 
@@ -46,6 +46,7 @@ python3 scripts/stills.py ep01 ch07_s03          # 輸出一幕的中英靜態�
 .venv/bin/python scripts/check_speech.py ep01 zh # 用本機 Whisper 把配音轉回文字，和腳本比對
 python3 scripts/render.py ep01 zh                # 算圖與封裝；只重算有改動的幕
 scripts/cover.sh ep01                            # 中英封面；底圖 video/public/assets/covers/ 由 scripts/cover_art.py 用 Image-gen 的本機模型產生
+python3 scripts/youtube_text.py                  # YouTube 標題與說明（章節時間取自時間軸）；文字與影片代碼在 docs/youtube.json
 ```
 
 - 引句檢查會讀 `~/claude_prjs/open-riscv-cva6`（可用 `CVA6_ROOT` 指定），包含它的 `build/` 產物；也會讀 `output/demo/`，
