@@ -11,7 +11,7 @@
 | [projects/ai-driven-chip-design](projects/ai-driven-chip-design/README.md) | **AI-Driven Chip Design**（AI 驅動晶片前段設計革命） | 7 章 28 幕雙語教學影片 ＋ 38 頁同名簡報 ＋ YouTube 雙語封面 | **已完成（V2.5 雙語上架）** |
 | [projects/nsysu-csie-ai-system-design](projects/nsysu-csie-ai-system-design/README.md) | **中山大學資工系專題演講**（AI 時代資訊工程的升維之路） | 17 頁雙語互動 HTML5 ＋ 16:9 PDF ＋ 可編輯 PPTX | **已完成（可跨機一鍵重編）** |
 | [projects/reconfigurable-int8-mac](projects/reconfigurable-int8-mac/README.md) | **Reconfigurable INT8-MAC**（開源 NPU 對標與 Timing Tuning 雙集系列） | Ep.1 雙語獨立成片 ＋ 雙語封面（Ep.2 同製程 ASAP7 規劃中） | **Ep.1 COMPLETED／Ep.2 規劃中** |
-| [projects/cva6-riscv-tutorial](projects/cva6-riscv-tutorial/README.md) | **從一條 load 指令讀懂 CVA6**（64 位元 RISC-V 處理器教學） | 五集雙語教學影片 | **Ep.1 中英文成品已核准；Ep.2～5 重審中** |
+| [projects/cva6-riscv-tutorial](projects/cva6-riscv-tutorial/README.md) | **從一條 load 指令讀懂 CVA6**（64 位元 RISC-V 處理器教學） | 五集雙語教學影片 | **Ep.1～3 中英文成品已核准；Ep.4、5 成品完成，等數字重測** |
 
 ---
 
