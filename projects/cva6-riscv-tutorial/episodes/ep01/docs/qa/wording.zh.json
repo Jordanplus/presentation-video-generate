@@ -3,34 +3,40 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "titles": {
-   "fingerprint": "4f3c0bd843ac0a2dc4de",
+   "fingerprint": "7d186321bd901d7d2e5b",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "集名與八個章名都是台灣工程師會用的說法，pipeline、commit、issue 保留英文，數字 5 變 4 與內文一致。"
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "讀了作品標題和八個章名。第 1 章改成「開場：五集導覽與第一個實驗」，說的就是這一章的內容；第 7 章改成「Commit：依序提交，並回答這一集的問題」，和 ch01_s01、ch07_s03 的說法相同，不會誤會成系列開頭的問題。「導覽」「提交」「指令」都是台灣說法；自動掃描 0 ERROR、0 WARN。"
+  },
+  "ch01_s00": {
+   "fingerprint": "22e991da2f6e4f8698da",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、三個重點和畫面字（開源、64 位元、RISC-V 核心、示意圖、全景圖上的核心／快取／位址轉換／記憶體／周邊）。第一句是一般人會問的問題，口語自然；「核心」「開源」「原始碼」「位元」都是台灣說法。「電路的原始碼全部公開」說的是開源的 CVA6，正確。旁白、標題、字卡的說法一致。"
+  },
+  "ch01_s04": {
+   "fingerprint": "c8bc4b72c116ee68c470",
+   "result": "PASS",
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、重點和畫面上五集的標題與問句。load、pipeline、快取、RTL 第一次出現都接著用白話說明；「匯流排」「中斷」「邏輯閘」「功耗」「正反器」「組合邏輯」都是台灣數位設計的說法。第 3 集在重點和畫面都寫「從匯流排到 Linux」，和旁白「看匯流排和中斷，一路講到 Linux 開機」相符。結尾「第一條指令，就是 load」和下一幕的「從記憶體讀一個數」對得上。可選：第 5 集旁白可以補一句安全開機，不影響通過。"
   },
   "ch01_s01": {
-   "fingerprint": "f9fd02150f73c3bb216d",
+   "fingerprint": "9ad2f9905bef4c9c68ba",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "用對調兩條指令、5 週期變 4 週期開場，並先解釋什麼是一個週期；標題、重點與畫面數字一致。"
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看改過的第一句和「在 CVA6 上」。前一幕結尾是「我們從一個小實驗開始」，這裡直接說「這是一個把陣列加總的迴圈」，接得上，也不重複；CVA6 前一幕已介紹，不必再說「這顆處理器」。「週期」「時脈」「上緣」「迴圈」「對調」都是台灣說法，週期當場有解釋；5 變 4、少五分之一，旁白、標題、重點一致。"
   },
   "ch01_s02": {
-   "fingerprint": "cfa83c1f9d5750d783ab",
+   "fingerprint": "09a341a11b372ac39140",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "介紹 CVA6 與 RISC-V 規格的分別，並說明週期數來自 RTL 模擬與固定延遲的記憶體模型，沒有誇大。"
-  },
-  "ch01_s03": {
-   "fingerprint": "399c3dc9b9660165e28e",
-   "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "預告五集內容與需要的基礎，用詞是正反器、匯流排、邏輯閘等台灣說法，與畫面五張卡片相符。"
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、四個重點和畫面字。「多認識 CVA6 一點」口語自然；「這個系列看的電路，來自一個實際的專案」清楚，不會和「跟著同一條指令走」混在一起。「規格」「指令集」「發出」「RTL 模擬」「量測」用法正確；每週期最多一條有說是「我們用的設定」。重點改成「本集的週期數」，和旁白「這一集的週期數」一致。"
   },
   "ch02_s01": {
-   "fingerprint": "53b4fec71b2c7a4c3469",
+   "fingerprint": "4f23f3fd9dc02e741d40",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "說明先 load 再運算再 store，以及 a0、a4、a5、a1 的角色；旁白、重點與畫面對四個暫存器的說法相同。"
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了改過的第一句「要看懂迴圈裡的那四條指令，先認識暫存器」：口語自然，「迴圈」「四條指令」和 ch01_s01 的說法相同，聽得出指的是哪四條；下一句「處理器做運算之前，資料要先放進暫存器」接得順。其餘旁白、標題、三個重點和畫面字（暫存器、記憶體、陣列、load 讀進暫存器、運算、store 寫回記憶體、結尾位址）都是台灣說法，沒有陸式用語；32 個、64 位元、第 0 個永遠是 0，以及 a0、a4、a5、a1 的角色，旁白、重點、畫面一致。自動掃描 0 ERROR、0 WARN。"
   },
   "ch02_s02": {
    "fingerprint": "ca4185c9c21349917849",
@@ -159,10 +165,10 @@
    "note": "兩個 commit port 的條件說得清楚，最後留下問題不先下結論，與下一段接得順。"
   },
   "ch07_s03": {
-   "fingerprint": "d54e368a24ea5e76aa87",
+   "fingerprint": "98958536f75a38947a1b",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "逐週期排出原本與對調後的發出順序，5 變 4 的答案和畫面格子完全相同。"
+   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了改過的第一句「現在可以回答這一集的問題了」，和 ch01_s01 的「這就是這一集要回答的問題」、第 7 章章名用同一個說法，指的是哪個問題很清楚。逐週期的說明沒有變：原本 0、2、3、4、5，對調後 0、1、2、3、4，和重點、畫面的格子相符；「發出」「週期」「對調」用詞一致。"
   },
   "ch07_s04": {
    "fingerprint": "8aebb4ccd672e238e6b8",

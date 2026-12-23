@@ -6,27 +6,59 @@
 - **英文片名**：Reading the CVA6 RISC-V Processor Through One Load, Episode 1: The Pipeline, and How 5 Cycles Become 4
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
-- **分鏡總數**：8 章、共 30 幕
-- **預估總時長**：中文約 `20:18`、英文約 `21:45`；兩種語言各自成片
+- **分鏡總數**：8 章、共 31 幕
+- **預估總時長**：中文約 `20:42`、英文約 `22:18`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 開場：對調兩條指令（Opening: Swap Two Instructions） | 3 | 02:09 | 02:15 |
-| Ch 2 | 夠用的 RISC-V（Just Enough RISC-V） | 3 | 01:59 | 02:03 |
+| Ch 1 | 開場：五集導覽與第一個實驗（Opening: Five Episodes and a First Experiment） | 4 | 02:29 | 02:42 |
+| Ch 2 | 夠用的 RISC-V（Just Enough RISC-V） | 3 | 02:03 | 02:08 |
 | Ch 3 | 為什麼要 pipeline：CVA6 的六級（Why a Pipeline, and CVA6's Six Stages） | 4 | 02:35 | 02:42 |
 | Ch 4 | 前端：取指令，還要會猜（The Front End: Fetching and Guessing） | 5 | 03:27 | 03:42 |
 | Ch 5 | Issue：資料準備好了嗎？（Issue: Is the Data Ready?） | 5 | 03:25 | 03:45 |
 | Ch 6 | 運算單元：各要花多久？（Functional Units: How Long Does Each One Take?） | 3 | 01:59 | 02:10 |
-| Ch 7 | Commit：依序提交，並回答開場的問題（Commit, and the Answer） | 4 | 02:38 | 02:54 |
+| Ch 7 | Commit：依序提交，並回答這一集的問題（Commit, and the Answer） | 4 | 02:38 | 02:54 |
 | Ch 8 | 自己動手（Try It Yourself） | 3 | 02:07 | 02:13 |
 
 ---
 
-## Chapter 1｜開場：對調兩條指令（Opening: Swap Two Instructions）
+## Chapter 1｜開場：五集導覽與第一個實驗（Opening: Five Episodes and a First Experiment）
 
-### `ch01_s01` — Same Four Instructions, Swap Two: 5 Cycles Become 4 (`diagram` · ZH ~40.7s / EN ~43.8s)
+### `ch01_s00` — Opening Up a Real Processor: CVA6 (`diagram` · ZH ~14.4s / EN ~16.7s)
+
+- **畫面中文標題（`MainVideoZh`）**：打開一顆真正的處理器：CVA6
+- **畫面中文重點字卡**：處理器裡面怎麼運作？ / CVA6：開源的 64 位元 RISC-V 核心 / 五集系列，都跟著一條 load 指令走
+- **畫面英文標題（`MainVideoEn`）**：Opening Up a Real Processor: CVA6
+- **畫面英文重點字卡**：What happens inside a processor? / CVA6: an open-source, 64-bit RISC-V core / A five-part series that follows one load instruction
+- **程式化動畫規格**：A large closed processor with a question mark on its lid; the series name under it. Cue (ZH '我們打開一顆真正的處理器' | EN 'we open up a real one'): the lid slides apart and uncovers the map of the series, unnamed: the core with a six-slot pipeline (instructions moving through it), cache and address translation, the bus with memory, devices and a Linux prompt, and below two strips, CVA6 =? reference and RTL to gates. Cue (ZH '它叫 CVA6' | EN "It's called CVA6"): the name CVA6 at the top, then open source, 64-bit, RISC-V core as they are spoken. Note: illustration.
+
+**【中文旁白】**  
+處理器天天都在用，它裡面到底怎麼運作？這個系列，我們打開一顆真正的處理器來看。它叫 CVA6，是開源的 64 位元 RISC-V 核心，電路的原始碼全部公開。
+
+**【English Narration】**  
+You use processors every day. But what actually happens inside one? In this series, we open up a real one and look. It's called CVA6: an open-source, 64-bit RISC-V core, so anyone can read the code that describes its circuits.
+
+---
+
+### `ch01_s04` — Five Episodes, One Instruction (`diagram` · ZH ~47.6s / EN ~52.1s)
+
+- **畫面中文標題（`MainVideoZh`）**：五集，跟著同一條指令走
+- **畫面中文重點字卡**：第 1 集 Pipeline：好幾條指令同時進行 / 第 2 集 快取與虛擬記憶體／第 3 集 從匯流排到 Linux / 第 4 集 驗證／第 5 集 從 RTL 到邏輯閘 / 需要的基礎：正反器、組合邏輯、簡單的 Verilog
+- **畫面英文標題（`MainVideoEn`）**：Five Episodes, One Instruction
+- **畫面英文重點字卡**：Ep.1 Pipeline: several instructions at once / Ep.2 Caches & virtual memory / Ep.3 From the bus to Linux / Ep.4 Verification / Ep.5 From RTL to gates / You need: flip-flops, combinational logic, a little Verilog
+- **程式化動畫規格**：The map of the first scene stays: core with a six-slot pipeline, cache and address translation beside it, bus / memory / devices / Linux outside, and below it two strips, CVA6 =? reference and RTL to gates. A cyan capsule 'ld' starts at the top and goes to each part as it is named; the part lights up and gets its episode number, title and one-line question: 1 Pipeline, 2 Caches and virtual memory／快取與虛擬記憶體, 3 From the bus to Linux／從匯流排到 Linux, 4 Verification／驗證, 5 From RTL to gates／從 RTL 到邏輯閘. Cue (ZH '你只需要懂數位邏輯'): a box at the bottom with a flip-flop, an AND gate and one line of Verilog, 'what you need／需要的基礎'. Last cue (ZH '現在進入第一集'): the load returns to part 1, tag 'this episode／本集'.
+
+**【中文旁白】**  
+整個系列有五集，都跟著同一條指令走：load，從記憶體讀資料。第一集看 pipeline，也就是處理器怎麼讓好幾條指令同時進行。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL，也就是用程式碼寫的電路，變成邏輯閘，看速度、面積和功耗。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。現在進入第一集，先看一個小實驗，裡面的第一條指令，就是 load。
+
+**【English Narration】**  
+The series has five episodes, and each one follows the same instruction: the load, which reads data from memory. Episode one is about the pipeline: how a processor works on several instructions at once. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL, the code that describes the circuit, into gates, and looks at speed, area, and power. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest. Now for episode one, which starts with a small experiment: a loop whose first instruction is our load.
+
+---
+
+### `ch01_s01` — Same Four Instructions, Swap Two: 5 Cycles Become 4 (`diagram` · ZH ~38.0s / EN ~41.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：同樣四條指令，對調兩條：5 週期變 4 週期
 - **畫面中文重點字卡**：指令相同、答案相同，只有順序不同 / 一圈：5 週期 → 4 週期 / 一條指令都沒少，時間從哪裡省下來？
@@ -35,48 +67,32 @@
 - **程式化動畫規格**：Two code cards side by side, monospace. Left card, header 'sum_a': four rows 'ld a5,0(a4)', 'add a0,a0,a5', 'addi a4,a4,8', 'bne a4,a1,loop'. Right card, header 'sum_b': same rows with add and addi exchanged. Cue 1 (ZH '每一圈只有四條指令'): the left card appears row by row, each row with its short gloss: read / add up / next address / loop again (讀／加／下一個位址／再一圈). Cue 2 ('把中間兩條指令對調'): the left card is copied to the right and its two middle rows cross over with two curved arrows. Cue 3 ('從 5 個週期變成 4 個週期'): under the cards two bars of unit cells, left 5 cells labelled '5 cycles／週期', right 4 cells labelled '4 cycles／週期'. Cue 4 (last question): a large question mark on the missing fifth cell. Colours used for the four instructions in the whole episode: ld cyan, add amber, addi green, bne violet; an empty slot is a hatched grey cell with a red outline.
 
 **【中文旁白】**  
-先看一個實驗。這是一個把陣列加總的迴圈，每一圈只有四條指令：從記憶體讀一個數、把它加進總和、把位址移到下一格，再判斷要不要跑下一圈。現在只做一個改動，把中間兩條指令對調。加總的答案完全相同，可是在 CVA6 這顆處理器上，每一圈從 5 個週期變成 4 個週期，少了五分之一。一個週期，就是時脈從這個上緣到下一個上緣的時間。指令一條都沒少，時間是從哪裡省下來的？這就是這一集要回答的問題。
+這是一個把陣列加總的迴圈，每一圈只有四條指令：從記憶體讀一個數、把它加進總和、把位址移到下一格，再判斷要不要跑下一圈。現在只做一個改動，把中間兩條指令對調。加總的答案完全相同，可是在 CVA6 上，每一圈從 5 個週期變成 4 個週期，少了五分之一。一個週期，就是時脈從這個上緣到下一個上緣的時間。指令一條都沒少，時間是從哪裡省下來的？這就是這一集要回答的問題。
 
 **【English Narration】**  
-Let's start with an experiment. This loop adds up an array. Each iteration, or trip around the loop, takes just four instructions: read a number from memory, add it to the total, move the address to the next element, and decide whether to go again. Now make one change: swap the two in the middle. The answer is identical, but on a processor called CVA6, each iteration drops from five cycles to four, a fifth less. A cycle is the time from one rising clock edge to the next. We didn't remove a single instruction, so where did that time come from? That's today's question.
+This loop adds up an array. Each iteration, or trip around the loop, takes just four instructions: read a number from memory, add it to the total, move the address to the next element, and decide whether to go again. Now make one change: swap the two in the middle. The answer is identical, but on CVA6, each iteration drops from five cycles to four, a fifth less. A cycle is the time from one rising clock edge to the next. We didn't remove a single instruction, so where did that time come from? That's the question for this episode.
 
 ---
 
-### `ch01_s02` — Meet CVA6: An Open-Source 64-bit RISC-V Core (`diagram` · ZH ~48.8s / EN ~49.2s)
+### `ch01_s02` — A Closer Look at CVA6: The Design and Our Setup (`diagram` · ZH ~49.0s / EN ~52.1s)
 
-- **畫面中文標題（`MainVideoZh`）**：認識主角 CVA6：開源的 64 位元 RISC-V 核心
-- **畫面中文重點字卡**：RISC-V 是公開的指令集規格，不是電路 / CVA6：64 位元、6 級 pipeline、每週期最多發出 1 條指令 / RTL 模擬中已開機到 Linux / 本系列的週期數：RTL 模擬，DRAM 是固定延遲的模型
-- **畫面英文標題（`MainVideoEn`）**：Meet CVA6: An Open-Source 64-bit RISC-V Core
+- **畫面中文標題（`MainVideoZh`）**：多認識 CVA6：照 RISC-V 規格做的電路
+- **畫面中文重點字卡**：RISC-V 是公開的指令集規格，不是電路 / CVA6：64 位元、6 級 pipeline、每週期最多發出 1 條指令 / RTL 模擬中已開機到 Linux / 本集的週期數：RTL 模擬，DRAM 是固定延遲的模型
+- **畫面英文標題（`MainVideoEn`）**：A Closer Look at CVA6: The Design and Our Setup
 - **畫面英文重點字卡**：RISC-V: an open instruction set, not a circuit / CVA6: 64-bit, 6-stage pipeline, at most 1 instruction issued per cycle / Boots Linux in RTL simulation / All cycle counts here: RTL simulation, fixed-latency DRAM model
-- **程式化動畫規格**：Left third: a document icon titled 'RISC-V ISA' with the caption 'what each instruction does／每條指令做什麼'. An arrow labelled 'implemented by／實作' points to a chip block titled 'CVA6' in the centre with three tags: '64-bit', '6-stage pipeline', 'SystemVerilog, open source／開源'. Cue 1 (ZH 'CVA6 是一顆開源的'): the CVA6 block. Cue 2 ('RISC-V 是公開的規格'): the document and the arrow. Then (ZH '修正了一些錯誤'): three small tags appear one by one on the CVA6 block: 'bug fixes／修正錯誤', 'verification／驗證', 'RTL to gates／轉成邏輯閘'. Cue 3 ('開機到 Linux'): right third, a terminal card with the three lines 'OpenSBI', 'Linux', 'shell' and a check mark on each, caption 'RTL simulation／RTL 模擬'. Cue 4 ('全部來自 RTL 模擬'): a bottom strip 'Configuration cv64a60ax_nofd (no floating-point unit)｜RTL simulation｜fixed-latency DRAM model／無浮點單元｜RTL 模擬｜固定延遲的 DRAM 模型'. Small legal line, bottom left, during the whole scene: 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
+- **程式化動畫規格**：Left third: a document icon titled 'RISC-V ISA' with the caption 'what each instruction does／每條指令做什麼'. An arrow labelled 'implemented by／實作' points to a chip block titled 'CVA6' in the centre with three tags: '64-bit', '6-stage pipeline', 'SystemVerilog, open source／開源'. Cue 1 (ZH '先多認識 CVA6'): the CVA6 block. Cue 2 ('RISC-V 是公開的規格'): the document and the arrow. Then (ZH '修正了一些錯誤'): three small tags appear one by one on the CVA6 block: 'bug fixes／修正錯誤', 'verification／驗證', 'RTL to gates／轉成邏輯閘'. Cue 3 ('開機到 Linux'): right third, a terminal card with the three lines 'OpenSBI', 'Linux', 'shell' and a check mark on each, caption 'RTL simulation／RTL 模擬'. Cue 4 ('全部來自 RTL 模擬'): a bottom strip 'Configuration cv64a60ax_nofd (no floating-point unit)｜RTL simulation｜fixed-latency DRAM model／無浮點單元｜RTL 模擬｜固定延遲的 DRAM 模型'. Small legal line, bottom left, during the whole scene: 'CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW／CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書'
 
 **【中文旁白】**  
-先認識今天的主角。CVA6 是一顆開源的 64 位元處理器核心，用 SystemVerilog 寫成。它執行的是 RISC-V 指令集。RISC-V 是公開的規格，規定有哪些指令、每條指令做什麼；電路要怎麼做，由設計的人決定。這個系列跟著一個實際的專案走：它以開源的 CVA6 為基礎，修正了一些錯誤，做了驗證，也把它轉成邏輯閘來分析。我們用的設定，每個週期最多只發出一條指令，結構還算單純；功能卻很完整，已經在 RTL 模擬裡開機到 Linux。要先說明，這一集的週期數全部來自 RTL 模擬，不是真實晶片的量測，記憶體也是延遲固定的模型。
+回答之前，先多認識 CVA6 一點。這顆 64 位元的核心，是用 SystemVerilog 寫成的。它執行的是 RISC-V 指令集。RISC-V 是公開的規格，規定有哪些指令、每條指令做什麼；電路要怎麼做，由設計的人決定。這個系列看的電路，來自一個實際的專案：它以開源的 CVA6 為基礎，修正了一些錯誤，做了驗證，也把它轉成邏輯閘來分析。我們用的設定，每個週期最多只發出一條指令，結構還算單純；功能卻很完整，已經在 RTL 模擬裡開機到 Linux。要先說明，這一集的週期數全部來自 RTL 模擬，不是真實晶片的量測，記憶體也是延遲固定的模型。
 
 **【English Narration】**  
-Meet the star of the series. CVA6 is an open-source, 64-bit processor core written in SystemVerilog. It runs the RISC-V instruction set. RISC-V is an open specification: it says which instructions exist and what each one does. How to build the circuit is up to the designer. This series follows a real project that starts from the open-source CVA6, fixes some bugs, verifies the result, and turns it into logic gates. The configuration we use issues at most one instruction per cycle, which keeps it fairly simple, yet it's complete: it has booted Linux in RTL simulation. One caveat: every cycle count in this episode comes from RTL simulation, not real silicon, and memory is a fixed-latency model.
-
----
-
-### `ch01_s03` — Five Episodes, One Instruction (`diagram` · ZH ~39.5s / EN ~42.5s)
-
-- **畫面中文標題（`MainVideoZh`）**：五集，跟著同一條指令走
-- **畫面中文重點字卡**：第 1 集 Pipeline：在核心內部的旅程 / 第 2 集 快取與虛擬記憶體／第 3 集 從核心到 SoC 與 Linux / 第 4 集 驗證／第 5 集 從 RTL 到邏輯閘 / 需要的基礎：正反器、組合邏輯、簡單的 Verilog
-- **畫面英文標題（`MainVideoEn`）**：Five Episodes, One Instruction
-- **畫面英文重點字卡**：Ep.1 Pipeline: the journey inside the core / Ep.2 Caches & virtual memory / Ep.3 SoC, up to Linux / Ep.4 Verification / Ep.5 From RTL to gates / You need: flip-flops, combinational logic, a little Verilog
-- **程式化動畫規格**：A horizontal route map. A cyan capsule with the text 'ld a5,0(a4)' starts on the left and moves along the line through five stations, one per narration sentence: '1 Pipeline', '2 Cache & virtual memory／快取與虛擬記憶體', '3 SoC & Linux', '4 Verification／驗證', '5 RTL to gates／從 RTL 到邏輯閘'. Each station lights up when it is named; station 1 stays highlighted at the end with the tag 'this episode／本集'. Under each station a one-line question: 1 'Why 5 -> 4?', 2 'Where is the data?／資料在哪裡？', 3 'What else does Linux need?／開 Linux 還缺什麼？', 4 'How do we know it is right?／怎麼知道它是對的？', 5 'How fast, how big?／多快、多大？'. Last cue ('你只需要懂數位邏輯'): a box bottom right with a D flip-flop symbol and an AND gate, caption 'what you need／需要的基礎'.
-
-**【中文旁白】**  
-整個系列有五集，都跟著同一條指令走，就是迴圈裡的第一條，load，從記憶體讀資料。這一集看它怎麼通過處理器內部的每一站。第二集看資料放在哪裡，也就是快取和虛擬記憶體。第三集離開核心，看匯流排和中斷，一路講到 Linux 開機。第四集要問：怎麼知道這顆處理器沒有做錯？第五集把 RTL 變成邏輯閘，看速度、面積和功耗。你只需要懂數位邏輯：知道正反器和組合邏輯，看得懂簡單的 Verilog，就可以開始。
-
-**【English Narration】**  
-The series has five episodes, and each one follows the same instruction: the first one in our loop, the load, which reads data from memory. This episode takes it through each stop inside the processor. Episode two asks where the data lives: caches and virtual memory. Episode three leaves the core for buses and interrupts, all the way to booting Linux. Episode four asks how we know the processor is right. Episode five turns RTL into gates and looks at speed, area, and power. All you need is basic digital logic: flip-flops, combinational logic, and a little Verilog. We'll explain the rest.
+Before we answer that, let's get to know CVA6 a little better. This 64-bit core is written in SystemVerilog. It runs the RISC-V instruction set. RISC-V is an open specification: it says which instructions exist and what each one does. How to build the circuit is up to the designer. The circuit in this series comes from a real project that starts from the open-source CVA6, fixes some bugs, verifies the result, and turns it into logic gates. The configuration we use issues at most one instruction per cycle, which keeps it fairly simple, yet it's complete: it has booted Linux in RTL simulation. One caveat: every cycle count in this episode comes from RTL simulation, not real silicon, and memory is a fixed-latency model.
 
 ---
 
 ## Chapter 2｜夠用的 RISC-V（Just Enough RISC-V）
 
-### `ch02_s01` — Registers and Memory: Load, Compute, Store (`diagram` · ZH ~39.5s / EN ~41.2s)
+### `ch02_s01` — Registers and Memory: Load, Compute, Store (`diagram` · ZH ~43.9s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：暫存器與記憶體：先讀進來，算完再寫回去
 - **畫面中文重點字卡**：32 個整數暫存器，本核心每個 64 位元；第 0 個永遠是 0 / 運算只用暫存器：先 load，算完再 store / a0 總和／a4 位址／a5 剛讀到的數／a1 結尾位址
@@ -85,10 +101,10 @@ The series has five episodes, and each one follows the same instruction: the fir
 - **程式化動畫規格**：Left: a register file drawn as a ladder of 32 thin rows labelled x0 to x31, x0 with a fixed '0'. Right: a much taller column 'Memory／記憶體' with the array as a run of 64 cells. Between them two arrows: 'load' from memory to registers, 'store' from registers to memory; an ALU symbol sits below the register file with arrows only to and from the registers. Cue 1 (ZH '有 32 個整數暫存器'): register file, tag '32 x 64 bit'. Cue 2 ('記憶體大得多'): memory column. Cue 3 ('先用 load'): the load arrow, then the ALU loop, then the store arrow. Cue 4 ('我們的迴圈用到四個'): four rows light up and get name plates: 'a0 = total／總和' (amber), 'a4 = address of the next element／下一個元素的位址' (green), 'a5 = number just read／剛讀進來的數' (cyan), 'a1 = end of the array／陣列結尾' (violet); a4 and a1 also draw a pointer to a cell of the array.
 
 **【中文旁白】**  
-處理器做運算之前，資料要先放進暫存器。RISC-V 有 32 個整數暫存器，在這顆核心裡，每個都是 64 位元，其中第 0 個永遠是 0。記憶體大得多，可是比較慢，而且裡面的資料不能直接拿來相加：要先用 load 指令讀進暫存器，算完之後，再用 store 指令寫回去。我們的迴圈用到四個暫存器：a0 放目前的總和，a4 放下一個元素的位址，a5 放剛讀進來的數，a1 放陣列結尾的位址。記住這四個角色，後面會一直用到。
+要看懂迴圈裡的那四條指令，先認識暫存器。處理器做運算之前，資料要先放進暫存器。RISC-V 有 32 個整數暫存器，在這顆核心裡，每個都是 64 位元，其中第 0 個永遠是 0。記憶體大得多，可是比較慢，而且裡面的資料不能直接拿來相加：要先用 load 指令讀進暫存器，算完之後，再用 store 指令寫回去。我們的迴圈用到四個暫存器：a0 放目前的總和，a4 放下一個元素的位址，a5 放剛讀進來的數，a1 放陣列結尾的位址。記住這四個角色，後面會一直用到。
 
 **【English Narration】**  
-Before a processor can compute on data, the data has to be in a register. RISC-V has thirty-two integer registers. In this core each holds sixty-four bits, and register zero always reads as zero. Memory is far bigger but slower, and you can't add numbers while they sit in it. You load them into registers, compute, then store the result back. Our loop uses four registers. a0 holds the running total. a4 holds the address of the next element. a5 holds the number we just read. a1 holds the address where the array ends. Keep those roles in mind.
+Back to our loop. To read its four instructions, start with registers. Before a processor can compute on data, the data has to be in a register. RISC-V has thirty-two integer registers. In this core each holds sixty-four bits, and register zero always reads as zero. Memory is far bigger but slower, and you can't add numbers while they sit in it. You load them into registers, compute, then store the result back. Our loop uses four registers. a0 holds the running total. a4 holds the address of the next element. a5 holds the number we just read. a1 holds the address where the array ends. Keep those roles in mind.
 
 ---
 
@@ -404,7 +420,7 @@ Last comes the LSU, the load-store unit. It can handle loads back to back, witho
 
 ---
 
-## Chapter 7｜Commit：依序提交，並回答開場的問題（Commit, and the Answer）
+## Chapter 7｜Commit：依序提交，並回答這一集的問題（Commit, and the Answer）
 
 ### `ch07_s01` — Commit in Order, So Exceptions Are Precise (`diagram` · ZH ~41.0s / EN ~43.8s)
 
@@ -438,7 +454,7 @@ CVA6 has two commit ports, like two exits, so at most two instructions can commi
 
 ---
 
-### `ch07_s03` — The Answer: The Empty Slot Got Filled (`diagram` · ZH ~42.2s / EN ~47.9s)
+### `ch07_s03` — The Answer: The Empty Slot Got Filled (`diagram` · ZH ~42.4s / EN ~47.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：答案：那個空格被填滿了
 - **畫面中文重點字卡**：原本：ld、（空）、add、addi、bne ＝ 5 週期 / 對調：ld、addi、add、bne ＝ 4 週期 / Load 沒有變快，只是等待的時間拿去做事了
@@ -447,10 +463,10 @@ CVA6 has two commit ports, like two exits, so at most two instructions can commi
 - **程式化動畫規格**：Two issue timelines above each other on one axis, cycles 0 to 5. Row 'original／原本': 0 ld, 1 empty (label 'a5 not ready／a5 還沒好'), 2 add, 3 addi, 4 bne, 5 next ld. Row 'swapped／對調': 0 ld, 1 addi, 2 add, 3 bne, 4 next ld. In both rows a cyan marker 'a5 arrives／a5 到了' at cycle 2 with an arrow into add. The cells appear one per cycle in narration order, first the upper row, then the lower row. Then brackets '5 cycles／週期' and '4 cycles／週期'. Last cue (ZH '拿去做了有用的事'): addi in cycle 1 of the lower row pulses, a thin line connects it to the empty cell above. Small caption: 'from the waveform, second pass, data in the cache／取自波形，第二遍，資料已在快取'. Colours used for the four instructions in the whole episode: ld cyan, add amber, addi green, bne violet; an empty slot is a hatched grey cell with a red outline.
 
 **【中文旁白】**  
-現在可以回答開場的問題了。把 ld 發出的週期當成第 0 週期。原本的順序：第 1 週期輪到 add，可是 a5 要到第 2 週期才有，所以第 1 週期空著；add 在第 2，addi 在第 3，bne 在第 4，下一圈的 ld 在第 5。對調之後：第 1 週期輪到 addi，它不需要 a5，直接發出；第 2 週期輪到 add，a5 剛好到了；bne 在第 3，下一圈的 ld 在第 4。Load 本身沒有變快，該等的時間也還在，只是那個週期拿去做了有用的事。5 變成 4，就是這樣來的。
+現在可以回答這一集的問題了。把 ld 發出的週期當成第 0 週期。原本的順序：第 1 週期輪到 add，可是 a5 要到第 2 週期才有，所以第 1 週期空著；add 在第 2，addi 在第 3，bne 在第 4，下一圈的 ld 在第 5。對調之後：第 1 週期輪到 addi，它不需要 a5，直接發出；第 2 週期輪到 add，a5 剛好到了；bne 在第 3，下一圈的 ld 在第 4。Load 本身沒有變快，該等的時間也還在，只是那個週期拿去做了有用的事。5 變成 4，就是這樣來的。
 
 **【English Narration】**  
-Now we can answer the opening question. In both versions, ld issues in cycle zero. In the original order, add is up in cycle one, but a5 doesn't arrive until cycle two, so cycle one stays empty. add goes in cycle two, addi in three, bne in four, and the next ld in five. After the swap, addi is up in cycle one. It doesn't need a5, so it issues right away. In cycle two it's add's turn, and a5 has just arrived. bne goes in three, and the next ld in four. The load didn't get faster. The wait is still there, but now that cycle does useful work. That's how five becomes four.
+Now we can answer this episode's question. In both versions, ld issues in cycle zero. In the original order, add is up in cycle one, but a5 doesn't arrive until cycle two, so cycle one stays empty. add goes in cycle two, addi in three, bne in four, and the next ld in five. After the swap, addi is up in cycle one. It doesn't need a5, so it issues right away. In cycle two it's add's turn, and a5 has just arrived. bne goes in three, and the next ld in four. The load didn't get faster. The wait is still there, but now that cycle does useful work. That's how five becomes four.
 
 ---
 

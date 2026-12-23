@@ -2,29 +2,35 @@
  "review": "speech.zh",
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
-  "ch01_s01": {
-   "fingerprint": "85a0b3288b3c80043d7b",
+  "ch01_s00": {
+   "fingerprint": "bdfccd6dd245e6d0ac11",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；逐字相符；「對調」「從」「加總」讀音都對。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕是新錄音：整幕與分段重新辨識都逐字相符。CVA6 逐字母念，辨識為 CVA6；RISC-V 念 RISC-five；「64 位元」沒有斷錯；「處理器」的「處」量到先低後升，符合三聲變調；沒有上揚的英文詞。可試聽 0:09.7 的 CVA6。"
+  },
+  "ch01_s04": {
+   "fingerprint": "397295cdb14fdda8ec70",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕與分 9 段重新辨識都逐字相符。兩處 load 的 d 都在，尾音下降（−6 半音）；pipeline、Linux、Verilog、RTL 尾音都下降；「邏輯閘」「中斷」「好幾條」「看得懂」「功耗」辨識正確。RTL 的 T 和 L 之間約停 0.2 秒，是全系列沿用的念法，不算錯。可試聽 0:21.3 的 load、0:45.1 的 RTL、1:06.0 句尾的 load。"
+  },
+  "ch01_s01": {
+   "fingerprint": "081556a727b1c4daaee3",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；整幕逐字相符。波形比對：大部分句子和上一版成品的錄音相同；重新合成的「加總的答案…在 CVA6 上…少了五分之一」另外截出來辨識，也逐字相符。「對調」是四聲、「一個數」是四聲，都對；5 個變 4 個週期的數字正確。沒有要改的地方。"
   },
   "ch01_s02": {
-   "fingerprint": "cb971c52241758d543ba",
+   "fingerprint": "7d1666978ca9e2b95b39",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；差異只在 RISC-V 的寫法；CVA6、RTL 逐字母，「量測」「轉成」「還算」都對。"
-  },
-  "ch01_s03": {
-   "fingerprint": "77f57760aaef11dccb44",
-   "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；逐字相符；「看得懂」「匯流排」「中斷」和 load、RTL 都對。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；新錄的句子（開頭到 SystemVerilog、「這個系列看的電路」到「轉成邏輯閘來分析」）分段辨識，除「閘」外都相符，其餘句子和上一版成品的錄音相同。「閘」被辨識成「雜／扎」：上一版錄音截同一句也辨識成「扎」，量到的子音頻譜重心約 4500 Hz，和其他幕念對的「閘」（4300～4700 Hz）相同，和ㄗ（9000 Hz 以上）不同，判斷是辨識誤差，沒有念錯。RISC-V 的差異只是寫法（RISK 五）。SystemVerilog 尾段上揚 4.4 半音，辨識正確，上揚本身不算錯。可試聽 1:52.9 的 SystemVerilog、2:11.3 的「為基礎」、2:15.4 的「轉成邏輯閘」。"
   },
   "ch02_s01": {
-   "fingerprint": "3b3fa359507dce25ee67",
+   "fingerprint": "340660672e950d6ab34f",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；「暫存器」讀成ㄓㄢˋ，是台灣讀音；「整數」「大得多」「相加」都對。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；只有第一句「要看懂迴圈裡的那四條指令，先認識暫存器」是新錄音，單獨截出來辨識逐字相符，句中逗號停頓正常，「圈」是一聲、「看懂」「那」「認識」的音高走向都對；其餘各句波形和上一版成品相同（相關係數 0.97 以上）。整幕辨識只差一處：「用到四個暫存器」的「暫」寫成「佔」，是同音字，五處「暫存器」的子音頻譜都在ㄓ的範圍，念法一致，是台灣讀音。分句辨識把「位址」寫成「位置」，量到「址」兩處都是低音三聲，沒有念錯。load、store 尾音下降，兩個詞都辨識正確；a0、a4、a5、a1 都對得上，沒有要改的地方。可試聽 2:40.8 的新句、3:04.5 的 load、3:14.6 的 a4。"
   },
   "ch02_s02": {
    "fingerprint": "b017d5e20271fdcf486f",
@@ -153,10 +159,10 @@
    "note": "語音辨識比對，沒有人實聽；逐句相符；ld 辨識為 LD，addi 讀成 add-I；commit port、store 都對；沒有多餘停頓。"
   },
   "ch07_s03": {
-   "fingerprint": "9b7b559ef62c7a55d7e6",
+   "fingerprint": "86a26a93eb1858dc14ca",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；三處 ld 都辨識為 LD；整幕辨識把 addi 寫成 AD，但共振峰看得到後面的 I 音，第二處列入試聽；「空著」是一聲，「當成」是四聲，數字都對。"
+   "note": "語音辨識與聲學比對，審查員沒有實聽；只有第一句「現在可以回答這一集的問題了」是新錄音，單獨辨識逐字相符；其餘各句波形和上一版成品相同。整幕辨識的差異（第 0 寫成 D0、add 寫成 AD、BNE 寫成 Bn1）都是寫法或辨識誤差：截出單句後 add、LD、第 0 到第 5 都對得上，bne 辨識成 B&E，三個字母都在。「當成」「對調」是四聲，「空著」是一聲，「還在」是ㄏㄞˊ。Load 尾音上揚 5.3 半音，屬使用者已接受的情形；第二處 addi 單句辨識成 Idei，和已核准的錄音相同。可試聽 18:47.9 的 addi、18:57.9 的 Load。"
   },
   "ch07_s04": {
    "fingerprint": "b61bdb777e0ce0a0084f",

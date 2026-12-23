@@ -2,29 +2,35 @@
  "review": "speech.en",
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
-  "ch01_s01": {
-   "fingerprint": "0ad29501cfdbd4eb1181",
+  "ch01_s00": {
+   "fingerprint": "316306a7550c80f0c027",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；全文與稿子一致，CVA6 逐字母念，冒號與句間停頓正常。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；辨識結果與稿子逐字相同；CVA6 念 C-V-A 6、RISC-V 念 RISC-five、64-bit 正確；can read 的母音是現在式的長 i；沒有漏字，句間停頓約 0.4 秒，沒有異常長的靜音；字幕與稿子一致。"
+  },
+  "ch01_s04": {
+   "fingerprint": "f5f64fbb57032108e716",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；與稿子的差異只有集數寫成 1～5；新的結尾「which starts with a small experiment: a loop whose first instruction is our load」整幕和剪短段辨識都完整，冒號處停頓約 0.8 秒，load 尾音下降，沒有被切掉；lives 的母音共振峰是短 i（動詞），reads 是長 i，RTL 逐字母、剪短段辨識正確；caches、virtual memory、flip-flops、Verilog 正確；沒有漏字，最長靜音 0.78 秒，都在標點處；字幕第 6～19 條與稿子一致。聲學掃描上揚最多的是 all the way（片中約 0:40.7），列入試聽。"
+  },
+  "ch01_s01": {
+   "fingerprint": "34e9075e0bb1443ecc54",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；辨識結果與稿子逐字相同；CVA6 逐字母，five cycles to four、a fifth less 正確；read a number 辨識正確；冒號後停頓約 0.8 秒，與稿子的標點相符，沒有漏字。"
   },
   "ch01_s02": {
-   "fingerprint": "331c01d5199883124a03",
+   "fingerprint": "a610d24485cd16ccb3d4",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；全文一致，RISC-V 念 RISC-five、RTL 逐字母、64-bit 正確；caveat 音素略含糊，列入試聽。"
-  },
-  "ch01_s03": {
-   "fingerprint": "072bd9346b0a9c160420",
-   "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；lives 念動詞、reads 念現在式，RTL 逐字母正確。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；辨識結果與稿子逐字相同；改過的「The circuit in this series comes from a real project」一句完整清楚；RISC-V、CVA6、SystemVerilog、RTL（兩處）正確；caveat 剪短段辨識也正確；最長停頓 0.83 秒，在冒號處，正常。"
   },
   "ch02_s01": {
-   "fingerprint": "2ee991c90d9faa63b9e4",
+   "fingerprint": "8a18eeb2be5bebc73629",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；just read 的 read 音素是 red（過去式），已改對；a0、a4、a5、a1 句首都念字母 A，沒有漏字或怪停頓。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；差異只有數字寫法（32、64）；新的開頭「Back to our loop. To read its four instructions」完整；To read、always reads 是長 i，just read 念過去式 red；a0、a4、a5、a1 句首的母音都是字母 A 的滑音，不是冠詞；沒有漏字或異常停頓。"
   },
   "ch02_s02": {
    "fingerprint": "f7b009cf5e963aacce7c",
@@ -153,10 +159,10 @@
    "note": "語音辨識比對，沒有人實聽；「addi's」被聽成 ADD's 是辨識器的問題，音素是 add-eye's；CVA6 沒有拆錯。"
   },
   "ch07_s03": {
-   "fingerprint": "fc8d364d2a9411a5d733",
+   "fingerprint": "c410245a5f040b0fd40c",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；add、addi、bne 與週期數逐一核對，差異都是辨識器的寫法，念法正確。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識與聲學比對，審查員沒有實聽；改過的第一句「Now we can answer this episode's question」辨識正確；其餘差異是辨識器的寫法：數字、add 寫成 AD、bne 寫成 B and E；addi 兩處都有 add 加 eye 兩段母音，剪短段辨識為 add I；a5 三處都是字母 A；週期數 0、1、2、3、4、5 逐一核對正確，停頓正常。"
   },
   "ch07_s04": {
    "fingerprint": "52c0efbb03bf5a3ceaef",

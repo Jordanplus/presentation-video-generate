@@ -24,12 +24,12 @@ const Tag: React.FC<{ y: number; at: number; children: React.ReactNode }> = ({ y
 export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
-  const core = useAppear(at("CVA6 是一顆開源的", "CVA6 is an open-source"));
+  const core = useAppear(at("先多認識 CVA6", "get to know CVA6"));
   const doc = at("它執行的是", "It runs the RISC-V");
   const which = at("規定有哪些指令", "which instructions exist");
   const what = at("每條指令做什麼", "what each one does");
   const circuit = at("電路要怎麼做", "How to build the circuit");
-  const project = at("這個系列跟著", "This series follows");
+  const project = at("這個系列看的電路", "The circuit in this series");
   const boot = at("功能卻很完整", "it's complete");
   const linux = at("開機到 Linux", "booted Linux");
   const insns: Array<[Insn, string]> = [
@@ -119,7 +119,7 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
       <T x={CHIP.x + CHIP.w / 2} y={TOP + 74} size={76} weight={700} anchor="middle">
         CVA6
       </T>
-      <Tag y={TOP + 146} at={at("64 位元處理器核心", "64-bit processor core")}>
+      <Tag y={TOP + 146} at={at("64 位元的核心", "64-bit core")}>
         {zh ? "64 位元處理器核心" : "64-bit processor core"}
       </Tag>
       <Tag y={TOP + 218} at={at("用 SystemVerilog 寫成", "written in SystemVerilog")}>

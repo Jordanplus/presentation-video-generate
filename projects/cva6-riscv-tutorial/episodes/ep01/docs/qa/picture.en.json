@@ -2,29 +2,35 @@
  "review": "picture.en",
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
-  "ch01_s01": {
-   "fingerprint": "036a10106394a1d22377",
+  "ch01_s00": {
+   "fingerprint": "a71b06df133f9377cfc5",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "四條指令逐列亮起，對調用兩條交叉箭頭表示，5 格與 4 格的週期、時脈上緣和最後少掉那格的問號都跟著旁白出現，沒有重疊或裁切。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 11 個時間點，含蓋子滑開的中間：念到 we open up a real one 時蓋子才往兩側滑開並淡出，露出涵蓋五集的全景圖；CVA6、open source、64-bit、RISC-V core 依旁白出現，都在框內且沒有碰到上方標題或 core 外框；ld、addi、add、bne 由左往右依序前進，pipeline 六格與 CVA6 相符；快取和位址轉換在核心內、記憶體和周邊接在匯流排上，沒有技術錯誤；最低的 Illustration 在字幕區上方，字幕區淨空。"
+  },
+  "ch01_s04": {
+   "fingerprint": "4de45e8ffa621eac8589",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 31 個時間點，含 ld 標籤六次移動的中間：五個區塊依 Episode one 到 five 的旁白依序點亮，標題與各集實際主題相符；ld 停留時不碰標題、問句或圖，移動時沒有蓋住任何集數標題，只在一瞬間經過 cache、memory、devices 字樣，第 4、5 集改走兩排中間的空隙；結尾回到第 1 集，this episode 標籤與 ld、Pipeline 都有間距；三項基礎依旁白出現並放得下，框底約在 y=936，字幕區淨空。"
+  },
+  "ch01_s01": {
+   "fingerprint": "d135621600a18da24649",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：四條指令依旁白亮起，對調箭頭、same answer、5 格與 4 格週期、時脈上緣箭頭都正確，最後問號出現在省下的那一格；沒有重疊，字幕區淨空。"
   },
   "ch01_s02": {
-   "fingerprint": "596f0e2fde38a2e6af46",
+   "fingerprint": "5f76df6e1034c2c9557c",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "左邊 RISC-V ISA 文件的「branch if not equal」放得下，沒有碰到紙張右緣；CVA6 標籤、開機三步、設定與兩個限制依旁白出現，結尾畫面完整。"
-  },
-  "ch01_s03": {
-   "fingerprint": "c583d7f6b7e1affb7e7f",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "五集路線圖一站一站亮起，ld 標籤跟著移動，最後回到第 1 集；三項基礎（flip-flop、combinational logic、Verilog）在念到時出現，文字都在框內。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：改過的提示語都對到旁白，念到 The circuit in this series 時才出現 What this project does，再依序填入 bug fixes、verification、RTL to gates；開機三步打勾與三張條件卡都放得下，沒有重疊，字幕區淨空。"
   },
   "ch02_s01": {
-   "fingerprint": "27e6221e8e6121757807",
+   "fingerprint": "326b495ccd99ecb1af6f",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 7 個時間點：load、compute、store 三步與紅色禁止箭頭依旁白出現，四個暫存器的用途念到才填上，a4、a1 指標位置正確，沒有重疊或裁切。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：32 個暫存器、x0 為 0、64 bits、記憶體陣列與 load、compute、store 三條路徑依旁白出現；a0、a1、a4、a5 對應 x10、x11、x14、x15 正確，a4 指第 2 個元素、a1 指陣列結尾；沒有重疊，字幕區淨空。"
   },
   "ch02_s02": {
    "fingerprint": "b2797343fd0dc2d0b819",
@@ -153,10 +159,10 @@
    "note": "兩個 port 的路徑與四個條件依旁白出現；ld 和 addi 在週期 2 得到結果、週期 3 一起提交，白框標示正確，右側問題沒有蓋住格子。"
   },
   "ch07_s03": {
-   "fingerprint": "c2baa6c83450db57b470",
+   "fingerprint": "f98592e887ab82e75ac9",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "原本版 5 個週期、對調版 4 個週期，每格位置都對；結尾虛線從空格指到 addi，經過括號但沒有穿過文字。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：原本的順序在週期 0、2、3、4 發出，下一圈 ld 在 5；對調後 0、1、2、3，下一圈在 4，與旁白一致；a5 到達的箭頭、5 與 4 個週期的括號、same slot, now used 都沒有壓到文字，字幕區淨空。"
   },
   "ch07_s04": {
    "fingerprint": "097d3efa5677f771661e",

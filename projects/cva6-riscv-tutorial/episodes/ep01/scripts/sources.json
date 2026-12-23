@@ -1,4 +1,24 @@
 {
+  "ch01_s00": [
+    {
+      "claim": "64-bit, in-order RISC-V application core that can run Linux",
+      "path": "docs/ip/zh/hardware-user-guide.md",
+      "lines": "81",
+      "quote": "是一顆單核、64 位元、in-order 的 RISC-V 應用處理器 core complex，可以跑 Linux"
+    },
+    {
+      "claim": "6-stage, single-issue, open source on GitHub",
+      "path": "build/cva6/README.md",
+      "lines": "6",
+      "quote": "CVA6 is a 6-stage, single-issue, in-order CPU which implements the 64-bit RISC-V instruction set."
+    },
+    {
+      "claim": "open-source licence of the RTL",
+      "path": "build/cva6/core/cva6.sv",
+      "lines": "2",
+      "quote": "// Copyright and related rights are licensed under the Solderpad Hardware"
+    }
+  ],
   "ch01_s01": [
     {
       "claim": "four instructions, only the middle two are exchanged",
@@ -29,7 +49,7 @@
     {
       "claim": "64-bit, in-order RISC-V application core that can run Linux",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "78",
+      "lines": "81",
       "quote": "是一顆單核、64 位元、in-order 的 RISC-V 應用處理器 core complex，可以跑 Linux"
     },
     {
@@ -65,7 +85,7 @@
     {
       "claim": "no FPU in this configuration",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "312",
+      "lines": "315",
       "quote": "| F、D（FPU） | `RVF` = `RVD` = 0"
     },
     {
@@ -87,7 +107,7 @@
       "quote": "本專案的開源合成流程怎麼一步步跑"
     }
   ],
-  "ch01_s03": [
+  "ch01_s04": [
     {
       "claim": "series outline",
       "path": "tutorial:docs/project-plan.md",
@@ -111,7 +131,7 @@
     {
       "claim": "64-bit registers",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "85",
+      "lines": "88",
       "quote": "| XLEN／VLEN | 64／64 |"
     },
     {
@@ -181,7 +201,7 @@
     {
       "claim": "ID stage: compressed instructions are expanded first",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "241",
+      "lines": "244",
       "quote": "解碼，壓縮指令先展開"
     },
     {
@@ -223,7 +243,7 @@
     {
       "claim": "PC Gen and fetch are both in frontend",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "234",
+      "lines": "237",
       "quote": "PC 產生與取指兩級都在 `frontend` 這個 module 內"
     },
     {
@@ -273,7 +293,7 @@
     {
       "claim": "issue width 1 in this configuration",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "252",
+      "lines": "255",
       "quote": "| issue 寬度 | 1（`SuperscalarEn` = 0） |"
     },
     {
@@ -287,7 +307,7 @@
     {
       "claim": "fetch width 32 bits, at most two compressed instructions",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "250",
+      "lines": "253",
       "quote": "| 取指寬度 | 32 bit（每次最多 2 條壓縮指令） |"
     },
     {
@@ -311,7 +331,7 @@
     {
       "claim": "queue depth 4",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "251",
+      "lines": "254",
       "quote": "| 指令佇列深度 | 4 |"
     }
   ],
@@ -337,19 +357,19 @@
     {
       "claim": "BHT 64 entries",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "279",
+      "lines": "282",
       "quote": "| BHT（branch history table） | 64 entry，每 entry 2 bit 飽和計數器"
     },
     {
       "claim": "BTB 16 entries",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "280",
+      "lines": "283",
       "quote": "| BTB（branch target buffer） | 16 entry |"
     },
     {
       "claim": "RAS depth 2",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "281",
+      "lines": "284",
       "quote": "| RAS（return address stack） | 深度 2 |"
     },
     {
@@ -363,7 +383,7 @@
     {
       "claim": "64 entries, 2-bit saturating counters",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "279",
+      "lines": "282",
       "quote": "| BHT（branch history table） | 64 entry，每 entry 2 bit 飽和計數器"
     },
     {
@@ -387,7 +407,7 @@
     {
       "claim": "on screen: entry 35 for the bne at 0x100000746 (bits 6 to 1 of the address, 0x46 >> 1 = 35)",
       "path": "build/cva6/core/frontend/bht.sv",
-      "lines": "63-66",
+      "lines": "67-70",
       "quote": "assign update_row_index = bht_update_i.pc[ROW_ADDR_BITS+OFFSET-1:OFFSET];"
     }
   ],
@@ -445,7 +465,7 @@
     {
       "claim": "5.00 cycles per misprediction",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "787",
+      "lines": "791",
       "quote": "| 分支預測錯誤的懲罰 | 5.00 週期 |"
     },
     {
@@ -479,7 +499,7 @@
     {
       "claim": "8 entries",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "254",
+      "lines": "257",
       "quote": "| scoreboard entry 數 | 8（`NrScoreboardEntries`；transaction ID 3 bit） |"
     },
     {
@@ -529,7 +549,7 @@
     {
       "claim": "in-order issue, execution and write back may be out of order",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "233",
+      "lines": "236",
       "quote": "依序發出，執行與寫回可以亂序，依序提交"
     }
   ],
@@ -587,7 +607,7 @@
     {
       "claim": "measured with a chain of dependent loads: 2.13 cycles",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "785",
+      "lines": "789",
       "quote": "| load-to-use（命中 D-cache） | 2.13 週期 |"
     }
   ],
@@ -613,7 +633,7 @@
     {
       "claim": "one ALU",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "263",
+      "lines": "266",
       "quote": "| ALU | 1 個（`NrALUs`）"
     },
     {
@@ -633,7 +653,7 @@
     {
       "claim": "mul 2.24 cycles",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "784",
+      "lines": "788",
       "quote": "| 相依的 `mul` | 2.24 週期（含迴圈開銷） |"
     },
     {
@@ -681,7 +701,7 @@
     {
       "claim": "the overhead is that of the measuring loop",
       "path": "docs/ip/zh/software-user-guide.md",
-      "lines": "164",
+      "lines": "166",
       "quote": "量測含迴圈本身的開銷，數字是近似值"
     },
     {
@@ -701,7 +721,7 @@
     {
       "claim": "load buffer 8, store buffer 4 speculative and 4 committed",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "268",
+      "lines": "271",
       "quote": "load unit（load buffer 8 entry）、store unit（store buffer：推測 4、已提交 4）"
     },
     {
@@ -753,7 +773,7 @@
     {
       "claim": "at most 2 commits per cycle",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "253",
+      "lines": "256",
       "quote": "| 每週期最多提交 | 2（`NrCommitPorts`） |"
     },
     {
@@ -829,7 +849,7 @@
     {
       "claim": "issue width 1",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "252",
+      "lines": "255",
       "quote": "| issue 寬度 | 1（`SuperscalarEn` = 0） |"
     }
   ],
@@ -931,7 +951,7 @@
     {
       "claim": "in-order issue, out-of-order execution, in-order commit",
       "path": "docs/ip/zh/hardware-user-guide.md",
-      "lines": "233",
+      "lines": "236",
       "quote": "依序發出，執行與寫回可以亂序，依序提交"
     },
     {

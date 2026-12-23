@@ -1,8 +1,9 @@
 import type React from "react";
 import type { SceneProps } from "../../types";
+import { Ch01S00 } from "./ch01_s00";
 import { Ch01S01 } from "./ch01_s01";
 import { Ch01S02 } from "./ch01_s02";
-import { Ch01S03 } from "./ch01_s03";
+import { Ch01S04 } from "./ch01_s04";
 import { Ch02S01 } from "./ch02_s01";
 import { Ch02S02 } from "./ch02_s02";
 import { Ch02S03 } from "./ch02_s03";
@@ -32,9 +33,10 @@ import { Ch08S02 } from "./ch08_s02";
 import { Ch08S03 } from "./ch08_s03";
 
 export const EP01: Record<string, React.FC<SceneProps>> = {
+  ch01_s00: Ch01S00,
   ch01_s01: Ch01S01,
   ch01_s02: Ch01S02,
-  ch01_s03: Ch01S03,
+  ch01_s04: Ch01S04,
   ch02_s01: Ch02S01,
   ch02_s02: Ch02S02,
   ch02_s03: Ch02S03,

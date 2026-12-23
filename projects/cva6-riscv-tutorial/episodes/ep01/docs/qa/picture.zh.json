@@ -2,29 +2,35 @@
  "review": "picture.zh",
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
-  "ch01_s01": {
-   "fingerprint": "63dac0671c5aaac8d855",
+  "ch01_s00": {
+   "fingerprint": "5f957c568d1b68255b6b",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 8 個時間點：四條指令依旁白逐條亮起，中間兩條交叉對調，下方 5 格與 4 格週期、時脈上緣和最後的問號都對，文字清楚沒有重疊。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 11 個時間點（5%、35%、40%、42%、44%、46%、50%、60%、75%、88%、98%），含蓋子滑開的中間。旁白講「我們打開一顆」時蓋子才往兩邊滑開，露出核心（pipeline、快取、位址轉換）、匯流排接記憶體與周邊、Linux、和標準答案比對、RTL 到邏輯閘，五集的主題都在圖上；CVA6、開源、64 位元、RISC-V 核心依旁白逐一出現。六格 pipeline 的指令順序正確，並標明示意圖。停下來的畫面沒有文字重疊或超出框，字幕區淨空。"
+  },
+  "ch01_s04": {
+   "fingerprint": "db0a457fd1a8c35e47aa",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 28 個時間點，含 ld 六次移動的中間。五個區塊依旁白第一到第五集的順序點亮，標題與第 2 到 5 集實際的章名相符；ld 停在標題列或問題列的空位，沒有蓋住標題，移動時只短暫（1 秒內）經過「快取」「周邊」「Linux」等圖上的字；往第 4、5 集和回第 1 集時走兩排中間的空隙。「本集」標籤和 ld 並排不重疊，pipeline 到結尾一直有指令；正反器、組合邏輯、Verilog 講到才出現。最下面的框到 y=936，字幕區淨空。"
+  },
+  "ch01_s01": {
+   "fingerprint": "b9833d492f8bfaaefda2",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 25%、50%、75%、98%。四條指令隨旁白出現，對調的交叉箭頭正確；5 格與 4 格週期對齊時脈上緣，最後虛線格出現問號。沒有重疊，字幕區淨空。"
   },
   "ch01_s02": {
-   "fingerprint": "7bf9465320aa41fafd57",
+   "fingerprint": "c4a6b6baef904c78416a",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 8 個時間點：RISC-V 規格、CVA6 晶片、專案做的三件事、OpenSBI 到 shell 三個勾，以及下方三張說明卡都在旁白講到時出現，字都放得下。"
-  },
-  "ch01_s03": {
-   "fingerprint": "0b2229daac2ba828ae2b",
-   "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 8 個時間點：ld 膠囊跟著旁白走過五站，走到哪一集就亮哪一張卡，最後回到第 1 集並列出需要的基礎，結尾畫面單看也懂。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 25%、50%、75%、98%。改過的旁白都對得上：先出現 CVA6 晶片，再出現規格文件、「這個專案做了」修正錯誤／驗證／轉成邏輯閘，然後是開機到 shell 的三個勾和三張設定卡。沒有重疊，商標聲明在字幕區之上。"
   },
   "ch02_s01": {
-   "fingerprint": "8bfb93fa9b492a50c980",
+   "fingerprint": "d484ec2a24b39b0baa8f",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 8 個時間點：32 個 64 位元暫存器、x0 固定為 0、load／運算／store 三支箭頭與 a0、a1、a4、a5 的角色都對，a4 指下一個元素、a1 指陣列結尾之後。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 7 個時間點（8%、20%、35%、50%、62%、75%、98%）。開頭改成「先認識暫存器」，這時畫面左邊正好是標著「暫存器」的 32 列，記憶體是暗的，對得上；之後 64 bit、x0 為 0、不能直接相加、load／運算／store、a0、a4、a5、a1 依旁白出現，x10、x11、x14、x15 對應正確，a1 指在第 64 個元素之後。提示語都在旁白裡，沒有重疊，字幕區淨空。"
   },
   "ch02_s02": {
    "fingerprint": "729578e4cd9f308289f6",
@@ -141,28 +147,28 @@
    "note": "看了 8 個時間點並放大看結尾：三筆 ld 各差一個週期，改過的「算位址、查快取」放得下；store 先成功提交、再示範前面指令出錯被清掉，D-cache 沒有被改到。"
   },
   "ch07_s01": {
-   "fingerprint": "f3b9a8371c48749a2fdb",
+   "fingerprint": "b5d536aac02c85272695",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 8 個時間點：從最老的 ld 開始檢查，ld 變紅成為例外並跳到作業系統的處理程式，接著整張表清掉、暫存器維持舊值並加綠框，最後出現精確例外，箭頭與文字沒有相碰。"
+   "note": "看了 25%、50%、75%、98%。ld 出錯後不提交、跳到處理程式、整張表清掉、暫存器維持舊值，順序與旁白一致；章名已是「回答這一集的問題」。沒有重疊，字幕區淨空。"
   },
   "ch07_s02": {
-   "fingerprint": "71de2aa74448dded3656",
+   "fingerprint": "b83a1b061d3a39c5f967",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 8 個時間點：兩個 commit port、四個條件逐項打勾，時序圖中 ld 和 addi 的結果同在週期 2、提交同在週期 3，白框圈對位置，最後的疑問標「待確認」，沒有壓到格子。"
+   "note": "看了 25%、50%、75%、98%。兩個 port、四個條件逐一打勾；ld 與 addi 第 2 週期有結果、第 3 週期一起提交，與旁白一致，結尾標「待確認」。沒有重疊，字幕區淨空。"
   },
   "ch07_s03": {
-   "fingerprint": "04e4a918c07540fc9449",
+   "fingerprint": "9001c76df9857834e34b",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 8 個時間點：兩列格子依旁白一格一格出現，原本 5 週期、對調後 4 週期，a5 都在週期 2 到，虛線把空格連到 addi；虛線穿過括線但沒有碰到字，結尾畫面單看也懂。"
+   "note": "看了 25%、50%、75%、98%。原本：第 1 週期空著、add 2、addi 3、bne 4、下一圈 ld 5；對調：addi 1、add 2、bne 3、下一圈 ld 4，都與旁白相同。綠色虛線指向同一格，沒有壓到文字，字幕區淨空。"
   },
   "ch07_s04": {
-   "fingerprint": "3688eae42ddba00dfad5",
+   "fingerprint": "b6306e9df2b5f2b5b243",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "看了 8 個時間點：設定從 2 改成 1，數字 4／4、254／255、318／318 都對，改過的「指令積在一起時，第二個 port 清得快一點」和較長的註腳都放得下。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 25%、50%、75%、98%。4／4、254／255、318／318 與旁白相同，數字在念到時才出現；下方 Issue 每週期最多 1 條、Commit 長期也只有 1 條，最後標出 Issue。沒有重疊，字幕區淨空。"
   },
   "ch08_s01": {
    "fingerprint": "8c8dcabce298aa8994d3",

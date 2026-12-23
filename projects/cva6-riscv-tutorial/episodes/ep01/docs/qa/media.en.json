@@ -1,12 +1,12 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "files": {
   "ep01_en.mp4": {
-   "hash": "a0c3eb4036d9e0c3ebeb",
-   "snapshot": "8634e084632609ef3c80"
+   "hash": "5ccfc91325400b665c6a",
+   "snapshot": "d327a2b37e07196af304"
   }
  },
- "seconds": 1231.07,
+ "seconds": 1261.6,
  "LUFS": -16.0,
  "problems": []
 }

@@ -3,40 +3,46 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "whole": {
-   "fingerprint": "cd55c50030f295fc51a1",
+   "fingerprint": "7d7e4263b95494890f76",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "主線只有一條：開場問「時間是從哪裡省下來的」，第 3 章把問題縮小成「每圈浪費的那一個週期」並列出三種空格，第 4、5、6 章依序講完三種，第 7 章回答並用實驗確認，第 8 章教觀眾自己查，最後留問題給第 2 集。沒有會讓觀眾停下來想的地方；三個輕微建議寫在 ch02_s01、ch05_s01、ch08_s03。"
+   "note": "從頭讀到尾一次，再逐一看交接處。主線清楚：先問處理器裡面怎麼運作、介紹 CVA6，再交代五集各看什麼，然後用小實驗提出這一集的問題（5 個週期為什麼變 4 個）；ch03_s04 把問題縮小成每圈浪費的一個週期，第 4 到 6 章逐一看三種空格，ch07_s03 回答，ch07_s04 用實驗排除 commit port，ch08_s03 回顧並留問題給第 2 集。「這一集的問題」只有一個，ch01_s01 提出，ch07 章名和 ch07_s03 用同樣的說法回答。五集 agenda 和第 2 到第 5 集的開場、結尾對照過，順序和主題一致；第 4 集也用 ld 當例子，「都跟著同一條指令走」站得住。輕微、可選：agenda 沒提到第 5 集最後一個主題「安全開機」；第 5 集的字卡仍把第 3 集叫「SoC 與 Linux」，和這一集的「從匯流排到 Linux」不同。"
+  },
+  "ch01_s00": {
+   "fingerprint": "e5449ecbfb4850316923",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "全集第一幕，沒有前一幕。第一句問觀眾都會想到的「它裡面到底怎麼運作」，第二句說這個系列就是打開一顆真正的處理器來看，第三句介紹 CVA6 是什麼。沒看過任何前情也聽得懂，不會沒頭沒尾；問題由後面的五集 agenda 接著交代怎麼回答。"
+  },
+  "ch01_s04": {
+   "fingerprint": "06f36d106560b68aadb2",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說「這個系列」要打開 CVA6，這一幕第一句就說「整個系列有五集」，直接接上。先說都跟著 load 走並解釋 load 是什麼，再一集一句，pipeline、快取、RTL 第一次出現都有白話說明；接著說需要的基礎，最後明說進入第一集、先看小實驗，而且實驗的第一條指令就是 load，把整個系列接到這一集。輕微、可選：第五集那句可以加上「最後談安全開機」。"
   },
   "ch01_s01": {
-   "fingerprint": "f89f4cb067ecfa1a790a",
+   "fingerprint": "1e46055c18d91c137f77",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "第一幕，沒有前一幕；直接用實驗開場，問題和這一集的目標都說清楚了。"
+   "note": "前一幕最後說「先看一個小實驗，裡面的第一條指令，就是 load」，這一幕第一句就是那個迴圈，四條指令的第一條「從記憶體讀一個數」和前一幕「load，從記憶體讀資料」對得上。CVA6 在 ch01_s00 介紹過，這裡直接用名字不會突然。結尾提出這一集唯一的問題，下一幕有理會。"
   },
   "ch01_s02": {
-   "fingerprint": "48840a96c3058462dfd1",
+   "fingerprint": "18e8476d8585744829e2",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接前一幕提到的「CVA6 這顆處理器」，用「先認識今天的主角」說明先介紹它，再回答問題。"
-  },
-  "ch01_s03": {
-   "fingerprint": "c76ce048b92d2339ce8e",
-   "result": "PASS",
-   "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "從前一幕介紹的處理器和專案，接到整個系列怎麼走；「同一條指令」有指明是開場迴圈的第一條 load。"
+   "note": "前一幕剛提出問題，這一幕第一句「回答之前，先多認識 CVA6 一點」說明為什麼先不回答。「多認識」表示接著 ch01_s00 往下講，不是重新開場，只有 64 位元、開源兩點重複，用來帶出新內容。改成「這個系列看的電路，來自一個實際的專案」之後，和「跟著 load 走」不會變成兩個主線。最後交代週期數來自 RTL 模擬，對應前一幕的 5 和 4。"
   },
   "ch02_s01": {
-   "fingerprint": "f8bc645eb26762903303",
+   "fingerprint": "b1d30ea031f3422b891b",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接前一幕「懂數位邏輯就可以開始」，開始補基礎，後半回到開場的迴圈。輕微：第一句沒說為什麼先講暫存器，建議在前面補一句「要看懂那四條指令，先認識暫存器。」"
+   "note": "前一幕最後交代週期數來自 RTL 模擬，這一幕換章，第一句「要看懂迴圈裡的那四條指令，先認識暫存器」同時說了回到哪裡（ch01_s01 的迴圈和四條指令，中間只隔一幕，直接說出名字，找得到）和為什麼講暫存器（為了看懂那四條指令）。不會覺得突然換題目。接著依序講暫存器、記憶體、load 和 store，再收回到「我們的迴圈用到四個暫存器」，和第一句的目的一致。load 的說法和 ch01_s04 的「從記憶體讀資料」相同。"
   },
   "ch02_s02": {
-   "fingerprint": "bca843cae8daf8386314",
+   "fingerprint": "e4ccce8d921508f70f57",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接前一幕的四個暫存器角色，用它們逐條解釋迴圈的四條指令。"
+   "note": "前一幕第一句說要看懂那四條指令、先認識暫存器，最後交代 a0、a4、a5、a1 的角色；這一幕「一條一條讀」就是去讀那四條指令，每一條都用到剛記住的暫存器，順序是先工具、再使用。ld 說明是 load doubleword，接得上前面一直說的 load；四條的順序和 ch01_s01 說的讀數、加總、移位址、判斷再跑一圈相同。結尾的 64 圈，後面 ch07_s04 的合計週期數會用到。"
   },
   "ch02_s03": {
    "fingerprint": "19242da1afc9f816402c",
@@ -159,16 +165,16 @@
    "note": "前一幕講依序提交，這一幕講一個週期能提交幾條，並提出「是不是因為這樣才變快」。"
   },
   "ch07_s03": {
-   "fingerprint": "64f42ce59055a8c92d6c",
+   "fingerprint": "769058917042545643b0",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "前一幕說把每個週期排出來看，這一幕就排出來，正面回答開場的問題。"
+   "note": "前一幕問是不是因為一次提交兩條才變快，並說「把每個週期排出來看」；這一幕就把兩個版本逐週期排出來。「這一集的問題」和 ch01_s01 的說法相同，不會誤聽成系列開頭的「處理器裡面怎麼運作」。5 變 4 的原因在這裡答完，commit port 的疑問留給下一幕。"
   },
   "ch07_s04": {
-   "fingerprint": "48a07ea931c0e1d45865",
+   "fingerprint": "dd7901395384240e6abb",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接 ch07_s02 留下的疑問：兩個 commit port 有沒有功勞；用「那兩個 commit port」點名，隔一幕仍然找得到。"
+   "note": "前一幕回答了 5 變 4，這一幕第一句「那兩個 commit port，到底有沒有功勞」收回 ch07_s02 留下的疑問，中間只隔一幕，也說出了名字。實驗結果和「決定速度的是 issue，不是 commit」跟前一幕的結論一致。"
   },
   "ch08_s01": {
    "fingerprint": "069b83288ed3162e2ed0",

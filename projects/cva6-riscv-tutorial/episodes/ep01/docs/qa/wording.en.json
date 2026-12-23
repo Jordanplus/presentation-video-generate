@@ -3,34 +3,40 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "titles": {
-   "fingerprint": "0fd973a2793e29692d4a",
+   "fingerprint": "0b3dbf286ee51046bb96",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "影片、章節標題與 tagline 都是自然的美式寫法，CVA6、RISC-V、RTL 大小寫正確，5→4 週期與內文一致。"
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了 meta 標題、tagline 和八章的英文標題。第 1 章「Opening: Five Episodes and a First Experiment」和現在的順序（五集 agenda 在前、實驗在後）相符，文法自然；其他各章標題沒有引用舊的開場。"
+  },
+  "ch01_s00": {
+   "fingerprint": "2d8bf7b0ec92d5a1638d",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列和畫面文字（主標「Reading a Processor Through One Load Instruction」、三個標籤、Illustration）。「open up a real one and look」口語自然；「open-source, 64-bit RISC-V core」是標準說法，後面的 so anyone can read the code 因果正確，CVA6 有當場解釋。主標和系列名稱一致。"
+  },
+  "ch01_s04": {
+   "fingerprint": "5fb7214746b4fba692bd",
+   "result": "PASS",
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列，以及畫面上的五張字卡、每集的問句和「What you need」一列。新的結尾「which starts with a small experiment: a loop whose first instruction is our load」文法正確、念起來自然；our load 指的就是開頭介紹的「the load, which reads data from memory」，下一幕「This loop adds up an array」直接接上。works on several instructions at once、booting Linux、combinational logic、speed, area, and power 都是業界說法，RTL 有當場解釋。條列和字卡的五集名稱用同一個說法（Ep.3 都是 From the bus to Linux），和各集內容相符。自動用詞檢查 0 ERROR、0 WARN。"
   },
   "ch01_s01": {
-   "fingerprint": "1cf854ec74428b582ac7",
+   "fingerprint": "109bc8ed1f255158433c",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "對調中間兩條指令，每圈 5 週期變 4 週期；「a fifth less」換算正確，iteration 第一次出現就有解釋。"
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列和畫面文字。「We'll start with a small experiment」之後直接說「This loop adds up an array」，不再重複說要做實驗；CVA6 前一幕介紹過，「on CVA6」夠清楚。iteration 和 cycle 都當場解釋，5 變 4 是少五分之一，正確。結尾「That's the question for this episode」自然，也說明為什麼看這個實驗。"
   },
   "ch01_s02": {
-   "fingerprint": "33a8a4064ca41f9f5198",
+   "fingerprint": "38ac6ce2a2b2c2f2da3a",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "介紹 CVA6 是開源 64-bit core、每週期最多 issue 一條、已在 RTL 模擬 boot Linux；畫面改成 branch if not equal，和 bne 的定義相符。"
-  },
-  "ch01_s03": {
-   "fingerprint": "bc3d1af5c876f3e90ab6",
-   "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "五集路線圖與先備知識；各集主題和旁白的順序一致，flip-flops、combinational logic 用詞正確。"
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列和畫面標籤。「Before we answer that」接上一幕的問題；「The circuit in this series comes from a real project that starts from the open-source CVA6」清楚，沒有把專案說成 CVA6 本身。issues at most one instruction per cycle、booted Linux in RTL simulation、real silicon、fixed-latency model 都是業界說法，和 sources.json 相符；標題 A Closer Look 不再像第一次介紹。"
   },
   "ch02_s01": {
-   "fingerprint": "30bb870d7b182036d166",
+   "fingerprint": "2b696ae64baeef57de6a",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "說明資料要先 load 進暫存器才能算；a0、a4、a5、a1 的角色在旁白、bullet 與圖上一致。"
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列和畫面文字。新開頭「Back to our loop. To read its four instructions, start with registers.」簡短自然，把話題從 CVA6 帶回迴圈。holds、reads as zero、running total 的搭配正確；a0、a4、a5、a1 的角色在旁白、條列和畫面一致。"
   },
   "ch02_s02": {
    "fingerprint": "3cc8bc311a354af6741a",
@@ -159,10 +165,10 @@
    "note": "兩個 commit port 與第二個 port 的條件和 commit_stage 來源相符，結尾先不下結論，接得上下一段。"
   },
   "ch07_s03": {
-   "fingerprint": "799b6de1c88dc437863a",
+   "fingerprint": "acc87c2048b3104e283d",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "逐週期對照 0/2/3/4/5 與 0/1/2/3/4，清楚回答 5 變 4，load 本身沒有變快。"
+   "by": "us-semi-wording-reviewer (independent agent), 2026-12-23",
+   "note": "看了旁白、標題、條列和畫面文字。「Now we can answer this episode's question」對應 ch01_s01 的「That's the question for this episode」，不再說成開場的問題。兩種順序的週期編號（5 對 4）和 issue-timeline.txt 相符；is up、issues right away 自然；a5 not ready、same slot, now used 和旁白意思一致。"
   },
   "ch07_s04": {
    "fingerprint": "b35e36df7eb53f1e1ed1",
