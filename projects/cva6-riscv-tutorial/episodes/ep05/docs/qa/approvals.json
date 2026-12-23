@@ -76,5 +76,19 @@
    "ch08_s02": "27064db1c3e70a293ab4",
    "ch08_s03": "f7b5a08d81fb9f8adc5a"
   }
+ },
+ "film.zh": {
+  "date": "2026-12-23",
+  "words": "核准 ep05 成品",
+  "items": {
+   "ep05_zh.mp4": "6613d67b646bdd3b570e"
+  }
+ },
+ "film.en": {
+  "date": "2026-12-23",
+  "words": "核准 ep05 成品",
+  "items": {
+   "ep05_en.mp4": "d8944bb7f9cad4ccc625"
+  }
  }
 }
