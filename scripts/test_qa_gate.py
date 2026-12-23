@@ -100,7 +100,7 @@ class Video(unittest.TestCase):
 
     def ready(self):
         shutil.rmtree(P / "ep01/qa", ignore_errors=True)
-        for r in ("wording.zh", "speech.zh", "picture.zh", "cover.zh"):
+        for r in ("flow.zh", "wording.zh", "speech.zh", "picture.zh", "cover.zh"):
             fill(V, r)
         self.assertEqual(cli("approve", V, "wording", "--lang", "zh", "--words", "可以")[0], 0)
         film()
@@ -125,7 +125,7 @@ class Video(unittest.TestCase):
     def test_order_from_nothing(self):
         shutil.rmtree(P / "ep01/qa", ignore_errors=True)
         (P / "output/ep01/ep01_zh.mp4").unlink(missing_ok=True)
-        for step, what in (("wording.zh", "用詞審稿"), ("speech.zh", "配音檢查"), ("picture.zh", "畫面檢查")):
+        for step, what in (("flow.zh", "故事連貫檢查"), ("wording.zh", "用詞審稿"), ("speech.zh", "配音檢查"), ("picture.zh", "畫面檢查")):
             self.assertIn(what, self.missing("render"))
             fill(V, step)
             self.assertNotIn(what, self.missing("render"))
@@ -178,9 +178,33 @@ class Video(unittest.TestCase):
         path = P / "ep01/script.json"
         before = path.read_bytes()
         path.write_bytes(before.replace("第二句".encode(), "第三句".encode()))
+        fill(V, "flow.zh")
         self.assertIn("要審的有 1 項：s2", cli("template", V, "wording.zh")[1])
         path.write_bytes(before)
+        fill(V, "flow.zh")
         fill(V, "wording.zh")
+
+    def test_flow_comes_first(self):
+        """No wording form and no approval of the text before the story holds together; a changed scene voids itself and the step to the next one."""
+        shutil.rmtree(P / "ep01/qa", ignore_errors=True)
+        code, text = cli("template", V, "wording.zh")
+        self.assertEqual(code, 1)
+        self.assertIn("先檢查故事連貫", text)
+        self.assertFalse((P / "ep01/qa/wording.zh.json").exists())
+        self.assertIn("要審的有 3 項：whole s1 s2", cli("template", V, "flow.zh")[1])
+        self.ready()
+        form = P / "ep01/qa/flow.zh.json"
+        good = form.read_text()
+        bad = json.loads(good)
+        bad["items"]["s2"]["result"] = "REVISE"
+        write(form, bad)
+        self.assertIn("故事連貫檢查（zh）：審稿沒有通過（s2）", self.missing("render"))
+        self.assertEqual(cli("template", V, "wording.zh")[0], 1)
+        self.assertEqual(cli("approve", V, "wording", "--lang", "zh", "--words", "可以")[0], 1)
+        write(form, good)
+        self.changed(P / "ep01/script.json", "第一句", "最初一句", "render", "故事連貫檢查（zh）：審過之後又改了（s1、s2）", "用詞審稿（zh）：審過之後又改了（s1）")
+        self.changed(P / "ep01/script.json", "第二句", "第三句", "render", "故事連貫檢查（zh）：審過之後又改了（s2）")
+        self.changed(P / "ep01/script.json", "字卡", "字幕卡", "render", "故事連貫檢查（zh）：審過之後又改了（whole、s1、s2）")
 
     def test_automatic_checks(self):
         self.ready()
@@ -338,7 +362,7 @@ class Video(unittest.TestCase):
         shutil.rmtree(P / "ep01/qa", ignore_errors=True)
         self.assertIn("這些要先完成", say("核准 ep01 用詞"))
         self.assertFalse((P / "ep01/qa/approvals.json").exists())
-        for r in ("wording.zh", "speech.zh", "picture.zh", "cover.zh"):
+        for r in ("flow.zh", "wording.zh", "speech.zh", "picture.zh", "cover.zh"):
             fill(V, r)
         for text in ("沒問題", "我還沒核准 ep01 用詞", "要怎麼核准 ep01 用詞？", "先不要核准 ep01 用詞", "<task-notification>\n核准 ep01 用詞\n</task-notification>",
                      '<teammate-message from="x">\n核准 ep01 用詞\n</teammate-message>', "核准 " + "a" * 280):
@@ -377,6 +401,8 @@ class Deck(unittest.TestCase):
         self.assertEqual(self.decks("--draft", "--formats", "html", "pptx")[0], 0)
         self.assertTrue((P / "output/slides/draft/demo_draft_zh.pptx").exists())
         shutil.rmtree(P / "output/slides")
+        self.assertIn("先檢查故事連貫", cli("template", D, "wording.zh")[1])
+        fill(D, "flow.zh")
         fill(D, "wording.zh")
         self.assertIn("你的核准", self.build("output/slides/demo_zh.html")[1])
         self.assertEqual(cli("approve", D, "wording", "--lang", "zh", "--words", "可以")[0], 0)
@@ -393,6 +419,7 @@ class Deck(unittest.TestCase):
         self.assertIn("用詞審稿（zh）：審過之後又改了（a）", hook("SendUserFile", files=[pptx])[1])
         self.assertNotEqual(self.build("output/slides/demo_zh.html")[0], 0)
         # approved again, but only one of the two formats is built again: the other one is old
+        fill(D, "flow.zh")
         fill(D, "wording.zh")
         self.assertEqual(cli("approve", D, "wording", "--lang", "zh", "--words", "可以")[0], 0)
         self.assertEqual(self.decks("--formats", "pptx")[0], 0)

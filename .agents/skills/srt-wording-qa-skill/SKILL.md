@@ -13,7 +13,7 @@ description: >-
 
 本技能規範教學腳本與字幕檔的**台灣半導體／IC 設計專業慣用語（`zh-TW`）與美國矽谷／EDA 工程師地道英文（`en-US`）雙重審查閉環**。
 
-- **管線定位**：`scripts/script.json` 撰寫與 `validate_script.py` → **`srt-wording-qa-skill`** → [audio-readout-qa-skill](../audio-readout-qa-skill/SKILL.md)（破音字與發音）→ [image-gen-skill](../image-gen-skill/SKILL.md) → [video-storyboard-render-qa-skill](../video-storyboard-render-qa-skill/SKILL.md)；並在最終 `.zh.srt` / `.en.srt` 產出後再執行一次字幕終端複驗。
+- **管線定位**：`scripts/script.json` 撰寫與 `validate_script.py` → [story-coherence-flow-check](../story-coherence-flow-check/SKILL.md)（故事連貫，先通過才審用詞）→ **`srt-wording-qa-skill`** → [audio-readout-qa-skill](../audio-readout-qa-skill/SKILL.md)（破音字與發音）→ [image-gen-skill](../image-gen-skill/SKILL.md) → [video-storyboard-render-qa-skill](../video-storyboard-render-qa-skill/SKILL.md)；並在最終 `.zh.srt` / `.en.srt` 產出後再執行一次字幕終端複驗。
 
 ---
 

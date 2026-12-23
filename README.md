@@ -15,13 +15,14 @@
 
 ---
 
-## 五個 skill：做什麼、什麼時候用
+## 六個 skill：做什麼、什麼時候用
 
 做影片或投影片時，每一步都有對應的 skill。它們放在 `.agents/skills/`；`.claude/skills/` 是指向同一份檔案的連結，讓 Claude Code 開工時自動載入。
 
 | skill | 做什麼 | 什麼時候用 | 做完要留下什麼 |
 | :--- | :--- | :--- | :--- |
-| [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md) | 檢查用詞：中文是不是台灣 IC 業界的說法，英文是不是美國工程師的說法。先用程式掃描，再由中、英文各一位獨立審稿 | 腳本寫完、配音之前；字幕產出後再掃一次 | 給你看的修改清單、逐幕的審稿紀錄 |
+| [story-coherence-flow-check](.agents/skills/story-coherence-flow-check/SKILL.md) | 檢查故事連不連貫：每一幕是不是從前一幕接過來、問的問題有沒有回答、整部作品的目標有沒有前後不一。一位代理像第一次看的觀眾從頭讀到尾，另一位負責推翻站不住的意見 | **文字稿寫完或改完，第一個就做**；通過之後才審用詞 | 給你看的修改清單（原句、建議句）、逐幕的檢查紀錄 |
+| [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md) | 檢查用詞：中文是不是台灣 IC 業界的說法，英文是不是美國工程師的說法。先用程式掃描，再由中、英文各一位獨立審稿 | 故事連貫檢查通過後、配音之前；字幕產出後再掃一次 | 給你看的修改清單、逐幕的審稿紀錄 |
 | [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md) | 檢查配音：破音字、英文縮寫、中英夾雜的斷句有沒有念錯，字幕有沒有混進念法用的替代字 | 配音之前先看文字，配音之後逐幕檢查 | 逐幕的檢查紀錄，以及要請你試聽的時間點 |
 | [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md) | 產生 AI 插畫和 YouTube 封面，並檢查有沒有錯字、殘字和尺寸問題 | 需要插畫時；成片之後做封面 | 每張圖和封面的檢查紀錄 |
 | [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md) | 讓畫面跟著旁白的時間變化，算圖前逐幕看靜態圖，算圖後檢查成片 | 配音定稿之後 | 逐幕的畫面檢查紀錄，以及成片的量測結果 |
@@ -37,18 +38,20 @@
 
 | 階段 | 影片要完成的檢查 | 投影片要完成的檢查 |
 | :--- | :--- | :--- |
-| 輸出成品之前 | 腳本與引用、用詞審稿、配音、畫面、圖片、字幕與旁白一致、**你核准用詞** | 用詞審稿、配音（有的話）、圖片、**你核准用詞** |
+| 輸出成品之前 | 腳本與引用、**故事連貫**、用詞審稿、配音、畫面、圖片、字幕與旁白一致、**你核准用詞** | **故事連貫**、用詞審稿、配音（有的話）、圖片、**你核准用詞** |
 | 交付之前 | 封面、成品量測（長度、音量、黑畫面、字幕） | 逐頁看過成品、`verify_deck.py` |
 | 上架之前（不會自動擋下，要執行 `check --stage release` 確認） | **你核准成品** | **你核准成品** |
 
 - 「單元」是影片的一集（例如 `ep01`）或一份投影片（例如 `deck`），名稱以各專案的 `qa.json` 為準。
 - 審查紀錄放在各作品的 `docs/qa/`，以幕或頁為單位，給程式確認用；`docs/wording-qa-report.md` 則是給你看的修改清單。
-- 審過之後內容又改了，那一幕的紀錄就自動失效，只需重審那一幕；用詞改過，也要請你再核准一次。改到共用的畫面元件或投影片建置腳本時，用到它的每一幕都要重看。
+- 文字稿改過後，先跑故事連貫檢查；這一步沒通過，`qa_gate.py` 不會產生用詞審查表，也不會記錄用詞核准。
+- 審過之後內容又改了，那一幕的紀錄就自動失效，只需重審那一幕（故事連貫還要重審它的下一幕）；用詞改過，也要請你再核准一次。改到共用的畫面元件或投影片建置腳本時，用到它的每一幕都要重看。
 - 只想先看效果，加 `--draft`：不檢查，但檔名會標明 `draft`。
 - 核准只能由你自己給，Claude 不能代替。審稿的修改清單，用一般的話同意就可以；改完並重審通過之後，在 Claude Code 對話中輸入一行「核准 ep01 用詞」，看過成品後輸入「核准 ep01 成品」，就會自動記錄並告訴你結果。可以一次列多個單元（「核准 ep01 ep02 用詞」），也可以在最後加「中文」或「英文」。
 
 ```bash
 python3 scripts/qa_gate.py status                                      # 每部作品缺什麼
+python3 scripts/qa_gate.py template cva6-riscv-tutorial/ep01 flow.zh    # 文字稿改完，先檢查故事連貫
 python3 scripts/qa_gate.py template cva6-riscv-tutorial/ep01 wording.zh # 產生審稿表；內容改過後重跑，只留下要重審的
 python3 scripts/qa_gate.py check cva6-riscv-tutorial/ep01 --stage deliver
 ```
@@ -71,7 +74,9 @@ python3 scripts/qa_gate.py check cva6-riscv-tutorial/ep01 --stage deliver
 flowchart TD
     P1["Phase 1｜撰寫單一來源腳本 scripts/script.json"] --> G1{"Gate 1｜validate_script.py<br/>0 禁詞・中英時長比 <= 1.35x"}
     G1 -->|FAIL| P1
-    G1 -->|PASS| P2["Phase 2｜台美半導體用語審查 (srt-wording-qa-skill)"]
+    G1 -->|PASS| F1["Phase 1b｜故事連貫檢查 (story-coherence-flow-check)"]
+    F1 -->|接不起來| P1
+    F1 -->|PASS| P2["Phase 2｜台美半導體用語審查 (srt-wording-qa-skill)"]
     P2 --> G2{"Gate 2｜check_wording.py + 雙語獨立審稿員<br/>台灣 zh-TW 慣用語・美國 en-US 工程英文"}
     G2 -->|REVISE| P2
     G2 -->|0 ERROR| P3["Phase 3｜破音預審與雙語 TTS 合成 (audio-readout-qa-skill)"]
@@ -102,6 +107,12 @@ flowchart TD
   1. 機密與禁用技術詞彙黑名單 **0 命中**（0 機密字詞、無 HLS）。
   2. 單幕中英預估時長比 **`<= 1.35x`**，避免雙語切換跑拍。
   3. 每幕必要欄位完整且場景 ID 唯一。
+
+### Phase 1b｜故事連貫檢查（文字稿編輯完的第一步）
+- **對應技能**：[story-coherence-flow-check](.agents/skills/story-coherence-flow-check/SKILL.md)
+- **為什麼先做**：其他審稿都是一幕一幕看，看不出兩幕接不起來；等配音和畫面做完才發現，那幾幕要全部重做。
+- **做法**：中、英文各一位獨立代理從頭讀到尾，找出觀眾會停下來想「為什麼突然講這個」的地方；第二位代理逐條推翻站不住的；剩下的列出原句和建議句，使用者同意後才改。
+- **驗收**：`flow.zh`、`flow.en` 兩份審查表全部 `PASS`，才產生用詞審查表。
 
 ### Phase 2｜台美半導體與 IC 設計專業用語 QA（Gate 2）
 - **對應技能**：[srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md)
