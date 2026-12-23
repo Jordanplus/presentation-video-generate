@@ -11,17 +11,17 @@ import { Padlock } from "./ch07_s01";
 const SEGMENTS: Array<{ to: number; name: string; ps: number }> = [
   { to: 48.4, name: "", ps: 48 },
   { to: 203.8, name: "MMU", ps: 155 },
-  { to: 418.6, name: "PMP", ps: 215 },
-  { to: 452.1, name: "", ps: 34 },
+  { to: 418.7, name: "PMP", ps: 215 },
+  { to: 452.1, name: "", ps: 33 },
   { to: 577.9, name: "D-cache", ps: 126 },
   { to: 727.3, name: "load unit", ps: 149 },
   { to: 947.0, name: "issue", ps: 220 },
-  { to: 1267.8, name: "scoreboard", ps: 321 },
+  { to: 1267.6, name: "scoreboard", ps: 321 },
 ];
 
 /** The critical path in miniature, to scale; `pmp` (0 to 1) lifts the PMP segment. Also in ch08_s02, without names. */
 export const PathBar: React.FC<{ x: number; y: number; w: number; h: number; pmp?: number; names?: boolean }> = ({ x, y, w, h, pmp = 0, names = true }) => {
-  const k = w / 1267.8;
+  const k = w / 1267.6;
   return (
     <g>
       <rect x={x - 10} y={y - 6} width={10} height={h + 12} rx={3} fill={THEME.cobalt} />
@@ -258,7 +258,7 @@ export const Ch07S04: React.FC<SceneProps> = ({ scene, lang }) => {
         <Padlock x={OTP.x + 186} y={OTP.y + OTP.h / 2 - 28} scale={1.8} />
       </Appear>
       <Appear at={t.stop}>
-        <Arrow points={[[PATH.x + 311 * (PATH.w / 1267.8), PATH.y + PATH.h + 10], [PATH.x + 311 * (PATH.w / 1267.8), 722], [OTP.x - 6, 722]]} color={THEME.red} width={4} dashed />
+        <Arrow points={[[PATH.x + 311 * (PATH.w / 1267.6), PATH.y + PATH.h + 10], [PATH.x + 311 * (PATH.w / 1267.6), 722], [OTP.x - 6, 722]]} color={THEME.red} width={4} dashed />
         <Mark x={960} y={722} ok={false} scale={0.75} />
       </Appear>
       <Appear at={t.load + 0.35}>

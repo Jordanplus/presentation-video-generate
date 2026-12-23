@@ -30,7 +30,7 @@ const PAIRS = [
 ];
 
 const PARTS = [
-  { v: 50.8, c: HIT, zh: "SRAM", en: "SRAM" },
+  { v: 50.7, c: HIT, zh: "SRAM", en: "SRAM" },
   { v: 30.5, c: THEME.cobalt, zh: "組合邏輯", en: "combinational" },
   { v: 18.8, c: "#A78BFA", zh: "循序邏輯", en: "sequential" },
 ];

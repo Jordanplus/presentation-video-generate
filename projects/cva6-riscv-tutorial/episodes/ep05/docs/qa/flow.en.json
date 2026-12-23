@@ -27,16 +27,16 @@
    "note": "接前一幕要量的兩個數字：週期數可以模擬，週期長度要先有邏輯閘，所以介紹到 tape-out 的流程。"
   },
   "ch02_s01": {
-   "fingerprint": "83d5571ab1d462878bbd",
+   "fingerprint": "313532a0e647a3a48574",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "流程第一步是合成，這一幕接著問合成到底做什麼，用真的多工器示範。"
+   "note": "英文旁白沒改，只有字卡和圖改成 357,845 個元件，和旁白的「about 358,000 cells」相符。仍接前一幕流程的第一步「合成」，問它到底做什麼，再用真的多工器示範。"
   },
   "ch02_s02": {
-   "fingerprint": "313435fdcbf1c2346120",
+   "fingerprint": "d428cb04e8cfe1f61478",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "第一句「那份零件清單」指前一幕挑零件用的清單，說出名稱和來源。"
+   "note": "這一幕沒改，前一幕只改了字卡和圖的元件數，重看交接。「That list of parts」仍指前一幕挑零件用的「ready-made list」，接得上。"
   },
   "ch02_s03": {
    "fingerprint": "a2f2934236da51b50684",
@@ -51,28 +51,28 @@
    "note": "第一句「電路有了，能跑多快」收第 2 章並說明為什麼看時序。"
   },
   "ch03_s02": {
-   "fingerprint": "d2fee9f37b1424a6ab07",
+   "fingerprint": "62efa941e4591527163f",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "「這種檢查」指前一幕的 setup 和 slack 計算，說出名稱並讀一份真的報告。"
+   "note": "到達時間改成 1,267.6 ps。最晚 1,268.2 減去它是 0.6 ps，「under one picosecond」成立；報告裡 1,363 ps 時 slack 是 −0.4，「再縮短 1 ps 就不過」也成立。「This check」仍指前一幕的 setup 和 slack 計算。"
   },
   "ch03_s03": {
-   "fingerprint": "9318b6ba5ba0bfd96ac6",
+   "fingerprint": "f9bc1f0a78996d2c5fc2",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接前一幕的最慢路徑，說明它就是 load 交回結果，也接上開場的假設。"
+   "note": "旁白沒改，只有圖的路徑全長改成 1,267.6 ps，和前一幕唸的到達時間一致；215 ps 不變。「this slowest path」指前一幕剛定義的關鍵路徑，最後一句也仍接回開場「切成兩段」的想法。"
   },
   "ch03_s04": {
-   "fingerprint": "20b401cae1f05a27e8da",
+   "fingerprint": "abdf77e5bed2b9b3d0d1",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "接剛才那份報告，指出它只涵蓋一組條件，帶出 corner。"
+   "note": "ss 改成 519 MHz，和新報告的 1,928 ps 相符。它仍明顯低於 tt 的 723 MHz，「only」說得通，ss 慢、ff 快的順序和「先問是哪個 corner」的結論也不受影響；後面沒有別的幕引用舊的 ss 數字。「That report」接得回前面那份報告。"
   },
   "ch04_s01": {
-   "fingerprint": "2a9bdc07f602823aca61",
+   "fingerprint": "2f2a4112807f0b4f2c47",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "改後重審。先說剛才的報告只看了核心，再說前面的數字是時序修過之後量的，所以回到較早的版本找原本慢在哪裡，和第 3 章的結論不衝突；1,364、1,323、1,581 ps 都和專案文件一致。"
+   "note": "這一幕沒改，前一幕只換了 ss 的頻率，重看交接。「That report covered only the core」和「the 1,364 in the report we just read」仍指 ch03_s02 的報告，1,364 沒變；先確認範圍再動手的理由也還成立。"
   },
   "ch04_s02": {
    "fingerprint": "e6e91da80e8fc8563e0e",
@@ -123,16 +123,16 @@
    "note": "接前一幕的「變慢」，回答觀眾會問的「那更深的 pipeline 就一定沒用嗎」。"
   },
   "ch06_s01": {
-   "fingerprint": "7b9c86456097364ea7ef",
+   "fingerprint": "93ecdd1fcd3e8f7b98d8",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "改後重審。「That covers speed. Next, area.」報了進度，對得上 ch01_s03 答應的效能、功耗、面積；第 4、5 章講的正是速度，說法正確。"
+   "note": "面積改成 62,458 和 68,420 平方微米，多 9.5%，「roughly 10 percent」成立；邊長約 0.25 mm、兩個 cache 約 48%、SRAM 36%、執行單元約 5% 都重算過。「That covers speed. Next, area.」仍清楚收掉前兩章再換題。"
   },
   "ch06_s02": {
-   "fingerprint": "21eab2a971aebc5710c8",
+   "fingerprint": "895ebd04adfa5b5f025c",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "前一幕改了，重看交接。面積講完換功耗，是 ch01_s03 答應的三項中的最後一項，第一句就說出題目。"
+   "note": "旁白沒改，只有圖的 SRAM 比例改成 50.7%，「about half」成立；22.8 mW 和 31.5 pJ 也和新報告相符。前一幕講完面積，這一幕第一句就問功耗怎麼估，接得上。"
   },
   "ch06_s03": {
    "fingerprint": "1fca5bbc6489220db732",

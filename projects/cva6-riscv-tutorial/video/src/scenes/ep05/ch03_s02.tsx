@@ -21,14 +21,14 @@ const PY = 76;
 const PITCH = 84;
 const BAR = 52;
 
-/* build/sta/cv64a60ax_nofd/tt/period_1364.txt, lines 134, 136, 139, 140, 143, 145: the columns Delay and Time. */
+/* scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt, lines 134, 136, 139, 140, 143, 145: the columns Delay and Time. */
 const REPORT = [
   " 1364.0 1364.0   clock core_clk (rise edge)",
   "  -68.2 1295.8   clock uncertainty",
   "  -27.6 1268.2   library setup time",
   "        1268.2   data required time",
-  "        -1267.8   data arrival time",
-  "           0.5   slack (MET)",
+  "        -1267.6   data arrival time",
+  "           0.6   slack (MET)",
 ];
 const HEADER = "  Delay   Time   Description";
 const CARD = { x: 628, w: 760 };
@@ -75,8 +75,8 @@ export const Ch03S02: React.FC<SceneProps> = ({ scene, lang }) => {
     ? ["週期", "扣 5%：時脈本身的誤差", "再扣 setup time", "最晚要到的時間", "實際到達的時間", "餘裕不到 1 ps"]
     : ["the clock period", "minus 5% for the clock", "minus the setup time", "the latest it may arrive", "when it does arrive", "less than 1 ps to spare"];
   const tries: Array<{ y: number; when: number; ps: string; slack: string; ok: boolean; mark: number }> = [
-    { y: 462, when: t.slack, ps: "1,364 ps", slack: "+0.5 ps", ok: true, mark: t.slack },
-    { y: 582, when: t.shorter, ps: "1,363 ps", slack: "−0.5 ps", ok: false, mark: t.fails },
+    { y: 462, when: t.slack, ps: "1,364 ps", slack: "+0.6 ps", ok: true, mark: t.slack },
+    { y: 582, when: t.shorter, ps: "1,363 ps", slack: "−0.4 ps", ok: false, mark: t.fails },
   ];
 
   return (

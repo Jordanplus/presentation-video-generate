@@ -183,7 +183,7 @@ export const Ch02S01: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={W} y={474} size={26} color={THEME.textSecondary} anchor="end">{zh ? "核心＋匯流排＋周邊" : "core + bus + peripherals"}</T>
       </Appear>
       <Appear at={t.count}>
-        <T x={W} y={708} size={44} weight={700} anchor="end">{zh ? "357,847 個元件" : "357,847 cells"}</T>
+        <T x={W} y={708} size={44} weight={700} anchor="end">{zh ? "357,845 個元件" : "357,845 cells"}</T>
       </Appear>
       <Appear at={t.list} until={t.all}><Source>{zh ? "netlist 的元件名稱省略字尾 _ASAP7_75t_R" : "Cell names without their suffix _ASAP7_75t_R"}</Source></Appear>
       <Appear at={t.all + 0.35}><Source>{zh ? "netlist 的元件名稱省略字尾 _ASAP7_75t_R；格點是示意，不是一格一個元件" : "Cell names without their suffix _ASAP7_75t_R; the grid is a sketch, not one square per cell"}</Source></Appear>

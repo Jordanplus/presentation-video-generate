@@ -1,0 +1,666 @@
+{
+  "schema": "cva6.status",
+  "schema_version": "0.1.0",
+  "check": "p6_sta",
+  "verdict": "PASS",
+  "generated_at": "2026-12-23T04:02:31Z",
+  "inputs": {
+    "repo_commit": "d93e7f36f243392792c29862b1238b972cfe2e84",
+    "repo_dirty": false,
+    "sta_out": "build/sta",
+    "synth_out": "build/synth"
+  },
+  "ppa": {
+    "cv64a60ax_nofd": {
+      "tt": {
+        "period_ps": 1364,
+        "fmax_mhz": 733.1,
+        "hold_wns_ps": 49.0,
+        "power_w": 0.0246
+      },
+      "ss": {
+        "period_ps": 1990,
+        "fmax_mhz": 502.5,
+        "hold_wns_ps": 69.8,
+        "power_w": 0.0147
+      },
+      "ff": {
+        "period_ps": 1095,
+        "fmax_mhz": 913.2,
+        "hold_wns_ps": 33.2,
+        "power_w": 0.039
+      },
+      "cc": {
+        "tt": {
+          "period_ps": 1383,
+          "fmax_mhz": 723.1,
+          "hold_wns_ps": 42.9,
+          "power_w": 0.045
+        },
+        "ss": {
+          "period_ps": 1928,
+          "fmax_mhz": 518.7,
+          "hold_wns_ps": 51.3,
+          "power_w": 0.0279
+        },
+        "ff": {
+          "period_ps": 1100,
+          "fmax_mhz": 909.1,
+          "hold_wns_ps": 29.0,
+          "power_w": 0.0713
+        }
+      }
+    },
+    "cv64a60ax_nofd_xif": {
+      "tt": {
+        "period_ps": 1446,
+        "fmax_mhz": 691.6,
+        "hold_wns_ps": 49.0,
+        "power_w": 0.0344
+      },
+      "ss": {
+        "period_ps": 2142,
+        "fmax_mhz": 466.9,
+        "hold_wns_ps": 69.8,
+        "power_w": 0.0196
+      },
+      "ff": {
+        "period_ps": 1140,
+        "fmax_mhz": 877.2,
+        "hold_wns_ps": 33.2,
+        "power_w": 0.0562
+      },
+      "cc": {
+        "tt": {
+          "period_ps": 1383,
+          "fmax_mhz": 723.1,
+          "hold_wns_ps": 42.9,
+          "power_w": 0.0534
+        },
+        "ss": {
+          "period_ps": 1938,
+          "fmax_mhz": 516.0,
+          "hold_wns_ps": 51.3,
+          "power_w": 0.0325
+        },
+        "ff": {
+          "period_ps": 1100,
+          "fmax_mhz": 909.1,
+          "hold_wns_ps": 29.0,
+          "power_w": 0.0854
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "cv64a60ax_nofd/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO matches the current inputs",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/tt/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/tt/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/tt/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1364,
+        "fmax_mhz": 733.1,
+        "wns_ps": 0.6,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 49.0,
+        "power_w": 0.0246,
+        "tries": "1000:-345.2 1346:-16.5 1363:-0.4 1364:0.6"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ss/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ss/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ss/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1990,
+        "fmax_mhz": 502.5,
+        "wns_ps": 0.6,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 69.8,
+        "power_w": 0.0147,
+        "tries": "2046:53.8 1992:2.5 1989:-0.4 1990:0.6"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ff/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ff/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/ff/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1095,
+        "fmax_mhz": 913.2,
+        "wns_ps": 0.2,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 33.2,
+        "power_w": 0.039,
+        "tries": "1023:-68.2 1092:-2.6 1095:0.2"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/corner_order",
+      "status": "PASS",
+      "expected": "period ff <= tt <= ss",
+      "detected": {
+        "tt": 1364,
+        "ss": 1990,
+        "ff": 1095
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO matches the current inputs",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/tt/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 1
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/tt/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/tt/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1383,
+        "fmax_mhz": 723.1,
+        "wns_ps": 0.7,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 42.9,
+        "power_w": 0.045,
+        "tries": "1000:-363.1 1364:-17.3 1382:-0.2 1383:0.7"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/tt/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "mmio_resp_i -> mmio_req_o": 517.8
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ss/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 1
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ss/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ss/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1928,
+        "fmax_mhz": 518.7,
+        "wns_ps": 0.8,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 51.3,
+        "power_w": 0.0279,
+        "tries": "2074:139.5 1934:6.5 1927:-0.2 1928:0.8"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ss/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "mmio_resp_i -> mmio_req_o": 700.1
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ff/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 1
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ff/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ff/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1100,
+        "fmax_mhz": 909.1,
+        "wns_ps": 0.7,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 29.0,
+        "power_w": 0.0713,
+        "tries": "1037:-59.2 1097:-2.2 1100:0.7"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/ff/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "mmio_resp_i -> mmio_req_o": 412.2
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/corner_order",
+      "status": "PASS",
+      "expected": "period ff <= tt <= ss",
+      "detected": {
+        "tt": 1383,
+        "ss": 1928,
+        "ff": 1100
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO matches the current inputs",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/tt/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 256
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/tt/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/tt/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1446,
+        "fmax_mhz": 691.6,
+        "wns_ps": 0.3,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 49.0,
+        "power_w": 0.0344,
+        "tries": "1000:-377.0 1377:-51.5 1429:-12.5 1442:-2.7 1445:-0.4 1446:0.3"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ss/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 256
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ss/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ss/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 2142,
+        "fmax_mhz": 466.9,
+        "wns_ps": 0.9,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 69.8,
+        "power_w": 0.0196,
+        "tries": "2169:21.1 2147:4.6 2142:0.9"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ff/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 256
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ff/design_rules",
+      "status": "PASS",
+      "expected": "violations only on rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/ff/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1140,
+        "fmax_mhz": 877.2,
+        "wns_ps": 0.2,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 33.2,
+        "power_w": 0.0562,
+        "tries": "1084:-41.8 1126:-10.3 1137:-2.1 1140:0.2"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/corner_order",
+      "status": "PASS",
+      "expected": "period ff <= tt <= ss",
+      "detected": {
+        "tt": 1446,
+        "ss": 2142,
+        "ff": 1140
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO matches the current inputs",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/tt/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 257
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/tt/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/tt/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1383,
+        "fmax_mhz": 723.1,
+        "wns_ps": 0.7,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 42.9,
+        "power_w": 0.0534,
+        "tries": "1000:-363.1 1364:-17.3 1382:-0.2 1383:0.7"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/tt/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "cvxif_resp_i -> cvxif_req_o": 363.5,
+          "mmio_resp_i -> mmio_req_o": 517.8
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ss/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 257
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ss/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ss/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1938,
+        "fmax_mhz": 516.0,
+        "wns_ps": 0.2,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 51.3,
+        "power_w": 0.0325,
+        "tries": "2074:129.4 1944:5.9 1938:0.2"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ss/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "cvxif_resp_i -> cvxif_req_o": 479.9,
+          "mmio_resp_i -> mmio_req_o": 705.6
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ff/constrained",
+      "status": "PASS",
+      "expected": "check_setup -verbose reports nothing but endpoints fed only by boot_addr_i*, hart_id_i*, rtc_i",
+      "detected": {
+        "left": 0,
+        "static endpoints accepted": 257
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ff/design_rules",
+      "status": "PASS",
+      "expected": "violations only on jtag_trst_ni, rst_ni",
+      "detected": {
+        "violations": 1,
+        "outside the ideal network": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ff/period",
+      "status": "PASS",
+      "expected": "a period with setup WNS >= 0 and TNS 0",
+      "detected": {
+        "period_ps": 1100,
+        "fmax_mhz": 909.1,
+        "wns_ps": 0.7,
+        "tns_ps": 0.0,
+        "hold_wns_ps": 29.0,
+        "power_w": 0.0854,
+        "tries": "1037:-59.2 1097:-2.2 1100:0.7"
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/ff/mem_port_registered",
+      "status": "PASS",
+      "expected": "no path from an input port to an output port starts or ends at mem_resp_i, mem_req_o",
+      "detected": {
+        "worst_slack_ps": {
+          "cvxif_resp_i -> cvxif_req_o": 303.8,
+          "mmio_resp_i -> mmio_req_o": 412.2
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/corner_order",
+      "status": "PASS",
+      "expected": "period ff <= tt <= ss",
+      "detected": {
+        "tt": 1383,
+        "ss": 1938,
+        "ff": 1100
+      },
+      "reason": null
+    }
+  ]
+}

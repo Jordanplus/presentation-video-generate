@@ -27,10 +27,10 @@
    "note": "新開頭接住上一幕「週期數乘週期長度」：週期數靠 RTL 模擬數，週期長度要先有邏輯閘才知道，netlist、tape-out、pre-layout 用詞正確，和重點、畫面一致。"
   },
   "ch02_s01": {
-   "fingerprint": "06ef411267c764231b27",
+   "fingerprint": "2d73cf79a952e6159058",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "二選一 mux 合成出 inverter、NAND 與 OR-AND-invert 三個 gate，357,847 講成約 358,000 沒問題。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "字卡 357,845 與新合成報告的元件數相同；旁白 about 358,000 是正確的四捨五入，字幕與旁白一致。反相器、NAND、OAI 三個閘的說法正確，英文自然。"
   },
   "ch02_s02": {
    "fingerprint": "04f7f4418a37738e0c72",
@@ -51,10 +51,10 @@
    "note": "setup time 與 slack 的例子：1,000 減 30 是 970，900 到達剩 70，計算正確。"
   },
   "ch03_s02": {
-   "fingerprint": "b7472a794081ae0d668d",
+   "fingerprint": "38bd28216e328826a900",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "STA 與 critical path 定義正確；1,364 ps 扣 5% 與 setup 後是 1,268.2，slack 不到 1 ps。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "對照新報告重算：1,364 − 68.2（5%）− 27.6 = 1,268.2，到達 1,267.6，slack 0.6 ps，under one picosecond 成立；1,363 ps 時是 −0.4 ps，it fails 也成立。旁白、字卡、字幕一致，STA 用詞標準。"
   },
   "ch03_s03": {
    "fingerprint": "9d3e1472539484121215",
@@ -63,10 +63,10 @@
    "note": "路徑 CSR、MMU、PMP、load unit、issue、scoreboard 與重點同順序，215 ps 和 88 個 gate 有來源。"
   },
   "ch03_s04": {
-   "fingerprint": "bcf46b71c5abef87cca9",
+   "fingerprint": "2a2bfe2956c05afb8708",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "That report 指回前面那份 STA 報告，自然帶出為什麼要看好幾個 corner；三組電壓、溫度、週期和頻率與出處、重點、畫面相同。"
+   "note": "對照新報告的 core complex：ss 1,928 ps 換算 518.7，取 519 MHz；tt 1,383 ps 是 723 MHz，ff 1,100 ps 是 909 MHz，都正確。only 519 megahertz 相對 723 仍合理，旁白、字卡、字幕一致。"
   },
   "ch04_s01": {
    "fingerprint": "0ee1fef7d81011b5f39d",
@@ -123,10 +123,10 @@
    "note": "四處要加級、約 1,000 ps、快 10 到 21% 都標明是估計且沒有實作。"
   },
   "ch06_s01": {
-   "fingerprint": "ad239020f53920340477",
+   "fingerprint": "092fbd8122fd39234568",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "That covers speed 自然地從速度轉到面積；48%、36%、5% 和 9.5% 與出處、面積圖相符，buffer 也有白話說明。"
+   "note": "對照新報告重算：62,458 µm² 開根號約 250 µm（0.25 mm）；兩個 cache 48%、SRAM 36%、執行單元 5.4%；修時序後 68,420 µm²，多 9.5%，roughly 10 percent 成立。旁白、字卡、字幕一致，用詞自然。"
   },
   "ch06_s02": {
    "fingerprint": "565d1e48ba2e37e99b00",

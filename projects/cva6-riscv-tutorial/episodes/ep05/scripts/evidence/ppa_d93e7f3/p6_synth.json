@@ -1,0 +1,1087 @@
+{
+  "schema": "cva6.status",
+  "schema_version": "0.1.0",
+  "check": "p6_synth",
+  "verdict": "PASS",
+  "generated_at": "2026-12-23T03:54:16Z",
+  "inputs": {
+    "repo_commit": "d93e7f36f243392792c29862b1238b972cfe2e84",
+    "repo_dirty": false,
+    "synth_out": "build/synth",
+    "liberty_tt": ".tools/asap7-pdk/asap7_rvt_tt.lib"
+  },
+  "ppa": {
+    "cv64a60ax_nofd": {
+      "area_um2": 50268.3,
+      "sram_area_um2": 22533.9,
+      "logic_area_um2": 27734.5,
+      "sequential_area_um2": 10678.3,
+      "cells": 249827,
+      "units": {
+        "D-cache (HPDcache)": {
+          "area_um2": 16913.8,
+          "sram_um2": 10136.4
+        },
+        "I-cache": {
+          "area_um2": 13099.9,
+          "sram_um2": 12397.5
+        },
+        "issue": {
+          "area_um2": 5673.4,
+          "sram_um2": 0
+        },
+        "MMU": {
+          "area_um2": 3454.2,
+          "sram_um2": 0
+        },
+        "execute": {
+          "area_um2": 3357.4,
+          "sram_um2": 0
+        },
+        "LSU": {
+          "area_um2": 2742.7,
+          "sram_um2": 0
+        },
+        "frontend": {
+          "area_um2": 2380.8,
+          "sram_um2": 0
+        },
+        "CSR": {
+          "area_um2": 1320.3,
+          "sram_um2": 0
+        },
+        "cache bus arbiter": {
+          "area_um2": 497.7,
+          "sram_um2": 0
+        },
+        "decode": {
+          "area_um2": 379.7,
+          "sram_um2": 0
+        },
+        "performance counters": {
+          "area_um2": 372.8,
+          "sram_um2": 0
+        },
+        "commit": {
+          "area_um2": 60.7,
+          "sram_um2": 0
+        },
+        "top level": {
+          "area_um2": 14.1,
+          "sram_um2": 0
+        },
+        "controller": {
+          "area_um2": 0.7,
+          "sram_um2": 0
+        }
+      },
+      "basis": {
+        "synth_opts": "-booth -extra-map +/choices/sklansky.v",
+        "abc_fast": [
+          "serdiv",
+          "branch_unit",
+          "alu",
+          "pmp_entry"
+        ],
+        "repair_timing": {
+          "corner": "tt",
+          "factor": "0.6",
+          "period_now_ps": 2101.0,
+          "target_ps": 1260.0,
+          "wns_before_ps": -853.6,
+          "wns_after_ps": -98.2,
+          "wns_after_design_rules_ps": -98.2
+        }
+      },
+      "buffered_area_um2": 53631.7,
+      "vt_cells": {
+        "R": 245361,
+        "L": 19797,
+        "SL": 4305
+      },
+      "cc": {
+        "area_um2": 62458.2,
+        "sram_area_um2": 22533.9,
+        "logic_area_um2": 39924.3,
+        "sequential_area_um2": 15870.9,
+        "cells": 357845,
+        "units": {
+          "D-cache (HPDcache)": {
+            "area_um2": 16881.2,
+            "sram_um2": 10136.4
+          },
+          "I-cache": {
+            "area_um2": 13101.4,
+            "sram_um2": 12397.5
+          },
+          "issue": {
+            "area_um2": 5679.8,
+            "sram_um2": 0
+          },
+          "memory AXI atomics": {
+            "area_um2": 3485.9,
+            "sram_um2": 0
+          },
+          "MMU": {
+            "area_um2": 3451.0,
+            "sram_um2": 0
+          },
+          "execute": {
+            "area_um2": 3357.7,
+            "sram_um2": 0
+          },
+          "main crossbar": {
+            "area_um2": 2778.1,
+            "sram_um2": 0
+          },
+          "LSU": {
+            "area_um2": 2745.7,
+            "sram_um2": 0
+          },
+          "frontend": {
+            "area_um2": 2382.6,
+            "sram_um2": 0
+          },
+          "I/O path (atop filter, lane selection, register slice, crossbar)": {
+            "area_um2": 1696.4,
+            "sram_um2": 0
+          },
+          "PLIC": {
+            "area_um2": 1485.3,
+            "sram_um2": 0
+          },
+          "CSR": {
+            "area_um2": 1318.8,
+            "sram_um2": 0
+          },
+          "debug module (DM, JTAG TAP, SBA)": {
+            "area_um2": 1086.2,
+            "sram_um2": 0
+          },
+          "top level": {
+            "area_um2": 782.6,
+            "sram_um2": 0
+          },
+          "bus error unit": {
+            "area_um2": 743.0,
+            "sram_um2": 0
+          },
+          "cache bus arbiter": {
+            "area_um2": 497.5,
+            "sram_um2": 0
+          },
+          "decode": {
+            "area_um2": 381.0,
+            "sram_um2": 0
+          },
+          "performance counters": {
+            "area_um2": 372.8,
+            "sram_um2": 0
+          },
+          "CLINT": {
+            "area_um2": 151.4,
+            "sram_um2": 0
+          },
+          "commit": {
+            "area_um2": 60.7,
+            "sram_um2": 0
+          },
+          "core top level": {
+            "area_um2": 14.2,
+            "sram_um2": 0
+          },
+          "resets": {
+            "area_um2": 4.1,
+            "sram_um2": 0
+          },
+          "controller": {
+            "area_um2": 0.7,
+            "sram_um2": 0
+          }
+        },
+        "basis": {
+          "synth_opts": "-booth -extra-map +/choices/sklansky.v",
+          "abc_fast": [
+            "serdiv",
+            "branch_unit",
+            "alu",
+            "pmp_entry",
+            "axi_riscv_amos",
+            "axi_riscv_amos_alu",
+            "axi_riscv_lrsc"
+          ],
+          "repair_timing": {
+            "corner": "tt",
+            "factor": "0.6",
+            "period_now_ps": 2143.0,
+            "target_ps": 1285.0,
+            "wns_before_ps": -871.6,
+            "wns_after_ps": -92.3,
+            "wns_after_design_rules_ps": -92.3
+          }
+        },
+        "buffered_area_um2": 68420.4,
+        "vt_cells": {
+          "R": 351609,
+          "L": 29975,
+          "SL": 6095
+        }
+      }
+    },
+    "cv64a60ax_nofd_xif": {
+      "area_um2": 50665.1,
+      "sram_area_um2": 22533.9,
+      "logic_area_um2": 28131.2,
+      "sequential_area_um2": 10721.9,
+      "cells": 253755,
+      "units": {
+        "D-cache (HPDcache)": {
+          "area_um2": 16893.4,
+          "sram_um2": 10136.4
+        },
+        "I-cache": {
+          "area_um2": 13099.9,
+          "sram_um2": 12397.5
+        },
+        "issue": {
+          "area_um2": 6062.2,
+          "sram_um2": 0
+        },
+        "MMU": {
+          "area_um2": 3454.2,
+          "sram_um2": 0
+        },
+        "execute": {
+          "area_um2": 3383.3,
+          "sram_um2": 0
+        },
+        "LSU": {
+          "area_um2": 2744.9,
+          "sram_um2": 0
+        },
+        "frontend": {
+          "area_um2": 2383.2,
+          "sram_um2": 0
+        },
+        "CSR": {
+          "area_um2": 1308.9,
+          "sram_um2": 0
+        },
+        "cache bus arbiter": {
+          "area_um2": 497.5,
+          "sram_um2": 0
+        },
+        "decode": {
+          "area_um2": 390.2,
+          "sram_um2": 0
+        },
+        "performance counters": {
+          "area_um2": 371.7,
+          "sram_um2": 0
+        },
+        "commit": {
+          "area_um2": 60.7,
+          "sram_um2": 0
+        },
+        "top level": {
+          "area_um2": 14.1,
+          "sram_um2": 0
+        },
+        "controller": {
+          "area_um2": 0.7,
+          "sram_um2": 0
+        }
+      },
+      "basis": {
+        "synth_opts": "-booth -extra-map +/choices/sklansky.v",
+        "abc_fast": [
+          "serdiv",
+          "branch_unit",
+          "alu",
+          "pmp_entry"
+        ],
+        "repair_timing": {
+          "corner": "tt",
+          "factor": "0.6",
+          "period_now_ps": 1994.0,
+          "target_ps": 1196.0,
+          "wns_before_ps": -807.5,
+          "wns_after_ps": -190.8,
+          "wns_after_design_rules_ps": -190.8
+        }
+      },
+      "buffered_area_um2": 54111.4,
+      "vt_cells": {
+        "R": 250536,
+        "L": 20397,
+        "SL": 2886
+      },
+      "cc": {
+        "area_um2": 62877.0,
+        "sram_area_um2": 22533.9,
+        "logic_area_um2": 40343.1,
+        "sequential_area_um2": 15914.4,
+        "cells": 362009,
+        "units": {
+          "D-cache (HPDcache)": {
+            "area_um2": 16881.2,
+            "sram_um2": 10136.4
+          },
+          "I-cache": {
+            "area_um2": 13101.4,
+            "sram_um2": 12397.5
+          },
+          "issue": {
+            "area_um2": 6062.1,
+            "sram_um2": 0
+          },
+          "memory AXI atomics": {
+            "area_um2": 3485.9,
+            "sram_um2": 0
+          },
+          "MMU": {
+            "area_um2": 3451.0,
+            "sram_um2": 0
+          },
+          "execute": {
+            "area_um2": 3383.3,
+            "sram_um2": 0
+          },
+          "main crossbar": {
+            "area_um2": 2778.1,
+            "sram_um2": 0
+          },
+          "LSU": {
+            "area_um2": 2745.7,
+            "sram_um2": 0
+          },
+          "frontend": {
+            "area_um2": 2382.6,
+            "sram_um2": 0
+          },
+          "I/O path (atop filter, lane selection, register slice, crossbar)": {
+            "area_um2": 1696.4,
+            "sram_um2": 0
+          },
+          "PLIC": {
+            "area_um2": 1485.3,
+            "sram_um2": 0
+          },
+          "CSR": {
+            "area_um2": 1318.8,
+            "sram_um2": 0
+          },
+          "debug module (DM, JTAG TAP, SBA)": {
+            "area_um2": 1086.6,
+            "sram_um2": 0
+          },
+          "top level": {
+            "area_um2": 782.6,
+            "sram_um2": 0
+          },
+          "bus error unit": {
+            "area_um2": 743.0,
+            "sram_um2": 0
+          },
+          "cache bus arbiter": {
+            "area_um2": 497.5,
+            "sram_um2": 0
+          },
+          "decode": {
+            "area_um2": 391.5,
+            "sram_um2": 0
+          },
+          "performance counters": {
+            "area_um2": 372.8,
+            "sram_um2": 0
+          },
+          "CLINT": {
+            "area_um2": 151.4,
+            "sram_um2": 0
+          },
+          "commit": {
+            "area_um2": 60.7,
+            "sram_um2": 0
+          },
+          "core top level": {
+            "area_um2": 14.2,
+            "sram_um2": 0
+          },
+          "resets": {
+            "area_um2": 4.1,
+            "sram_um2": 0
+          },
+          "controller": {
+            "area_um2": 0.7,
+            "sram_um2": 0
+          }
+        },
+        "basis": {
+          "synth_opts": "-booth -extra-map +/choices/sklansky.v",
+          "abc_fast": [
+            "serdiv",
+            "branch_unit",
+            "alu",
+            "pmp_entry",
+            "axi_riscv_amos",
+            "axi_riscv_amos_alu",
+            "axi_riscv_lrsc"
+          ],
+          "repair_timing": {
+            "corner": "tt",
+            "factor": "0.6",
+            "period_now_ps": 2143.0,
+            "target_ps": 1285.0,
+            "wns_before_ps": -871.6,
+            "wns_after_ps": -92.3,
+            "wns_after_design_rules_ps": -92.3
+          }
+        },
+        "buffered_area_um2": 68938.5,
+        "vt_cells": {
+          "R": 355721,
+          "L": 30511,
+          "SL": 6150
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "cv64a60ax_nofd/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO and build/synth/fakeram match the current inputs and a fresh gen_fakeram.py run",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/yosys_check",
+      "status": "PASS",
+      "expected": "Found and reported 0 problems, before and after mapping",
+      "detected": {
+        "check_generic.txt": 0,
+        "check.txt": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/mapped",
+      "status": "PASS",
+      "expected": "only ASAP7 cells, fakeram macros and design modules; every unit of the area table matches a module, and no module outside the units holds a module of a unit",
+      "detected": {
+        "cell types": 83,
+        "area_um2": 50268.3,
+        "sram_area_um2": 22533.9
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/no_latch",
+      "status": "PASS",
+      "expected": "no latch cell",
+      "detected": 0,
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/macros",
+      "status": "PASS",
+      "expected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "detected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/rvfi_removed",
+      "status": "PASS",
+      "expected": "module cva6 of netlist_buffered.v without rvfi_probes_o",
+      "detected": [
+        "clk_i",
+        "debug_req_i",
+        "ipi_i",
+        "rst_ni",
+        "time_irq_i",
+        "boot_addr_i",
+        "cvxif_req_o",
+        "cvxif_resp_i",
+        "hart_id_i",
+        "irq_i",
+        "noc_req_o",
+        "noc_resp_i"
+      ],
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/fpu_cvxif",
+      "status": "PASS",
+      "expected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": "<= 1"
+      },
+      "detected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": 0.1,
+        "CvxifEn": false
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/repair_timing",
+      "status": "PASS",
+      "expected": "repair_timing ran at a target below the period met, and improved the worst slack",
+      "detected": {
+        "period_now_ps": 2101.0,
+        "target_ps": 1260.0,
+        "area_before_um2": 53617.2,
+        "wns_before_ps": -853.6,
+        "area_after_um2": 53631.7,
+        "wns_after_ps": -98.2,
+        "seconds": 749.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/buffered",
+      "status": "PASS",
+      "expected": "design rule violations only on the ideal networks (rst_ni and the reset pins of rst_ni)",
+      "detected": {
+        "violations": 1,
+        "outside ideal nets": 0,
+        "area_before_um2": 50284.2,
+        "area_after_um2": 53631.7
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/timing_kept",
+      "status": "PASS",
+      "expected": "the last repair_design keeps repair_timing's tt slack at the target (within 10.0 ps)",
+      "detected": {
+        "wns_tt_at_target_before_ps": -98.2,
+        "wns_tt_at_target_after_ps": -98.2,
+        "repair_timing_wns_after_ps": -98.2,
+        "tolerance_ps": 10.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/vt_swap",
+      "status": "PASS",
+      "expected": "repair_timing swaps VT (VTSwapSpeed) and the netlist has LVT or SLVT cells",
+      "detected": {
+        "move_sequence": [
+          "UnbufferMove",
+          "VTSwapSpeed",
+          "SizeUpMove",
+          "BufferMove",
+          "SplitLoadMove"
+        ],
+        "vt_cells": {
+          "R": 245361,
+          "L": 19797,
+          "SL": 4305
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/undriven",
+      "status": "PASS",
+      "expected": "every net read is driven (OPEN_UPSTREAM not counted)",
+      "detected": {
+        "undriven": 0,
+        "open_upstream": 0,
+        "statements_not_read": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO and build/synth/fakeram match the current inputs and a fresh gen_fakeram.py run",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/yosys_check",
+      "status": "PASS",
+      "expected": "Found and reported 0 problems, before and after mapping",
+      "detected": {
+        "check_generic.txt": 0,
+        "check.txt": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/mapped",
+      "status": "PASS",
+      "expected": "only ASAP7 cells, fakeram macros and design modules; every unit of the area table matches a module, and no module outside the units holds a module of a unit",
+      "detected": {
+        "cell types": 98,
+        "area_um2": 62458.2,
+        "sram_area_um2": 22533.9
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/no_latch",
+      "status": "PASS",
+      "expected": "no latch cell",
+      "detected": 0,
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/macros",
+      "status": "PASS",
+      "expected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "detected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/fpu_cvxif",
+      "status": "PASS",
+      "expected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": "<= 1"
+      },
+      "detected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": 0.1,
+        "CvxifEn": false
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/repair_timing",
+      "status": "PASS",
+      "expected": "repair_timing ran at a target below the period met, and improved the worst slack",
+      "detected": {
+        "period_now_ps": 2143.0,
+        "target_ps": 1285.0,
+        "area_before_um2": 68392.4,
+        "wns_before_ps": -871.6,
+        "area_after_um2": 68420.4,
+        "wns_after_ps": -92.3,
+        "seconds": 966.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/buffered",
+      "status": "PASS",
+      "expected": "design rule violations only on the ideal networks (jtag_trst_ni, rst_ni)",
+      "detected": {
+        "violations": 1,
+        "outside ideal nets": 0,
+        "area_before_um2": 62474.1,
+        "area_after_um2": 68420.4
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/timing_kept",
+      "status": "PASS",
+      "expected": "the last repair_design keeps repair_timing's tt slack at the target (within 10.0 ps)",
+      "detected": {
+        "wns_tt_at_target_before_ps": -92.3,
+        "wns_tt_at_target_after_ps": -92.3,
+        "repair_timing_wns_after_ps": -92.3,
+        "tolerance_ps": 10.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/vt_swap",
+      "status": "PASS",
+      "expected": "repair_timing swaps VT (VTSwapSpeed) and the netlist has LVT or SLVT cells",
+      "detected": {
+        "move_sequence": [
+          "UnbufferMove",
+          "VTSwapSpeed",
+          "SizeUpMove",
+          "BufferMove",
+          "SplitLoadMove"
+        ],
+        "vt_cells": {
+          "R": 351609,
+          "L": 29975,
+          "SL": 6095
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/undriven",
+      "status": "PASS",
+      "expected": "every net read is driven (OPEN_UPSTREAM not counted)",
+      "detected": {
+        "undriven": 0,
+        "open_upstream": 7,
+        "statements_not_read": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd/cc/cvxif_ports",
+      "status": "PASS",
+      "expected": {
+        "widths": [
+          449,
+          178
+        ],
+        "CvxifEn": false,
+        "req_constant": "all 0",
+        "resp_read": 0
+      },
+      "detected": {
+        "widths": [
+          449,
+          178
+        ],
+        "req_constant": 449,
+        "resp_read": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO and build/synth/fakeram match the current inputs and a fresh gen_fakeram.py run",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/yosys_check",
+      "status": "PASS",
+      "expected": "Found and reported 0 problems, before and after mapping",
+      "detected": {
+        "check_generic.txt": 0,
+        "check.txt": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/mapped",
+      "status": "PASS",
+      "expected": "only ASAP7 cells, fakeram macros and design modules; every unit of the area table matches a module, and no module outside the units holds a module of a unit",
+      "detected": {
+        "cell types": 83,
+        "area_um2": 50665.1,
+        "sram_area_um2": 22533.9
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/no_latch",
+      "status": "PASS",
+      "expected": "no latch cell",
+      "detected": 0,
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/macros",
+      "status": "PASS",
+      "expected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "detected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/rvfi_removed",
+      "status": "PASS",
+      "expected": "module cva6 of netlist_buffered.v without rvfi_probes_o",
+      "detected": [
+        "clk_i",
+        "debug_req_i",
+        "ipi_i",
+        "rst_ni",
+        "time_irq_i",
+        "boot_addr_i",
+        "cvxif_req_o",
+        "cvxif_resp_i",
+        "hart_id_i",
+        "irq_i",
+        "noc_req_o",
+        "noc_resp_i"
+      ],
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/fpu_cvxif",
+      "status": "PASS",
+      "expected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": "> 1"
+      },
+      "detected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": 33.21,
+        "CvxifEn": true
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/repair_timing",
+      "status": "PASS",
+      "expected": "repair_timing ran at a target below the period met, and improved the worst slack",
+      "detected": {
+        "period_now_ps": 1994.0,
+        "target_ps": 1196.0,
+        "area_before_um2": 54100.7,
+        "wns_before_ps": -807.5,
+        "area_after_um2": 54111.4,
+        "wns_after_ps": -190.8,
+        "seconds": 605.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/buffered",
+      "status": "PASS",
+      "expected": "design rule violations only on the ideal networks (rst_ni and the reset pins of rst_ni)",
+      "detected": {
+        "violations": 1,
+        "outside ideal nets": 0,
+        "area_before_um2": 50681.0,
+        "area_after_um2": 54111.4
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/timing_kept",
+      "status": "PASS",
+      "expected": "the last repair_design keeps repair_timing's tt slack at the target (within 10.0 ps)",
+      "detected": {
+        "wns_tt_at_target_before_ps": -190.8,
+        "wns_tt_at_target_after_ps": -190.8,
+        "repair_timing_wns_after_ps": -190.8,
+        "tolerance_ps": 10.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/vt_swap",
+      "status": "PASS",
+      "expected": "repair_timing swaps VT (VTSwapSpeed) and the netlist has LVT or SLVT cells",
+      "detected": {
+        "move_sequence": [
+          "UnbufferMove",
+          "VTSwapSpeed",
+          "SizeUpMove",
+          "BufferMove",
+          "SplitLoadMove"
+        ],
+        "vt_cells": {
+          "R": 250536,
+          "L": 20397,
+          "SL": 2886
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/undriven",
+      "status": "PASS",
+      "expected": "every net read is driven (OPEN_UPSTREAM not counted)",
+      "detected": {
+        "undriven": 0,
+        "open_upstream": 0,
+        "statements_not_read": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/inputs_current",
+      "status": "PASS",
+      "expected": "BUILD_INFO and build/synth/fakeram match the current inputs and a fresh gen_fakeram.py run",
+      "detected": {
+        "differ": []
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/yosys_check",
+      "status": "PASS",
+      "expected": "Found and reported 0 problems, before and after mapping",
+      "detected": {
+        "check_generic.txt": 0,
+        "check.txt": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/mapped",
+      "status": "PASS",
+      "expected": "only ASAP7 cells, fakeram macros and design modules; every unit of the area table matches a module, and no module outside the units holds a module of a unit",
+      "detected": {
+        "cell types": 98,
+        "area_um2": 62877.0,
+        "sram_area_um2": 22533.9
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/no_latch",
+      "status": "PASS",
+      "expected": "no latch cell",
+      "detected": 0,
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/macros",
+      "status": "PASS",
+      "expected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "detected": {
+        "fakeram_d64_w45": 8,
+        "fakeram_d64_w512": 8,
+        "fakeram_d64_w48": 8,
+        "fakeram_d256_w128_be": 8
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/fpu_cvxif",
+      "status": "PASS",
+      "expected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": "> 1"
+      },
+      "detected": {
+        "fpu_modules": [],
+        "cvxif_area_um2": 33.21,
+        "CvxifEn": true
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/repair_timing",
+      "status": "PASS",
+      "expected": "repair_timing ran at a target below the period met, and improved the worst slack",
+      "detected": {
+        "period_now_ps": 2143.0,
+        "target_ps": 1285.0,
+        "area_before_um2": 68904.0,
+        "wns_before_ps": -871.6,
+        "area_after_um2": 68938.5,
+        "wns_after_ps": -92.3,
+        "seconds": 1209.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/buffered",
+      "status": "PASS",
+      "expected": "design rule violations only on the ideal networks (jtag_trst_ni, rst_ni)",
+      "detected": {
+        "violations": 1,
+        "outside ideal nets": 0,
+        "area_before_um2": 62892.9,
+        "area_after_um2": 68938.5
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/timing_kept",
+      "status": "PASS",
+      "expected": "the last repair_design keeps repair_timing's tt slack at the target (within 10.0 ps)",
+      "detected": {
+        "wns_tt_at_target_before_ps": -92.3,
+        "wns_tt_at_target_after_ps": -92.3,
+        "repair_timing_wns_after_ps": -92.3,
+        "tolerance_ps": 10.0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/vt_swap",
+      "status": "PASS",
+      "expected": "repair_timing swaps VT (VTSwapSpeed) and the netlist has LVT or SLVT cells",
+      "detected": {
+        "move_sequence": [
+          "UnbufferMove",
+          "VTSwapSpeed",
+          "SizeUpMove",
+          "BufferMove",
+          "SplitLoadMove"
+        ],
+        "vt_cells": {
+          "R": 355721,
+          "L": 30511,
+          "SL": 6150
+        }
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/undriven",
+      "status": "PASS",
+      "expected": "every net read is driven (OPEN_UPSTREAM not counted)",
+      "detected": {
+        "undriven": 0,
+        "open_upstream": 7,
+        "statements_not_read": 0
+      },
+      "reason": null
+    },
+    {
+      "id": "cv64a60ax_nofd_xif/cc/cvxif_ports",
+      "status": "PASS",
+      "expected": {
+        "widths": [
+          449,
+          178
+        ],
+        "CvxifEn": true,
+        "req_constant": "as the core (1 bits)",
+        "resp_read": "as the core (113 bits)"
+      },
+      "detected": {
+        "widths": [
+          449,
+          178
+        ],
+        "req_constant": 1,
+        "resp_read": 113
+      },
+      "reason": null
+    }
+  ]
+}

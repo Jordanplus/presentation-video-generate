@@ -79,10 +79,10 @@ We can count cycles by simulating the RTL, but to find the length of a cycle, we
 ### `ch02_s01` — What Synthesis Does: A Real 2-to-1 Mux (`diagram` · ZH ~40.2s / EN ~42.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：合成在做什麼：以一個二選一多工器為例
-- **畫面中文重點字卡**：RTL 只說輸出是什麼，沒說用哪些閘 / Yosys 替這個多工器挑了 3 個閘 / 整個 core complex：357,847 個元件
+- **畫面中文重點字卡**：RTL 只說輸出是什麼，沒說用哪些閘 / Yosys 替這個多工器挑了 3 個閘 / 整個 core complex：357,845 個元件
 - **畫面英文標題（`MainVideoEn`）**：What Synthesis Does: A Real 2-to-1 Mux
-- **畫面英文重點字卡**：RTL says what the output is, not which gates to use / Yosys picked 3 gates for this mux / The whole core complex: 357,847 cells
-- **程式化動畫規格**：左右對照。左：RTL 片段，標檔名 hpdcache_mux.sv，內容 4 行：always_comb begin / data_o = '0; / for (int unsigned i = 0; i < NINPUT; i++) begin / data_o |= (i == uint32'(sel_i)) ? data_i[i] : '0;（節錄，末尾兩個 end 省略）。右：netlist 的 3 個閘與接線：INVx1（輸入 data_i[0]，輸出 _0_）、NAND2xp33（輸入 data_i[1]、sel_i，輸出 _1_）、OAI21xp33（輸入 A1=_0_、A2=sel_i、B=_1_，輸出 data_o）。① 說到「是 0」「是 1」時，左側上方畫一個多工器符號並示範兩種選擇。② 說到「它挑了 3 個」時，右側三個閘依反相器、NAND、OAI 的順序出現並接線。③ 說到「整個 core complex」時，三個閘縮小成一點，融入一片密集的格點，標 357,847 cells。
+- **畫面英文重點字卡**：RTL says what the output is, not which gates to use / Yosys picked 3 gates for this mux / The whole core complex: 357,845 cells
+- **程式化動畫規格**：左右對照。左：RTL 片段，標檔名 hpdcache_mux.sv，內容 4 行：always_comb begin / data_o = '0; / for (int unsigned i = 0; i < NINPUT; i++) begin / data_o |= (i == uint32'(sel_i)) ? data_i[i] : '0;（節錄，末尾兩個 end 省略）。右：netlist 的 3 個閘與接線：INVx1（輸入 data_i[0]，輸出 _0_）、NAND2xp33（輸入 data_i[1]、sel_i，輸出 _1_）、OAI21xp33（輸入 A1=_0_、A2=sel_i、B=_1_，輸出 data_o）。① 說到「是 0」「是 1」時，左側上方畫一個多工器符號並示範兩種選擇。② 說到「它挑了 3 個」時，右側三個閘依反相器、NAND、OAI 的順序出現並接線。③ 說到「整個 core complex」時，三個閘縮小成一點，融入一片密集的格點，標 357,845 cells。
 
 **【中文旁白】**  
 合成到底在做什麼？看一個真的例子。CVA6 的 cache 子系統裡，有一個二選一的多工器：選擇訊號是 0，就輸出第一個輸入；是 1，就輸出第二個。RTL 只寫了這個功能，沒有說要用哪些閘。合成工具 Yosys 讀進 RTL，化簡邏輯，再從一份現成的元件清單裡挑。它挑了 3 個：一個反相器、一個 NAND，還有一個把 OR、AND 和反相做在一起的閘。對整個 core complex，也就是核心加上匯流排和周邊，都做一遍，結果大約是 35 萬 8 千個元件。
@@ -145,23 +145,23 @@ Now we have a circuit. How fast can it run? Look between two flip-flops. On a cl
 ### `ch03_s02` — Reading a Real STA Report (`diagram` · ZH ~38.8s / EN ~45.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：讀一份真的 STA 報告
-- **畫面中文重點字卡**：STA 把每條路徑的延遲加起來，不必執行程式 / 核心在 1,364 ps：最晚 1,268.2，實際 1,267.8 / 最慢的路徑（關鍵路徑）決定時脈
+- **畫面中文重點字卡**：STA 把每條路徑的延遲加起來，不必執行程式 / 核心在 1,364 ps：最晚 1,268.2，實際 1,267.6 / 最慢的路徑（關鍵路徑）決定時脈
 - **畫面英文標題（`MainVideoEn`）**：Reading a Real STA Report
-- **畫面英文重點字卡**：STA adds up the delay of every path; no program is run / Core at 1,364 ps: required 1,268.2, arrival 1,267.8 / The slowest path, the critical path, sets the clock
+- **畫面英文重點字卡**：STA adds up the delay of every path; no program is run / Core at 1,364 ps: required 1,268.2, arrival 1,267.6 / The slowest path, the critical path, sets the clock
 - **程式化動畫規格**：左半：許多條長短不同的橫條代表路徑，最長一條標「關鍵路徑 | Critical path」，① 說到「只要有一條」時變亮。右半：說到「真的報告」時，出現等寬字的報告節錄（檔名 period_1364.txt）：
 1364.0 clock core_clk (rise edge)
 -68.2 clock uncertainty
 -27.6 library setup time
 1268.2 data required time
--1267.8 data arrival time
-0.5 slack (MET)
-② 逐行跟著旁白高亮：1364.0 → −68.2（旁註 5%）→ −27.6 → 1268.2 → 1267.8 → slack。③ 說到「再縮短 1 ps」時，下方出現兩列：1,364 ps → slack +0.5 ✓；1,363 ps → slack −0.5 ✗。
+-1267.6 data arrival time
+0.6 slack (MET)
+② 逐行跟著旁白高亮：1364.0 → −68.2（旁註 5%）→ −27.6 → 1268.2 → 1267.6 → slack。③ 說到「再縮短 1 ps」時，下方出現兩列：1,364 ps → slack +0.6 ✓；1,363 ps → slack −0.4 ✗。
 
 **【中文旁白】**  
-這種檢查叫靜態時序分析，簡稱 STA。靜態的意思是不必執行程式：工具把每一條路徑上的延遲加起來，跟週期比。只要有一條來不及，整顆就不能用這個頻率，所以最慢的那條叫關鍵路徑。看一份真的報告，對象是 CVA6 的核心，週期設成 1,364 ps。先扣掉 5%，留給時脈本身的誤差；再扣掉 setup，資料最晚要在 1,268.2 ps 到。實際到達是 1,267.8 ps，slack 不到 1 ps。週期再縮短 1 ps，資料就來不及了。
+這種檢查叫靜態時序分析，簡稱 STA。靜態的意思是不必執行程式：工具把每一條路徑上的延遲加起來，跟週期比。只要有一條來不及，整顆就不能用這個頻率，所以最慢的那條叫關鍵路徑。看一份真的報告，對象是 CVA6 的核心，週期設成 1,364 ps。先扣掉 5%，留給時脈本身的誤差；再扣掉 setup，資料最晚要在 1,268.2 ps 到。實際到達是 1,267.6 ps，slack 不到 1 ps。週期再縮短 1 ps，資料就來不及了。
 
 **【English Narration】**  
-This check is called static timing analysis, or STA. Static means no program has to run. The tool adds up the delays along every path and compares them with the clock period. If even one path is late, the design can't run at that frequency, so the slowest one is called the critical path. Here's a real report for the CVA6 core at 1,364 picoseconds. Take off 5 percent for clock uncertainty, then the setup time, and data has to arrive by 1,268.2. It arrives at 1,267.8, so the slack is under one picosecond. Shorten the period by one more picosecond, and it fails.
+This check is called static timing analysis, or STA. Static means no program has to run. The tool adds up the delays along every path and compares them with the clock period. If even one path is late, the design can't run at that frequency, so the slowest one is called the critical path. Here's a real report for the CVA6 core at 1,364 picoseconds. Take off 5 percent for clock uncertainty, then the setup time, and data has to arrive by 1,268.2. It arrives at 1,267.6, so the slack is under one picosecond. Shorten the period by one more picosecond, and it fails.
 
 ---
 
@@ -171,7 +171,7 @@ This check is called static timing analysis, or STA. Static means no program has
 - **畫面中文重點字卡**：CSR → MMU → PMP → load unit ↔ D-cache → issue → scoreboard / 光是 PMP 檢查就約 215 ps / 一個週期內要穿過 88 個閘
 - **畫面英文標題（`MainVideoEn`）**：The Core's Slowest Path Is a Load Returning Its Result
 - **畫面英文重點字卡**：CSR → MMU → PMP → load unit ↔ D-cache → issue → scoreboard / The PMP check alone takes about 215 ps / 88 gates in one clock cycle
-- **程式化動畫規格**：一條橫向分段長條，總長 1,268 ps，各段寬度按比例，標名稱與延遲：CSR 48、MMU 155、PMP 215、load unit 34、D-cache 126、load unit 149、issue 220、scoreboard 321（單位 ps，由報告各模組第一個與最後一個 cell 的時間相減）。① 說到「控制暫存器 CSR」起，長條由左到右逐段亮起，跟著旁白點名的模組。② 說到「215 ps」時 PMP 段放大標字。③ 說到「第 2 集」時，PMP 段上方出現小標「第 2 集 | Episode 2」。④ 說到「切一刀」時，在 issue 段的前面畫一條垂直虛線與剪刀圖示，標「在這裡加暫存器？ | Add a register here?」。
+- **程式化動畫規格**：一條橫向分段長條，總長 1,268 ps，各段寬度按比例，標名稱與延遲：CSR 48、MMU 155、PMP 215、load unit 33、D-cache 126、load unit 149、issue 220、scoreboard 321（單位 ps，由報告各模組第一個與最後一個 cell 的時間相減）。① 說到「控制暫存器 CSR」起，長條由左到右逐段亮起，跟著旁白點名的模組。② 說到「215 ps」時 PMP 段放大標字。③ 說到「第 2 集」時，PMP 段上方出現小標「第 2 集 | Episode 2」。④ 說到「切一刀」時，在 issue 段的前面畫一條垂直虛線與剪刀圖示，標「在這裡加暫存器？ | Add a register here?」。
 
 **【中文旁白】**  
 這條最慢的路徑，是在做什麼？就是一條 load 要交回結果。訊號從控制暫存器 CSR 出發，經過負責位址轉換的 MMU，再由 PMP 檢查這個位址能不能讀，光是 PMP 檢查就要 215 ps。接著，load unit 和 D-cache 互相確認，把結果交給 issue，最後記進 scoreboard。第 2 集說過，一次 load 要通過好幾道檢查；從時序的角度看，最後的檢查和交回結果，全部擠在同一個週期裡，一路要穿過 88 個閘。所以在這裡切一刀，聽起來很合理。
@@ -184,16 +184,16 @@ What is this slowest path doing? It's a load handing back its result. The signal
 ### `ch03_s04` — Corners: One Design, Several Speeds (`diagram` · ZH ~41.2s / EN ~45.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：Corner：同一個設計，不同條件
-- **畫面中文重點字卡**：tt，0.70 V、25°C：1,383 ps（723 MHz） / ss，0.63 V、100°C：2,022 ps（495 MHz） / ff，0.77 V、0°C：1,100 ps（909 MHz） / 對象是 core complex，pre-layout
+- **畫面中文重點字卡**：tt，0.70 V、25°C：1,383 ps（723 MHz） / ss，0.63 V、100°C：1,928 ps（519 MHz） / ff，0.77 V、0°C：1,100 ps（909 MHz） / 對象是 core complex，pre-layout
 - **畫面英文標題（`MainVideoEn`）**：Corners: One Design, Several Speeds
-- **畫面英文重點字卡**：tt, 0.70 V, 25°C: 1,383 ps (723 MHz) / ss, 0.63 V, 100°C: 2,022 ps (495 MHz) / ff, 0.77 V, 0°C: 1,100 ps (909 MHz) / Core complex, pre-layout
-- **程式化動畫規格**：三欄卡片，順序 tt、ss、ff，每欄：電晶體快慢（典型 | Typical、慢 | Slow、快 | Fast）、電壓、溫度、最短週期、頻率。下方一組水平長條比較週期長度：tt 1,383、ss 2,022、ff 1,100 ps，同一比例尺。① 說到各 corner 時對應欄位出現。② 說到「先問它是哪個 corner」時，三個頻率同時閃一下。③ 說到最後一句時，tt 欄加框並標「本集預設 | Default in this episode」。
+- **畫面英文重點字卡**：tt, 0.70 V, 25°C: 1,383 ps (723 MHz) / ss, 0.63 V, 100°C: 1,928 ps (519 MHz) / ff, 0.77 V, 0°C: 1,100 ps (909 MHz) / Core complex, pre-layout
+- **程式化動畫規格**：三欄卡片，順序 tt、ss、ff，每欄：電晶體快慢（典型 | Typical、慢 | Slow、快 | Fast）、電壓、溫度、最短週期、頻率。下方一組水平長條比較週期長度：tt 1,383、ss 1,928、ff 1,100 ps，同一比例尺。① 說到各 corner 時對應欄位出現。② 說到「先問它是哪個 corner」時，三個頻率同時閃一下。③ 說到最後一句時，tt 欄加框並標「本集預設 | Default in this episode」。
 
 **【中文旁白】**  
-不過，剛才那份報告只算了一種條件。同一個設計，做出來的每一顆晶片快慢都不太一樣，電壓和溫度也會變。所以 STA 要在幾種條件下各算一次，每一種條件叫一個 corner。tt 是典型的電晶體；ss 是慢的電晶體、電壓偏低、溫度高；ff 是快的電晶體、電壓偏高、溫度低。整個 core complex，在 tt 最短是 1,383 ps，換算成 723 MHz；ss 只有 495 MHz，ff 可以到 909 MHz。所以看到一個頻率，先問它是哪個 corner。這一集沒有特別說明的，都是 tt。
+不過，剛才那份報告只算了一種條件。同一個設計，做出來的每一顆晶片快慢都不太一樣，電壓和溫度也會變。所以 STA 要在幾種條件下各算一次，每一種條件叫一個 corner。tt 是典型的電晶體；ss 是慢的電晶體、電壓偏低、溫度高；ff 是快的電晶體、電壓偏高、溫度低。整個 core complex，在 tt 最短是 1,383 ps，換算成 723 MHz；ss 只有 519 MHz，ff 可以到 909 MHz。所以看到一個頻率，先問它是哪個 corner。這一集沒有特別說明的，都是 tt。
 
 **【English Narration】**  
-That report, though, covered just one set of conditions. Even with one design, every chip comes out slightly faster or slower, and voltage and temperature change too. So STA runs under several sets of conditions, each called a corner. tt means typical transistors. ss means slow transistors, low voltage, and high temperature. ff means fast transistors, higher voltage, and low temperature. For the whole core complex, the minimum period at tt is 1,383 picoseconds, or 723 megahertz. At ss it's only 495 megahertz, and at ff it reaches 909. So whenever you see a frequency, ask which corner. In this episode it's tt unless I say otherwise.
+That report, though, covered just one set of conditions. Even with one design, every chip comes out slightly faster or slower, and voltage and temperature change too. So STA runs under several sets of conditions, each called a corner. tt means typical transistors. ss means slow transistors, low voltage, and high temperature. ff means fast transistors, higher voltage, and low temperature. For the whole core complex, the minimum period at tt is 1,383 picoseconds, or 723 megahertz. At ss it's only 519 megahertz, and at ff it reaches 909. So whenever you see a frequency, ask which corner. In this episode it's tt unless I say otherwise.
 
 ---
 
@@ -363,16 +363,16 @@ Does that mean a deeper pipeline never pays off? Not quite, but you'd have to cu
 ### `ch06_s01` — Area: Mostly for Supplying Instructions and Data (`diagram` · ZH ~42.9s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：面積：大部分用來準備資料
-- **畫面中文重點字卡**：core complex 合成後：62,459 µm²，邊長約 0.25 mm / 兩個 cache 合計約 48%；其中 SRAM 佔全部的 36% / 執行單元：約 5%
+- **畫面中文重點字卡**：core complex 合成後：62,458 µm²，邊長約 0.25 mm / 兩個 cache 合計約 48%；其中 SRAM 佔全部的 36% / 執行單元：約 5%
 - **畫面英文標題（`MainVideoEn`）**：Area: Mostly for Supplying Instructions and Data
-- **畫面英文重點字卡**：Core complex after synthesis: 62,459 µm², about 0.25 mm on a side / The two caches: about 48%; SRAM alone: 36% / Execution units: about 5%
-- **程式化動畫規格**：面積比例的矩形圖（treemap），總和 62,459 µm²，方塊依面積：D-cache 16,881、I-cache 13,101、issue 5,680、記憶體端 atomic 電路 | Memory atomics 3,486、MMU 3,452、執行單元 | Execute 3,358、主 crossbar 2,778、LSU 2,746、取指令 | Frontend 2,383、I/O 路徑 1,696、PLIC 1,485、其他 | Others 5,413。兩個 cache 內以斜線區標 SRAM（10,136 與 12,398）。① 說到「邊長」時外框標 0.25 mm。② 說到「將近一半」時兩個 cache 高亮，標 48%。③ 說到「執行單元」時該小塊高亮，標 5%。④ 說到最後一句時，外框旁出現 62,459 → 68,415 µm²（+9.5%）。
+- **畫面英文重點字卡**：Core complex after synthesis: 62,458 µm², about 0.25 mm on a side / The two caches: about 48%; SRAM alone: 36% / Execution units: about 5%
+- **程式化動畫規格**：面積比例的矩形圖（treemap），總和 62,458 µm²，方塊依面積：D-cache 16,881、I-cache 13,101、issue 5,680、記憶體端 atomic 電路 | Memory atomics 3,486、MMU 3,451、執行單元 | Execute 3,358、主 crossbar 2,778、LSU 2,746、取指令 | Frontend 2,383、I/O 路徑 1,696、PLIC 1,485、其他 | Others 5,413。兩個 cache 內以斜線區標 SRAM（10,136 與 12,398）。① 說到「邊長」時外框標 0.25 mm。② 說到「將近一半」時兩個 cache 高亮，標 48%。③ 說到「執行單元」時該小塊高亮，標 5%。④ 說到最後一句時，外框旁出現 62,458 → 68,420 µm²（+9.5%）。
 
 **【中文旁白】**  
-速度看完了，接著看面積。整個 core complex 合成之後是 62,459 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換成比較快的版本，面積會再多大約一成，到 68,415 平方微米。
+速度看完了，接著看面積。整個 core complex 合成之後是 62,458 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換成比較快的版本，面積會再多大約一成，到 68,420 平方微米。
 
 **【English Narration】**  
-That covers speed. Next, area. After synthesis, the whole core complex takes 62,459 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execution units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many other gates, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,415 square microns.
+That covers speed. Next, area. After synthesis, the whole core complex takes 62,458 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execution units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many other gates, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,420 square microns.
 
 ---
 
@@ -382,7 +382,7 @@ That covers speed. Next, area. After synthesis, the whole core complex takes 62,
 - **畫面中文重點字卡**：723 MHz（tt）、執行 Dhrystone：22.8 mW / 案例一前後：19.8 → 22.8 mW，但每週期 31.3 → 31.5 pJ / SRAM 約佔一半
 - **畫面英文標題（`MainVideoEn`）**：Power: Compare Energy per Cycle
 - **畫面英文重點字卡**：22.8 mW at 723 MHz (tt), running Dhrystone / Before and after Case 1: 19.8 → 22.8 mW, but 31.3 → 31.5 pJ per cycle / SRAM is about half of the total
-- **程式化動畫規格**：左：流程小圖「netlist 模擬 | Gate-level simulation」→「訊號翻轉次數 | Switching activity」→「功耗 | Power」。中：兩組並排長條，第一組 mW：19.8（633 MHz）與 22.8（723 MHz）；第二組 pJ／週期：31.3 與 31.5。① 說到「記下每條線翻轉了幾次」時左圖出現。② 說到「19.8」時第一組長條出現，③ 說到「換算成每個週期的能量」時第二組出現，兩條幾乎等高。右：④ 說到「組成」時圓環圖：SRAM 50.8%、組合邏輯 | Combinational 30.5%、循序邏輯 | Sequential 18.8%。角落小字：不含時脈樹、繞線與 glitch。
+- **程式化動畫規格**：左：流程小圖「netlist 模擬 | Gate-level simulation」→「訊號翻轉次數 | Switching activity」→「功耗 | Power」。中：兩組並排長條，第一組 mW：19.8（633 MHz）與 22.8（723 MHz）；第二組 pJ／週期：31.3 與 31.5。① 說到「記下每條線翻轉了幾次」時左圖出現。② 說到「19.8」時第一組長條出現，③ 說到「換算成每個週期的能量」時第二組出現，兩條幾乎等高。右：④ 說到「組成」時圓環圖：SRAM 50.7%、組合邏輯 | Combinational 30.5%、循序邏輯 | Sequential 18.8%。角落小字：不含時脈樹、繞線與 glitch。
 
 **【中文旁白】**  
 功耗怎麼估？先用合成出來的 netlist 模擬執行一個程式，記下每條線翻轉了幾次，因為訊號每翻轉一次，就要花一次能量；再換算成功率。執行測試程式 Dhrystone 時，結果是 22.8 mW。比較功耗的時候要小心。案例一修改之前是 19.8 mW，看起來變耗電了，其實主要是時脈變快，每秒做的事變多。換算成每個週期的能量，修改前是 31.3 皮焦耳，修改後是 31.5，幾乎一樣。看組成，SRAM 大約佔一半，其中一個原因是 I-cache 每次取指令都要讀 8 個 way。

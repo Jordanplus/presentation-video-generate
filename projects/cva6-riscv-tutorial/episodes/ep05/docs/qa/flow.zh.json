@@ -27,16 +27,16 @@
    "note": "前一幕說兩邊都要量，這一幕說週期長度要先變成邏輯閘才算得出來，順勢介紹流程和要看的三件事。"
   },
   "ch02_s01": {
-   "fingerprint": "ced4090f46b51ac818c4",
+   "fingerprint": "d1e64516f813c02e3e71",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "前一幕列出的第一步是合成，這一幕用一個多工器說明合成在做什麼。"
+   "note": "PPA 重測後重審。前一幕列出的第一步是合成，這一幕用一個多工器說明合成在做什麼，接得上。字卡改成 357,845 個元件，旁白的「大約 35 萬 8 千」仍然正確。"
   },
   "ch02_s02": {
-   "fingerprint": "76de00a992add1df7bba",
+   "fingerprint": "d2bbdb13ffa743c5bcc2",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "「剛才那份清單」就是前一幕合成工具挑元件的清單，指得到，並交代製程和數字的限制。"
+   "note": "PPA 重測後重審。這一幕沒有改，前一幕只改了字卡上的元件數；「剛才那份清單」仍指前一幕挑元件的清單，結尾也照樣交代數字的限制。"
   },
   "ch02_s03": {
    "fingerprint": "eaeabf148c9d5fb9b65e",
@@ -51,28 +51,28 @@
    "note": "「電路有了，它能跑多快」承接第 2 章的結果，開始講時間夠不夠。"
   },
   "ch03_s02": {
-   "fingerprint": "c7ba542934c6802e663f",
+   "fingerprint": "33d0fe7824334368d107",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "「這種檢查」指前一幕的 setup 和 slack 檢查，接著讀一份真的報告。"
+   "note": "PPA 重測後重審。「這種檢查」指前一幕的 setup 和 slack，接得上。對過新報告：最晚 1,268.2、到達 1,267.6，slack 0.6 ps；週期 1,363 ps 時是 −0.4。「slack 不到 1 ps」和「再縮短 1 ps 就來不及」都成立。"
   },
   "ch03_s03": {
-   "fingerprint": "07f954f30dee6832bfee",
+   "fingerprint": "ec5287929bbec1d7dfb9",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "「這條最慢的路徑」就是前一幕報告裡的關鍵路徑，說明它是 load 交回結果，呼應開場的假設。"
+   "note": "PPA 重測後重審。「這條最慢的路徑」就是前一幕報告裡的那條。看過新報告的路徑，仍從 CSR 經 MMU、PMP、load unit、D-cache、issue 到 scoreboard，PMP 約 215 ps，說法不用改，後面第 5、7、8 章提到它也成立。"
   },
   "ch03_s04": {
-   "fingerprint": "595430fa07bc28f4fc06",
+   "fingerprint": "08f9a9bd0ff4e075c943",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "用「不過」指出剛才那份報告只算一種條件，帶出 corner；報告在前兩幕，還記得。"
+   "note": "PPA 重測後重審。「剛才那份報告只算了一種條件」接得上。ss 改成 519 MHz，仍比 tt 的 723 MHz 慢約 28%，ff 是 909 MHz，所以「只有」和「先問是哪個 corner」都成立；後面沒有其他地方引用舊的 ss 數字。"
   },
   "ch04_s01": {
-   "fingerprint": "9c82a1fd4c5227596fa4",
+   "fingerprint": "ad5118ac2638caeff3a0",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "改後重審：先問整個設計最慢的路徑是不是也在核心裡，再說剛才的數字是時序修過之後量的，所以要回到修之前；查過專案的實作指南，1,364 和 1,383 ps 確實都是修改之後量的，理由成立，也接得上前一章。"
+   "note": "PPA 重測後重審。這一幕沒有改，前一幕只換了 ss 的數字。開頭問的是只看核心的那份報告，1,364 和 1,383 ps 在新報告裡都沒有變，「回到修之前」和「變長的原因還沒有查清楚」仍接得上。"
   },
   "ch04_s02": {
    "fingerprint": "9ec3adbc816d080df82b",
@@ -123,16 +123,16 @@
    "note": "答案是變慢之後，自然接著問加深 pipeline 是不是一定不划算。"
   },
   "ch06_s01": {
-   "fingerprint": "bb5f23a76fac714e95b9",
+   "fingerprint": "e3b807d186fcd112ed47",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "改後重審。「速度看完了，接著看面積」先收掉前面幾章的速度，再換到開場答應要看的面積，接得上。"
+   "note": "PPA 重測後重審。「速度看完了，接著看面積」接得上。62,458 到 68,420 平方微米是多 9.5%，「大約一成」成立；邊長 0.25 毫米、cache 將近一半、SRAM 36%、執行單元 5% 左右也都對得上新報告。"
   },
   "ch06_s02": {
-   "fingerprint": "a3d7452d7837ad270cc1",
+   "fingerprint": "31cffa2903504b5de87b",
    "result": "PASS",
    "by": "flow reviewer (independent agent), 2026-12-23",
-   "note": "改後重審。面積之後看功耗，是開場說好的三件事的最後一件；「功耗怎麼估？」換題清楚，案例一的比較也接得回第 4 章。"
+   "note": "PPA 重測後重審。旁白沒有改；面積之後看功耗，是開場說好的三件事的最後一件。新報告仍是 22.8 mW，SRAM 佔 50.7%，「大約一半」和「每個週期的能量幾乎一樣」都成立。"
   },
   "ch06_s03": {
    "fingerprint": "033fa55016b4711eb125",

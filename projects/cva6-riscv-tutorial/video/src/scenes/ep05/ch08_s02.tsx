@@ -177,7 +177,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       {figure(4, t.slow + 0.6, "1,364 ps", zh ? ["由最慢的路徑決定"] : ["set by the slowest path"], t.slow + 0.6, THEME.textPrimary, 46)}
       <Appear at={t.cut}>
-        <line x1={x(4) + 34 + (727.3 / 1267.8) * (CW - 68)} x2={x(4) + 34 + (727.3 / 1267.8) * (CW - 68)} y1={PIC - 8} y2={PIC + 84} stroke={THEME.amber} strokeWidth={6} />
+        <line x1={x(4) + 34 + (727.3 / 1267.6) * (CW - 68)} x2={x(4) + 34 + (727.3 / 1267.6) * (CW - 68)} y1={PIC - 8} y2={PIC + 84} stroke={THEME.amber} strokeWidth={6} />
       </Appear>
       <Appear at={t.slower}>
         <T x={mid(4)} y={SUB + 52 + 8 * tall} size={27} weight={700} color={THEME.amber} anchor="middle">

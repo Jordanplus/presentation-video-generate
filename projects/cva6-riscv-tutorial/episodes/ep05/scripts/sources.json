@@ -122,9 +122,9 @@
   },
   {
    "claim": "Cell count of the nofd core complex",
-   "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "703",
-   "quote": "| cell 數 | 357,847 | 362,011 |"
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
+   "lines": "107",
+   "quote": "\"cells\": 357845"
   },
   {
    "claim": "The mux RTL on screen",
@@ -171,14 +171,14 @@
    "quote": "**multi-Vt**：Yosys 只映射到 RVT；三步 OpenROAD 讀 RVT、LVT、SLVT"
   },
   {
-   "claim": "A cell's delay is not fixed: the same buffer BUFx6f takes 13.0 ps here (load 4.4)",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "A cell's delay is not fixed: the same buffer BUFx6f takes 13.0 ps here (load 4.5)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "45",
-   "quote": "4.4 8.9 13.0 69.6 ^ ex_stage_i/lsu_i/gen_mmu.i_cva6_mmu/gain13877/Y (BUFx6f_ASAP7_75t_SL)"
+   "quote": "4.5 9.0 13.0 69.6 ^ ex_stage_i/lsu_i/gen_mmu.i_cva6_mmu/gain13872/Y (BUFx6f_ASAP7_75t_SL)"
   },
   {
    "claim": "... and 17.8 ps here (load 6.1): the delay depends on the load and on the slope of the input",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "90",
    "quote": "6.1 10.7 17.8 680.0 v ex_stage_i/lsu_i/i_load_unit/gain2064/Y (BUFx6f_ASAP7_75t_SL)"
   },
@@ -326,15 +326,15 @@
  "ch03_s01": [
   {
    "claim": "The STA report subtracts the library setup time from the period to get the required time",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "139",
    "quote": "-27.6 1268.2 library setup time"
   },
   {
    "claim": "Slack is required time minus arrival time",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "142-143",
-   "quote": "1268.2 data required time -1267.8 data arrival time"
+   "quote": "1268.2 data required time -1267.6 data arrival time"
   }
  ],
  "ch03_s02": [
@@ -346,27 +346,27 @@
   },
   {
    "claim": "Clock uncertainty 68.2 ps",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "18",
    "quote": "-68.2 1295.8 clock uncertainty"
   },
   {
    "claim": "Required time 1268.2 ps after setup",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "139",
    "quote": "-27.6 1268.2 library setup time"
   },
   {
-   "claim": "Arrival 1267.8 ps, slack met",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "Arrival 1267.6 ps, slack met",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "143",
-   "quote": "-1267.8 data arrival time"
+   "quote": "-1267.6 data arrival time"
   },
   {
-   "claim": "1,363 ps fails by 0.5 ps, 1,364 ps passes",
-   "path": "build/sta/cv64a60ax_nofd/tt/result.txt",
+   "claim": "1,363 ps fails by 0.4 ps, 1,364 ps passes",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_result.txt",
    "lines": "1",
-   "quote": "1363:-0.5 1364:0.5"
+   "quote": "1363:-0.4 1364:0.6"
   },
   {
    "claim": "Minimum period of the core alone",
@@ -376,15 +376,15 @@
   },
   {
    "claim": "The period line of the report",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "134",
    "quote": "1364.0 1364.0 clock core_clk (rise edge)"
   },
   {
    "claim": "The slack line of the report",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "145",
-   "quote": "0.5 slack (MET)"
+   "quote": "0.6 slack (MET)"
   }
  ],
  "ch03_s03": [
@@ -402,55 +402,55 @@
   },
   {
    "claim": "PMP segment starts after 203.8 ps",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "55",
-   "quote": "203.8 v gain10115/Y"
+   "quote": "203.8 v gain10111/Y"
   },
   {
-   "claim": "PMP segment ends at 418.6 ps",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "PMP segment ends at 418.7 ps",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "70",
-   "quote": "418.6 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
+   "quote": "418.7 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
   },
   {
-   "claim": "The path ends in the scoreboard at 1267.8 ps (88 gate outputs between the two flip-flops, counted in this report)",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "The path ends in the scoreboard at 1267.6 ps (88 gate outputs between the two flip-flops, counted in this report)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "131",
-   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_56470_/D"
+   "quote": "1267.6 ^ issue_stage_i/i_scoreboard/_56470_/D"
   },
   {
    "claim": "The flip-flop at the start of the path",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "42",
    "quote": "38.1 38.1 ^ csr_regfile_i/_18738_/QN"
   },
   {
    "claim": "CSR segment ends at 48.4 ps",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "43",
    "quote": "48.4 v csr_regfile_i/_09813_/Y"
   },
   {
-   "claim": "First load unit segment ends at 452.1 ps (34 ps)",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "First load unit segment ends at 452.1 ps (33 ps)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "72",
    "quote": "452.1 v ex_stage_i/lsu_i/i_load_unit/_3512_/Y"
   },
   {
    "claim": "D-cache segment ends at 577.9 ps (126 ps)",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "83",
    "quote": "577.9 v gen_cache_hpd.i_cache_subsystem/i_dcache/i_hpdcache/core_req_arbiter_i/_23_/Y"
   },
   {
    "claim": "Second load unit segment ends at 727.3 ps (149 ps)",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "94",
    "quote": "727.3 v ex_stage_i/lsu_i/i_load_unit/_3522_/Y"
   },
   {
    "claim": "Issue segment ends at 947.0 ps (220 ps), the scoreboard takes the other 321 ps",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "106",
    "quote": "947.0 ^ issue_stage_i/i_issue_read_operands/_05740_/Y"
   }
@@ -463,10 +463,22 @@
    "quote": "corner：tt 0.70 V／25°C、ss 0.63 V／100°C、ff 0.77 V／0°C"
   },
   {
-   "claim": "Minimum periods of the nofd core complex",
-   "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "469",
-   "quote": "| nofd core complex | 1,383 ps（723 MHz） | 2,022 ps（495 MHz） | 1,100 ps（909 MHz） |"
+   "claim": "Minimum period of the nofd core complex at ss: 1,928 ps, 519 MHz",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_sta.json",
+   "lines": "41-42",
+   "quote": "\"period_ps\": 1928, \"fmax_mhz\": 518.7"
+  },
+  {
+   "claim": "... at tt: 1,383 ps, 723 MHz",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_sta.json",
+   "lines": "35-36",
+   "quote": "\"period_ps\": 1383, \"fmax_mhz\": 723.1"
+  },
+  {
+   "claim": "... at ff: 1,100 ps, 909 MHz",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_sta.json",
+   "lines": "47-48",
+   "quote": "\"period_ps\": 1100, \"fmax_mhz\": 909.1"
   }
  ],
  "ch04_s01": [
@@ -994,97 +1006,97 @@
  "ch06_s01": [
   {
    "claim": "Mapped area of the core complex",
-   "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "700",
-   "quote": "| Yosys 映射後（RVT tt cell 面積＋fakeram，µm²） | 62,459 | 62,878 |"
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
+   "lines": "103",
+   "quote": "\"area_um2\": 62458.2"
   },
   {
-   "claim": "SRAM is 36% of the mapped area",
-   "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "457",
-   "quote": "SRAM 占 core complex 映射後面積的 36%（22,534／62,459 µm²，2026-12-12，§7.1）"
+   "claim": "SRAM is 36% of the mapped area (22,533.9 / 62,458.2)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
+   "lines": "104",
+   "quote": "\"sram_area_um2\": 22533.9"
   },
   {
-   "claim": "D-cache area (first of the two caches; together 29,983 of 62,459 = 48%)",
-   "path": "flow/status/p6_synth.json",
+   "claim": "D-cache area (first of the two caches; together 29,983 of 62,458 = 48%)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "110",
-   "quote": "\"area_um2\": 16881.2,"
+   "quote": "\"area_um2\": 16881.2"
   },
   {
    "claim": "I-cache area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "114",
-   "quote": "\"area_um2\": 13101.4,"
+   "quote": "\"area_um2\": 13101.4"
   },
   {
    "claim": "Execute area (5.4%)",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "130",
-   "quote": "\"area_um2\": 3357.7,"
+   "quote": "\"area_um2\": 3357.7"
   },
   {
-   "claim": "Area after buffering and timing repair",
-   "path": "docs/ip/zh/implementation-guide.md",
-   "lines": "704",
-   "quote": "| OpenROAD 三步之後（µm²） | 68,415（+9.5%） |"
+   "claim": "Area after buffering and timing repair (+9.5%)",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
+   "lines": "223",
+   "quote": "\"buffered_area_um2\": 68420.4"
   },
   {
    "claim": "SRAM in the D-cache",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "111",
    "quote": "\"sram_um2\": 10136.4"
   },
   {
    "claim": "SRAM in the I-cache",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "115",
    "quote": "\"sram_um2\": 12397.5"
   },
   {
    "claim": "Issue area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "118",
    "quote": "\"area_um2\": 5679.8"
   },
   {
    "claim": "Memory atomics area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "122",
    "quote": "\"area_um2\": 3485.9"
   },
   {
    "claim": "MMU area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "126",
-   "quote": "\"area_um2\": 3452.2"
+   "quote": "\"area_um2\": 3451.0"
   },
   {
    "claim": "Main crossbar area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "134",
    "quote": "\"area_um2\": 2778.1"
   },
   {
    "claim": "LSU area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "138",
    "quote": "\"area_um2\": 2745.7"
   },
   {
    "claim": "Fetch area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "142",
    "quote": "\"area_um2\": 2382.6"
   },
   {
    "claim": "I/O path area",
-   "path": "flow/status/p6_synth.json",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "146",
    "quote": "\"area_um2\": 1696.4"
   },
   {
-   "claim": "PLIC (others: the remainder of 62,459) area",
-   "path": "flow/status/p6_synth.json",
+   "claim": "PLIC (others: the remainder of 62,458) area",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/p6_synth.json",
    "lines": "150",
    "quote": "\"area_um2\": 1485.3"
   }
@@ -1097,10 +1109,10 @@
    "quote": "netlist 換進 SoC testbench 做 zero-delay gate-level 模擬，跑 Dhrystone"
   },
   {
-   "claim": "22.8 mW and 31.5 pJ per cycle",
+   "claim": "22.8 mW (at 1,383 ps: 31.5 pJ per cycle)",
    "path": "docs/ip/zh/implementation-guide.md",
    "lines": "719",
-   "quote": "| nofd core complex | 22.8 mW | 15.8 mW | 32.7 mW | 31.5 pJ |"
+   "quote": "| nofd core complex | 22.8 mW |"
   },
   {
    "claim": "Before and after",
@@ -1115,10 +1127,10 @@
    "quote": "core complex 的功耗主要隨頻率提高而增加，每週期的能量只多約 1%"
   },
   {
-   "claim": "Composition for the core complex",
-   "path": "docs/ip/zh/hardware-user-guide.md",
-   "lines": "773",
-   "quote": "nofd core complex 50.8%、30.5%、18.8%"
+   "claim": "Composition for the core complex: SRAM 50.7%, combinational 30.5%, sequential 18.8%",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/power_cc_tt.txt",
+   "lines": "7",
+   "quote": "Macro 1.16e-02 0.00e+00 0.00e+00 1.16e-02 50.7%"
   },
   {
    "claim": "The I-cache reads 8 ways per fetch",
@@ -1396,45 +1408,45 @@
   },
   {
    "claim": "Bar: end of the segment CSR",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "43",
    "quote": "48.4 v csr_regfile_i/_09813_/Y"
   },
   {
    "claim": "Bar: end of the segment PMP",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "70",
-   "quote": "418.6 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
+   "quote": "418.7 v ex_stage_i/lsu_i/i_pmp_data_if/_471_/Y"
   },
   {
    "claim": "Bar: end of the segment load unit, first part",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "72",
    "quote": "452.1 v ex_stage_i/lsu_i/i_load_unit/_3512_/Y"
   },
   {
    "claim": "Bar: end of the segment D-cache",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "83",
    "quote": "577.9 v gen_cache_hpd.i_cache_subsystem/i_dcache/i_hpdcache/core_req_arbiter_i/_23_/Y"
   },
   {
    "claim": "Bar: end of the segment load unit",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "94",
    "quote": "727.3 v ex_stage_i/lsu_i/i_load_unit/_3522_/Y"
   },
   {
    "claim": "Bar: end of the segment issue",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "106",
    "quote": "947.0 ^ issue_stage_i/i_issue_read_operands/_05740_/Y"
   },
   {
    "claim": "Bar: end of the segment scoreboard",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "130",
-   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_45477_/Y"
+   "quote": "1267.6 ^ issue_stage_i/i_scoreboard/_45477_/Y"
   }
  ],
  "ch07_s05": [
@@ -1861,10 +1873,10 @@
    "quote": "| nofd 核心 `cva6` | 1,364 ps（733 MHz） |"
   },
   {
-   "claim": "The path that sets it ends in the scoreboard at 1,267.8 ps; the rest is clock margin and setup",
-   "path": "build/sta/cv64a60ax_nofd/tt/period_1364.txt",
+   "claim": "The path that sets it ends in the scoreboard at 1,267.6 ps; the rest is clock margin and setup",
+   "path": "tutorial:episodes/ep05/scripts/evidence/ppa_d93e7f3/sta_core_tt_period_1364.txt",
    "lines": "130",
-   "quote": "1267.8 ^ issue_stage_i/i_scoreboard/_45477_/Y"
+   "quote": "1267.6 ^ issue_stage_i/i_scoreboard/_45477_/Y"
   },
   {
    "claim": "Case 2: execution time 7.7% longer",

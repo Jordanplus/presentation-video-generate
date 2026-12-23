@@ -1,0 +1,5 @@
+tries 1000:-345.2 1346:-16.5 1363:-0.4 1364:0.6
+best_period_ps 1364
+wns_ps 0.6
+tns_ps 0.0
+hold_wns_ps 49.0

@@ -27,10 +27,10 @@
    "note": "新開頭說明週期數可以從 RTL 模擬數出來、週期長度要先變成邏輯閘才算得出來，接住上一幕的「兩邊都要量」；合成、placement、繞線、tape-out 和 PPA 都有白話說明，和條列、畫面一致。"
   },
   "ch02_s01": {
-   "fingerprint": "c01a1574b2051911d6e2",
+   "fingerprint": "d1c80b6d4054ff9f7858",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "標題改成「以一個二選一多工器為例」後讀得順；3 個閘的說明和 netlist 相符，35 萬 8 千是合理的約數。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "字卡 357,845 個元件與新合成報告的 cells 相符，旁白「大約 35 萬 8 千個」仍是正確的約數；3 個閘與 netlist 引文相符。字幕與旁白逐字一致，用詞是台灣業界說法。"
   },
   "ch02_s02": {
    "fingerprint": "5d3333a465cdade84b4d",
@@ -51,10 +51,10 @@
    "note": "setup time 與 slack 用 1,000、970、900 ps 的例子算給觀眾聽，數字正確。"
   },
   "ch03_s02": {
-   "fingerprint": "c72b9cad69d0a267c474",
+   "fingerprint": "6ac89f718989d034aa53",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "1,364 ps 扣 5% 再扣 setup 得到 1,268.2，和報告相符；STA 與關鍵路徑都有解釋。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "自己重算：1,364 扣 5%（68.2）再扣 setup 27.6 等於 1,268.2，減實際到達 1,267.6 剩 0.6 ps，「不到 1 ps」正確；新報告在 1,363 ps 是 −0.4，「再縮短 1 ps 就來不及」成立。旁白、字卡、字幕一致，句子讀得順。"
   },
   "ch03_s03": {
    "fingerprint": "c68b16144031d28c895b",
@@ -63,10 +63,10 @@
    "note": "215 ps 現在明講只是 PMP 檢查，和條列及時序報告一致；88 個閘也與來源相符。"
   },
   "ch03_s04": {
-   "fingerprint": "586049a803a4dad10a75",
+   "fingerprint": "e39fcda4e86eaff22f4c",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "新開頭「剛才那份報告只算了一種條件」自然帶出 corner；三個 corner 的電壓、溫度、週期和頻率與 sources.json、條列、畫面相符。"
+   "note": "對照新的 STA 報告（core complex）：tt 1,383、ss 1,928、ff 1,100 ps，換算是 723、519、909 MHz，全部相符。旁白「ss 只有 519 MHz」接在 723 後面仍然成立，字卡與字幕一致。"
   },
   "ch04_s01": {
    "fingerprint": "ae9c8692ceb04af51cb0",
@@ -123,10 +123,10 @@
    "note": "條列改成「另外幾處不會」和「做完案例一的版本」，與旁白說法相同，也標明只是估計。"
   },
   "ch06_s01": {
-   "fingerprint": "503aebd9e3e6139a6943",
+   "fingerprint": "d490bd4973756d82a1b5",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "「速度看完了，接著看面積」接得自然；48%、36%、5% 和 68,415 平方微米都與出處、畫面相符，buffer 也有白話解釋。"
+   "note": "對照新的合成報告重算：62,458 µm² 的邊長約 0.25 mm，兩個 cache 48.0%、SRAM 36.1%、執行單元 5.4%，修時序後 68,420 µm² 是多 9.5%，「大約一成」正確。旁白、字卡、字幕一致，用詞沒有問題。"
   },
   "ch06_s02": {
    "fingerprint": "0643ded6010a35b69b41",

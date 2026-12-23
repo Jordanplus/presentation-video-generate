@@ -45,10 +45,10 @@
    "note": "語音辨識比對，沒有人實聽；兩個 slack 在整幕和片段都聽成 slack，不再是 shlack；setup time 正確，「setup 是 30 ps」的 setup 念得很快，偶爾聽成 situp，但聽得懂，已列入試聽；數字和字幕正確。"
   },
   "ch03_s02": {
-   "fingerprint": "2a93842cf97c6804168f",
+   "fingerprint": "c7de77021e65a781e307",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；setup 整幕寫成 situp，剪短後兩次都是 setup，s 的頻率正確；slack 辨識正確，1,364、1,268.2、1,267.8 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；1,364、1,268.2、1,267.6 在整幕和剪出的片段都正確，slack 在較長片段正確，剪短時偶爾聽成 shlack；「再扣掉 setup」的 setup 剪短後常被寫成 stop，但單獨剪出這個字是 setup，舊版配音用同樣方法辨識也是一樣，不是這次重錄變差，已列入試聽 5:55；字幕是原文。"
   },
   "ch03_s03": {
    "fingerprint": "1f2fa6b0420bf3022e61",
@@ -57,10 +57,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；CSR、MMU、PMP、load unit、issue、scoreboard 正確，「切一刀」讀一聲。"
   },
   "ch03_s04": {
-   "fingerprint": "8041cb1cd767129fb68b",
+   "fingerprint": "f6e9849224d15e3ae556",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；內容相符，差異只是數字寫法；tt、ss、ff、corner 單獨剪出來都正確，1,383 ps 和 723、495、909 MHz 正確，字幕是原文。"
+   "note": "語音辨識比對，沒有人實聽；新數字 519 MHz 在整幕和三個片段都辨識正確，1,383 ps、723、909 MHz、tt、ss、ff、corner、「頻率」也都正確，沒有漏字或怪停頓，字幕是原文；請試聽 7:27。"
   },
   "ch04_s01": {
    "fingerprint": "ceae1dce9dafe7351522",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；「還有 load 和 store」的 load 在整幕和片段都聽得出來，不再是 low；「得一起切」念成「要一起切」，意思相同；12%、21%、1,000 ps 正確，字幕與原文相符。"
   },
   "ch06_s01": {
-   "fingerprint": "6da8670381b42d3fc416",
+   "fingerprint": "3c0624993f5d5c7803a6",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；62,459、68,415、36% 等數字正確，差異只是數字寫法；SRAM 在整幕和部分較長片段辨識正確，剪短時中間的音偏弱，聽得懂，已列入試聽 15:23，字幕是原文。"
+   "note": "語音辨識比對，沒有人實聽；新數字 62,458 和 68,420 在整幕和剪出的片段都辨識正確，比對程式列出的差異只是大數字的寫法不同；0.25 毫米、36%、5%、SRAM、cache、buffer 正確，字幕是原文；請試聽 15:12、15:23、15:50。"
   },
   "ch06_s02": {
    "fingerprint": "88afde12360ef3ef4bd7",

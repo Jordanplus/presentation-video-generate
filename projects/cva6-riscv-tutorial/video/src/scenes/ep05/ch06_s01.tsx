@@ -4,9 +4,9 @@ import { Appear, Box, cueAt, Stage, T, useAppear, W } from "../../components/kit
 import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
 
-/* The core complex as one square, every block to scale: flow/status/p6_synth.json, cc.units (um2 after mapping). */
-const TOTAL = 62459;
-const AFTER = 68415;
+/* The core complex as one square, every block to scale: scripts/evidence/ppa_d93e7f3/p6_synth.json, cc.units (um2 after mapping). */
+const TOTAL = 62458;
+const AFTER = 68420;
 const SIDE = 670;
 const GROWN = SIDE * Math.sqrt(AFTER / TOTAL);
 const SX = 4;
@@ -23,7 +23,7 @@ interface Block {
 }
 const ROWS: Block[][] = [
   [{ zh: ["Issue"], en: ["Issue"], area: 5680 }, { zh: ["執行", "單元"], en: ["Execute"], area: 3358, execute: true }],
-  [{ zh: ["記憶體端", "atomic"], en: ["Memory", "atomics"], area: 3486 }, { zh: ["MMU"], en: ["MMU"], area: 3452 }],
+  [{ zh: ["記憶體端", "atomic"], en: ["Memory", "atomics"], area: 3486 }, { zh: ["MMU"], en: ["MMU"], area: 3451 }],
   [{ zh: ["主", "crossbar"], en: ["Main", "crossbar"], area: 2778 }, { zh: ["LSU"], en: ["LSU"], area: 2746 }],
   [{ zh: ["取指令"], en: ["Fetch"], area: 2383 }, { zh: ["I/O", "路徑"], en: ["I/O", "path"], area: 1696 }, { zh: ["PLIC"], en: ["PLIC"], area: 1485 }],
   [{ zh: ["其他"], en: ["Others"], area: 5413 }],
@@ -51,7 +51,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const sec = useCurrentFrame() / useVideoConfig().fps;
   const t = {
-    total: at("62,459 平方微米", "62,459 square microns"),
+    total: at("62,458 平方微米", "62,458 square microns"),
     side: at("換成正方形", "As a square"),
     caches: at("兩個 cache 加上", "The two caches with"),
     half: at("合起來將近一半", "take up almost half"),
@@ -62,7 +62,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
     buffer: at("合成之後還要加上", "After synthesis you still"),
     faster: at("再把一些元件換成", "swap in some faster"),
     more: at("面積會再多", "That adds roughly"),
-    end: at("到 68,415", "for a total of"),
+    end: at("到 68,420", "for a total of"),
   };
   const tiles = useAppear(t.caches);
   const caches = useAppear(t.half);
@@ -162,7 +162,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </T>
       <Appear at={t.total}>
         <T x={PX} y={82} size={58} weight={700}>
-          62,459 µm²
+          62,458 µm²
         </T>
       </Appear>
       {share(156, t.half, (D.area + I.area) / TOTAL, CACHE, zh ? "兩個 cache，含控制電路" : "Two caches, with control logic", zh ? "約 48%" : "about 48%")}
@@ -207,7 +207,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={t.end}>
         <T x={W - 32} y={676} size={52} weight={700} anchor="end">
-          68,415 µm²
+          68,420 µm²
         </T>
       </Appear>
       <T x={W} y={756} size={20} color={THEME.textMuted} anchor="end">

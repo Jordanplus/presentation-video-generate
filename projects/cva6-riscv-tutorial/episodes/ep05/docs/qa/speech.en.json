@@ -45,10 +45,10 @@
    "note": "語音辨識比對，沒有人實聽；上次漏掉的句首 It 已念出來，整幕和片段都是 It can't arrive；setup、slack 和 1,000、30、970、900、70 正確，整幕辨識與旁白完全相符，字幕也相符。"
   },
   "ch03_s02": {
-   "fingerprint": "dee20ef8a13883fc7118",
+   "fingerprint": "c3aceaa2f8ecd9b3c882",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；差異只有數字與百分比寫法；STA 逐字母，real 念 reel，1,364、1,268.2、1,267.8 正確，STA 後約一秒的停頓在句號上，正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；新數字 1,267.6 整幕與剪段都辨識正確，1,364、1,268.2 也正確，STA 逐字母念；其餘差異只有百分比和千分位寫法，句首 This、It 都有念出，字幕與旁白相符。"
   },
   "ch03_s03": {
    "fingerprint": "9b4ef6cf887b4d192c3b",
@@ -57,10 +57,10 @@
    "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 decache，音素是字母 D；may be read 念 red，CSR、MMU、PMP 逐字母，215、88 正確，句首 It's a load 有念出。"
   },
   "ch03_s04": {
-   "fingerprint": "d25f2261072f87c1136b",
+   "fingerprint": "18917eb1c6cf969ab02b",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；差異只有 MHz 的寫法；tt、ss、ff、STA 都逐字母念出，1,383、723、495、909 正確，句首 At、In this 都有念出。"
+   "note": "語音辨識比對，沒有人實聽；新數字 519 整幕與剪段都辨識正確，1,383、723、909 也正確；tt、ss、ff、STA 逐字母念，差異只有 MHz 寫法，字幕與旁白相符。"
   },
   "ch04_s01": {
    "fingerprint": "3642dc833e57ced33c8f",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；project's 後接 study，s 音相連，辨識器少寫 s；study estimates 念動詞，These are estimates 念名詞，12 to 21、10 to 21 正確。"
   },
   "ch06_s01": {
-   "fingerprint": "949ac57ddbd50d9088db",
+   "fingerprint": "87e0128565a7000fc459",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；數字與百分比都正確，SRAM 念成單字；this CPU's 剪短段仍被辨識成 the CPU's，this 念得較輕，但意思不變，列入試聽。"
+   "note": "語音辨識比對，沒有人實聽；62,458、68,420 整幕與剪段都正確，SRAM 念成單字，百分比只是寫法不同；this CPU's 仍被辨識成 the CPU's，但量到的 s 音約 0.17 秒，比別處 the CPU 的約 0.12 秒長，判斷 this 有念出、只是較輕，列入試聽。"
   },
   "ch06_s02": {
    "fingerprint": "21617c1ce27cdc03a4dc",

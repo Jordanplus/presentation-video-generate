@@ -37,7 +37,7 @@ export const Ch03S04: React.FC<SceneProps> = ({ scene, lang }) => {
   };
   const corners = [
     { name: "tt", ps: 1383, mhz: "723 MHz", v: "0.70 V", c: "25°C", t: at("tt 是典型", "tt means"), bar: at("在 tt 最短", "the minimum period at tt"), hz: t.mhz, tv: 0, tc: 0, words: zh ? ["典型", "", ""] : ["typical", "", ""] },
-    { name: "ss", ps: 2022, mhz: "495 MHz", v: "0.63 V", c: "100°C", t: at("ss 是慢", "ss means"), bar: at("ss 只有", "At ss it's only"), hz: at("ss 只有", "At ss it's only"), tv: at("電壓偏低", "low voltage"), tc: at("溫度高", "high temperature"), words: zh ? ["慢", "偏低", "高"] : ["slow", "low", "high"] },
+    { name: "ss", ps: 1928, mhz: "519 MHz", v: "0.63 V", c: "100°C", t: at("ss 是慢", "ss means"), bar: at("ss 只有", "At ss it's only"), hz: at("ss 只有", "At ss it's only"), tv: at("電壓偏低", "low voltage"), tc: at("溫度高", "high temperature"), words: zh ? ["慢", "偏低", "高"] : ["slow", "low", "high"] },
     { name: "ff", ps: 1100, mhz: "909 MHz", v: "0.77 V", c: "0°C", t: at("ff 是快", "ff means"), bar: at("ff 可以到", "at ff it reaches"), hz: at("ff 可以到", "at ff it reaches"), tv: at("電壓偏高", "higher voltage"), tc: at("溫度低", "low temperature"), words: zh ? ["快", "偏高", "低"] : ["fast", "higher", "low"] },
   ];
   const rows = [
