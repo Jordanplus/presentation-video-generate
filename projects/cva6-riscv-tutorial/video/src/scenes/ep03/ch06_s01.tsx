@@ -219,7 +219,7 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={sign}>
         <Box x={CORE.x} y={300} w={CORE.w} h={136} color={THEME.textMuted} dashed />
-        <Lines x={CORE.x + CORE.w / 2} y={368} lines={zh ? ["產品的 boot ROM", "可以先檢查簽章", "（第 5 集）"] : ["a product's boot ROM can", "check a signature first", "(episode 5)"]} size={26} />
+        <Lines x={CORE.x + CORE.w / 2} y={368} lines={zh ? ["產品的 boot ROM", "可以先檢查簽章", "（第 5 集）"] : ["a product's boot ROM can", "check a signature first", "(Episode 5)"]} size={26} />
       </Appear>
       <Appear at={five}>
         <Source>{zh ? "0x0014 有一條不會執行到的 nop，沒有畫出來" : "A nop at 0x0014, never executed, is not shown"}</Source>

@@ -121,11 +121,12 @@ export const Ch06S01: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
 
       {/* ecall */}
-      <Appear at={at("就用 ecall", "it executes the ecall")}>
+      <Appear at={at("就用 environment call", "it executes the ecall")}>
         <Arrow points={[[BW + 6, mid(0) - 34], [CALL, mid(0) - 34], [CALL, mid(2) - 30], [GROUP + 6, mid(2) - 30]]} color={THEME.textPrimary} width={5} />
         <T x={CALL + 18} y={mid(1)} size={38} weight={700} mono>
           ecall
         </T>
+        {zh ? <Lines x={CALL + 18} y={mid(1) + 58} lines={["environment", "call"]} size={26} color={THEME.textSecondary} anchor="start" /> : null}
         <polyline points={`${BW + 8},${barY(1) + 4} ${GROUP},${barY(1) + 4} ${GROUP},${barY(2) + BH - 4} ${BW + 8},${barY(2) + BH - 4}`} fill="none" stroke={THEME.textSecondary} strokeWidth={3} />
       </Appear>
       <Appear at={at("把控制權交給", "hands control to more")}>

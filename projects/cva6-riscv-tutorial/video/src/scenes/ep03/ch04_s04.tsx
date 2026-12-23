@@ -95,7 +95,7 @@ export const Ch04S04: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={1270} y={mid(1)} size={30} weight={700} color={THEME.amber}>{zh ? "中斷，7 號：計時器" : "interrupt 7: the timer"}</T>
       </Appear>
       <Appear at={next}>
-        {title(2, <>{zh ? "下一次的時間寫進 " : "next time into "}{code("mtimecmp")}</>, STEPS[2].y + 42)}
+        {title(2, <>{zh ? "下一次的時間寫進 " : "write the next time to "}{code("mtimecmp")}</>, STEPS[2].y + 42)}
         <T x={HX + PAD + 24} y={STEPS[2].y + 108} size={22} color={THEME.textMuted} mono>sw/examples/03_timer/main.c</T>
         <rect x={HX + PAD + 14} y={STEPS[2].y + 128} width={HW - 2 * PAD - 28} height={52} rx={6} fill="#060A14" />
         <T x={HX + PAD + 24} y={STEPS[2].y + 154} size={28} mono>{"REG64(CLINT_MTIMECMP) = REG64(CLINT_MTIME) + TICKS;"}</T>

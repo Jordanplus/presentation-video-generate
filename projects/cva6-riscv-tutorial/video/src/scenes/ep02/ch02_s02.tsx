@@ -43,7 +43,7 @@ export const Ch02S02: React.FC<SceneProps> = ({ scene, lang }) => {
     offset: at("最低的 6 個 bit", "The lowest 6 bits"),
     byte: at("指出 64 byte 裡", "which picks the byte within"),
     index: at("往上 6 個 bit", "The next 6 bits"),
-    which: at("指出是哪一個 set", "index, which picks the set"),
+    which: at("指出是哪一組", "index, which picks the set"),
     tag: at("剩下的高位", "The remaining upper bits"),
     store: at("跟資料一起存進 cache", "the tag is stored next"),
     select: at("先用 index 選出", "the index selects a set"),

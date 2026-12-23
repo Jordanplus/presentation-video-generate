@@ -16,9 +16,9 @@
   },
   "ch01_s03": {
    "fingerprint": "fc33b5fd1d067ece917f",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；CLINT、PLIC、Debug Module、port、ROM、UART、SoC 都對，PLIC 念成一個詞；ROM 後面停 0.31 秒，沒有異常停頓。"
   },
   "ch02_s01": {
    "fingerprint": "4de90fbcb06e8890ba1e",
@@ -40,27 +40,27 @@
   },
   "ch02_s04": {
    "fingerprint": "e061116c15b30a4c9d2a",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三處 ld 都辨識為 LD，beat 單獨剪出來正確，各個週期數字都對；「當作」「當成」是四聲。"
   },
   "ch03_s01": {
    "fingerprint": "b6b3c634c7c70719ca50",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；load、store、DRAM、ROM、兩處 UART、memory-mapped I/O、access fault 都對，「差別」是一聲。"
   },
   "ch03_s02": {
    "fingerprint": "af1f5b42a92aeabea68d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 UART 逐字母清楚，T 沒有漏；PMA、port、core complex 都對；RISC-V 和 cache 只是辨識的寫法不同。"
   },
   "ch03_s03": {
    "fingerprint": "bde2ee552f6c73d1ad44",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處「load 提早」的 load 都聽得出來，claim、PLIC、pipeline 正確，「頂多」是三聲。"
   },
   "ch03_s04": {
    "fingerprint": "1b2c3f0d03d9335ae06d",
@@ -70,9 +70,9 @@
   },
   "ch04_s01": {
    "fingerprint": "ca7f57a052b60d4b22ba",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；兩處 UART 逐字母清楚，polling 正確，「佔住」是四聲。"
   },
   "ch04_s02": {
    "fingerprint": "41cc1d5f31c552935012",
@@ -93,10 +93,10 @@
    "note": "語音辨識比對，沒有人實聽；mcause、mtimecmp、mret、mepc 都對，「還原」讀 huán，數字 31、3 正確。"
   },
   "ch04_s05": {
-   "fingerprint": "0b8fec223bbbcb0f2eb9",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "c2a20d3367dd2b6cf2eb",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「是 1 號」在整句中都辨識為一號（只有剪到剩兩三個字時會變成 11 號）、「把 1 寫回去」的 1 清楚、「就知道是 UART」的 T 沒有掉，PLIC 依業界習慣連讀成一個詞，字幕是原文。"
   },
   "ch05_s01": {
    "fingerprint": "b7ce9303b0a337e6a5f9",
@@ -123,28 +123,28 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「重置」讀 chóng，「清成」是一聲，三處 boot ROM 正確，停頓在 0.35 秒以內。"
   },
   "ch06_s02": {
-   "fingerprint": "98b09a5bdc1b7db28f97",
-   "result": "REVISE",
+   "fingerprint": "b1195db6a920aaaedeca",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「用 ecall 這條指令」聽成「用 equal 這條指令」，意思變了；建議旁白改成「用一條叫 ecall 的指令」，拼成 E, call,（已試，聽成 e-call）。「低一級」是一聲，但辨識寫成「第一集」，列入試聽。"
+   "note": "語音辨識比對，沒有人實聽；改稿後 environment call 辨識正確，不再聽成 equal；OpenSBI、SBI、rdtime、mtime 都對；「低一級」和同音字比對是一聲，但辨識仍寫成「第一集」，列入試聽。"
   },
   "ch06_s03": {
    "fingerprint": "6a43b3076b3b4d9c947c",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 UART、兩處 device tree、PLIC、RTL 都對；DTB 有一段寫成 DTV，整幕和單獨剪出來都是 DTB，列入試聽。"
   },
   "ch06_s04": {
    "fingerprint": "41736e77970cd14ad811",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；CLINT、STIP、ecall、UART、PLIC 都對，5,825 正確；「多轉了」是三聲，「重置」是二聲，RTL 沒有過長的停頓。"
   },
   "ch06_s05": {
-   "fingerprint": "556cdc109716aeec45c6",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "85e7a876cfba4d8ec790",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；PLIC、UART、兩處 init、兩處 BusyBox 都對，「第一行」是二聲 háng，「當成」是四聲。"
   },
   "ch07_s01": {
    "fingerprint": "10eedf5a721be8a740ed",
@@ -154,9 +154,9 @@
   },
   "ch07_s02": {
    "fingerprint": "4a05ade53f104df9b580",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；QBox、RV64IMAC、atomic、Sv39、STIP、UART、PLIC、QEMU 都對，64、5、1 正確；「映像檔」只是辨識寫成同音近似字。"
   },
   "ch07_s03": {
    "fingerprint": "949732fe4d722e1c8117",

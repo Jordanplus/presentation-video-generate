@@ -7,18 +7,18 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 29 幕
-- **預估總時長**：中文約 `20:04`、英文約 `24:00`；兩種語言各自成片
+- **預估總時長**：中文約 `20:03`、英文約 `24:00`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
 | Ch 1 | 接回上一集：ld 算出位址之後（Back to the Load: What Happens After the Address） | 3 | 01:55 | 02:14 |
-| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:36 | 03:09 |
+| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:34 | 03:09 |
 | Ch 3 | CVA6 的 D-cache：那 15 個週期（The CVA6 D-Cache: Where the 15 Cycles Go） | 5 | 03:24 | 04:11 |
 | Ch 4 | 虛擬記憶體：位址要先轉換（Virtual Memory: Translating Addresses） | 5 | 03:45 | 04:15 |
-| Ch 5 | TLB，以及跟 cache 同時查（The TLB, and Looking Up Both at Once） | 3 | 02:03 | 02:35 |
-| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:13 | 02:32 |
+| Ch 5 | TLB，以及跟 cache 同時查（The TLB, and Looking Up Both at Once） | 3 | 02:05 | 02:35 |
+| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:12 | 02:32 |
 | Ch 7 | 例外：檢查沒通過會怎樣（Exceptions: When a Check Fails） | 4 | 02:49 | 03:20 |
 | Ch 8 | 小結與下集預告（Recap and What Comes Next） | 2 | 01:18 | 01:44 |
 
@@ -101,14 +101,14 @@ Data does not move between memory and the cache 8 bytes at a time. It moves a wh
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Top: a horizontal 56-bit address bar split into 'tag, bits 55-12 (44 bits)', 'index, bits 11-6 (6 bits)', 'offset, bits 5-0 (6 bits)'. Under it the worked example, address of number 9: 0x1_0000_1040 -> tag 0x100001, index 1, offset 0. Fields appear at 〔最低的 6 個 bit｜The lowest 6 bits〕, 〔往上 6 個 bit｜The next 6 bits〕, 〔剩下的高位｜The remaining upper bits〕. Below: a table 'D-cache' with rows 'set 0' ... 'set 63' and two columns 'tag', 'data (64 bytes)'; it appears at 〔64 組｜64 groups〕. At 〔先用 index 選出 set｜the index selects a set〕 row 'set 1' lights up; at 〔再比對存著的 tag｜the stored tag is compared〕 a comparator '=' joins the address tag 0x100001 and the stored tag 0x100001 and turns teal 'hit'.
 
 **【中文旁白】**  
-搬進 cache 的 line 要放在哪裡？如果哪裡都能放，找的時候就得把每一格都比一遍。CVA6 把放資料的 cache，也就是 D-cache，分成 64 組，每一組叫一個 set，由位址決定放哪一組。位址切成三段：最低的 6 個 bit 叫 offset，指出 64 byte 裡的哪一個 byte。往上 6 個 bit 叫 index，指出是哪一個 set。剩下的高位叫 tag，跟資料一起存進 cache。要找資料時，先用 index 選出 set，再比對存著的 tag，一樣才是 hit。
+搬進 cache 的 line 要放在哪裡？如果哪裡都能放，找的時候就得把每一格都比一遍。CVA6 把放資料的 cache，也就是 D-cache，分成 64 組，每一組叫一個 set，由位址決定放哪一組。位址切成三段：最低的 6 個 bit 叫 offset，指出 64 byte 裡的哪一個 byte。往上 6 個 bit 叫 index，指出是哪一組。剩下的高位叫 tag，跟資料一起存進 cache。要找資料時，先用 index 選出那一組，再比對存著的 tag，一樣才是 hit。
 
 **【English Narration】**  
 Where in the cache does a new line go? If it could go anywhere, finding it again would mean checking every slot. CVA6 splits the D-cache, the cache that holds data, into 64 groups called sets, and the address decides which set a line belongs to. The address is cut into three fields. The lowest 6 bits are the offset, which picks the byte within the 64. The next 6 bits are the index, which picks the set. The remaining upper bits are the tag, and the tag is stored next to the data. To look something up, the index selects a set, then the stored tag is compared with ours. Only if they match is it a hit.
 
 ---
 
-### `ch02_s03` — Eight Lines per Set: Ways (`diagram` · ZH ~43.7s / EN ~49.6s)
+### `ch02_s03` — Eight Lines per Set: Ways (`diagram` · ZH ~42.0s / EN ~49.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 set 放 8 條：way
 - **畫面中文重點字卡**：不同位址會對應到同一個 set / 每個 set 有 8 個 way，靠 tag 分辨 / 64 set × 8 way × 64 byte = 32 KiB
@@ -117,7 +117,7 @@ Where in the cache does a new line go? If it could go anywhere, finding it again
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left: two address bars. array_a 0x1_0000_1000: tag 0x100001, index 0, offset 0. array_b 0x1_0000_2000: tag 0x100002, index 0, offset 0. The two index fields are outlined together at 〔index 那 6 個 bit 完全一樣｜their 6 index bits are identical〕. Right: a grid, rows 'set 0' to 'set 7' (then '...' and 'set 63'), columns 'way 0' to 'way 7'. At 〔一直把對方擠出去｜keep pushing each other out〕 only the column way 0 is shown and blocks A and B alternate in set 0. At 〔每個位置叫一個 way｜called ways〕 the other seven columns appear; A-lines (teal, tag 0x100001) fill way 0 and B-lines (blue, tag 0x100002) way 1 of sets 0-7 (caption 'which way is only an example / way 的編號只是示意'). At 〔32 KiB｜32 KiB〕 the formula '64 x 8 x 64 = 32,768 bytes = 32 KiB'. At 〔選一個換掉｜picks one to replace〕 a full set with a dice icon over one way.
 
 **【中文旁白】**  
-只看 index 會有一個問題：不同的位址會落在同一個 set。我們的程式就有兩個陣列，起點剛好相差 4096 byte，index 那 6 個 bit 完全一樣，所以兩個陣列用到同樣的 8 個 set。如果一個 set 只能放一條 line，它們就會一直把對方擠出去。所以 CVA6 的每個 set 有 8 個位置，每個位置叫一個 way。兩個陣列可以同時留在 cache 裡，用 tag 來分辨。64 個 set，乘 8 個 way，乘 64 byte，就是 D-cache 的容量，32 KiB。如果 8 個 way 都滿了，硬體就用接近隨機的方式，選一個換掉。
+只看 index 會有一個問題：不同的位址會落在同一組。我們的程式就有兩個陣列，起點剛好相差 4096 byte，index 那 6 個 bit 完全一樣，所以兩個陣列用到同樣的 8 組。如果一組只能放一條 line，它們就會一直把對方擠出去。所以 CVA6 的每一組有 8 個位置，每個位置叫一個 way。兩個陣列可以同時留在 cache 裡，用 tag 來分辨。64 組，乘 8 個 way，乘 64 byte，就是 D-cache 的容量，32 KiB。如果 8 個 way 都滿了，硬體就用接近隨機的方式，選一個換掉。
 
 **【English Narration】**  
 Using only the index creates a problem: different addresses land in the same set. Our own program shows it. It has two arrays whose start addresses are exactly 4096 bytes apart, so their 6 index bits are identical, and both arrays use the same eight sets. If a set could hold just one line, they would keep pushing each other out. So every set in CVA6 has eight places, called ways. Both arrays can stay in the cache at once, and the tag tells them apart. 64 sets, times 8 ways, times 64 bytes gives the size of the D-cache, 32 KiB. When all eight ways are full, the hardware picks one to replace, more or less at random.
@@ -322,7 +322,7 @@ The solution is the same as before: keep the results you have already looked up.
 
 ---
 
-### `ch05_s02` — TLB and Cache in Parallel: VIPT (`diagram` · ZH ~38.5s / EN ~49.6s)
+### `ch05_s02` — TLB and Cache in Parallel: VIPT (`diagram` · ZH ~39.8s / EN ~49.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：TLB 和 cache 同時查：VIPT
 - **畫面中文重點字卡**：最低 12 bit 轉換前後相同 / offset 6 + index 6 = 12 bit / 第 0 週期：index 查 cache，同時查 TLB / 第 1 週期：用實體位址的 tag 比對
@@ -331,7 +331,7 @@ The solution is the same as before: keep the results you have already looked up.
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Top: a virtual address bar 'page number' (38-12) and 'lowest 12 bits' (11-0); under the 12-bit part the split 'index 6' + 'offset 6' lines up exactly, at 〔剛好也是 12 個 bit｜is exactly 12 bits〕. Middle: two parallel paths. Path 1 'index -> D-cache set -> 8 stored tags'. Path 2 'page number -> TLB -> physical page number'. Both start together in the column 'cycle 0' at 〔在第 0 週期｜in cycle 0〕 and meet in the column 'cycle 1' at a comparator '=' at 〔去比對 tag｜compared with the stored tags〕. Bottom: RTL card 'core/load_unit.sv:229-234': assign req_port_o.address_index = (state_q == WAIT_FLUSH_GNT) ? flush_index_q : lsu_ctrl_i.vaddr[CVA6Cfg.DCACHE_INDEX_WIDTH-1:0]; assign req_port_o.address_tag = paddr_i[CVA6Cfg.DCACHE_TAG_WIDTH + CVA6Cfg.DCACHE_INDEX_WIDTH-1 : CVA6Cfg.DCACHE_INDEX_WIDTH]; 'vaddr' is underlined blue and 'paddr_i' teal at 〔index 用虛擬位址，tag 用實體位址｜Virtual index, physical tag〕. Last label: 'VIPT = virtually indexed, physically tagged'.
 
 **【中文旁白】**  
-還有一個問題。找 cache 要用位址，而位址要先查 TLB 才知道。如果先查 TLB、再查 cache，每個 ld 都會變慢。CVA6 讓兩件事同時做。關鍵是，位址最低的 12 個 bit，轉換前後一樣；而 cache 的 offset 加 index，剛好也是 12 個 bit。所以在第 0 週期，LSU 直接用虛擬位址的最低 12 個 bit 去選 cache 的 set，同時去查 TLB。到第 1 週期，實體位址出來了，再拿它的高位，去比對 tag。index 用虛擬位址，tag 用實體位址，這種做法叫 VIPT。
+還有一個問題。找 cache 要用位址，而位址要先查 TLB 才知道。如果先查 TLB、再查 cache，每個 ld 都會變慢。CVA6 讓兩件事同時做。關鍵是，位址最低的 12 個 bit，轉換前後一樣；而 cache 的 offset 加 index，剛好也是 12 個 bit。所以在第 0 週期，LSU 直接用虛擬位址的最低 12 個 bit，決定要看 cache 裡的哪一組，同時去查 TLB。到第 1 週期，實體位址出來了，再拿它的高位，去比對 tag。index 用虛擬位址，tag 用實體位址，這種做法叫 VIPT。
 
 **【English Narration】**  
 There is one more problem. The cache needs an address, but we only know the real one after the TLB lookup. Doing the TLB first and the cache second would slow down every load. CVA6 does both at once. The key is that translation does not change the lowest 12 bits of an address, and in this cache the offset plus the index is exactly 12 bits. So in cycle 0, the LSU uses the lowest 12 bits of the virtual address to select the set, while the TLB lookup runs alongside. By cycle 1 the physical address is ready, and its upper bits are compared with the stored tags. Virtual index, physical tag: this scheme is called VIPT.
@@ -356,7 +356,7 @@ In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Wh
 
 ## Chapter 6｜特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What）
 
-### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~44.9s / EN ~50.0s)
+### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~44.6s / EN ~50.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：三種特權模式：M、S、U
 - **畫面中文重點字卡**：U：一般程式 / S：作業系統，管理 page table / M：權限最高，重置後從這裡開始 / 往上求助：ecall
@@ -365,7 +365,7 @@ In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Wh
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Three stacked layers, bottom to top 'M', 'S', 'U', each a wide bar: 'U: programs / 一般程式' at 〔U 模式給一般程式｜U-mode is for ordinary programs〕, 'S: operating system / 作業系統' with a small page-table icon at 〔S 模式給作業系統｜S-mode is for the operating system〕, 'M: highest privilege / 權限最高' with a tag 'reset' at 〔重置之後｜after reset〕. At 〔sfence.vma｜sfence.vma〕 the text 'sfence.vma' in the U bar gets a red X 'illegal instruction'. At 〔ecall｜ecall〕 an arrow 'ecall' leaves the U bar for the layers below, and a return arrow 'return / 返回' comes back up. At 〔全程都在 M 模式｜ran entirely in M-mode〕 one real trace line: '511 0x100000700 M (0x0000631c)' with the 'M' circled and the caption 'commit trace of the loop / 迴圈的 commit trace'.
 
 **【中文旁白】**  
-page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最低。S 模式給作業系統，page table 由它管理。M 模式權限最高，處理器重置之後就在這個模式。權限不夠時，有些指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 ecall 這條指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
+page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最低。S 模式給作業系統，page table 由它管理。M 模式權限最高，處理器重置之後就在這個模式。權限不夠時，有些指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 environment call 指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
 
 **【English Narration】**  
 Who manages the page tables? Certainly not ordinary programs. RISC-V controls this with privilege modes, and CVA6 has three. U-mode is for ordinary programs and has the least privilege. S-mode is for the operating system, which manages the page tables. M-mode has the most privilege, and it is where the processor starts after reset. An instruction that needs more privilege than you have will not run. Execute sfence.vma in U-mode, for example, and the hardware raises an exception. When a program needs help, it executes the ecall instruction, which hands control to more privileged software. By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk.

@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "ch01_s01": {
-   "fingerprint": "83ae8e2eb3d260fdccdb",
+   "fingerprint": "4282e89ef0060d0bc59b",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "終端機、模擬器與「不是晶片」依旁白出現，右側核心四項和五個空的待補項目逐條填上，內容與開機紀錄一致，沒有重疊。"
+   "note": "終端機、模擬器與「不是晶片」先出現，核心四項和五個待補項目再依旁白補上，方框都還沒打勾，箭頭指回命令列，沒有重疊。"
   },
   "ch01_s02": {
    "fingerprint": "bebe7366f1fed3397089",
@@ -16,15 +16,15 @@
   },
   "ch01_s03": {
    "fingerprint": "3bd7ed2cf991fdd9a828",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "由內往外畫出核心、CLINT、PLIC、Debug Module、兩個 port 與 SoC 外框，128 bit 與 64 bit 標示正確，結尾 ld 到 DRAM 的路徑清楚。"
   },
   "ch02_s01": {
    "fingerprint": "38110d47692c04d4e0d4",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "valid 從第 2 週期、ready 在第 4 週期為 1，橘線落在第 4 週期結束的上升緣；修正後的虛線框完整包住 valid 與內容，右邊沒有再切到波形。"
   },
   "ch02_s02": {
    "fingerprint": "8fb92ca04fe620191b08",
@@ -40,27 +40,27 @@
   },
   "ch02_s04": {
    "fingerprint": "cad20b876dbd607be55f",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第 6、9、10 到 13、14 到 17、20 週期的方塊位置都對，第 2 集的週期對照差 3，多出的 15 週期與「不是真正 DRAM 的數字」也有標明。"
   },
   "ch03_s01": {
    "fingerprint": "0269b02b2586fbacc02d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "各段位址與大小正確，字元存進 DRAM 和從 UART 送出的對比清楚，讀 0x2000_0000 得到 DECERR 與 access fault，文字沒有相疊。"
   },
   "ch03_s02": {
-   "fingerprint": "1b202d69aa5d7b119822",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "57ff08a527615405704f",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "三個屬性依旁白逐欄出現；修正後的問句「讀完以後，裝置還是原樣嗎？」和表中的「是、否」對得上，可快取分到記憶體 port 的箭頭正確。"
   },
   "ch03_s03": {
-   "fingerprint": "6de85470aa27625b4f2f",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "666261bb7825498fee67",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "記憶體每次都讀到 7，claim 第 1 次領走中斷 2、第 2 次得到 0；下半部先演一般 load 白讀一次，再演中斷不見，順序和旁白一致。"
   },
   "ch03_s04": {
    "fingerprint": "fa776fbda2112439a51d",
@@ -70,9 +70,9 @@
   },
   "ch04_s01": {
    "fingerprint": "1d70bab44024a4f397a1",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "輪詢一直問到「可以了」才送出字元，中斷與計時器中斷的線拉起時核心才停下處理，bsp.c 節錄讀得清楚，三段排列沒有重疊。"
   },
   "ch04_s02": {
    "fingerprint": "09213667b72be90fe20e",
@@ -87,28 +87,28 @@
    "note": "ld、add 已提交而 addi 還沒執行，四個動作 mepc、mcause、MIE、mtvec 依旁白逐一填上，一般暫存器沒有存的提醒清楚。"
   },
   "ch04_s04": {
-   "fingerprint": "9a7d6f90cc7bbe2d5644",
+   "fingerprint": "a09e49d6f6974d8d1178",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "處理程式五步依序出現，mret 的箭頭回到 addi，範例輸出與 expected.txt 相同，第三次中斷的例外情形也有註明。"
+   "note": "存 31 個暫存器、讀 mcause、寫 mtimecmp、還原、mret 五步依序出現，箭頭回到 addi，範例輸出與第三次中斷的註解都完整。"
   },
   "ch04_s05": {
-   "fingerprint": "28ab21059714e22b2b0b",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "7ab74bd8e5ef4c832208",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：30 個來源、UART 是 1 號、四個步驟的編號和箭頭方向都對，UART 的中斷線在字元被讀走後回到 0，claim 標出讀取有副作用，結尾畫面單獨看也看得懂。"
   },
   "ch05_s01": {
    "fingerprint": "c120d463afea11aa3517",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "JTAG 四條線方向正確，修正後的橘框左右都留了空隙，沒有壓到除錯器或 core complex；自己的路與沒有身分驗證的提醒都清楚。"
   },
   "ch05_s02": {
    "fingerprint": "2dd3cd33725db29617e6",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "PC 先停在 addi 並記進 dpc，再到 ROM 裡繞圈，收到命令才去執行存 a0 的指令；恢復後 Debug Mode 標籤消失，PC 回到迴圈繼續跑，前後一致。"
   },
   "ch05_s03": {
    "fingerprint": "8a9aff76c12d8933a165",
@@ -117,34 +117,34 @@
    "note": "dcsr 第 2 個位元為 1，dpc 前進 4 與 2 byte 和方塊高度相符，測試腳本節錄正確，GDB 還沒有驗證也有寫明。"
   },
   "ch06_s01": {
-   "fingerprint": "cc4d1ca92bc97945cdfe",
+   "fingerprint": "cc3c970f062447491fc4",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "boot ROM 五條指令、位址與 0x0018 的資料和來源一致，jr t0 指到 DRAM，記憶體 port 的第一個請求位址有標出。"
+   "note": "五條指令、位址和 0x0018 的資料正確，jr t0 指到 DRAM 開頭，匯流排紀錄框出 addr=0100000000，第 5 集檢查簽章的提示沒有壓到別的東西。"
   },
   "ch06_s02": {
-   "fingerprint": "61dbc18b4dbbed540f74",
+   "fingerprint": "76b04d2c4305bd921f9c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "U、S、M 三層的位置清楚，ecall 與 rdtime 的四個步驟編號和右側說明一一對應，箭頭方向正確。"
+   "note": "旁白念到 environment call 時 ecall 箭頭與說明同時出現，新加的文字和旁邊的②沒有相疊；rdtime 四個步驟的編號與右側說明對得上。"
   },
   "ch06_s03": {
-   "fingerprint": "04051243695dbbe6cb87",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "8a53cb3e0e78c57e2641",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "device tree 的三行分別連到驅動程式、0x1000_0000 起 4 KiB、PLIC 1 號，DTB 再交給 OpenSBI 與 kernel，產生與比對兩種關係用實線、虛線分開。"
   },
   "ch06_s04": {
-   "fingerprint": "afea3cfe2fcb84917c3b",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "f45a6200dfbefdbc4803",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "計時器中斷從 CLINT 經 OpenSBI 設定 STIP 再到 kernel，UART 直接從 PLIC 到 S 模式，7、5、9 號與 5,825 次都正確，箭頭沒有穿過文字。"
   },
   "ch06_s05": {
-   "fingerprint": "49e60015454d7d18c289",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "62ce624e8fe466b23df6",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "開機紀錄逐行跟著旁白，irq = 12 有註明是 Linux 自己編的號碼；改過的旁白講到 BusyBox 時各個指令依序出現，最後框出開場的畫面。"
   },
   "ch07_s01": {
    "fingerprint": "c6c712868e485e537c0c",
@@ -154,21 +154,21 @@
   },
   "ch07_s02": {
    "fingerprint": "01de87718d033954ac42",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 12 個時間點：OpenSBI 標誌、開機紀錄、cpuinfo、Sv39 和中斷兩條路線都在旁白講到時標出，最後說明 QBox 不是 RTL，沒有裁切或重疊。"
   },
   "ch07_s03": {
-   "fingerprint": "7715721cfb43b4550847",
+   "fingerprint": "d742854152206a636a18",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "週期數、指令數、13.4 秒和 6,932 秒的換算正確，RTL 與 Spike 逐項比對的圖清楚，也寫明還沒有在 FPGA 上開機。"
+   "note": "671,239,117 除以 50 MHz 得 13.4 秒、對照 6,932 秒約五百倍，計算正確；RTL 與 Spike 逐項比對，也寫明還沒有在 FPGA 上開機。"
   },
   "ch08_s01": {
-   "fingerprint": "d386b911c9b274826633",
+   "fingerprint": "952b7a3f29480a1eccd8",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "修正前長度 0、修正後 7E00_0000 所蓋的範圍正確，兩列時間圖對照出再讀 claim 得到 0 與 2 的差別，沒有殘留或相疊。"
+   "note": "看了 4 個時間點：修正前後的 NonIdempotentLength、0x0200_0000 到 0x8000_0000 的範圍、兩條指令都與來源一致；時間軸清楚對照修正前讀到 0、修正後讀到 2，底部小字完整可讀。"
   },
   "ch08_s02": {
    "fingerprint": "8ab2fa94021c4dfef1d6",
@@ -177,10 +177,10 @@
    "note": "56 bit 截成 39 bit、4 bit 小例子、0x80_0000_0000 變成 0 的結果和修正後的檢查都正確，最後兩個錯誤的共同點清楚。"
   },
   "ch08_s03": {
-   "fingerprint": "8b3587dbe17b3553e355",
+   "fingerprint": "2848ae8169b3ed4dcffa",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "五個項目依旁白打勾，再補上除錯的路，下一集的問題與商標聲明都完整可讀，最後的畫面單獨看也看得懂。"
+   "note": "五個項目依旁白打勾，再補上除錯的路，綠框說明約定也要對得上；下一集的問題和商標聲明完整可讀，單獨看也懂。"
   }
  }
 }

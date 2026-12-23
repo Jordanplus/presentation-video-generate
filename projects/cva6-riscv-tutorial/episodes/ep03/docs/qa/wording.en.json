@@ -63,16 +63,16 @@
    "note": "改後的 We'll get to that next 接得上下一句，畫面也已改成 coming up next；三種 PMA 屬性的名稱與 yes/no 表格方向正確。"
   },
   "ch03_s03": {
-   "fingerprint": "b64d411449820b2cfbc2",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（narration_en）原文「because any instruction can be cancelled before it commits. If an ordinary load goes out early and gets cancelled, no harm done.」→ 改成「because any instruction can be canceled before it commits. If an ordinary load goes out early and gets canceled, no harm done.」：條列和畫面都已改成美式拼法 canceled，只有旁白還是 cancelled，字幕和圖會同時出現兩種拼法；念法不變。ch03_s03.tsx 第 55 行用來對時間的 \"and gets cancelled\" 要一起改。"
+   "fingerprint": "dbf83c79541ccbc0d7ff",
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白兩處都已改成美式拼法 canceled，和條列、畫面一致；claim 讀了就領走中斷、沒有其他中斷時讀到 0 的說法與 sources.json 相符。"
   },
   "ch03_s04": {
-   "fingerprint": "f7184602cb07614876b5",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（narration_en）原文「so nothing ahead of it can get it cancelled.」→ 改成「so nothing ahead of it can get it canceled.」：和 ch03_s03 的條列、畫面以及 ch08_s01 的畫面統一成美式拼法 canceled；念法不變，只有字幕不同。"
+   "fingerprint": "cd0744cf0f76b48615cd",
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白已改成 canceled，和前一幕及條列一致；兩行 RTL 的白話說明與 load_unit.sv 的 stall_ni 邏輯相符，句子口語自然。"
   },
   "ch04_s01": {
    "fingerprint": "47fa4dd17305a6083d8e",
@@ -94,9 +94,9 @@
   },
   "ch04_s04": {
    "fingerprint": "257360c64e591ff83cef",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（on screen: video/src/scenes/ep03/ch04_s04.tsx:98）原文「next time into mtimecmp」→ 改成「write the next time to mtimecmp」：五個步驟的標題裡，這一條少了動詞，next time 還會被讀成「下次」；旁白說的是 writes the next time to mtimecmp。只改 mtimecmp 前面的字，估計放得下。"
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "畫面第 3 步已改成「write the next time to mtimecmp」，和其他步驟一樣以動詞開頭，也和旁白一致；五個步驟、程式碼與範例輸出都和來源相符，字沒有碰到其他東西。"
   },
   "ch04_s05": {
    "fingerprint": "8f89ecccddece8e7fbfc",
@@ -106,9 +106,9 @@
   },
   "ch05_s01": {
    "fingerprint": "2af3f69d00754accaa65",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（on screen: video/src/scenes/ep03/ch05_s01.tsx:192）原文「anyone on JTAG controls the core」→ 改成「anyone with JTAG access controls the core」：旁白已改成 Anyone with JTAG access，畫面還留著同一個不自然的舊說法 on JTAG；估計放得下，不會碰到右邊的箭頭。"
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "畫面已改成「anyone with JTAG access controls the core」，和旁白一致，也沒有碰到右邊的箭頭；停下、繼續、讀寫暫存器與沒有身分驗證的說法都和來源相符。"
   },
   "ch05_s02": {
    "fingerprint": "b6efb10a0883414b8f89",
@@ -123,10 +123,10 @@
    "note": "dcsr 的 step 位元、前進 4 或 2 bytes、51 支 JTAG 測試都和畫面相符，GDB 尚未驗證也有如實說明。"
   },
   "ch06_s01": {
-   "fingerprint": "b6e85b372ae5cabe74c3",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（narration_en）原文「That's in episode 5.」→ 改成「That's in Episode 5.」：全系列都寫 Episode N（大寫），只有這一幕是小寫；念法不變，只有字幕不同。；（on screen: video/src/scenes/ep03/ch06_s01.tsx:222）原文「(episode 5)」→ 改成「(Episode 5)」：同一集其他畫面寫的是 see Episode 5、Episode 4，大小寫要一致。"
+   "fingerprint": "003adca506ea608e924f",
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白與畫面小字都已改成大寫的 Episode 5，和其他幕一致；五條指令、M 模式、第一個記憶體請求的說法與條列和 sources.json 相符。"
   },
   "ch06_s02": {
    "fingerprint": "69ae3640f36e4e1f04b3",
@@ -142,9 +142,9 @@
   },
   "ch06_s04": {
    "fingerprint": "cae3215c9fe6e7a101cf",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（on screen: video/src/scenes/ep03/ch06_s04.tsx:124）原文「schedules / the next one」→ 改成「sets the next / timer interrupt」：旁白已把 schedule the next one 改掉，因為會誤解成 OpenSBI 在排下一個程式；畫面還是舊說法，正上方又是 which program runs next?，誤解更明顯。"
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "畫面方塊已改成「sets the next timer interrupt」，和旁白一致，不會再誤解成 OpenSBI 在排下一個程式；STIP、ecall 的順序與 5,825 次中斷都和來源相符。"
   },
   "ch06_s05": {
    "fingerprint": "d41f990c33fc9e36762e",
@@ -178,15 +178,15 @@
   },
   "ch08_s02": {
    "fingerprint": "b6917298b0f3a78cb09a",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（on screen: video/src/scenes/ep03/ch08_s02.tsx:174）原文「each side made sense on its own; the agreement between them didn't match」→ 改成「each side made sense on its own; the agreement between them was broken」：旁白已改成 What was broken was the agreement；畫面還留著 the agreement didn't match，約定不會用 match。"
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "畫面最後一行已改成「the agreement between them was broken」，和旁白一致，也放得下；56 bit、39 bit、丟掉 17 bit 與修正方式都和來源相符。"
   },
   "ch08_s03": {
    "fingerprint": "f6f0bc27c61cd4a615ae",
-   "result": "REVISE",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "（on screen: video/src/scenes/ep03/ch08_s03.tsx:54）原文「the agreements between them / have to match too」→ 改成「these pieces have to / agree with each other」：旁白已改成 all these pieces have to agree with each other；畫面還是舊的 agreements have to match。字變短，第 53 行箭頭的起點可以跟著左移。"
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "畫面已改成「these pieces have to agree with each other」，和旁白一致，箭頭沒有碰到字；六個項目、下一集的問題與商標聲明都和旁白相符。"
   }
  }
 }

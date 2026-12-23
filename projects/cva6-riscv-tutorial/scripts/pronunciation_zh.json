@@ -2,6 +2,41 @@
  "description": "zh pronunciation for Edge TTS, all episodes (scripts/build_audio.py): display = subtitle, tts = spoken; longer entries win.",
  "overrides": [
   {
+   "display": "反相做",
+   "tts": "反向做",
+   "note": "相 went towards the first tone (ep05, audio review, 2026-12-23)"
+  },
+  {
+   "display": "把 1 寫回去",
+   "tts": "把 \"1\" 寫回去",
+   "note": "1 was heard as 意 (ep03), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "是 1 號",
+   "tts": "是 \"1\" 號",
+   "note": "heard as 11 (ep03), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "就知道是 UART",
+   "tts": "就知道是 U-A-R-T",
+   "note": "the T was lost (ep03), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "做 OR",
+   "tts": "做 or",
+   "note": "spelled out, heard as O2 (ep05), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "把 OR",
+   "tts": "把 or",
+   "note": "spelled out, heard as O2 (ep05), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "叫一個 set",
+   "tts": "叫一個 \"zet\"",
+   "note": "set before a comma was heard as shet or se (ep02, audio review, recogniser, 2026-12-23)"
+  },
+  {
    "display": "重置",
    "tts": "崇置",
    "note": "from the NSYSU video"
@@ -233,7 +268,7 @@
   },
   {
    "display": "mtval",
-   "tts": "M T val",
+   "tts": "M T value",
    "note": "the M was lost"
   },
   {
@@ -342,13 +377,8 @@
    "note": "the d of load was lost"
   },
   {
-   "display": "shell 腳本",
-   "tts": "\"shell,\" 腳本",
-   "note": "sounded like xiao4"
-  },
-  {
    "display": "init 印",
-   "tts": "\"init\" 印",
+   "tts": "\"init,\" 印",
    "note": "the i was lost"
   },
   {
@@ -370,11 +400,6 @@
    "display": "atomic 指令",
    "tts": "\"atomic\" 指令",
    "note": "the a was lost"
-  },
-  {
-   "display": "shell 都",
-   "tts": "\"shell,\" 都",
-   "note": "sounded like xiao1"
   },
   {
    "display": "CLINT 的計",

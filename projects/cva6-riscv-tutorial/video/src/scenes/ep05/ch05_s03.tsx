@@ -219,9 +219,9 @@ export const Ch05S03: React.FC<SceneProps> = ({ scene, lang }) => {
       <T x={0} y={728} size={20} color={THEME.textMuted}>
         {zh
           ? "v1.0.0-rc3 的 RTL，pre-layout，tt。目前的 RTL 核心單獨是 1,364 ps，變慢的原因沒有逐條分析"
-          : "RTL v1.0.0-rc3, pre-layout, tt. The core of the current RTL alone needs 1,364 ps; the cause has not been traced"}
+          : "RTL v1.0.0-rc3, pre-layout, tt. The core of the current RTL alone needs 1,364 ps; why it got slower has not been traced"}
         {/* the report names fetch, divider, ALU, counters and multiplier as unchanged after the cut */}
-        <tspan fillOpacity={rest}>{zh ? "。報告點名沒有變短的幾組，不包括 load／store 位址和 CSR" : ". Not among those the report names as unchanged: load/store address, CSR"}</tspan>
+        <tspan fillOpacity={rest}>{zh ? "。報告沒有寫 load／store 位址和 CSR 這兩組有沒有變短" : ". The report does not say if load/store address and CSR changed"}</tspan>
       </T>
       <Appear at={t.many}>
         <Source>

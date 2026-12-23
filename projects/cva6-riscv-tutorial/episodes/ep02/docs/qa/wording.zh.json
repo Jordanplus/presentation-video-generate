@@ -33,16 +33,16 @@
    "note": "64 byte 一條 line、8 個數字、8 次 miss 算得正確；「占」與其他集的「佔」只是字形不同，不影響理解。"
   },
   "ch02_s02": {
-   "fingerprint": "e90b98dff63816fd7444",
+   "fingerprint": "214e5e54711eafec2351",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "offset、index、tag 三段各講用途，6 加 6 個 bit 的說法與畫面欄位相同。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "查了「組」與 set 的關係：先說「每一組叫一個 set」，後面講「哪一組、那一組」聽得懂，6 加 6 個 bit 與 64 組都正確，和標題、重點相符。"
   },
   "ch02_s03": {
-   "fingerprint": "cb4e5ae1cc62424113b4",
+   "fingerprint": "cc862029aa3250170420",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "用兩個相差 4096 byte 的陣列說明為什麼要 8 個 way，64×8×64 byte 等於 32 KiB 正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「組」接續前一幕的說法，和畫面上的 set 對得起來；兩個陣列都用到同樣 8 組、64 × 8 × 64 byte = 32 KiB 都正確。"
   },
   "ch02_s04": {
    "fingerprint": "9e70ad85185f0a2ad054",
@@ -117,10 +117,10 @@
    "note": "TLB 先講用途再給名稱，16 筆同時比對、128 次 ld 只查 1 次表，以及 sfence.vma 的理由都清楚。"
   },
   "ch05_s02": {
-   "fingerprint": "3b9d5d8a3091b50a8a8a",
+   "fingerprint": "40ea2ef7cdb0fdca1bb2",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "說明 TLB 與 cache 同時查的前提是最低 12 bit 不變，VIPT 在解釋之後才出現，順序恰當。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "逐句核對旁白、標題、條列與兩張靜態圖：先講先查 TLB 會變慢，再講 12 個 bit 轉換前後一樣、第 0 週期同時查、第 1 週期比對 tag，用詞是台灣業界說法且初學者聽得懂，圖上的 RTL 與 load_unit.sv 第 229 到 234 行一致。"
   },
   "ch05_s03": {
    "fingerprint": "f2b90bf70aede23bbb03",
@@ -129,10 +129,10 @@
    "note": "查了改過的「而在 CVA6 的 RTL 裡」：指的對象明確，前後通順，和 tag 位元寬度的 RTL 來源相符。"
   },
   "ch06_s01": {
-   "fingerprint": "0905e0d1d55b7af4ef6f",
+   "fingerprint": "212b57de1f3001495320",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "查了權限「最低、最高」與「權限不夠時，有些指令不能執行」：搭配正確，旁白、重點、畫面都已統一。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「就用 environment call 指令」通順，意思正確；重點寫的 ecall 是它的縮寫，畫面程式在 ecall 旁邊也標出 environment call，對得起來。"
   },
   "ch06_s02": {
    "fingerprint": "531723115de73d9b0d88",

@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "ch01_s01": {
-   "fingerprint": "dc256f5bda2a96eebce2",
+   "fingerprint": "6d861ca3f773d1ba5a82",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "ld 走過四個方塊、2,080 與 PASS、問題框、RTL design 到 Fabrication 的流程都依旁白出現；更正後的標籤「the question for this episode」正確，結尾沒有重疊。"
+   "note": "看了 4 個時間點：ld 走過四個方塊、2,080 與 PASS、「the question for this episode」問題框、RTL design 到 Fabrication 的流程依旁白出現，沒有重疊或殘留。"
   },
   "ch01_s02": {
    "fingerprint": "1ad9386e8aa98085e231",
@@ -63,10 +63,10 @@
    "note": "tdat、x14、x7、bne 的流程與 256 支都正確；x9 被多寫的例子標明是假設，兩行說明分開排列、沒有重疊，PASS 與 FAIL 的判斷合理。"
   },
   "ch03_s02": {
-   "fingerprint": "e020f1e31536bfeab895",
+   "fingerprint": "be43e342b55840ca2e8a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "測試程式框內的文字上移後位置平均；signature 逐格填入、Sail 與 RTL 逐格相等，177 × 2 = 354 與兩種配置的圖都正確。"
+   "note": "看 4 個時間點：signature 先出現，再由 Sail 跑出第二份逐格比對，177 × 2 種配置 = 354 與來源一致，RISCOF 外框最後出現；箭頭與文字沒有碰在一起。"
   },
   "ch03_s03": {
    "fingerprint": "63440a95460c071eceda",
@@ -81,16 +81,16 @@
    "note": "產生器、隨機程式、RTL 與 Spike、比對的流程正確；0、全 1、最大、最小的 64-bit 值，以及 ld 到 add 的 a5 箭頭都正確，文字可讀。"
   },
   "ch04_s02": {
-   "fingerprint": "5cbeb49e1d43fed07ba5",
+   "fingerprint": "4263b0a5ef93202d76e8",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "同一個 seed 得到同一支程式，34,214,401 與 123,829,493 的長條比例正確，0 個與 1 個新 RTL 錯誤分開標示，與旁白一致。"
+   "note": "看了 4 個時間點：同一個 seed 得到同一支程式，34,214,401 與 123,829,493 和來源相符、長條按比例，找到 0 個與 1 個 RTL 錯誤分開標示。"
   },
   "ch04_s03": {
-   "fingerprint": "275f031b6affe2f84bef",
+   "fingerprint": "9e41940a6617b4a490ab",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "真實的 FAIL 行標出 131、92613、pc differs；seed 1 執行三次得到三支不同程式，gen.py 的修改前後兩行與說明正確。"
+   "note": "看了 4 個時間點：FAIL 那行的 131、92613、pc differs 與來源相同，seed 1 執行三次得到三支不同程式，gen.py 修改前後兩行與說明正確。"
   },
   "ch04_s04": {
    "fingerprint": "41eedda051bf6f9dd5b4",
@@ -105,10 +105,10 @@
    "note": "123,829,493、add 只走到部分單元、alu.sv 第 203 到 208 行（與原始碼相同）、bit A 與 bit B 的波形都正確，結尾橫幅清楚。"
   },
   "ch05_s02": {
-   "fingerprint": "0dd7f78d77e2457557ac",
+   "fingerprint": "ef17e7f09fbe4275b18f",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "97.1% 與 82.22% 和目標線的位置正確，9,894 ÷ 10,190 = 97.1%，四段排除的數量加總正好是 16,699，waiver 箭頭指到 1,129。"
+   "note": "看了 4 個時間點：97.1%、82.22% 與目標線位置正確，9,894 ÷ 10,190 = 97.1%，排除的四段加起來正好補足 16,699，waiver 箭頭指到 1,129。"
   },
   "ch05_s03": {
    "fingerprint": "6cd91c16b4ce947e86f5",
@@ -117,10 +117,10 @@
    "note": "兩個迴圈的 a5 箭頭分別指到「下一條」與「隔一條」的 bin，2,298、2,281、17 與格子圖一致，文字清楚。"
   },
   "ch05_s04": {
-   "fingerprint": "fac690b9a3543cfdc95f",
+   "fingerprint": "d95f42f287754d3d55bb",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "有比對與關掉比對的兩邊 line 都是 97.1%，並標明是假想的實驗；沒人想到就沒有 bin、只量到指令層、coverage 高低的結論都正確。"
+   "note": "看了 4 個時間點：有比對與關掉比對的兩邊都是 line 97.1%，並標明是假想的實驗；bin 的說明與 coverage 高低兩個結論正確，版面不擠。"
   },
   "ch06_s01": {
    "fingerprint": "5b82d42b0ff6e49ff43f",
@@ -165,22 +165,22 @@
    "note": "27 個次數與 p5_bug_injection.json 相同，7 個只靠一支測試；拿掉 max-01 後 max 變成 0，範圍與正確、錯誤的說法都清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "3b38dd97bebcb11b2728",
+   "fingerprint": "9ce7ea307e509154ac71",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "RTL 與 Spike 一步一步比對，周邊讀取值由 RTL 交給 Spike，471,563,393 與指令、例外、中斷三個數字、6,932 秒都與來源一致。"
+   "note": "看了 6 個時間點：RTL 與 Spike 一步一步比對，周邊讀到的值由 RTL 交給 Spike，471,563,393、三類事件的數量與 6,932 秒都和來源一致。"
   },
   "ch08_s02": {
-   "fingerprint": "ca919d6cc72ee7a5d5aa",
+   "fingerprint": "bd8b474e21cf18690546",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "四項未完成的工作依旁白出現；「Can we say it is all correct?」放得進框內，之後換成 E1 到 E10，2、5、3 的分組與來源一致。"
+   "note": "看 4 個時間點：四項未完成的工作依旁白逐一出現，E1 到 E10 的分類與 2、5、3 的數目和來源一致，右邊已完成的五個數字正確，沒有重疊或切字。"
   },
   "ch08_s03": {
-   "fingerprint": "cb496c926e1376fccafb",
+   "fingerprint": "64597a0b6360686c96ab",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "回到開頭的問題並回答 No，192 格中亮 26 格，三個問題各有答案；更正後的「the load path」標籤正確，商標聲明可讀。"
+   "note": "看了 6 個時間點：回到開頭的問題並回答 No，三個問題各自接到答案，下一集預告圖標「the load path」，商標聲明清楚可讀。"
   }
  }
 }

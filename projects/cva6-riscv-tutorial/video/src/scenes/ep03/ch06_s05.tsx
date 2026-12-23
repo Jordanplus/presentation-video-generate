@@ -36,12 +36,12 @@ export const Ch06S05: React.FC<SceneProps> = ({ scene, lang }) => {
   const plic = at("接著它找到 PLIC", "the kernel finds the PLIC");
   const uart = at("再來找到 UART", "Then it finds the UART");
   const init = at("執行第一支使用者程式", "it runs the first user program");
-  const script = at("它是一段 shell 腳本", "that's a shell script");
+  const script = at("它是一段腳本", "that's a shell script");
   const busybox = at("由 BusyBox 執行", "run by BusyBox");
-  const packs = at("把常用的指令和 shell", "that packs the common");
+  const packs = at("把常用的指令和執行腳本", "that packs the common");
   const checks = at("init 印出幾行", "Init prints a few lines");
-  const shell = at("最後啟動 shell", "then starts a shell");
-  const prompt = at("命令列就出現", "and the prompt appears");
+  const shell = at("最後啟動命令列程式", "then starts a shell");
+  const prompt = at("可以輸入指令的畫面", "and the prompt appears");
   const opening = at("開場看到的", "that's the screen you saw");
   const marks: Mark[] = [
     { line: MODEL, at: model, until: plic, color: S_COLOR },

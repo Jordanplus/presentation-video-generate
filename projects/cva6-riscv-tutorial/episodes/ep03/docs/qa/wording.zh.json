@@ -57,10 +57,10 @@
    "note": "說明裝置也用 load、store 存取，只差在位址；畫面的位址表、DECERR 與旁白的 access fault 前後連得起來。"
   },
   "ch03_s02": {
-   "fingerprint": "018ac8b5ebbd3ac87822",
-   "result": "REVISE",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "REVISE（重點第 3 條）：「Idempotent：讀取會不會改變裝置的狀態」→「Idempotent：讀取是不是沒有副作用」。Idempotent 的意思是沒有副作用，原句答「會」時反而不是 idempotent，和畫面表頭「讀取沒有副作用：是／否」相反；旁白與畫面文字不用改。"
+   "fingerprint": "6fc51705a48af6307c4a",
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "重點改成「讀取是不是沒有副作用」後，答「是」就是 idempotent，和畫面表頭「讀取沒有副作用」方向一致，三個屬性和旁白順序相同。"
   },
   "ch03_s03": {
    "fingerprint": "ea28c707e57ccd0f811a",
@@ -129,10 +129,10 @@
    "note": "重置後的狀態和五條 boot ROM 指令與畫面逐條對應；沒畫出的 nop 有註明，第 5 集的簽章預告也對。"
   },
   "ch06_s02": {
-   "fingerprint": "e58e42fb6d64d8e125f8",
+   "fingerprint": "ba5d80b472c7447dd253",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "OpenSBI 在 M 模式、kernel 在 S 模式的分工清楚；rdtime 由例外接手的四步，畫面與旁白順序相同。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "kernel 用 environment call 指令請 OpenSBI 設定計時器，說法正確通順；重點寫 ecall，畫面程式把兩個名稱放在一起，觀眾對得起來。"
   },
   "ch06_s03": {
    "fingerprint": "168781a4e493171d4bb6",
@@ -147,10 +147,10 @@
    "note": "「處理了 5,825 次中斷」取代「受理」後是自然說法，重點與畫面也同樣寫「處理」；7 號、5 號、9 號中斷都正確。"
   },
   "ch06_s05": {
-   "fingerprint": "45e339861d3c2a75f346",
+   "fingerprint": "ab9692398a66944e24be",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "逐行解說 kernel 找到 PLIC、UART 再執行 init 的紀錄，畫面標註簡短正確，並接回開場的命令列。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白改說「執行腳本的程式」和「命令列程式」，不懂 shell 也聽得懂，和開場的「命令列」同名；init 由 BusyBox 執行、登記 30 個中斷都與來源相符。"
   },
   "ch07_s01": {
    "fingerprint": "a16c9ac533392656e73e",
@@ -165,10 +165,10 @@
    "note": "QBox 上的開機、指令集和中斷編號 5 與 1 都和前面章節接得上，也講明 CPU 是 QEMU，看不出週期與 cache。"
   },
   "ch07_s03": {
-   "fingerprint": "8cbd85863f4a56fbbe49",
-   "result": "REVISE",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "REVISE（重點第 3 條）：「每條指令、每次 trap 與中斷都和 Spike 比對：全部一致」→「每條指令、每次例外與中斷都和 Spike 比對：全部一致」。這一集第 4 章說中斷的處理過程就叫 trap，不能再和中斷並列；旁白、畫面標籤和第 4 集都說「例外」。旁白「6 億 7 千萬個週期」通順，不用改。"
+   "fingerprint": "1970199e0e4a9eaf7cc1",
+   "result": "PASS",
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "重點改成「每次例外與中斷」後和旁白用詞相同；6 億 7 千萬個週期、50 MHz 換算約 13 秒、慢約五百倍，都算過，正確。"
   },
   "ch08_s01": {
    "fingerprint": "6222edcf22c9d70b62a5",

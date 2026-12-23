@@ -27,16 +27,16 @@
    "note": "整條 line 的外框在旁白講到「a whole block」時出現，8 條 line 各 1 miss、7 hits，計數器輸出 8 與預期相符。"
   },
   "ch02_s02": {
-   "fingerprint": "4463f4a864500bb631d5",
+   "fingerprint": "f6075db5526e235fa197",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "offset、index、tag 依旁白逐一出現（另抽 23.5 秒與 27.0 秒確認），位元範圍與數值 0x100001／1／0 正確，箭頭沒有穿過文字。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "逐格看了四個時間點：64 組、offset、index、tag 依旁白出現，0x1_0000_1040 拆成 0x100001／1／0 正確，set 1 亮起後比對 tag 得到 hit，箭頭沒有壓到文字。"
   },
   "ch02_s03": {
-   "fingerprint": "2efba76ebf8915c5975d",
+   "fingerprint": "679994fb8872fbae9d25",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "兩個陣列 index 相同、tag 不同，8 個 way 與 32 KiB 算式正確；格內 tag 字很滿，但放大後仍完整可讀。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "另抽 18.9 到 25.2 秒共四格：一組只放一條 line 時 A、B 互相擠出、接著展開成 8 個 way 的順序與旁白一致；兩個陣列的 index 相同、tag 不同，64 × 8 × 64 = 32 KiB 正確。"
   },
   "ch02_s04": {
    "fingerprint": "c859e9c6606bc92eee32",
@@ -111,22 +111,22 @@
    "note": "兩個 TLB 各 16 筆、128 次 ld 只查 1 次 page table，舊內容變紅後由 sfence.vma 清掉，順序與旁白一致。"
   },
   "ch05_s02": {
-   "fingerprint": "7267a336e2332670bed4",
+   "fingerprint": "42b2bde63458d2a1e096",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "index 6 + offset 6 對齊最低 12 個 bit，第 0、1 週期分欄清楚，RTL 中 vaddr 與 paddr_i 的標記正確；15.2 秒的疊字只是約 0.5 秒的淡入淡出。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 6 個時間點：先查 TLB 再查 cache 的說明、位址切成 page number 與最低 12 bit、cycle 0 同時查、cycle 1 比對 tag，都跟著旁白出現；6 + 6 = 12、箭頭與 RTL 標示正確，文字沒有重疊或被切掉，結尾畫面單獨看也看得懂。"
   },
   "ch05_s03": {
-   "fingerprint": "6489b43d272e0dd84199",
+   "fingerprint": "106b2dff2077f7cd020e",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "bit 12 越過虛線、不在 tag 裡也沒有比對的說明清楚；「larger, more ways」卡片在旁白說到 add ways 時出現（另抽 36.9 秒確認）。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "bit 12 落在虛線左側、不在 tag 裡也沒有比對，兩個實體位址的 tag 都是 0x8_0000 正確；三張卡片的 4／8／4 KiB 算式正確，文字沒有重疊。"
   },
   "ch06_s01": {
-   "fingerprint": "8f2881dc6da773b89d06",
+   "fingerprint": "ecb07dd67c52bc04738d",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "U、S、M 三層依旁白出現，sfence.vma 被擋、ecall 與返回箭頭、M 模式的 trace 都正確，改過的觸發時間沒有太早或太晚。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "U、S、M 三層依旁白出現，英文版的 ecall 旁沒有多出文字，箭頭往下、返回箭頭往上，sfence.vma 引發例外與 M 模式的 trace 都與來源一致。"
   },
   "ch06_s02": {
    "fingerprint": "43e290ea3f1b147692e5",

@@ -55,7 +55,7 @@ export const Ch08S02: React.FC<SceneProps> = ({ scene, lang }) => {
     { name: "FPGA", sub: zh ? "長時間、接近真實速度的執行" : "long runs at close to real speed", subAt: t.long },
     { name: "CDC", sub: zh ? "用工具檢查跨時脈的訊號" : "tool check of clock crossings", subAt: t.noTool },
     { name: zh ? "未知值 X" : "Unknown value X", sub: zh ? "這個模擬器顯示不出來" : "this simulator can't show it", subAt: t.hidden },
-    { name: zh ? "商用工具" : "Commercial tools", sub: zh ? "還沒再驗一次" : "have not confirmed the results", subAt: t.commercial },
+    { name: zh ? "商用工具" : "Commercial tools", sub: zh ? "還沒用它再驗一次" : "have not confirmed the results", subAt: t.commercial },
   ];
   const nameAt = [t.fpga, t.cdc, t.x, t.commercial];
   const group: Record<number, "met" | "partly" | "not"> = { 1: "not", 2: "partly", 3: "met", 4: "met", 5: "partly", 6: "partly", 7: "partly", 8: "partly", 9: "not", 10: "not" };

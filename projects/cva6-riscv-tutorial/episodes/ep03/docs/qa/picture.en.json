@@ -3,10 +3,10 @@
  "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
  "items": {
   "ch01_s01": {
-   "fingerprint": "29ac61c7876f60d56f7a",
+   "fingerprint": "72011e3c0a1cb765e59c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "終端機五行輸出、「不是晶片」與模擬器方塊、核心四項內容、五個空白核取方塊依旁白逐項出現，文字與主控台紀錄一致，沒有重疊。"
+   "note": "終端機五行輸出與主控台紀錄一致，「not a chip」、模擬器、核心四項內容與五個空白核取方塊依旁白逐項出現，結尾畫面完整、沒有重疊。"
   },
   "ch01_s02": {
    "fingerprint": "3142b7b4d662c6f8728f",
@@ -22,9 +22,9 @@
   },
   "ch02_s01": {
    "fingerprint": "74960ff6b369b5463a77",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "valid 第 2 週期拉高、ready 第 4 週期拉高，橘線落在第 4 週期結束的上升緣，虛線框標出不能改變的範圍；AXI4 說明沒有壓到線或方塊。"
   },
   "ch02_s02": {
    "fingerprint": "5bf3cd88798f1ac3622b",
@@ -52,21 +52,21 @@
   },
   "ch03_s02": {
    "fingerprint": "010daebaaef5f1767a0a",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "五個區域的三欄 yes／no 與來源逐格相符，三個屬性依旁白逐欄出現，cacheable 欄連到分流圖，yes 往 memory port、no 往 device side 正確。"
   },
   "ch03_s03": {
-   "fingerprint": "59d2a4541abf556943ae",
+   "fingerprint": "fda7445df625723c1f33",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "左側記憶體三次都讀到 7，右側第一次領走 2 號中斷、第二次讀到 0；下半部被取消的 load 對照（沒影響／中斷遺失）清楚正確。"
+   "note": "左側三次都讀到 7，右側第一次領走 2 號中斷、第二次讀到 0；下半部的 canceled 已是美式拼法，兩種結果的對照清楚。"
   },
   "ch03_s04": {
-   "fingerprint": "396913827ec490fcffcc",
+   "fingerprint": "c9268f1114122ec0387a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "時間軸、三個訊號的波形與 load_unit.sv 第 248 到 250 行對得上，stall_ni 在 lw 成為最老指令時降為 0，程式碼完整沒有被切掉。"
+   "note": "時間軸、三個訊號的波形與 load_unit.sv 第 248 到 250 行對得上，lw 成為最老的指令時 stall_ni 降為 0，程式碼與括號說明都沒有被切掉。"
   },
   "ch04_s01": {
    "fingerprint": "3d118ff21f93dcb509bf",
@@ -76,9 +76,9 @@
   },
   "ch04_s02": {
    "fingerprint": "de9d1a0ca5b65704891d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "mtime、mtimecmp 與比較器的接線正確，RTL 片段與來源相符；數線在 104 拉高、寫入 108 後降為 0，結尾的 107 與 108 對應輸出 0 正確。"
   },
   "ch04_s03": {
    "fingerprint": "89f061daef10d72e7b0b",
@@ -87,28 +87,28 @@
    "note": "ld、add 已提交，中斷落在 addi 之前，四個步驟（mepc、mcause = 7、MIE = 0、PC = mtvec）逐句出現，一般暫存器沒有儲存的提示清楚。"
   },
   "ch04_s04": {
-   "fingerprint": "d1a94fa7239e16a0ef59",
+   "fingerprint": "ee1e66e93d517f631bcf",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "處理程式五個步驟與 main.c 程式碼正確，mret 箭頭回到 addi，範例輸出三行與來源一致，左下終端機沒有碰到箭頭。"
+   "note": "五個步驟依旁白出現，第 3 步改成「write the next time to mtimecmp」後語意清楚、沒有超出方框；mret 的箭頭回到 addi，範例輸出與來源一致。"
   },
   "ch04_s05": {
    "fingerprint": "136ad8a7f5f92003bb54",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "四個編號步驟的方向與順序正確，UART 是 1 號來源、共 30 個來源，讀走字元後訊號線先降、再寫回 1；claim 與 complete 的文字沒有重疊。"
   },
   "ch05_s01": {
    "fingerprint": "9b1406c3c87a65cc516b",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "TCK、TMS、TDI 向內、TDO 向外正確，停止、繼續、讀寫暫存器與自己通往匯流排的路依旁白出現，沒有身分驗證的提醒完整可讀。"
   },
   "ch05_s02": {
    "fingerprint": "c30afd5901642c8add8d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "halt 要求、dpc 存 addi 的位址、跳到 ROM 繞圈、存出 a0、回到 dpc 的順序與旁白一致，箭頭沒有壓到文字，結尾時 PC 回到 addi。"
   },
   "ch05_s03": {
    "fingerprint": "a1e739daa22835a322c9",
@@ -117,34 +117,34 @@
    "note": "dcsr 的 step 是 bit 2，dpc 走一步 +4、壓縮指令 +2，方塊高度代表指令長度；測試腳本與 51 項通過、OpenOCD／GDB 尚未驗證的卡片正確。"
   },
   "ch06_s01": {
-   "fingerprint": "ff0d2bc98b970df6de6e",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "1f9f3570da3df8700e13",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "boot ROM 五條指令、位址與 DRAM 起點都與來源相符，匯流排實測那一行完整，「(Episode 5)」大小寫正確且沒有超出方框。"
   },
   "ch06_s02": {
-   "fingerprint": "1b3d8cd6bbd0585bf3dc",
+   "fingerprint": "b7fe837f9f49a01bfd5c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "U／S／M 三層與 ecall 方向正確，rdtime 的四個步驟編號在圖上與右側文字一致，開機紀錄可讀。"
+   "note": "另抽 15.1 到 19.9 秒共六格：「the kernel may not」後面接上「set the timer」，再換成 ecall，沒有重疊；rdtime 四個步驟的編號與箭頭方向正確。"
   },
   "ch06_s03": {
-   "fingerprint": "e361b4b3e5cdca68eb8a",
+   "fingerprint": "de24903f070e94fb7f92",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "UART 三個欄位分別連到驅動程式、位址與 PLIC 來源 1，DTB 進入映像檔再到 OpenSBI 與 Linux，位址定義的「產生」與「檢查」兩條關係正確。"
+   "note": "UART 的三個欄位分別連到驅動程式、起始位址與 PLIC 1 號來源，DTB 進映像檔再交給 OpenSBI 與 Linux，位址定義的產生與檢查兩條關係正確。"
   },
   "ch06_s04": {
-   "fingerprint": "e8be539bb1ddd26ba59e",
+   "fingerprint": "a812d6804aa92ee879d9",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "計時器中斷 7 → OpenSBI 設 STIP → 5 → ecall → mtimecmp 的路線正確，UART 路線跳過 OpenSBI，5,825 次與來源一致。"
+   "note": "計時器中斷 7、OpenSBI 設 STIP、S 模式中斷 5、ecall、mtimecmp 的路線正確，UART 路線跳過 OpenSBI，5,825 次與來源一致。"
   },
   "ch06_s05": {
-   "fingerprint": "58dddda6337ee170bc0d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "449a1eea52a07cf78282",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "主控台各行與紀錄相符，過長的兩行以刪節號結束，右側說明對準各行；init、BusyBox、shell 依旁白出現，白框標出開場畫面，沒有重疊。"
   },
   "ch07_s01": {
    "fingerprint": "8439ce44174c918299bd",
@@ -165,10 +165,10 @@
    "note": "週期數、指令數與 13.4 秒的算式正確，約 500 倍的說法相符，RTL 與 Spike 逐項相等的對照與 FPGA 尚未開機的提示清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "b0093518bacacd550b9b",
+   "fingerprint": "624bf2b36fcb1ea7dfb3",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "修正前後的設定值與位址範圍正確，時間軸顯示修正前讀到 0、修正後讀到 2，文字沒有重疊。"
+   "note": "看 4 個時間點：修正前後的 NonIdempotentLength 與來源相同，綠框範圍 0x0200_0000 到 0x8000_0000 框住 CLINT、Debug、PLIC、UART，時間軸與 0、2 兩個結果正確；左下角小字已改成單數 erratum，沒有重疊。"
   },
   "ch08_s02": {
    "fingerprint": "1a1255a5daeb6738d671",
@@ -177,10 +177,10 @@
    "note": "56 = 17 + 39 位元、4 位元小例子 1000 → 000、0x80_0000_0000 變成 0 的例子都正確，修正後的檢查與兩個錯誤的對照清楚。"
   },
   "ch08_s03": {
-   "fingerprint": "23e651edb9d58cc1e697",
+   "fingerprint": "211a5f83d1d702c69677",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "五個核取方塊依旁白逐項打勾，再加上除錯路徑；下一集問題與商標聲明完整可讀，結尾畫面單獨看也成立。"
+   "note": "五個核取方塊依旁白逐項打勾，再加上除錯路徑；下一集的問題與商標聲明完整可讀，結尾畫面單獨看也成立。"
   }
  }
 }

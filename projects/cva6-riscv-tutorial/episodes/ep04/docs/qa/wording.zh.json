@@ -69,10 +69,10 @@
    "note": "自我檢查和逐條比對的差別，用多寫一個暫存器的例子講得明白；256 支與來源相符。"
   },
   "ch03_s02": {
-   "fingerprint": "784be18153dda847beb3",
+   "fingerprint": "c04780474666f58b3814",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "改寫後先講 354 份全部相同，再解釋兩種配置，聽得順；「協同處理器」是台灣說法，數字沒有變。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白說「RISC-V 官方的參考模型」，和重點的 Sail 是同一個，畫面也標出 Sail 與「另一個參考模型」；177 支乘 2 種配置等於 354 份，正確。"
   },
   "ch03_s03": {
    "fingerprint": "0b17a79d330444562fb6",
@@ -87,16 +87,16 @@
    "note": "隨機測試為何需要參考模型、產生器刻意挑哪些情況，都用白話說明，沒有生硬譯詞。"
   },
   "ch04_s02": {
-   "fingerprint": "31e84c45d2c9e1855a74",
+   "fingerprint": "ec313c790782c2465867",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "seed 與 regression 第一次出現都有白話解釋，「應該產生同一支程式」和下一幕做不到重現相接；200 個約 3,400 萬條、700 個約 1 億 2,400 萬條、位址轉換測試找到 1 個錯誤，都與驗證報告相符，旁白和畫面條列一致。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "逐句核對旁白、標題、條列與兩張靜態圖：種子和 regression 都在第一次出現時用白話說明，「應該產生同一支程式」和下一幕產生器做不到的轉折接得上，200 與 700 個種子的指令數、全部一致、位址轉換測試找到 1 個錯誤都與驗證報告和驗證計畫相符。"
   },
   "ch04_s03": {
-   "fingerprint": "624b275d55caafd1f63b",
+   "fingerprint": "75bf827844ec642fce9a",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "同一個 seed 產生不同程式的原因說到 Python 的 set 順序，第 131 號程式與第 92,613 個事件和紀錄相符。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「種子」在前一幕已說明英文是 seed，和標題對得起來；「集合」就是重點寫的 Python set，不會和 cache 的 set 混淆，原因與修正都和來源相符。"
   },
   "ch04_s04": {
    "fingerprint": "a525eabd39a80b2333ed",
@@ -111,10 +111,10 @@
    "note": "line 和 toggle coverage 各用一句話說明，add 跑一億次的例子說明了條數為什麼不夠。"
   },
   "ch05_s02": {
-   "fingerprint": "7dbf4f0a58ce8706070d",
+   "fingerprint": "9580a54824671ef57923",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「分母不是直接拿全部的程式碼來算」接得上後面的排除與 waiver；97.1%、82.22% 和兩個門檻都正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "補上「toggle coverage 是」之後句子完整，名稱和前一幕相同；97.1%、82.22%、兩個門檻與下降原因都和來源及重點相符。"
   },
   "ch05_s03": {
    "fingerprint": "4dddf61f88dc763f02f7",
@@ -165,16 +165,16 @@
    "note": "植入 27 個錯誤全部抓到，也講了只改註解的對照；負 1 和 1 做無號比較會選到負 1，正確。"
   },
   "ch07_s03": {
-   "fingerprint": "ed87026eea974ea259f4",
+   "fingerprint": "3764e7abf1e4875f6b82",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「各自都只有一支測試抓得到」不會再被聽成同一支測試；旁白與條列說法相同，範圍也交代清楚。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "標題「27 個全抓到，不等於什麼錯都抓得到」語意清楚，和旁白最後的結論一致；7 個各靠一支測試、只做一種配置，都與來源相符。"
   },
   "ch08_s01": {
-   "fingerprint": "a986f87ea88e5a62e026",
+   "fingerprint": "8a979d19700a062a27f4",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "tandem 的做法和代價都有說明，4 億 7,156 萬與條列的 471,563,393 相符，將近兩小時也正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「從開機到命令列出現」是自然的說法，和第 3 集同名，指的就是重點寫的 shell；4 億 7,156 萬與 471,563,393 相符，6,932 秒確實將近兩小時。"
   },
   "ch08_s02": {
    "fingerprint": "0dac739d6df6ba5a30e5",

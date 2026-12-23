@@ -63,10 +63,10 @@
    "note": "語音辨識比對，沒有人實聽；兩處 ld、riscv-tests、「為例」都正確；fail 聽起來接近 fill，後面接「這叫自我檢查」仍聽得懂，已列入試聽。"
   },
   "ch03_s02": {
-   "fingerprint": "4c8efa8ad9a00313bc6e",
-   "result": "REVISE",
+   "fingerprint": "4eece836590622b330bd",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；Sail 兩次都念錯，開頭的 s 念成 sh，整幕和剪短片段都聽成 show 或「秀」，換過六種拼法仍有一處以上念錯；建議旁白改說「RISC-V 官方的參考模型」，名稱留在畫面上。"
+   "note": "語音辨識比對，沒有人實聽；旁白已改成「RISC-V 官方的參考模型」，上次念錯的 Sail 不再出現；signature、arch-test、RISCOF、177 和 354 都正確，字幕與原文相符。"
   },
   "ch03_s03": {
    "fingerprint": "ff6693b6e2ecff31cd61",
@@ -81,16 +81,16 @@
    "note": "語音辨識比對，沒有人實聽；ld 後面接 add、「挑」、「穿插」、「中斷」都正確；整幕把 Spike 聽成 Spyc，單獨剪出來是 Spike。"
   },
   "ch04_s02": {
-   "fingerprint": "1c81fb3c9ba6880cd112",
-   "result": "REVISE",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；seed 四次都念成接近 sheet，s 的頻率落在中文 ㄕ 的範圍；「200 個 sheet」會被當成另一個字，建議只介紹一次英文，之後都說「種子」。「重跑」「長跑」讀音正確。"
+   "fingerprint": "1dedc426e0cdc5b69dae",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「重跑」送去合成的是同音二聲字「崇跑」、辨識也是「重跑」，3,400 萬與 1 億 2,400 萬都正確，regression 和 RTL 清楚；「都由一個」的「由」聽起來接近「有」，意思不受影響，字幕是原文。"
   },
   "ch04_s03": {
-   "fingerprint": "6bab9b05a7b02987083a",
-   "result": "REVISE",
+   "fingerprint": "f34b8c47ceb1953f2851",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；句中兩個 seed 念成 sheet，set 念成接近 shed，只有句首的 seed 1 正確；建議改說「種子」和「集合」。「重現」讀 chóng，數字正確。"
+   "note": "語音辨識比對，沒有人實聽；上次念錯的 seed、set 已改成「種子」「集合」，整幕辨識與旁白完全相符；「重現」辨識成同一個詞，92,613 等數字正確，字幕與原文相符。"
   },
   "ch04_s04": {
    "fingerprint": "9855a88759f81f904e3c",
@@ -105,10 +105,10 @@
    "note": "語音辨識比對，沒有人實聽；「要量的」讀 liáng，「回答不了」讀 liǎo，add 和「除法」正確；toggle coverage 尾音 l 偏弱，後面有解釋，聽得懂。"
   },
   "ch05_s02": {
-   "fingerprint": "775d656d090d8bd86a07",
-   "result": "REVISE",
+   "fingerprint": "57fde6b8ba3284e5fbec",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；toggle 82.22% 的 toggle 尾音 l 不見，剪出來五次都聽成「它夠」，會變成「它夠 82.22%」；建議改成「toggle coverage 是 82.22%」。「量出來」「重新量」、waiver、其他數字正確。"
+   "note": "語音辨識比對，沒有人實聽；toggle 改成 toggle coverage 之後，整幕和多數片段都聽得出這個詞，少數片段的尾音 l 仍偏弱，但後面接 coverage，聽得懂，已列入試聽；waiver 和各個百分比正確，字幕與原文相符。"
   },
   "ch05_s03": {
    "fingerprint": "5c7a1a28fc2cb9ee809b",
@@ -136,9 +136,9 @@
   },
   "ch06_s03": {
    "fingerprint": "8d51ba459f22dec06d3a",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與旁白完全相符，load、page、cover 都聽得出來；開頭 formal 的尾音 l 偏弱，前兩幕剛講過這個詞，聽得懂，已列入試聽；字幕與原文相符。"
   },
   "ch06_s04": {
    "fingerprint": "2306c8bc450e966610f4",
@@ -165,10 +165,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕辨識與稿子完全相符；「大量」讀四聲 liàng，max 正確，沒有異常停頓。"
   },
   "ch08_s01": {
-   "fingerprint": "774a5ff3af53ac064449",
-   "result": "REVISE",
+   "fingerprint": "6f7ebe3d9f952e2a07ec",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；shell 的 l 不見，整幕和剪短片段都聽成「秀」，整句變成「從開機到秀」，換過五種寫法都一樣；建議改說「從開機到可以輸入指令」。tandem、Linux、UART、數字正確。"
+   "note": "語音辨識比對，沒有人實聽；上次念錯的 shell 已改成「命令列出現」，片段和整幕都正確，斷詞是「命令列／出現」；tandem、UART、4 億 7,156 萬正確，字幕與原文相符。"
   },
   "ch08_s02": {
    "fingerprint": "a6ed1d9b141852214c75",

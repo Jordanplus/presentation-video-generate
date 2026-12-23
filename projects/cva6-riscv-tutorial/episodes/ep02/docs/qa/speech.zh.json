@@ -27,16 +27,16 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「7 次 ld」辨識為 LD，「量到」讀 liáng，「占 8 條」是四聲。"
   },
   "ch02_s02": {
-   "fingerprint": "354345f3b18519a6cf05",
-   "result": "REVISE",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；三處 set 都念成 shed 或 shet，再試複數、加引號等拼法仍然不對；建議旁白改說「組」，英文 set 留在畫面上（新旁白試過，正確）。「切成」是一聲。"
+   "fingerprint": "82e8df11a6d3d46b0d8c",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕比對只有「就得把」照發音表念成同義的「就要把」，其餘與原稿相符；「叫一個 set」整幕辨識為 set，單獨剪出的短片段有時辨識成 swit 或 suit，但頻譜看得到清楚的 s 和短母音 e，判斷不影響理解，字幕仍是原文 set；請使用者試聽這個字。"
   },
   "ch02_s03": {
-   "fingerprint": "d7de38ad2dc73b7d6c5d",
-   "result": "REVISE",
+   "fingerprint": "7fe2c18c91711d2d883e",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；五處 set 都念成 shed 或 shet，換拼法沒有用；建議旁白改說「組」（新旁白試過，正確）。「bit 完全」「cache 裡」已經正確；way 和「位」同音，聽得懂。"
+   "note": "語音辨識比對，沒有人實聽；改稿後的「組」都對，4096、32 K-B 和「相差」「容量」正確；way 和「威」同音，本來就是這個音，旁白當場有定義，聽得懂。"
   },
   "ch02_s04": {
    "fingerprint": "52c40c01cde7c2cf1b29",
@@ -52,9 +52,9 @@
   },
   "ch03_s02": {
    "fingerprint": "0513606bd0b5135509b8",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕把四處 beat 寫成 bit，但單獨剪出來都是 beat，旁白也有定義，列入試聽；ld 辨識為 LD，15、35、20、318 都對。"
   },
   "ch03_s03": {
    "fingerprint": "34be1bd0bd8b2c02dd9a",
@@ -70,9 +70,9 @@
   },
   "ch03_s05": {
    "fingerprint": "ef59686420bb66cdb19b",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 write-through、write buffer、「cache 裡」都對；「空位」和同音字比對是四聲，「更新」是一聲；「都得經過」照發音表讀成「都要經過」。"
   },
   "ch04_s01": {
    "fingerprint": "a2cbaab6c2b463d5e9a0",
@@ -106,15 +106,15 @@
   },
   "ch05_s01": {
    "fingerprint": "83c1dc2298307be8efbe",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；第一次出現的 TLB 逐字母清楚，後面兩處寫成 TOB，L 較弱但前後文聽得懂，列入試聽；ld、sfence.vma、512、128 都對，「還是」是二聲。"
   },
   "ch05_s02": {
-   "fingerprint": "99527351e9ee8f757d23",
-   "result": "REVISE",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「cache 的 set」整幕聽成 casta-shit，set 念成 shet，換拼法沒有用；建議改成「cache 裡的哪一組」（已試，正確）。ld、VIPT、12 個 bit 正確。"
+   "fingerprint": "a019a18adaec00ec5faa",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕轉文字與講稿相符，ld、LSU、offset、index、tag、VIPT 和各句數字單獨剪出再辨識都對，三處 TLB 中第二、三處的 L 偏弱（有時辨識成 TOB），但前文已清楚念過 TLB，不會誤會，字幕是原文；請試聽 13:22、13:24、13:46。"
   },
   "ch05_s03": {
    "fingerprint": "27186a54c4e63c5c100c",
@@ -123,10 +123,10 @@
    "note": "語音辨識比對，沒有人實聽；way 和「位」同音，前一章定義過，聽得懂；K-B 的數字和「當成」正確；「cache 的」剪出來正確。"
   },
   "ch06_s01": {
-   "fingerprint": "3b19d04e7209f06f74e1",
+   "fingerprint": "9a32477295dc6cc6cf0b",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；本日改過的稿逐句比對；「重置」是ㄔㄨㄥˊ；ecall 聽成 equal，音很接近，列入試聽。"
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；改稿後 environment call 辨識正確，不再聽成 equal；sfence.vma 和三種模式都對，「重置」是二聲，「更高」是四聲。"
   },
   "ch06_s02": {
    "fingerprint": "38c0b82e0cd5ee670b2c",
@@ -141,16 +141,16 @@
    "note": "語音辨識比對，沒有人實聽；兩處 ld 都辨識為 LD，PMP 正確；「再量一次」和同音字比對是二聲；TLB 有時寫成 TOB，前一章介紹過，聽得懂。"
   },
   "ch07_s01": {
-   "fingerprint": "88e5f619661ec882fb77",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "ad93e2a6ed4714f7642e",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「寫進 mtval」念成 M、T、value 三段，每次剪出來辨識都一致，後面的「然後跳到」也清楚，mcause、ld、PMP 都聽得出來，字幕仍是原文 mtval。"
   },
   "ch07_s02": {
    "fingerprint": "05b36455ec50f04b8b75",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；PTE、sfence.vma、demand paging 都對，「重做」「重新」是二聲，「替」是四聲。"
   },
   "ch07_s03": {
    "fingerprint": "d7f6ce0fdf596e5e1a36",
@@ -172,9 +172,9 @@
   },
   "ch08_s02": {
    "fingerprint": "50e97b91f17e3973b170",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；beat 單獨剪出來正確，「cache 嗎」、miss handler、Linux 都對，第 3 和第 14 週期正確；「網路」只是辨識寫成「網絡」。"
   }
  }
 }

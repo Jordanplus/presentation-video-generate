@@ -57,16 +57,16 @@
    "note": "語音辨識比對，沒有人實聽；UART's 後接 status，s 音相連，辨識器少寫 s；PMAs 的 M 有念出（查過母音），attributes 念名詞，uses 念動詞，keep reading 正確。"
   },
   "ch03_s03": {
-   "fingerprint": "9aa06d5fc1dec751cdd1",
+   "fingerprint": "206595b2526ee217b00b",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；PLIC 與 0 是寫法差異；a read、read it、you read them、next read 都念 reed（現在式或名詞），claim 正確，沒有漏字。"
+   "note": "語音辨識比對，沒有人實聽；canceled 只改了拼法，兩處念法正確；PLIC 念成一個字，read 都念現在式的 reed，claim 正確，沒有漏字，字幕與原文相符。"
   },
   "ch03_s04": {
-   "fingerprint": "804f28699381b92891d0",
+   "fingerprint": "516a21703ff92e730398",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；waits 被寫成 weights 是同音；CVA6、RTL 逐字母，it can't overlap 的 it 有念出，停頓正常。"
+   "note": "語音辨識比對，沒有人實聽；canceled 只改了拼法，整幕辨識聽得出來；CVA6、RTL 逐字母念，it can't overlap 的 it 有念出來，沒有漏字，字幕與原文相符。"
   },
   "ch04_s01": {
    "fingerprint": "e30b7b5c1883e790c1f2",
@@ -76,9 +76,9 @@
   },
   "ch04_s02": {
    "fingerprint": "fecb7f6c896d3b9d754d",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；兩處 mtimecmp 都念成 M-time compare，mtime、CLINT、SoC、RTL 正確；Four ticks later 和 32,768、100、104、108 都念得出來，字幕顯示的是原文 mtimecmp。"
   },
   "ch04_s03": {
    "fingerprint": "73179654d3bccae3d930",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；dcsr、dpc、GDB 逐字母，real test scripts 的 real 念 reel，they use、engineers use 念動詞，51 正確。"
   },
   "ch06_s01": {
-   "fingerprint": "5852536da2fbcac5a8ba",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "8751ae0cac64b67fd9e3",
+   "result": "PASS",
+   "by": "audio reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與旁白完全相符；A product's 句首的 A 有念出來，They read 念 reed，a0、a1、DRAM、SoC、boot ROM 正確，字幕與原文相符。"
   },
   "ch06_s02": {
    "fingerprint": "a6c81bc33624a4b2f5f6",

@@ -45,7 +45,7 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
     parts: at("而 cache 的 offset", "in this cache the offset"),
     exact: at("剛好也是 12 個 bit", "is exactly 12 bits"),
     c0: at("所以在第 0 週期", "So in cycle 0"),
-    set: at("去選 cache 的 set", "to select the set"),
+    set: at("決定要看 cache 裡的哪一組", "to select the set"),
     tlb: at("同時去查 TLB", "while the TLB lookup"),
     c1: at("到第 1 週期", "By cycle 1"),
     pa: at("實體位址出來了", "the physical address is ready"),

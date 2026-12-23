@@ -180,14 +180,14 @@ export const Ch07S02: React.FC<SceneProps> = ({ scene, lang }) => {
           </T>
         </Appear>
         <T x={30} y={OY + 200} size={24} color={THEME.textMuted}>
-          {zh ? "word 1～8" : "word 1–8"}
+          {zh ? "word 1～8" : "words 1–8"}
         </T>
         <Appear at={t.hash}>
           <Lines x={30} y={OY + 268} lines={zh ? ["公鑰的", "雜湊值"] : ["hash of the", "public key"]} size={26} weight={700} anchor="start" />
         </Appear>
         {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => word(i, lx + ((i - 1) % 4) * cw, OY + 176 + Math.floor((i - 1) / 4) * 68, hashed))}
         <T x={30} y={OY + 338} size={24} color={THEME.textMuted}>
-          {zh ? "word 9～31" : "word 9–31"}
+          {zh ? "word 9～31" : "words 9–31"}
         </T>
         <rect x={lx} y={OY + 324} width={4 * cw - 8} height={178} rx={6} fill="none" stroke={THEME.textMuted} strokeOpacity={0.45} strokeWidth={2.5} />
         <T x={lx + 2 * cw} y={OY + 413} size={28} color={THEME.textMuted} anchor="middle">

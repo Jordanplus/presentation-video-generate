@@ -52,7 +52,7 @@ export const Ch03S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const pipe = at("這對 pipeline", "That's a problem for");
   const cancel = at("因為指令在提交之前", "because any instruction");
   const early = at("一般的 load 提早", "If an ordinary load goes");
-  const cancelled = at("再被取消，頂多", "and gets cancelled");
+  const cancelled = at("再被取消，頂多", "and gets canceled");
   const harmless = at("頂多白讀一次", "no harm done");
   const bad = at("可是讀 claim 的", "If a load from claim");
   const gone = at("中斷就不見了", "the interrupt is gone");

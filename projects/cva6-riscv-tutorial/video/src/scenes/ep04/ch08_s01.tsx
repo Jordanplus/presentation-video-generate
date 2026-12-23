@@ -47,7 +47,7 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
     hand: at("直接由 RTL 交給 Spike", "goes straight from the RTL"),
     path: at("兩邊就會走同一條路", "so both take the same path"),
     price: at("代價是", "The price is"),
-    count: at("從開機到 shell", "From reset to the shell"),
+    count: at("從開機到命令列出現", "From reset to the shell"),
     number: at("4 億 7,156 萬", "about 472 million"),
     insns: at("包括指令", "instructions, exceptions"),
     traps: at("例外", "exceptions, and"),

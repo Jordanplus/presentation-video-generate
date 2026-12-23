@@ -66,7 +66,7 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
         <T x={NEW.x + NEW.w / 2} y={NEW.y + 128} size={60} weight={700} color={THEME.textSecondary} anchor="middle">1,364 ps</T>
       </Appear>
       <Appear at={t.why} until={t.back}>
-        <T x={(OLD.x + NEW.x + NEW.w) / 2} y={320} size={32} weight={600} color={THEME.textSecondary} anchor="middle">{zh ? "變長的原因還沒有查清楚" : "why it grew hasn't been worked out"}</T>
+        <T x={(OLD.x + NEW.x + NEW.w) / 2} y={320} size={32} weight={600} color={THEME.textSecondary} anchor="middle">{zh ? "變長的原因還沒有查清楚" : "exactly why it grew is unknown"}</T>
       </Appear>
 
       </g>

@@ -27,16 +27,16 @@
    "note": "一次搬 8 byte 先打叉，再框出 64 byte 的 line；讀到第 9 個時第二條被框起來，結尾 8 條各 1 miss、7 hit，和計數器輸出 8 一致。"
   },
   "ch02_s02": {
-   "fingerprint": "5c73a79733aafb833e89",
+   "fingerprint": "9ea8b0fdae5747a969c9",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "位址 0x1_0000_1040 依旁白切成 offset 0、index 1、tag 0x100001，index 的線指到 set 1，兩邊的 tag 接到比較器後得到 hit，數值正確。"
+   "note": "看了 4 個時間點：位址 0x1_0000_1040 依序拆成 offset 0、index 1、tag 0x100001，位元範圍 5–0、11–6、55–12 正確；旁白改說「哪一組」後，畫面仍標 set 0 到 set 63，和前面「每一組叫一個 set」對得上，箭頭與 hit 都沒有壓到字。"
   },
   "ch02_s03": {
-   "fingerprint": "251c5a2ceea7801c5194",
+   "fingerprint": "4da722597db9c37364ec",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "兩個陣列的 index 都是 0、tag 不同；先演只有一個位置時被擠出去，再展開 8 個 way 並存，算式 32 KiB 正確，結尾畫出 8 個 way 全滿時換掉一條。"
+   "note": "旁白改成「一組」後，擠出去的動畫、8 個 way 展開和 64 × 8 × 64 = 32 KiB 仍跟著旁白出現；兩個陣列 index 相同、tag 不同，收尾畫面沒有重疊。"
   },
   "ch02_s04": {
    "fingerprint": "d6bcba3581c6d874134b",
@@ -52,9 +52,9 @@
   },
   "ch03_s02": {
    "fingerprint": "11175803ba71e6454c71",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "4 個 beat 到齊後閘門才打開，資料寫進 cache 並交給 ld；下方 15 變 35、428 變 568、第二遍都是 318，和來源一致，字都讀得清楚。"
   },
   "ch03_s03": {
    "fingerprint": "76f185a0986eef0f19bc",
@@ -70,9 +70,9 @@
   },
   "ch03_s05": {
    "fingerprint": "936c575b76c67dc6cdf4",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "line 在、不在、要換掉三種情況分格畫出，每筆 sd 都經匯流排到記憶體，write buffer 有空位時處理器繼續做，收尾時匯流排標成橘色，沒有重疊。"
   },
   "ch04_s01": {
    "fingerprint": "42539ed3a5bf01bea649",
@@ -106,27 +106,27 @@
   },
   "ch05_s01": {
    "fingerprint": "66451b581b86fc0afec2",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "兩個 TLB 各 16 筆，ld 128 次、查表 1 次；page table 改成 0x10_0005 之後，sfence.vma 把 TLB 裡舊的那一筆清掉，也註明新位址只是示意。"
   },
   "ch05_s02": {
-   "fingerprint": "4dbee8c62fff4b039c0b",
+   "fingerprint": "29a1d1ca059dbcb5f534",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "index 6 加 offset 6 剛好對齊最低 12 bit，第 0 週期同時查 TLB 和 D-cache，第 1 週期比對 tag；RTL 節錄裡的 vaddr 和 paddr_i 標示正確。"
+   "note": "逐段看過 6 張圖：位址切成 page 編號與最低 12 bit、index 6 + offset 6 對齊、第 0 與第 1 週期的先後、RTL 內容與 vaddr／paddr_i 標示都正確，並跟旁白同步，文字沒有重疊。"
   },
   "ch05_s03": {
-   "fingerprint": "0683ad9dfd4d5a2238d8",
+   "fingerprint": "dd7227d625d1ef1f5e7b",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "bit 12 跨過不變的分界線並標紅，兩個實體位址的 tag 都是 0x8_0000、只差 bit 12，計算正確；三張卡片的 4、8、4 KiB 和打勾打叉也正確。"
+   "note": "bit 12 落在會變的那一側並標紅，兩個實體位址的 tag 都是 0x8_0000 所以被當成同一條 line，三張卡片的 4、8、4 KiB 和打勾打叉都正確。"
   },
   "ch06_s01": {
-   "fingerprint": "c5ea3833afeda9475e7c",
+   "fingerprint": "ca316c0cc30d46fd9bea",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "U、S、M 三層標成權限最低、管理 page table、權限最高，sfence.vma 的虛線框和例外、ecall 與返回的箭頭都跟上新旁白，收尾沒有重疊。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "旁白念到 environment call 時 ecall 箭頭剛好出現，下方新加的英文全名完整可讀，沒有碰到箭頭或畫面邊緣；三層權限與 M 模式的 trace 也正確。"
   },
   "ch06_s02": {
    "fingerprint": "30cd8d723ad39bbea69e",
@@ -141,16 +141,16 @@
    "note": "四項檢查依旁白逐列出現，例外編號 4、13、5、5 正確；結尾的時間圖把讀 cache 和檢查上下並排，資料在第 1 週期拿到，文字沒有擠在一起。"
   },
   "ch07_s01": {
-   "fingerprint": "bf4cbb661bcd11b759a6",
-   "result": "",
-   "by": "",
-   "note": ""
+   "fingerprint": "82adc0e3fd2955705dd2",
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "看了 4 個時間點：page fault（load：13）和 access fault（load：5）分別接在對應的方塊下，mcause、mtval 的說明正確；最後的範例輸出 mcause 7、mcause 5 和位址與來源一致，5 號那行有標紅，文字沒有重疊。"
   },
   "ch07_s02": {
    "fingerprint": "ffa6771bd44ed79ed144",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "①到⑤的順序和旁白一致，填好 PTE 後箭頭轉綠並回到同一條 sd 重做，程式節錄與執行輸出完整，demand paging 的收尾畫面單獨看也懂。"
   },
   "ch07_s03": {
    "fingerprint": "ef6d22465819e4291d31",
@@ -172,9 +172,9 @@
   },
   "ch08_s02": {
    "fingerprint": "1842472b75453036b07f",
-   "result": "",
-   "by": "",
-   "note": ""
+   "result": "PASS",
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "第 3 週期送出請求、第 14 週期最後一個 beat，中間標成「匯流排上有什麼？」；往記憶體與周邊的分路、檔名和商標聲明都完整，沒有相疊。"
   }
  }
 }

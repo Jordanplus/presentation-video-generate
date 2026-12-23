@@ -21,10 +21,10 @@
    "note": "語音辨識比對，沒有人實聽；逐字相符；netlist、placement、tape-out、pre-layout、PPA 剪短後仍辨識正確，「量到」是二聲。"
   },
   "ch02_s01": {
-   "fingerprint": "a1b95337bde91d3b9ec3",
+   "fingerprint": "17ab65e7a45b65cc15ab",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；35 萬 8 千正確，差異只是數字寫法；整幕聽得出 NAND、OR、AND、Yosys，「挑」讀一聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；單獨剪出再辨識，兩處「反相」都是「反向」的音、音高下降符合第四聲，「把 OR、AND 和反相做在一起」和「35 萬 8 千個元件」（辨識為 358000）都對，字幕是原文；請試聽 2:28、2:46、2:47、2:57。"
   },
   "ch02_s02": {
    "fingerprint": "8ba22cff5329bc97d2cc",
@@ -39,10 +39,10 @@
    "note": "語音辨識比對，沒有人實聽；fakeram 整幕和剪短片段都聽成 fake RAM；SRAM、memory compiler、32 KiB、154.5 ps 正確，cache 被寫成同音的 cash。"
   },
   "ch03_s01": {
-   "fingerprint": "d2b1c12305a4ff367d44",
-   "result": "REVISE",
+   "fingerprint": "0eea17ddac85420e1c04",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；setup 兩處的 s 頻率正確，聽得出 setup；但兩個 slack 開頭的 s 念成 sh，整幕聽成 shlack，而且這裡是第一次介紹這個詞；發音表改寫 zlack，試合成後整幕和片段都聽成 slack。"
+   "note": "語音辨識比對，沒有人實聽；兩個 slack 在整幕和片段都聽成 slack，不再是 shlack；setup time 正確，「setup 是 30 ps」的 setup 念得很快，偶爾聽成 situp，但聽得懂，已列入試聽；數字和字幕正確。"
   },
   "ch03_s02": {
    "fingerprint": "2a93842cf97c6804168f",
@@ -87,16 +87,16 @@
    "note": "語音辨識比對，沒有人實聽；atomic、CoreMark、1,381、1,383、12.6% 正確；「重跑」讀 chóng，「兩處」讀 chù，「幾乎」讀一聲。"
   },
   "ch05_s01": {
-   "fingerprint": "ad7c8cafd2f2d5e12c90",
-   "result": "REVISE",
+   "fingerprint": "2d7cc964f098de1cf8cd",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；兩處要改：字幕「load 的」單獨顯示 0.32 秒，來不及看；「load store unit」的 load 掉了尾音 d，兩種長度的片段都聽成 low store unit，改寫 loadd 後聽成 load store unit。其餘正確。"
+   "note": "語音辨識比對，沒有人實聽；load store unit 的 load 已聽得出尾音 d，不再是 low；上次一閃而過的字幕已併入整句，這一幕最短的一條顯示 1.5 秒；1,365 和其他內容正確，字幕與原文相符。"
   },
   "ch05_s02": {
-   "fingerprint": "f32eda956277325b83cd",
-   "result": "REVISE",
+   "fingerprint": "756c9ace171a9ab5d7c0",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「一條 addi」的 d 和 I 糊在一起，片段聽成「A 呆」「愛呆」，只用聽的不容易懂；發音表把 add 加引號後，整幕和片段都聽成 add I。「得多等」念成「要多等」，意思相同；「重跑」「對調」正確。"
+   "note": "語音辨識比對，沒有人實聽；「一條 addi」整幕和片段都聽成 add I，兩處 ld 也正確；「得多等」念成「要多等」，意思相同；254、317、25% 正確，字幕與原文相符。"
   },
   "ch05_s03": {
    "fingerprint": "b26bcd24892c1ef6de07",
@@ -111,10 +111,10 @@
    "note": "語音辨識比對，沒有人實聽；718,855、783,633、951、1,024 都正確，差異只是數字寫法；「要量過」的音高和同音字「良」一致，是二聲。"
   },
   "ch05_s05": {
-   "fingerprint": "d26305c3f1a8feb45a3f",
-   "result": "REVISE",
+   "fingerprint": "2819554b10a045772038",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「還有 load 和 store」的 load 掉了尾音 d，兩種長度的片段都聽成 low；加引號後聽成 load 和 store。「得一起切」念成「要一起切」，意思相同，「切」讀一聲。"
+   "note": "語音辨識比對，沒有人實聽；「還有 load 和 store」的 load 在整幕和片段都聽得出來，不再是 low；「得一起切」念成「要一起切」，意思相同；12%、21%、1,000 ps 正確，字幕與原文相符。"
   },
   "ch06_s01": {
    "fingerprint": "d5905669159e51beec11",
@@ -129,10 +129,10 @@
    "note": "語音辨識比對，沒有人實聽；netlist、Dhrystone、mW、皮焦耳正確；way 的發音正確，但和「位」同音，第 2 集介紹過 8 個 way，聽得懂，已列入試聽。"
   },
   "ch06_s03": {
-   "fingerprint": "6178fd7ad2629d556765",
-   "result": "REVISE",
+   "fingerprint": "4922c9a02de62ffab161",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；sign-off 開頭的 s 念成 sh，整幕以外的片段多半聽成 shine off；改寫 zsign-off 後，整幕和片段都聽成 sign off。「線長」「當成」和其他內容正確。"
+   "note": "語音辨識比對，沒有人實聽；sign-off 在整幕和四種長度的片段都聽成 sign off，不再是 shine off；tape-out、「線長當成 0」（當讀四聲）正確，字幕與原文相符。"
   },
   "ch07_s01": {
    "fingerprint": "b111f41cb58e6fa1d375",
@@ -141,10 +141,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；Ed25519、SoC、byte、core complex 正確，「載入」讀四聲。"
   },
   "ch07_s02": {
-   "fingerprint": "09d7d230826e9db11fc6",
-   "result": "REVISE",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「所以 1 永遠變不回 0」的 1 念成四聲，三次都聽成「亦永遠」，數字聽不出來；把 1 加引號後讀一聲，整幕辨識完全相符。boot ROM、OTP、「改不了」正確。"
+   "fingerprint": "e0bf990029a8726707ee",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「做 OR」的 OR 念成單字且清楚，「所以 1 永遠變不回 0」、「改不了」、「重置」、boot ROM 和 OTP 都正確，字幕是原文。"
   },
   "ch07_s03": {
    "fingerprint": "90f34f563f7e331dd1fc",
@@ -183,16 +183,16 @@
    "note": "語音辨識比對，沒有人實聽；逐字相符；tape-out、DFT、CDC、JTAG、FPGA、netlist 剪短後仍正確，「差多遠」「相同」讀音正確。"
   },
   "ch08_s02": {
-   "fingerprint": "02ac312612e5f1b38703",
-   "result": "REVISE",
+   "fingerprint": "8c3cfc6fd8ef0e54be44",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；cache line 的 cache 尾音和 line 黏在一起，sh 變得接近 s，整幕和片段都聽成 cast line；改寫「cache- line」後聽成 cash line，只多 0.2 秒停頓。ld、beat、AXI、TLB 正確；「C 程式」聽起來接近「西程式」，前後文聽得懂，已列入試聽。"
+   "note": "語音辨識比對，沒有人實聽；cache line 在整幕和片段都聽成 cash line，不再是 cast line，中間只有很短的停頓；ld、add、beat、AXI 正確；「C 程式」聽起來接近「西程式」，前後文聽得懂，已列入試聽；字幕與原文相符。"
   },
   "ch08_s03": {
-   "fingerprint": "32254c79c8c3a2720759",
-   "result": "REVISE",
+   "fingerprint": "61271f2be93c36e26832",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「挑一個 module」的尾音 l 不見，兩種長度的片段都聽成「媽主」；改寫 modual 後聽成 module。「都要量」是二聲，Verilator、Yosys、OpenSTA、Eclipse Foundation 正確。"
+   "note": "語音辨識比對，沒有人實聽；「挑一個 module」在整幕和帶前後文的片段都聽成 module，尾音已出來，只剪這個詞時仍聽不清楚，已列入試聽；新改的「執行時間」、ld、Verilator、Yosys、OpenSTA 正確，字幕與原文相符。"
   }
  }
 }

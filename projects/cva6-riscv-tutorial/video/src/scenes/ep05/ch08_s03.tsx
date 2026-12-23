@@ -19,7 +19,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const sec = useCurrentFrame() / useVideoConfig().fps;
   const t = {
-    one: at("第一，效能", "First, performance"),
+    one: at("第一，執行時間", "First, execution time"),
     count: at("週期數乘上", "the number of cycles"),
     length: at("週期長度", "the length of a cycle"),
     both: at("兩邊都要量", "so measure both"),
@@ -158,7 +158,7 @@ export const Ch08S03: React.FC<SceneProps> = ({ scene, lang }) => {
       {[t.one, t.two, t.three].map((on, i) => (
         <Appear key={i} at={-1} until={on}>
           <T x={cardX(i) + CW / 2} y={360} size={60} weight={700} color={THEME.textMuted} anchor="middle">
-            {(zh ? ["效能", "測試", "數字"] : ["performance", "tests", "numbers"])[i]}
+            {(zh ? ["執行時間", "測試", "數字"] : ["execution time", "tests", "numbers"])[i]}
           </T>
         </Appear>
       ))}

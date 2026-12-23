@@ -39,10 +39,10 @@
    "note": "語音辨識比對，沒有人實聽；two 32-kilobyte 剪三段都聽成 two 32，沒有變成 232；ASAP7、SRAM、fakeram 正確，PhD 的 H 較快，列入試聽；uses、use 念動詞，estimate 念名詞，154.5 正確。"
   },
   "ch03_s01": {
-   "fingerprint": "496ded84158aa00f4359",
-   "result": "REVISE",
+   "fingerprint": "2f2948a2910f79728239",
+   "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「before the next edge. It can't arrive」要改：句首的 It 沒有念出來，can't 之前是靜音，全幕與兩段短段都只有 Can't arrive；其餘數字 1,000、30、970、900、70 正確。"
+   "note": "語音辨識比對，沒有人實聽；上次漏掉的句首 It 已念出來，整幕和片段都是 It can't arrive；setup、slack 和 1,000、30、970、900、70 正確，整幕辨識與旁白完全相符，字幕也相符。"
   },
   "ch03_s02": {
    "fingerprint": "dee20ef8a13883fc7118",
@@ -63,10 +63,10 @@
    "note": "語音辨識比對，沒有人實聽；差異只有寫法；tt、ss、ff 逐字母，STA 正確，1,383、723、495、909 正確，停頓正常。"
   },
   "ch04_s01": {
-   "fingerprint": "42cb818538fed8f2ac2e",
-   "result": "REVISE",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「converts data width」要改：width 念得像 with，字中的 d 聽不到、尾音 th 極弱，全幕與三段短段都被聽成 converts data with；converts 念動詞正確，just read 念 red，UART、I/O 與各數字正確。"
+   "fingerprint": "d4ec8eaf0177d9dc9876",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全幕轉文字與稿子一致，converts 單獨剪出辨識正確，且音高、音長都落在第二音節（動詞重音），just read 是過去式，UART 念成一個詞，結尾 everything slows down 完整、沒有被切掉，字幕顯示原文。"
   },
   "ch04_s02": {
    "fingerprint": "3ad7fdcd93a8a90fd463",
@@ -189,10 +189,10 @@
    "note": "語音辨識比對，沒有人實聽；over AXI 念字母，A 與 X 相連、A 較短，共振峰仍有 A 的滑音，列入試聽；We've 的 ve 併入 followed，不影響意思，也列入試聽；TLB、PMP、1,365 正確。"
   },
   "ch08_s03": {
-   "fingerprint": "812d7a5b1c5df0cdcbad",
+   "fingerprint": "a6a3be40e1d84e8a0da2",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；Yosys 只是拼法差異；CVA6、OpenSTA、OpenHW、Verilator 正確，keep reading 念 reed，Thanks 有念出，單句列舉停頓正常。"
+   "note": "語音辨識比對，沒有人實聽；新改的 execution time is the number of cycles 念得正確；CVA6、Verilator、Yosys、OpenSTA、OpenHW 和句尾的 Thanks 都念得出來，字幕與原文相符。"
   }
  }
 }

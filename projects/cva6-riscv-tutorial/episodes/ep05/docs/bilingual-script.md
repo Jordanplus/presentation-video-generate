@@ -7,7 +7,7 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 32 幕
-- **預估總時長**：中文約 `21:11`、英文約 `25:00`；兩種語言各自成片
+- **預估總時長**：中文約 `21:12`、英文約 `25:00`；兩種語言各自成片
 
 ## 章節時長總覽
 
@@ -16,7 +16,7 @@
 | Ch 1 | 開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?） | 3 | 01:56 | 02:13 |
 | Ch 2 | 合成：替 RTL 挑邏輯閘（Synthesis: Choosing Gates for the RTL） | 3 | 02:08 | 02:20 |
 | Ch 3 | 時序分析：最快能跑多快（Static Timing Analysis: How Fast Can It Go?） | 4 | 02:32 | 02:58 |
-| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:03 | 03:22 |
+| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:03 | 03:21 |
 | Ch 5 | 案例二：load 多切一級（Case 2: One More Stage for the Load） | 5 | 03:16 | 03:56 |
 | Ch 6 | 面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them） | 3 | 02:00 | 02:14 |
 | Ch 7 | 安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?） | 7 | 04:23 | 05:32 |
@@ -199,7 +199,7 @@ Even with one design, every chip comes out slightly faster or slower, and voltag
 
 ## Chapter 4｜案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck）
 
-### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~48.3s / EN ~58.8s)
+### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~48.3s / EN ~57.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：最慢的路徑在 CPU 外面
 - **畫面中文重點字卡**：核心單獨 1,323 ps；core complex 1,581 ps（較早的 RTL） / 最慢的路徑：I/O 端的 128 → 64 bit 寬度轉換 / 全部共用一個時脈，所以全部跟著慢
@@ -211,7 +211,7 @@ Even with one design, every chip comes out slightly faster or slower, and voltag
 現在可以找瓶頸了。在這個專案較早的一版 RTL 上，核心單獨分析，最短週期是 1,323 ps。剛才報告裡的 1,364 ps 是後來的版本，變長的原因還沒有查清楚。回到較早的這一版：把匯流排和周邊一起放進來的 core complex，要 1,581 ps。也就是說，限制頻率的不是 CPU。最慢的路徑在核心外面，是匯流排上一個轉換寬度的電路：核心這邊的資料是 128 bit，UART 這類 I/O 那邊是 64 bit，中間要轉換。我們的陣列在主記憶體，那些 ld 不會經過它。但是整個 core complex 共用一個時脈，它慢，大家都要跟著慢。
 
 **【English Narration】**  
-Now we can look for the bottleneck. In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds. The 1,364 in the report we just read is from a later version, and exactly why it grew hasn't been worked out. In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581. So the CPU wasn't what limited the frequency. The slowest path was outside the core, in a circuit that converts data width: 128 bits on the core side, 64 bits on the side with I/O devices like the UART. Our array is in main memory, so those loads never go through that converter. But the whole core complex shares one clock. If the converter is slow, everything runs slow with it.
+Now we can look for the bottleneck. In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds. The 1,364 in the report we just read is from a later version, and exactly why it grew is unknown. In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581. So the CPU wasn't what limited the frequency. The slowest path was outside the core, in a circuit that converts the width of the data: 128 bits on the core side, 64 bits on the side with I/O devices like the UART. Our array is in main memory, so those loads never go through it. But the whole core complex shares one clock. If the converter is slow, everything slows down.
 
 ---
 
@@ -590,18 +590,18 @@ Let's look back at this one load. In Episode 1 it went through six pipeline stag
 
 ---
 
-### `ch08_s03` — Three Habits to Take with You (`diagram` · ZH ~38.5s / EN ~47.1s)
+### `ch08_s03` — Three Habits to Take with You (`diagram` · ZH ~39.0s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：記住三個習慣
-- **畫面中文重點字卡**：效能＝週期數 × 週期長度，兩邊都要量 / PASS 要有意義，測試得抓得到錯 / 看到數字先問：什麼製程、哪個 corner、跑什麼程式？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
+- **畫面中文重點字卡**：執行時間＝週期數 × 週期長度，兩邊都要量 / PASS 要有意義，測試得抓得到錯 / 看到數字先問：什麼製程、哪個 corner、跑什麼程式？ / CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書
 - **畫面英文標題（`MainVideoEn`）**：Three Habits to Take with You
-- **畫面英文重點字卡**：Performance = cycles × period: measure both / A PASS counts only if the test can catch a bug / For any number, ask: which process, which corner, which program? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
+- **畫面英文重點字卡**：Execution time = cycles × period: measure both / A PASS counts only if the test can catch a bug / For any number, ask: which process, which corner, which program? / CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW
 - **程式化動畫規格**：左側 40% 依序出現三條習慣，每條配一個小圖示：① 乘號與兩個方塊；② 一隻被放大鏡照到的蟲；③ 問號與數字。說到「自己動手」時，右側出現一列工具名稱卡：Verilator（模擬 | Simulation）、Yosys（合成 | Synthesis）、OpenSTA（時序 | Timing）。說到商標那句時，畫面底部出現聲明字卡，停留至少 4 秒：「CVA6 是 Eclipse Foundation AISBL 的商標；本影片未經 Eclipse Foundation 或 OpenHW 背書 | CVA6 is a trademark of Eclipse Foundation AISBL; this video is not endorsed by the Eclipse Foundation or OpenHW」最後淡出到系列名稱與品牌標誌。
 
 **【中文旁白】**  
-五集到這裡結束，請記得三件事。第一，效能是週期數乘上週期長度，兩邊都要量。第二，測試通過時，先問它抓不抓得到錯。第三，看到數字，先問條件：什麼製程、哪個 corner、跑什麼程式。接下來，換你自己動手。CVA6 的原始碼是公開的，模擬用的 Verilator、合成用的 Yosys、時序分析用的 OpenSTA，也都開源。從那條 ld 開始，挑一個 module 讀下去。最後說明，CVA6 是 Eclipse Foundation 的商標，這個系列沒有經過 Eclipse Foundation 或 OpenHW 的背書。謝謝收看。
+五集到這裡結束，請記得三件事。第一，執行時間是週期數乘上週期長度，兩邊都要量。第二，測試通過時，先問它抓不抓得到錯。第三，看到數字，先問條件：什麼製程、哪個 corner、跑什麼程式。接下來，換你自己動手。CVA6 的原始碼是公開的，模擬用的 Verilator、合成用的 Yosys、時序分析用的 OpenSTA，也都開源。從那條 ld 開始，挑一個 module 讀下去。最後說明，CVA6 是 Eclipse Foundation 的商標，這個系列沒有經過 Eclipse Foundation 或 OpenHW 的背書。謝謝收看。
 
 **【English Narration】**  
-That's all five episodes. Remember three things. First, performance is the number of cycles times the length of a cycle, so measure both. Second, when a test passes, ask whether it could have caught a bug. Third, when you see a number, ask about the conditions: which process, which corner, which program. Now it's your turn. The CVA6 source code is public, and the tools are open source too: Verilator for simulation, Yosys for synthesis, and OpenSTA for timing. Start from that one load, pick a module, and keep reading. CVA6 is a trademark of the Eclipse Foundation, and this series is not endorsed by the Eclipse Foundation or OpenHW. Thanks for watching.
+That's all five episodes. Remember three things. First, execution time is the number of cycles times the length of a cycle, so measure both. Second, when a test passes, ask whether it could have caught a bug. Third, when you see a number, ask about the conditions: which process, which corner, which program. Now it's your turn. The CVA6 source code is public, and the tools are open source too: Verilator for simulation, Yosys for synthesis, and OpenSTA for timing. Start from that one load, pick a module, and keep reading. CVA6 is a trademark of the Eclipse Foundation, and this series is not endorsed by the Eclipse Foundation or OpenHW. Thanks for watching.
 
 ---

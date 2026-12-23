@@ -196,7 +196,7 @@ export const Ch08S01: React.FC<SceneProps> = ({ scene, lang }) => {
         <Mark x={GOT.x + GOT.w + 60} y={ROW_Y[2] + RH / 2} ok />
       </Appear>
       <Source>
-        {zh ? "errata AE0024；測試 speculative_claim.S；修正前 cv64a60ax_config_pkg.sv，修正後 cv64a60ax_nofd_config_pkg.sv；時間與位址未按比例" : "errata AE0024; test speculative_claim.S; before: cv64a60ax_config_pkg.sv, after: cv64a60ax_nofd_config_pkg.sv; time and addresses not to scale"}
+        {zh ? "errata AE0024；測試 speculative_claim.S；修正前 cv64a60ax_config_pkg.sv，修正後 cv64a60ax_nofd_config_pkg.sv；時間與位址未按比例" : "erratum AE0024; test speculative_claim.S; before: cv64a60ax_config_pkg.sv, after: cv64a60ax_nofd_config_pkg.sv; time and addresses not to scale"}
       </Source>
     </Stage>
   );

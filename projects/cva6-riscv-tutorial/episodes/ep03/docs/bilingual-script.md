@@ -7,7 +7,7 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 30 幕
-- **預估總時長**：中文約 `21:03`、英文約 `24:17`；兩種語言各自成片
+- **預估總時長**：中文約 `21:06`、英文約 `24:17`；兩種語言各自成片
 
 ## 章節時長總覽
 
@@ -18,7 +18,7 @@
 | Ch 3 | 位址表：每個位址各有規矩（The Address Map: Every Address Has Rules） | 4 | 02:44 | 03:00 |
 | Ch 4 | 中斷：裝置怎麼通知核心（Interrupts: How Devices Get Attention） | 5 | 03:31 | 03:56 |
 | Ch 5 | 除錯：核心卡住了，怎麼看進去（Debug: Looking Inside a Stuck Core） | 3 | 02:09 | 02:22 |
-| Ch 6 | 開機流程：從重置到命令列（The Boot Chain: From Reset to a Shell） | 5 | 03:27 | 03:57 |
+| Ch 6 | 開機流程：從重置到命令列（The Boot Chain: From Reset to a Shell） | 5 | 03:30 | 03:57 |
 | Ch 7 | 同一份映像檔，三個平台（One Image, Three Platforms） | 3 | 01:58 | 02:57 |
 | Ch 8 | 兩個整合時真的踩到的錯誤（Two Real Integration Bugs） | 3 | 02:20 | 02:42 |
 
@@ -161,7 +161,7 @@ Memory is connected. What about the other devices? The core talks to them with t
 ### `ch03_s02` — Three Attributes for Every Region (`diagram` · ZH ~43.2s / EN ~49.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：每段位址的三個屬性
-- **畫面中文重點字卡**：可執行：能不能從這裡抓指令 / 可快取：資料能不能留在 cache / Idempotent：讀取會不會改變裝置的狀態 / 能不能快取，也決定走哪個 port，兩者一定一致
+- **畫面中文重點字卡**：可執行：能不能從這裡抓指令 / 可快取：資料能不能留在 cache / Idempotent：讀取是不是沒有副作用 / 能不能快取，也決定走哪個 port，兩者一定一致
 - **畫面英文標題（`MainVideoEn`）**：Three Attributes for Every Region
 - **畫面英文重點字卡**：Executable: may instructions be fetched here? / Cacheable: may the data be kept in the cache? / Idempotent: is reading it free of side effects? / Cacheable also picks the port, so the two always agree
 - **程式化動畫規格**：Table with 5 rows and 3 yes/no columns 'executable', 'cacheable', 'idempotent (reading changes nothing)'. Rows: DRAM yes/yes/yes; boot ROM yes/no/yes; UART no/no/no; CLINT no/no/no; PLIC no/no/no. [ZH sentences 2-3: 「CVA6 有一份參數設定，叫…」 to 「RISC-V 規格叫它 PM…」] title chip: 'PMA = Physical Memory Attributes'. [ZH sentences 5-7: 「第一，能不能執行：從 UAR…」 to 「第三，讀取會不會有副作用，下…」] one column per sentence, in the order executable, cacheable, idempotent. With the cacheable column a small loop icon at the UART row: 'cached status = old status'. [ZH sentences 8-9: 「Core complex 還…」 to 「兩件事用同一組規則，就不會互…」] the cacheable column feeds a two-way switch: 'yes -> memory port', 'no -> device side'; our load's path to DRAM highlighted cyan. Values from the reference SoC.
@@ -186,7 +186,7 @@ Different addresses come with different rules. CVA6 has a set of parameters call
 什麼叫讀取有副作用？一般的記憶體，讀一百次，內容都一樣。有些裝置的暫存器不是這樣，你一讀，它的狀態就變了。管中斷的 PLIC 有一個暫存器，叫 claim。讀它的意思是：把現在最優先的中斷交給我。讀完，這個中斷就被領走了；如果沒有別的中斷在等，再讀一次只會拿到 0。這對 pipeline 是個麻煩，因為指令在提交之前，都可能被取消。一般的 load 提早送出去再被取消，頂多白讀一次。可是讀 claim 的 load 提早送出去再被取消，中斷就不見了。
 
 **【English Narration】**  
-What does it mean for a read to have side effects? Ordinary memory gives you the same answer if you read it a hundred times. Some device registers change the moment you read them. The PLIC, which manages interrupts, has a register called claim. Reading it means: hand me the most important pending interrupt. After that, the interrupt is taken, and if nothing else is waiting, the next read returns 0. That's a problem for a pipeline, because any instruction can be cancelled before it commits. If an ordinary load goes out early and gets cancelled, no harm done. If a load from claim does, the interrupt is gone.
+What does it mean for a read to have side effects? Ordinary memory gives you the same answer if you read it a hundred times. Some device registers change the moment you read them. The PLIC, which manages interrupts, has a register called claim. Reading it means: hand me the most important pending interrupt. After that, the interrupt is taken, and if nothing else is waiting, the next read returns 0. That's a problem for a pipeline, because any instruction can be canceled before it commits. If an ordinary load goes out early and gets canceled, no harm done. If a load from claim does, the interrupt is gone.
 
 ---
 
@@ -207,7 +207,7 @@ assign stall_ni = (inflight_stores || not_commit_time)
 所以 CVA6 對這種位址有一條規則：load 要等到自己是最老的一條指令，才能送出去。最老的意思是，前面的指令都已經提交，不會再害它被取消。看 RTL 的這幾行。第一行在問：現在是不是還沒輪到這條 load 提交？第二行在問：前面的 store 是不是還沒全部送完？只要有一個答案是「是」，而且位址落在有副作用的區域，stall 訊號就是 1，這條 load 停下來等。代價是會慢一點，因為它不能和前面的指令重疊執行。
 
 **【English Narration】**  
-So CVA6 has a rule for these addresses: a load can't go out until it's the oldest instruction in the machine. Oldest means everything before it has committed, so nothing ahead of it can get it cancelled. Look at the RTL. The first line asks: is it not yet this load's turn to commit? The second asks: are earlier stores still on their way out? If either answer is yes, and the address has side effects, the stall signal goes high and the load waits. The cost is speed: it can't overlap with earlier instructions.
+So CVA6 has a rule for these addresses: a load can't go out until it's the oldest instruction in the machine. Oldest means everything before it has committed, so nothing ahead of it can get it canceled. Look at the RTL. The first line asks: is it not yet this load's turn to commit? The second asks: are earlier stores still on their way out? If either answer is yes, and the address has side effects, the stall signal goes high and the load waits. The cost is speed: it can't overlap with earlier instructions.
 
 ---
 
@@ -357,7 +357,7 @@ Once you have halt, single-stepping is easy. A register called dcsr has a bit ca
 零件都有了，現在開機。重置放開以後，核心在 M 模式，中斷是關著的。它抓第一條指令的位址是固定的，由 SoC 接線決定，指到 boot ROM，也就是固定寫在晶片裡的一小段程式。參考 SoC 的 boot ROM 只有五條指令。先把核心的編號讀到 a0，再把 a1 清成 0。後面三條，是從 ROM 裡讀出 DRAM 的起始位址，然後跳過去。我們的實測也看得到這一刻：記憶體 port 上的第一個請求，就是 DRAM 的開頭。產品的 boot ROM 還可以先檢查簽章，第 5 集會講。
 
 **【English Narration】**  
-We have all the parts, so let's boot. When reset is released, the core is in M mode with interrupts off. The address of its first instruction is fixed by how the SoC is wired, and it points to the boot ROM, a small program built into the chip. In the reference SoC, that's only five instructions. They read the core's ID into a0 and clear a1. Then the last three load the starting address of DRAM and jump there. You can see that moment in our measurement: the very first request on the memory port is for the start of DRAM. A product's boot ROM can also check a signature first. That's in episode 5.
+We have all the parts, so let's boot. When reset is released, the core is in M mode with interrupts off. The address of its first instruction is fixed by how the SoC is wired, and it points to the boot ROM, a small program built into the chip. In the reference SoC, that's only five instructions. They read the core's ID into a0 and clear a1. Then the last three load the starting address of DRAM and jump there. You can see that moment in our measurement: the very first request on the memory port is for the start of DRAM. A product's boot ROM can also check a signature first. That's in Episode 5.
 
 ---
 
@@ -370,7 +370,7 @@ We have all the parts, so let's boot. When reset is released, the core is in M m
 - **程式化動畫規格**：Boot chain at the left, box 'OpenSBI (M mode)' lit. Centre, [ZH sentences 1-3: 「DRAM 的開頭放的是 Op…」 to 「Linux 的主程式叫 ke…」] three stacked layers 'programs (U mode)', 'Linux kernel (S mode)', 'OpenSBI (M mode)', and below them 'CVA6 + CLINT'. [ZH sentences 4-5: 「有些事情 kernel 沒有…」 to 「兩邊的約定叫 SBI」] arrow 'ecall: set the next timer' from the kernel down to OpenSBI, label 'SBI'. [ZH sentences 7-8: 「例如讀時間的指令 rdtim…」 to 「OpenSBI 接到這個例外…」] arrow sequence for `rdtime`: '1 rdtime (S mode)' -> '2 illegal instruction, trap to M mode' -> '3 OpenSBI reads CLINT mtime' -> '4 value back in the register, continue'. Right: real console lines: `OpenSBI v1.9` / `Platform Timer Device : aclint-mtimer @ 32768Hz` / `Domain0 Next Mode : S-mode`.
 
 **【中文旁白】**  
-DRAM 的開頭放的是 OpenSBI。它是一套開源的韌體，在權限最高的 M 模式執行，開完機以後也不會離開。Linux 的主程式叫 kernel，在低一級的 S 模式。有些事情 kernel 沒有權限做，例如設定計時器，就用 ecall 這條指令，請 OpenSBI 幫忙。兩邊的約定叫 SBI。OpenSBI 還會補上硬體沒有做的部分。例如讀時間的指令 rdtime，CVA6 沒有實作，一執行就會產生例外。OpenSBI 接到這個例外，去讀 CLINT 的 mtime，把結果放回暫存器，再讓 kernel 繼續。
+DRAM 的開頭放的是 OpenSBI。它是一套開源的韌體，在權限最高的 M 模式執行，開完機以後也不會離開。Linux 的主程式叫 kernel，在低一級的 S 模式。有些事情 kernel 沒有權限做，例如設定計時器，就用 environment call 指令，請 OpenSBI 幫忙。兩邊的約定叫 SBI。OpenSBI 還會補上硬體沒有做的部分。例如讀時間的指令 rdtime，CVA6 沒有實作，一執行就會產生例外。OpenSBI 接到這個例外，去讀 CLINT 的 mtime，把結果放回暫存器，再讓 kernel 繼續。
 
 **【English Narration】**  
 At the start of DRAM sits OpenSBI, open-source firmware that runs in M mode, the highest privilege level, and stays there after boot. The main program of Linux is called the kernel, and it runs one level down, in S mode. Some things the kernel isn't allowed to do, like setting the timer, so it uses the ecall instruction to ask OpenSBI. The agreement between them is called SBI. OpenSBI also fills in for missing hardware. Take rdtime, the instruction that reads the time. CVA6 doesn't implement it, so it causes an exception. OpenSBI catches that, reads mtime from the CLINT, puts the result in the register, and lets the kernel continue.
@@ -409,7 +409,7 @@ Under Linux, the timer interrupt takes one extra hop. The CLINT's timer interrup
 
 ---
 
-### `ch06_s05` — Linux Comes Up (`diagram` · ZH ~40.2s / EN ~46.2s)
+### `ch06_s05` — Linux Comes Up (`diagram` · ZH ~43.4s / EN ~46.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：Linux 開起來了
 - **畫面中文重點字卡**：Kernel 依序找到機器型號、PLIC、UART / Kernel 時間 10.78 秒：執行第一支使用者程式 init / BusyBox 提供 shell / 畫面全部是 RTL 模擬真正的紀錄
@@ -418,7 +418,7 @@ Under Linux, the timer interrupt takes one extra hop. The CLINT's timer interrup
 - **程式化動畫規格**：Boot chain at the left, 'Linux kernel' then 'shell' light up. Centre: terminal with real lines of the RTL run, revealed one by one, [ZH sentences 3-9: 「第一行的機器名稱，就是從 d…」 to 「init 印出幾行檢查用的訊…」] `[    0.000000] Machine model: CVA6 reference SoC (CV64A60AX without F/D)` / `[    8.597045] riscv-plic: interrupt-controller@c000000: mapped 30 interrupts ...` / `[   10.021392] 10000000.serial: ttyS0 at MMIO 0x10000000 ... is a 16550A` / `[   10.782318] Run /init as init process` / `CVA6-SOC-BOOT-OK` / `~ #`. Right margin notes tied to lines: 'from the device tree', 'PLIC', 'UART', 'first user program', 'shell'. [ZH sentence 10: 「開場看到的那個畫面，就是這樣…」] a mini version of the five-box checklist from ch01_s01 slides in next to the prompt, still unticked (ticked in the closing scene). Small print: 'time in brackets = kernel time, seconds'.
 
 **【中文旁白】**  
-接下來輪到 Linux 的 kernel。畫面上是 RTL 模擬真正印出來的紀錄。第一行的機器名稱，就是從 device tree 讀來的。接著它找到 PLIC，登記了 30 個中斷。再來找到 UART，把它當成輸出文字的地方。kernel 自己準備好以後，執行第一支使用者程式，叫 init。它是一段 shell 腳本，由 BusyBox 執行。BusyBox 是一個小程式，把常用的指令和 shell 都包在一起。init 印出幾行檢查用的訊息，最後啟動 shell，命令列就出現了。開場看到的那個畫面，就是這樣來的。
+接下來輪到 Linux 的 kernel。畫面上是 RTL 模擬真正印出來的紀錄。第一行的機器名稱，就是從 device tree 讀來的。接著它找到 PLIC，登記了 30 個中斷。再來找到 UART，把它當成輸出文字的地方。kernel 自己準備好以後，執行第一支使用者程式，叫 init。它是一段腳本，由 BusyBox 執行。BusyBox 是一個小程式，把常用的指令和執行腳本的程式都包在一起。init 印出幾行檢查用的訊息，最後啟動命令列程式，可以輸入指令的畫面就出現了。開場看到的那個畫面，就是這樣來的。
 
 **【English Narration】**  
 Now it's the Linux kernel's turn. On the screen is the actual log from the RTL simulation. The machine name on the first line comes from the device tree. Next, the kernel finds the PLIC and registers 30 interrupts. Then it finds the UART and makes it the console. Once the kernel is ready, it runs the first user program, called init. Here, that's a shell script run by BusyBox, a small program that packs the common commands and a shell into one. Init prints a few lines that our automated check looks for, then starts a shell, and the prompt appears. And that's the screen you saw at the beginning.
@@ -462,7 +462,7 @@ Let's watch it boot. This is real output from QBox, running the same image we wa
 ### `ch07_s03` — What Happened in the RTL's 1.9 Hours (`diagram` · ZH ~31.5s / EN ~47.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：RTL 那 1.9 小時裡發生了什麼
-- **畫面中文重點字卡**：6.7 億個週期、4.7 億條指令 / 用 50 MHz 換算，同樣的週期數大約 13 秒 / 每條指令、每次 trap 與中斷都和 Spike 比對：全部一致 / 這是模擬；還沒有在 FPGA 上開機
+- **畫面中文重點字卡**：6.7 億個週期、4.7 億條指令 / 用 50 MHz 換算，同樣的週期數大約 13 秒 / 每條指令、每次例外與中斷都和 Spike 比對：全部一致 / 這是模擬；還沒有在 FPGA 上開機
 - **畫面英文標題（`MainVideoEn`）**：What Happened in the RTL's 1.9 Hours
 - **畫面英文重點字卡**：671 million cycles, 472 million instructions / At 50 MHz, the same cycles would take about 13 seconds / Every instruction, trap and interrupt compared with Spike: all match / This is simulation; no FPGA boot yet
 - **程式化動畫規格**：[ZH sentence 2: 「那 1.9 小時，它模擬了…」] Left: counters roll up to '671,239,117 cycles' and '471,517,122 instructions'. [ZH sentence 3: 「照參考 SoC 的 50 M…」] a formula card '671,239,117 cycles / 50 MHz = 13.4 s' next to '6,932 s simulated on a computer', bar lengths 1 : 516. [ZH sentence 4: 「慢，但有價值：每條提交的指令…」] two parallel tapes 'CVA6 RTL' and 'Spike' advancing in step, an '=' between each pair of entries, counter '471,563,393 events, all equal'. [ZH sentence 5: 「比了什麼、比不到什麼，下一集…」] tag 'Episode 4'. [ZH sentence 6: 「這是模擬，還沒有在 FPG…」] a grey card 'FPGA: not started'. Small print: 'cycle count with the testbench memory model, not a real DRAM'; 'device reads and counter values are handed from the RTL to Spike, not compared'.

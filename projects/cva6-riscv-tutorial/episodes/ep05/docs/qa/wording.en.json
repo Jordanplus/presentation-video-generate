@@ -69,10 +69,10 @@
    "note": "tt、ss、ff 三個 corner 的條件與頻率 723、495、909 MHz，旁白與重點相同。"
   },
   "ch04_s01": {
-   "fingerprint": "c9ac2c6ec743a4ada338",
+   "fingerprint": "790c408a8c4633e7b876",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "說清楚 1,323 與 1,364 是不同版本的 RTL，也說明 converter 為什麼會拖慢整個 core complex。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "旁白、標題、重點和畫面一致：1,323、1,364、1,581 ps 與 128 轉 64 bit 都和來源相符；改寫後的「is unknown」和「converts the width of the data」自然好懂，畫面上的「hasn't been worked out」意思相同。"
   },
   "ch04_s02": {
    "fingerprint": "309f5eac0f486e70dcd6",
@@ -195,10 +195,10 @@
    "note": "回顧五集的數字：5 變 4、多 15 個週期、4 個 beat、1,365 條，和前面各集相同。"
   },
   "ch08_s03": {
-   "fingerprint": "9f46e29abfacaaa666a3",
+   "fingerprint": "f7b5a08d81fb9f8adc5a",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "三個習慣與收尾自然，Verilator、Yosys、OpenSTA 大小寫正確，商標聲明也在。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "第一個習慣改成 Execution time = cycles × period 是正確的說法，旁白、條列、畫面三處一致，也和 ch01_s02 的式子相同；其餘兩個習慣、工具名稱與商標聲明都沒有問題。"
   }
  }
 }

@@ -15,12 +15,12 @@
 | :--- | :--- | :---: | :---: | :---: |
 | Ch 1 | 答案對，不等於 CPU 對（A Right Answer Is Not a Right CPU） | 3 | 01:56 | 02:12 |
 | Ch 2 | 和參考模型逐條比對（Comparing Against a Reference Model） | 6 | 03:54 | 04:48 |
-| Ch 3 | 現成的指令集測試（Ready-Made ISA Tests） | 3 | 02:03 | 02:29 |
+| Ch 3 | 現成的指令集測試（Ready-Made ISA Tests） | 3 | 02:01 | 02:29 |
 | Ch 4 | 隨機測試，和一次真實的 FAIL（Random Tests, and One Real FAIL） | 4 | 02:35 | 03:09 |
-| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:29 | 03:11 |
+| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:30 | 03:11 |
 | Ch 6 | Formal：不跑測試，直接證明（Formal: Proof Without Running Tests） | 4 | 03:00 | 03:30 |
 | Ch 7 | 誰來檢查 checker？（Who Checks the Checkers?） | 3 | 01:59 | 02:26 |
-| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left） | 3 | 02:02 | 02:38 |
+| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left） | 3 | 02:03 | 02:38 |
 
 ---
 
@@ -190,7 +190,7 @@ With a reference in hand, we need programs to run. riscv-tests is a public set o
 
 ---
 
-### `ch03_s02` — riscv-arch-test: Compare Signatures With a Second Model (`diagram` · ZH ~43.7s / EN ~50.4s)
+### `ch03_s02` — riscv-arch-test: Compare Signatures With a Second Model (`diagram` · ZH ~41.5s / EN ~50.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：riscv-arch-test：再請另一個模型核對
 - **畫面中文重點字卡**：程式把結果依序存進記憶體：signature / Sail：RISC-V 官方模型，不同於 Spike / 177 支 × 2 種配置＝354 份，全部相同
@@ -199,7 +199,7 @@ With a reference in hand, we need programs to run. riscv-tests is a public set o
 - **程式化動畫規格**：Left: box '測試程式 / test program' with an arrow to a memory strip of 8 cells filling one by one, label 'signature', with [ZH「叫做 signature」 | EN "called the signature"]. Two copies of the strip: upper from 'CVA6 RTL', lower from 'Sail（官方模型） / Sail (official model)', with [ZH「另一個參考模型 Sail」 | EN "another reference model, Sail"]; an equals sign between them, label '一字不差 / identical'. Around the whole flow a thin frame labelled 'RISCOF', with [ZH「RISCOF」 | EN "RISCOF"]. Bottom: '177 支 × 2 種配置 = 354 份 signature，全部相同 / 177 tests x 2 configurations = 354 signatures, all identical', with [ZH「354 份」 | EN "354 signatures"]; small note '兩種配置：有、沒有協同處理器介面 / two configurations: with and without the coprocessor interface'.
 
 **【中文旁白】**  
-第二組是 riscv-arch-test，用來檢查設計是否符合 RISC-V 指令集。它的做法不同：程式把算出來的值，依序存進一塊記憶體，跑完再把這塊記憶體整個讀出來，叫做 signature。接著用另一個參考模型 Sail 跑同一支程式，兩份 signature 必須一字不差。Sail 是 RISC-V 官方的模型，多一份答案，就多一次核對。這個專案選了 177 支，在兩種配置上都跑，共 354 份，全部相同。兩種配置的差別，是有沒有協同處理器介面，也就是讓核心外接自訂運算電路的介面。負責執行和比對的工具，叫 RISCOF。
+第二組是 riscv-arch-test，用來檢查設計是否符合 RISC-V 指令集。它的做法不同：程式把算出來的值，依序存進一塊記憶體，跑完再把這塊記憶體整個讀出來，叫做 signature。接著用 RISC-V 官方的參考模型跑同一支程式，兩份 signature 必須一字不差。多一份答案，就多一次核對。這個專案選了 177 支，在兩種配置上都跑，共 354 份，全部相同。兩種配置的差別，是有沒有協同處理器介面，也就是讓核心外接自訂運算電路的介面。負責執行和比對的工具，叫 RISCOF。
 
 **【English Narration】**  
 The second set is riscv-arch-test, which checks that a design follows the RISC-V instruction set. It works differently. The program stores each result into a block of memory, and at the end we read out the whole block. That block is called the signature. Then we run the same program on another reference model, Sail, and the two signatures must be identical. Sail is RISC-V's official model, so it gives us a second opinion. The project selected 177 tests and ran them on two configurations, with and without the coprocessor interface, which lets you attach your own custom circuits to the core. That makes 354 signatures, and all of them match. The tool that runs and compares them is called RISCOF.
@@ -242,21 +242,21 @@ If people can't write them all, let the computer do it. For random testing you w
 
 ### `ch04_s02` — A Seed Must Give the Same Program Again (`diagram` · ZH ~37.3s / EN ~42.1s)
 
-- **畫面中文標題（`MainVideoZh`）**：同一個 seed，要能產生同一支程式
-- **畫面中文重點字卡**：seed：決定隨機程式內容的一個數字 / 平常的 regression：200 個 seed，每種配置約 3,400 萬條 / 長跑：700 個 seed，每種配置約 1 億 2,400 萬條，全部一致
+- **畫面中文標題（`MainVideoZh`）**：同一個種子（seed），要能產生同一支程式
+- **畫面中文重點字卡**：種子（seed）：決定隨機程式內容的一個數字 / 平常的 regression：200 個 seed，每種配置約 3,400 萬條 / 長跑：700 個 seed，每種配置約 1 億 2,400 萬條，全部一致
 - **畫面英文標題（`MainVideoEn`）**：A Seed Must Give the Same Program Again
 - **畫面英文重點字卡**：Seed: the number a random program is generated from / Every regression: 200 seeds, about 34 million instructions per configuration / Long run: 700 seeds, about 124 million per configuration, no mismatch
 - **程式化動畫規格**：Top: 'seed 7' -> generator -> 'program A', and again 'seed 7' -> generator -> 'program A', an equals sign between the two, with [ZH「同一個 seed」 | EN "The same seed"]. (seed 7 is only an example; label it '示意 / example'.) Below, two horizontal bars to scale: 'regression：200 seeds，34,214,401 條 / instructions' with [ZH「200 個 seed」 | EN "200 seeds"] and '長跑 / long run：700 seeds，123,829,493 條 / instructions' with [ZH「700 個 seed」 | EN "700 seeds"], both ending in '全部一致 / 0 mismatches'. Note under the bars: '沒有協同處理器介面的配置；另一種配置數字相近 / configuration without the coprocessor interface; the other one is similar'. Right corner, with [ZH「找到過一個」 | EN "did find one"]: small box 'MMU 隨機測試 / MMU random test：1 個 RTL 錯誤 / 1 RTL bug (AE0031)'.
 
 **【中文旁白】**  
-每支隨機程式，都由一個數字決定，叫做 seed，種子。同一個 seed 應該產生同一支程式，這樣發現錯誤之後，才能再產生一次來找原因。設計改過之後，要把所有測試重跑一遍，這叫 regression。其中的隨機測試用 200 個 seed，每種配置約 3,400 萬條指令。另外有一次長跑，用 700 個 seed，每種配置約 1 億 2,400 萬條，全部一致。這組測試沒有找到新的 RTL 錯誤；另一組專門測位址轉換的，找到過一個。
+每支隨機程式，都由一個數字決定，叫做種子。同一個種子應該產生同一支程式，這樣發現錯誤之後，才能再產生一次來找原因。設計改過之後，要把所有測試重跑一遍，這叫 regression。其中的隨機測試用 200 個種子，每種配置約 3,400 萬條指令。另外有一次長跑，用 700 個種子，每種配置約 1 億 2,400 萬條，全部一致。這組測試沒有找到新的 RTL 錯誤；另一組專門測位址轉換的，找到過一個。
 
 **【English Narration】**  
 Every random program comes from a single number, called the seed. The same seed should always produce the same program, so when something fails you can generate it again and look for the cause. After a design change, you rerun all the tests. That is called a regression. In it, the random test uses 200 seeds, about 34 million instructions per configuration. There was also one long run with 700 seeds, about 124 million instructions per configuration, without a single mismatch. This set has not found a new RTL bug. A separate random test, aimed at address translation, did find one.
 
 ---
 
-### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~39.3s / EN ~47.1s)
+### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~39.0s / EN ~47.1s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 seed，每次都是不同的程式
 - **畫面中文重點字卡**：第 131 號程式，第 92,613 個事件：指令位址不同 / seed 1 執行 3 次，得到 3 支不同的程式 / 原因：逐一取出 Python 的 set，順序不固定
@@ -265,7 +265,7 @@ Every random program comes from a single number, called the seed. The same seed 
 - **程式化動畫規格**：Top: real log line in red, with [ZH「第 92,613 個事件」 | EN "event 92,613"]: 'rnd_isa_131 … TANDEM-MISMATCH at event 92613: pc differs'. Middle, with [ZH「執行三次」 | EN "run three times"]: 'seed 1' with three arrows to three differently coloured files 'program A', 'program B', 'program C', red not-equal signs between them. Bottom: code diff, file name 'dv/random_isa/gen.py': red line '- for reg in {a, b}:' and green line '+ for reg in dict.fromkeys((a, b)):   # in order', the red one with [ZH「一個 set」 | EN "a Python set"], the green one with [ZH「有固定順序的寫法」 | EN "in a fixed order"].
 
 **【中文旁白】**  
-2026 年 12 月的一次完整 regression，隨機測試 FAIL 了。第 131 號程式，在第 92,613 個事件，RTL 和 Spike 的指令位址不同。照理說，用同一個 seed 再產生一次，就能重現。但是這支產生器做不到：同一個 seed，每次產生的程式都不同。seed 1 執行三次，得到三支不同的程式。原因在產生器的 Python 程式碼：它從一個 set，也就是集合裡，逐一取出暫存器名稱，而集合的順序，每次執行都可能不同。修正很小：改成有固定順序的寫法。
+2026 年 12 月的一次完整 regression，隨機測試 FAIL 了。第 131 號程式，在第 92,613 個事件，RTL 和 Spike 的指令位址不同。照理說，用同一個種子再產生一次，就能重現。但是這支產生器做不到：同一個種子，每次產生的程式都不同。種子設成 1，執行三次，得到三支不同的程式。原因在產生器的 Python 程式碼：它從一個集合裡，逐一取出暫存器名稱，而集合的順序，每次執行都可能不同。修正很小：改成有固定順序的寫法。
 
 **【English Narration】**  
 In a full regression in December 2026, the random test failed. In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses. Normally you generate the program again from the same seed and replay the failure. This generator could not do that. It produced a different program every time, even with the same seed. Seed 1, run three times, gave three different programs. The cause was in the generator's Python code. It looped over register names stored in a Python set, and the order of a set can change from one run to the next. The fix was small: loop over the names in a fixed order.
@@ -306,7 +306,7 @@ More than a hundred million instructions. Is that enough? The count can't answer
 
 ---
 
-### `ch05_s02` — CVA6's Numbers: 97.1% and 82.22% (`diagram` · ZH ~38.8s / EN ~48.3s)
+### `ch05_s02` — CVA6's Numbers: 97.1% and 82.22% (`diagram` · ZH ~39.5s / EN ~48.3s)
 
 - **畫面中文標題（`MainVideoZh`）**：CVA6 的數字：97.1% 和 82.22%
 - **畫面中文重點字卡**：line 97.1%，門檻 95%：達到 / toggle 82.22%，門檻 85%：沒達到 / line 原本 100%，加了新電路才下降 / waiver：排除某一項，要附理由和證據
@@ -315,7 +315,7 @@ More than a hundred million instructions. Is that enough? The count can't answer
 - **程式化動畫規格**：Two horizontal gauges. 'line' filled to 97.1% with a target mark at 95% and a green tick, with [ZH「97.1%」 | EN "97.1 percent"]; 'toggle' filled to 82.22% with a target mark at 85% and an amber cross, with [ZH「82.22%」 | EN "82.22 percent"]. Below, with [ZH「本來是 100%」 | EN "used to be 100 percent"], a two-step line: '100%（12 月 9 日 / Dec 9）' -> '加入新電路 / new circuits added' -> '97.1%（12 月 14 日 / Dec 14）'. Then, with [ZH「分母不是直接拿全部的程式碼來算」 | EN "the denominator"], a funnel for line: '登記的點 / points registered 16,699' -> '排除 / excluded: 2,720 + 2,240 + 1,129 + 420' -> '計入 / counted 10,190' -> '走過 / covered 9,894'; the word 'waiver' appears next to 1,129 with [ZH「waiver」 | EN "waiver"].
 
 **【中文旁白】**  
-CVA6 量出來的結果是：line 97.1%，超過專案訂的門檻 95%；toggle 82.22%，沒有達到 85% 的門檻。這裡有兩件事值得學。第一，line 本來是 100%，後來加了新電路，測試還沒補齊，數字就掉下來。所以設計一改，coverage 就要重新量。第二，分母不是直接拿全部的程式碼來算。有些程式碼在這個設計裡不可能執行到，例如已經關掉的功能，就要排除。人工排除的每一項叫做 waiver，都要寫明理由和證據，否則數字再高也沒有意義。
+CVA6 量出來的結果是：line 97.1%，超過專案訂的門檻 95%；toggle coverage 是 82.22%，沒有達到 85% 的門檻。這裡有兩件事值得學。第一，line 本來是 100%，後來加了新電路，測試還沒補齊，數字就掉下來。所以設計一改，coverage 就要重新量。第二，分母不是直接拿全部的程式碼來算。有些程式碼在這個設計裡不可能執行到，例如已經關掉的功能，就要排除。人工排除的每一項叫做 waiver，都要寫明理由和證據，否則數字再高也沒有意義。
 
 **【English Narration】**  
 Here are the numbers for CVA6. Line coverage is 97.1 percent, above the project's target of 95. Toggle coverage is 82.22 percent, short of its target of 85. There are two lessons here. First, line coverage used to be 100 percent. Then new circuits came in without a full set of tests, and the number dropped. So whenever the design changes, you measure again. Second, look at the denominator. Some code can never run in this design, for example a feature that is switched off, so it is excluded. Each item that a person excludes is called a waiver. It needs a written reason and evidence. Without that, even a high number means nothing.
@@ -456,7 +456,7 @@ The next step is called bug injection. You put one hand-picked bug into the RTL,
 
 ### `ch07_s03` — What 27 out of 27 Does Not Mean (`diagram` · ZH ~39.0s / EN ~48.8s)
 
-- **畫面中文標題（`MainVideoZh`）**：27 個全抓到，不代表什麼
+- **畫面中文標題（`MainVideoZh`）**：27 個全抓到，不等於什麼錯都抓得到
 - **畫面中文重點字卡**：27 個裡，有 7 個各自只有一支測試抓得到 / 錯誤是人工挑的，只在兩種配置之一做過 / 它的意思是：抓得到這 27 個，不是抓得到所有錯誤
 - **畫面英文標題（`MainVideoEn`）**：What 27 out of 27 Does Not Mean
 - **畫面英文重點字卡**：7 of the 27 were each caught by only one test / Bugs were hand-picked, on one of the two configurations / It means: the tests catch these 27, not every possible bug
@@ -472,7 +472,7 @@ Be clear about what 27 out of 27 means. Seven of them were each caught by just o
 
 ## Chapter 8｜和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left）
 
-### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~36.8s / EN ~48.3s)
+### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~37.8s / EN ~48.3s)
 
 - **畫面中文標題（`MainVideoZh`）**：開 Linux 的同時，核對 4.7 億個事件
 - **畫面中文重點字卡**：tandem：RTL 走一步，Spike 跟一步，一不同就停 / 讀裝置的值，由 RTL 交給 Spike / 到 shell 共 471,563,393 個事件，全部一致，不到 2 小時
@@ -481,7 +481,7 @@ Be clear about what 27 out of 27 means. Seven of them were each caught by just o
 - **程式化動畫規格**：Two lanes side by side, 'CVA6 RTL' and 'Spike', in one frame '同一個模擬程式 / one simulation program'. A token moves one step in the RTL lane, then one in the Spike lane, with an equals sign after each pair, with [ZH「跟著執行一條」 | EN "follows with the same one"]. Label 'tandem' with [ZH「tandem」 | EN "tandem"]. With [ZH「直接由 RTL 交給 Spike」 | EN "goes straight from the RTL to Spike"] a device box 'UART、中斷控制器… / UART, interrupt controller…' connects to the RTL lane only, and an amber arrow '讀到的值 / value read' goes from the RTL lane to the Spike lane (904,296 次 / times). Bottom: progress line 'boot ROM → OpenSBI → Linux → shell' with a counter running up to '471,563,393', then the real output line 'TANDEM-MATCH events 471563393', with [ZH「4 億 7,156 萬」 | EN "472 million"]. Footnote: '6,932 秒；沒有協同處理器介面的配置 / 6,932 s; configuration without the coprocessor interface'.
 
 **【中文旁白】**  
-最大的一次比對，是讓 RTL 開機進 Linux。這次不是跑完再比，而是把 Spike 連進模擬程式裡：RTL 每提交一條，Spike 就跟著執行一條，一有不同就停，這叫 tandem。那 UART 快慢不同的問題呢？讀裝置得到的值，直接由 RTL 交給 Spike，兩邊就會走同一條路。代價是，裝置給的值對不對，這個方法查不到。從開機到 shell，一共比了 4 億 7,156 萬個事件，包括指令、例外和中斷，全部一致，跑了將近兩個小時。
+最大的一次比對，是讓 RTL 開機進 Linux。這次不是跑完再比，而是把 Spike 連進模擬程式裡：RTL 每提交一條，Spike 就跟著執行一條，一有不同就停，這叫 tandem。那 UART 快慢不同的問題呢？讀裝置得到的值，直接由 RTL 交給 Spike，兩邊就會走同一條路。代價是，裝置給的值對不對，這個方法查不到。從開機到命令列出現，一共比了 4 億 7,156 萬個事件，包括指令、例外和中斷，全部一致，跑了將近兩個小時。
 
 **【English Narration】**  
 The biggest comparison is booting Linux on the RTL. This time we don't compare afterward. Spike is linked into the simulation. Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference. That is called tandem verification. But what about the UART running at a different speed? When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path. The price is that this method can't tell whether the device's value was right. From reset to the shell, it compared about 472 million events: instructions, exceptions, and interrupts. All of them matched, in just under two hours.

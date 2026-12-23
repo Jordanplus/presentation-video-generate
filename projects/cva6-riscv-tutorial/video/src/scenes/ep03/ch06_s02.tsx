@@ -30,7 +30,7 @@ export const Ch06S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const sMode = at("在低一級的 S", "it runs one level down");
   const cannot = at("有些事情 kernel", "Some things the kernel");
   const timer = at("例如設定計時器", "like setting the timer");
-  const ecall = at("就用 ecall", "so it uses the ecall");
+  const ecall = at("就用 environment call", "so it uses the ecall");
   const name = at("兩邊的約定叫", "The agreement between them");
   const fills = at("OpenSBI 還會補上", "OpenSBI also fills in");
   const rdtime = at("例如讀時間的指令", "Take rdtime");
@@ -128,7 +128,7 @@ export const Ch06S02: React.FC<SceneProps> = ({ scene, lang }) => {
           ecall
         </T>
         <T x={LX + 92} y={S.y + S.h + 92} size={26} color={THEME.textSecondary}>
-          {zh ? "請設定計時器" : "set the timer, please"}
+          {zh ? "environment call：請設定計時器" : "set the timer, please"}
         </T>
       </Appear>
       <Appear at={name}>

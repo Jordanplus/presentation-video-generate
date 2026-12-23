@@ -40,7 +40,7 @@ export const Ch05S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const t = {
     line: at("line 97.1%", "Line coverage is"),
     lineTarget: at("超過專案訂的門檻", "above the project's target"),
-    toggle: at("toggle 82.22%", "Toggle coverage is"),
+    toggle: at("toggle coverage 是", "Toggle coverage is"),
     toggleTarget: at("沒有達到 85%", "short of its target"),
     full: at("line 本來是 100%", "used to be 100"),
     added: at("後來加了新電路", "Then new circuits"),
