@@ -23,7 +23,7 @@
 | :--- | :--- | :--- | :--- |
 | [story-coherence-flow-check](.agents/skills/story-coherence-flow-check/SKILL.md) | 檢查故事連不連貫：每一幕是不是從前一幕接過來、問的問題有沒有回答、整部作品的目標有沒有前後不一。一位代理像第一次看的觀眾從頭讀到尾，另一位負責推翻站不住的意見 | **文字稿寫完或改完，第一個就做**；通過之後才審用詞 | 給你看的修改清單（原句、建議句）、逐幕的檢查紀錄 |
 | [srt-wording-qa-skill](.agents/skills/srt-wording-qa-skill/SKILL.md) | 檢查用詞：中文是不是台灣 IC 業界的說法，英文是不是美國工程師的說法。先用程式掃描，再由中、英文各一位獨立審稿 | 故事連貫檢查通過後、配音之前；字幕產出後再掃一次 | 給你看的修改清單、逐幕的審稿紀錄 |
-| [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md) | 檢查配音：破音字、英文縮寫、中英夾雜的斷句有沒有念錯，字幕有沒有混進念法用的替代字 | 配音之前先看文字，配音之後逐幕檢查 | 逐幕的檢查紀錄，以及要請你試聽的時間點 |
+| [audio-readout-qa-skill](.agents/skills/audio-readout-qa-skill/SKILL.md) | 檢查配音：破音字、英文縮寫、中英夾雜的斷句有沒有念錯，用聲學比對找出尾音上揚等聲調問題，字幕有沒有混進念法用的替代字 | 配音之前先看文字，配音之後逐幕檢查 | 逐幕的檢查紀錄，以及要請你試聽的時間點 |
 | [image-gen-skill](.agents/skills/image-gen-skill/SKILL.md) | 產生 AI 插畫和 YouTube 封面，並檢查有沒有錯字、殘字和尺寸問題 | 需要插畫時；成片之後做封面 | 每張圖和封面的檢查紀錄 |
 | [video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md) | 讓畫面跟著旁白的時間變化，算圖前逐幕看靜態圖，算圖後檢查成片 | 配音定稿之後 | 逐幕的畫面檢查紀錄，以及成片的量測結果 |
 | [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md) | 由同一份 `slides.json` 產生中、英文投影片（HTML、PDF、可編輯的 PPTX），再逐頁看成品 | 要交付投影片時 | 逐頁的檢查紀錄，以及 `verify_deck.py` 的結果 |
@@ -47,7 +47,7 @@
 - 文字稿改過後，先跑故事連貫檢查；這一步沒通過，`qa_gate.py` 不會產生用詞審查表，也不會記錄用詞核准。
 - 審過之後內容又改了，那一幕的紀錄就自動失效，只需重審那一幕（故事連貫還要重審它的下一幕）；用詞改過，也要請你再核准一次。改到共用的畫面元件或投影片建置腳本時，用到它的每一幕都要重看。
 - 只想先看效果，加 `--draft`：不檢查，但檔名會標明 `draft`。
-- 核准只能由你自己給，Claude 不能代替。審稿的修改清單，用一般的話同意就可以；改完並重審通過之後，在 Claude Code 對話中輸入一行「核准 ep01 用詞」，看過成品後輸入「核准 ep01 成品」，就會自動記錄並告訴你結果。可以一次列多個單元（「核准 ep01 ep02 用詞」），也可以在最後加「中文」或「英文」。
+- 核准只能由你自己給，Claude 不能代替。審稿的修改清單，用一般的話同意就可以；改完並重審通過之後，在 Claude Code 的選單點選「核准 ep01 用詞」，看過成品後點選「核准 ep01 成品」，或自己在對話中輸入這一行，就會自動記錄並告訴你結果。可以一次列多個單元（「核准 ep01 ep02 用詞」），也可以在最後加「中文」或「英文」。
 
 ```bash
 python3 scripts/qa_gate.py status                                      # 每部作品缺什麼

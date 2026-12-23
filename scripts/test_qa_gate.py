@@ -383,6 +383,31 @@ class Video(unittest.TestCase):
         self.assertIn("已記錄核准：demo/ep01 成品（zh）", say("核准 ep01、deck 成片"))
         self.assertEqual(self.missing("release"), "")
 
+    def test_approval_in_a_menu(self):
+        def pick(result, tool="AskUserQuestion", **given):
+            r = subprocess.run([sys.executable, "-B", HERE / "qa_gate.py", "hook"], capture_output=True, text=True, input=json.dumps(
+                {"hook_event_name": "PostToolUse", "tool_name": tool, "tool_input": given, "tool_response": result}))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            out = json.loads(r.stdout)["hookSpecificOutput"] if r.stdout else {}
+            self.assertEqual(out.get("hookEventName", "PostToolUse"), "PostToolUse")
+            return out.get("additionalContext", "")
+        shutil.rmtree(P / "ep01/qa", ignore_errors=True)
+        yes = {"answers": {"第 1 集的用詞可以定稿嗎？": "核准 ep01 用詞"}}
+        self.assertIn("這些要先完成", pick(yes))
+        for r in ("flow.zh", "wording.zh", "speech.zh", "picture.zh", "cover.zh"):
+            fill(V, r)
+        asked = {"questions": [{"question": "核准 ep01 用詞", "options": [{"label": "核准 ep01 用詞"}, {"label": "先不要"}]}]}
+        for answers in ({"answers": {"核准 ep01 用詞": "先不要"}}, {"answers": {}}, {}, None, "核准 ep01 用詞", ["核准 ep01 用詞"], {**asked, "answers": {"q": "不核准 ep01 用詞"}},
+                        {"answers": {"q": ["核准 ep01 用詞"]}}):
+            self.assertEqual(pick(answers, **asked), "", answers)
+        self.assertEqual(pick({"answers": {}}, answers={"q": "核准 ep01 用詞"}), "")  # written by Claude into the call
+        self.assertEqual(pick(yes, tool="Bash"), "")
+        self.assertFalse((P / "ep01/qa/approvals.json").exists())
+        self.assertEqual(hook("AskUserQuestion", answers={"q": "核准 ep01 用詞"})[0], "deny")
+        self.assertEqual(hook("AskUserQuestion", **asked), (None, ""))
+        self.assertIn("已記錄核准：demo/ep01 用詞定稿（zh）", pick({**yes, "answers": {**yes["answers"], "另一題": "可以"}}))
+        self.assertEqual(self.missing("render"), "")
+
 
 class Deck(unittest.TestCase):
     BUILD = HERE.parent / ".agents/skills/presentation-deck-skill/scripts"
