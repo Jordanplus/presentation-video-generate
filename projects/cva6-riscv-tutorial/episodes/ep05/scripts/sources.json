@@ -1229,7 +1229,7 @@
   {
    "claim": "OTP and secure boot ROM are not part of the delivered IP",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "714",
+   "lines": "716",
    "quote": "OTP 與 secure boot ROM 屬於客戶 SoC，不在交付的 core complex 內"
   },
   {
@@ -1659,7 +1659,7 @@
   {
    "claim": "5 scenarios on 2 platforms, 42/42",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "725",
+   "lines": "727",
    "quote": "5 個情境 × 2 個平台，`make secure-boot` 42/42 PASS"
   },
   {
@@ -1671,7 +1671,7 @@
   {
    "claim": "All 10 negative tests behave as required",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "726",
+   "lines": "728",
    "quote": "`neg-secure-boot` 10/10：ROM 不驗簽章"
   },
   {
@@ -1697,7 +1697,7 @@
   {
    "claim": "Not tested: the demo has these five scenarios only, none changes memory after the check, uses an older image or JTAG",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "722",
+   "lines": "724",
    "quote": "provision（空白晶片，燒錄程式寫入公鑰雜湊與啟用位元，鎖定後再燒錄被拒絕）、good（正確簽章）、tampered（簽章後改 1 byte，錯誤碼 0x12）、wrong_key（另一把金鑰，0x11）、unsigned（沒有 header，0x10）"
   },
   {
@@ -1783,7 +1783,7 @@
   {
    "claim": "CDC not started; the simulation cannot show metastability",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "964",
+   "lines": "966",
    "quote": "功能模擬是 cycle-based，看不到 metastability"
   },
   {
@@ -1807,7 +1807,7 @@
   {
    "claim": "FPGA not started",
    "path": "docs/ip/zh/verification-report.md",
-   "lines": "970",
+   "lines": "972",
    "quote": "| FPGA（Genesys 2） | 未開始 |"
   },
   {

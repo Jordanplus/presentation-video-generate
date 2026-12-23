@@ -3,7 +3,7 @@
     {
       "claim": "RTL simulation boots Linux to a shell",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "102",
+      "lines": "103",
       "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
     },
     {
@@ -39,7 +39,7 @@
     {
       "claim": "The simulator is Verilator",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "857",
+      "lines": "859",
       "quote": "Verilator RTL 開到 shell 且與 Spike 一致"
     }
   ],
@@ -783,7 +783,7 @@
     {
       "claim": "51 JTAG tests pass",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "267",
+      "lines": "268",
       "quote": "51 支 JTAG 測試 × 兩種配置，106/106（2026-12-23）"
     },
     {
@@ -813,7 +813,7 @@
     {
       "claim": "OpenOCD/GDB moved to the FPGA phase",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "271",
+      "lines": "272",
       "quote": "OpenOCD／GDB 移到 FPGA 階段"
     }
   ],
@@ -1131,7 +1131,7 @@
     {
       "claim": "Spike and QBox are independent platforms",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "171",
+      "lines": "172",
       "quote": "Spike 與 QBox 是兩個獨立的 virtual platform"
     },
     {
@@ -1331,7 +1331,7 @@
     {
       "claim": "QBox contains no RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "165",
+      "lines": "166",
       "quote": "Linux 開機的 console | 不含 RTL |"
     },
     {
@@ -1381,19 +1381,19 @@
     {
       "claim": "What Spike gets from the RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "163",
+      "lines": "164",
       "quote": "的讀值、計數器、`mip`／`sip` 的讀值由 RTL 提供給 Spike"
     },
     {
       "claim": "FPGA not started",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "283",
+      "lines": "284",
       "quote": "FPGA 上的開機與 72 小時壓力測試未開始"
     },
     {
       "claim": "The memory behind the RTL is a model",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "153",
+      "lines": "154",
       "quote": "多筆 outstanding 的 DRAM 模型"
     }
   ],
@@ -1537,7 +1537,7 @@
     {
       "claim": "Linux to a shell on RTL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "102",
+      "lines": "103",
       "quote": "RTL 開 Linux 到 shell，4.72 億個事件與 Spike 一致"
     },
     {

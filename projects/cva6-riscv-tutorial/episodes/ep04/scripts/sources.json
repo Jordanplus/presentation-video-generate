@@ -35,7 +35,7 @@
     {
       "claim": "192 instructions in the configuration",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "767",
+      "lines": "769",
       "quote": "每一條指令（`dv/isa_cov/isa.py` 的 192 條）"
     },
     {
@@ -47,7 +47,7 @@
     {
       "claim": "A program can go wrong without its result changing: with a bug that loads from a non-executable region or refills an uncacheable one, the program ends as the correct design does and only a checker reports it",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "116",
+      "lines": "117",
       "quote": "程式結果與正確時相同，只有 checker 抓到"
     },
     {
@@ -61,7 +61,7 @@
     {
       "claim": "The methods the project uses: reference model comparison, random, coverage, formal, testbench qualification",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "109",
+      "lines": "110",
       "quote": "| testbench qualification | 27 個植入錯誤全部被抓到"
     }
   ],
@@ -75,13 +75,13 @@
     {
       "claim": "Spike is the reference model; the trace is compared instruction by instruction after the run",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "162",
+      "lines": "163",
       "quote": "trace compare：測試跑完後逐條比對 RVFI trace 與 Spike 的 commit log"
     },
     {
       "claim": "The RTL simulator is Verilator",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "151",
+      "lines": "152",
       "quote": "模擬器：Verilator 5.050"
     },
     {
@@ -95,7 +95,7 @@
     {
       "claim": "What is compared per instruction",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "162",
+      "lines": "163",
       "quote": "特權模式、PC、指令、寫回暫存器與值、store 的位址／大小／值、load 位址、trap 的 cause 與 tval、中斷"
     },
     {
@@ -133,7 +133,7 @@
     {
       "claim": "CSR write values are not in the testbench's trace",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "162",
+      "lines": "163",
       "quote": "CSR 的寫入值（testbench 的 RVFI 沒有 CSR 值）"
     },
     {
@@ -283,13 +283,13 @@
     {
       "claim": "26 problems logged for Spike, 23 patched, 3 not fixed and avoided by the tests",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "167",
+      "lines": "168",
       "quote": "Spike 的問題記為 AEM0001–AEM0026（`docs/errata.md:180-207`），23 個以 patch 修正，3 個未修正"
     },
     {
       "claim": "Where the spec allows two behaviours, Spike is set to the RTL's choice",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "169",
+      "lines": "170",
       "quote": "規格允許兩種做法、Spike 與 CVA6 選擇不同的地方，以 Spike 參數對齊 RTL"
     },
     {
@@ -327,7 +327,7 @@
     {
       "claim": "256 tests: upstream riscv-tests plus the project's own",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "215",
+      "lines": "216",
       "quote": "256 支：上游 riscv-tests 的 `p`（實體位址）與 `v`（開 Sv39，每條指令經 MMU）版本"
     },
     {
@@ -365,13 +365,13 @@
     {
       "claim": "177 tests per configuration, 354 signatures identical to Sail",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "205",
+      "lines": "206",
       "quote": "共 354 個 signature 逐字相同"
     },
     {
       "claim": "Sail is RISC-V's official model; RISCOF runs the tests and compares signatures",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "164",
+      "lines": "165",
       "quote": "| Sail 0.16（RISC-V 官方模型） | RISCOF 跑 riscv-arch-test，比對 signature |"
     },
     {
@@ -391,13 +391,13 @@
     {
       "claim": "Features without tests in the locked version of riscv-arch-test",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "101",
+      "lines": "102",
       "quote": "Zicond、Zcb、Zicbom、CSR、PMP、Sv39 沒有官方測試"
     },
     {
       "claim": "Those features are covered by comparison with Spike and formal",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "209",
+      "lines": "210",
       "quote": "這些功能的證據來自 §4.2 的 Spike 比對與 §4.8 的 formal。"
     },
     {
@@ -415,13 +415,13 @@
     {
       "claim": "What the locked version has tests for",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "101",
+      "lines": "102",
       "quote": "只涵蓋鎖定版本有的測試：I、M、A、C、B、Zifencei 與 18 支 privilege"
     },
     {
       "claim": "\"Some traps\": the privilege group is ecall, ebreak and 16 misaligned accesses",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "208-209",
+      "lines": "209-210",
       "quote": "其 privilege 組只有 `ecall`、`ebreak` 與 16 支未對齊存取"
     }
   ],
@@ -429,7 +429,7 @@
     {
       "claim": "What the generator covers: boundary values, dependences at distance 1 and 2, exceptions, mode switches",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "767",
+      "lines": "769",
       "quote": "運算元取邊界值（0、全 1、最小負數、最大正數），暫存器與記憶體的資料相依（距離 1、2 條指令）"
     },
     {
@@ -441,13 +441,13 @@
     {
       "claim": "30% of the seeds also take interrupts",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "767",
+      "lines": "769",
       "quote": "30% 的 seed 另外受理中斷"
     },
     {
       "claim": "M, S and U mode changes are mixed in",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "767",
+      "lines": "769",
       "quote": "委派到 S-mode、M／S／U 模式切換"
     }
   ],
@@ -455,13 +455,13 @@
     {
       "claim": "Regression: 200 seeds, 34,214,401 instructions, 0 mismatches",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "769",
+      "lines": "771",
       "quote": "200 個 seed（63 個帶中斷），兩種配置 13/13：比對 nofd 34,214,401 條"
     },
     {
       "claim": "Long run: 700 seeds, 123,829,493 instructions, 0 mismatches",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "770",
+      "lines": "772",
       "quote": "700 個 seed（233 個帶中斷），`2615e1e` 的產生器，13/13：比對 nofd 123,829,493 條、xif 123,786,162 條，0 不一致"
     },
     {
@@ -479,7 +479,7 @@
     {
       "claim": "The other configuration is similar: 34,174,426 instructions in the regression",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "769",
+      "lines": "771",
       "quote": "xif 34,174,426 條"
     }
   ],
@@ -493,13 +493,13 @@
     {
       "claim": "Same seed, different program each run; seed 1 three times gave three programs",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "763",
+      "lines": "765",
       "quote": "所以同一個 seed 每次執行產生不同的程式（seed 1 執行 3 次得到 3 個程式）"
     },
     {
       "claim": "Cause: iterating a Python set whose order follows the hash seed",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "763",
+      "lines": "765",
       "quote": "set 的順序隨 Python 每個 process 的 hash seed 改變"
     },
     {
@@ -519,19 +519,19 @@
     {
       "claim": "An external interrupt arrived after mtvec was written with all ones and before the restore",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "763",
+      "lines": "765",
       "quote": "那一次的程式在 `mtvec` 寫入全 1 之後、下一條指令還原之前進了外部中斷；RTL 與 Spike 對這種向量模式的 `mtvec` 合法化不同"
     },
     {
       "claim": "RTL aligns the base to 256 bytes, Spike keeps the written value, both allowed",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "783",
+      "lines": "785",
       "quote": "向量模式下 RTL 讓 `mtvec` 的 BASE 對齊 256 byte（寫入時清掉 bit 7:2，`core/csr_regfile.sv:1774-1777`），Spike 則照寫入的值保留 BASE，ISA 允許這樣做"
     },
     {
       "claim": "Not an RTL bug; rerun after the generator fix, all PASS",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "423",
+      "lines": "424",
       "quote": "不是 RTL 的錯誤（§4.22）。產生器修正（`2615e1e`）後，這 2 項與 2026-12-14 其他重跑的項目一起在 `022c09f` 上重跑，全部 PASS"
     },
     {
@@ -551,7 +551,7 @@
     {
       "claim": "Code coverage here is Verilator's line and toggle coverage",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "337",
+      "lines": "338",
       "quote": "Verilator 的 line 與 toggle coverage，只量 core complex"
     },
     {
@@ -569,7 +569,7 @@
     {
       "claim": "The long random run: 123,829,493 instructions",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "770",
+      "lines": "772",
       "quote": "比對 nofd 123,829,493 條"
     },
     {
@@ -583,31 +583,31 @@
     {
       "claim": "Line 97.1%: 16,699 points, 10,190 counted, 9,894 covered; target 95%",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "342",
+      "lines": "343",
       "quote": "**97.1%**：登記 16,699 點，扣掉 Verilator 常數傳播刪除 2,720、exclude 2,240、waiver 1,129、Yosys 證明走不到 420，剩 10,190 點中覆蓋 9,894、未覆蓋 296"
     },
     {
       "claim": "Toggle 82.22%, below the 85% target",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "343",
+      "lines": "344",
       "quote": "**82.22%**（未達門檻）"
     },
     {
       "claim": "Line fell from 100% because circuits added on 2026-12-10 and 11 have no tests or waivers yet",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "345",
+      "lines": "346",
       "quote": "line 從 100% 降到 97.1%，是因為 2026-12-10～11 加入的電路（下面的「未覆蓋的點」）還沒有補測試或 waiver"
     },
     {
       "claim": "Waivers for features switched off in this configuration cite the source",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "365",
+      "lines": "366",
       "quote": "此配置關掉的功能（硬體預取、write-back、H、FPU 等）、CPU 不會發出的交易類型，逐條引用原始碼行號"
     },
     {
       "claim": "Line coverage was 100% on 2026-12-09",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "108",
+      "lines": "109",
       "quote": "2026-12-09 `e402051` 是 line 100%"
     },
     {
@@ -627,7 +627,7 @@
     {
       "claim": "2,298 bins, 2,281 hit, 17 waived",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "771",
+      "lines": "773",
       "quote": "共 2,298 個 bin，兩種配置各命中 2,281 個，其餘 17 個有 waiver"
     },
     {
@@ -671,13 +671,13 @@
     {
       "claim": "Functional coverage here is at the instruction level only",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "104",
+      "lines": "105",
       "quote": "只量指令層（programmer view），不含微架構狀態"
     },
     {
       "claim": "Pipeline, cache and LSU state combinations are not measured",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "969",
+      "lines": "971",
       "quote": "ISA functional coverage 只量指令層；pipeline、cache、LSU 的內部狀態組合沒有量測"
     }
   ],
@@ -705,7 +705,7 @@
     {
       "claim": "PMP: for any address and setting the registers can hold, allow/deny equals the reference decision",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "293",
+      "lines": "294",
       "quote": "任何位址與設定下，允許／拒絕與參考判斷 `formal/fv_pmp_pkg.sv` 逐 byte 一致"
     },
     {
@@ -723,13 +723,13 @@
     {
       "claim": "Decoder: all 32-bit fetch words, legality equals the reference",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "292",
+      "lines": "293",
       "quote": "所有 32 位元取指字與經 compressed decoder 的 16 位元編碼、所有特權狀態下，illegal 判定與照規格寫的參考判斷 `formal/fv_isa_pkg.sv` 一致"
     },
     {
       "claim": "12 blocks, 27 properties",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "287",
+      "lines": "288",
       "quote": "SymbiYosys，nofd 配置，12 個 block、27 個 property、83 個 cover"
     },
     {
@@ -747,43 +747,43 @@
     {
       "claim": "formal was run only on the configuration without the coprocessor interface",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "302",
+      "lines": "303",
       "quote": "xif 配置沒有 formal"
     },
     {
       "claim": "Properties per block: decoder 5",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "292",
+      "lines": "293",
       "quote": "| decoder | `fdq`、`vec`、`hyp`、`legal_ok`、`illegal_ok` |"
     },
     {
       "claim": "Properties per block: PMP 4",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "293",
+      "lines": "294",
       "quote": "| pmp | `granule`、`data_ok`、`fetch_ok`、`pass_ok` |"
     },
     {
       "claim": "Properties per block: CSR 3",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "294",
+      "lines": "295",
       "quote": "| csr | `warl`、`read_ok`、`access_ok` |"
     },
     {
       "claim": "Properties per block: MMU 5",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "295",
+      "lines": "296",
       "quote": "| mmu | `walk_ok`、`entries`、`tlb_ok`、`sfence_ok`、`access_ok` |"
     },
     {
       "claim": "Properties per block: seven blocks with 1 each, the I-cache and the LSU with 2",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "296",
+      "lines": "297",
       "quote": "mult、hpdcache_uc、icache、wbuf、lsu、lrsc、amos | 各 1 個；icache 與 lsu 各 2 個"
     },
     {
       "claim": "Properties per block: rtab 1",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "297",
+      "lines": "298",
       "quote": "| rtab（2026-12-10） | `wake_waiter`"
     },
     {
@@ -809,7 +809,7 @@
     {
       "claim": "Wrong assumptions can hide errors",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "303",
+      "lines": "304",
       "quote": "環境假設（assume）都引用 CVA6 原始碼，但假設錯了會遮住錯誤——CVA6-3757 就是改正一條過強的假設後才找到"
     },
     {
@@ -841,7 +841,7 @@
     {
       "claim": "Patch 0058: only the next counter value differs, and only when both commit ports have the event",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "319",
+      "lines": "320",
       "quote": "只有下一個計數值（`generic_counter_d`）不同，細證明它只在同一類事件的兩個 commit port 同時為 1 時不同"
     },
     {
@@ -853,25 +853,25 @@
     {
       "claim": "72 of 78 patches compared, 6 replaced by explanations and other evidence",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "107",
+      "lines": "108",
       "quote": "78 個 patch 中 72 個有 EQY（兩種配置 811/811，2026-12-23）、6 個以差異說明與替代證據取代"
     },
     {
       "claim": "The method: before and after, partition by partition",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "308",
+      "lines": "309",
       "quote": "對每個 patch 比較「反套該 patch」與「全部套用」兩份 RTL"
     },
     {
       "claim": "Of the six: 0039/0040 and 0069 replace a design",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "329",
+      "lines": "330",
       "quote": "DTM 換成另一個設計"
     },
     {
       "claim": "Of the six: 0050, 0051, 0076 change the example coprocessor outside the core complex",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "327",
+      "lines": "328",
       "quote": "它在參考 SoC 裡、不在 core complex 內，EQY 的 root 都不含它"
     },
     {
@@ -903,13 +903,13 @@
     {
       "claim": "38 of them are neg-* items",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "389",
+      "lines": "390",
       "quote": "2026-12-23 的 regression 中 38 項 `neg-*` 全部 PASS"
     },
     {
       "claim": "Every patch has a case in which removing it must FAIL",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "393",
+      "lines": "394",
       "quote": "每個 `patches/cva6` 都有「拿掉就 FAIL」的案例，證明修正必要、重現測試抓得到原錯誤"
     }
   ],
@@ -917,7 +917,7 @@
     {
       "claim": "One RTL bug at a time; caught when the run or trace differs",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "427",
+      "lines": "429",
       "quote": "每次在 nofd model 植入一個 RTL 錯誤，跑 riscv-tests、arch-test、bench"
     },
     {
@@ -935,37 +935,37 @@
     {
       "claim": "The bugs per unit",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "439",
+      "lines": "441",
       "quote": "| MMU | 4 | `23-mmu-misaligned-superpage-allowed`、`24-mmu-s-fetch-from-u-page` |"
     },
     {
       "claim": "A comment-only change must be judged not caught",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "402",
+      "lines": "403",
       "quote": "只改註解的假錯誤必須判為「沒抓到」"
     },
     {
       "claim": "Bugs per unit: ALU 3",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "432",
+      "lines": "434",
       "quote": "| ALU | 3 | `03-alu-max-unsigned` |"
     },
     {
       "claim": "Bugs per unit: branch 2, decoder 4, multiply and divide 2, LSU 4, CSR 2",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "433-437",
+      "lines": "435-439",
       "quote": "| branch | 2 | — | | decoder | 4 | `09-decoder-c-illegal-tval-expanded` | | 乘除法 | 2 | — | | LSU | 4 | — | | CSR | 2 |"
     },
     {
       "claim": "Bugs per unit: interrupts 3",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "438",
+      "lines": "440",
       "quote": "| 中斷 | 3 | `20-irq-mti-before-msi` |"
     },
     {
       "claim": "Bugs per unit: cache 3",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "440",
+      "lines": "442",
       "quote": "| cache | 3 | — |"
     }
   ],
@@ -973,7 +973,7 @@
     {
       "claim": "Seven were caught by one test only",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "443",
+      "lines": "445",
       "quote": "7 個錯誤只有 1 支測試抓得到，表示這些地方的偵測依賴單一測試"
     },
     {
@@ -985,13 +985,13 @@
     {
       "claim": "Hand-picked, three suites, one configuration",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "442",
+      "lines": "444",
       "quote": "錯誤是人工挑選的 27 個，不是工具自動大量產生的植入錯誤"
     },
     {
       "claim": "Only the three suites were run; the random instruction tests, which contain max, were not part of the experiment",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "442",
+      "lines": "444",
       "quote": "只跑三組測試套件，不含 dram-stall、debug、random-mmu"
     },
     {
@@ -1009,7 +1009,7 @@
     {
       "claim": "The three sets of tests",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "427",
+      "lines": "429",
       "quote": "跑 riscv-tests、arch-test、bench"
     }
   ],
@@ -1059,7 +1059,7 @@
     {
       "claim": "The long random run in the bar: 123,829,493 instructions",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "770",
+      "lines": "772",
       "quote": "比對 nofd 123,829,493 條"
     }
   ],
@@ -1067,55 +1067,55 @@
     {
       "claim": "FPGA not started; no evidence at real speed or over long runs",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "970",
+      "lines": "972",
       "quote": "沒有真實速度、長時間、真實 I/O 的證據"
     },
     {
       "claim": "CDC/RDC analysis not started",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "964",
+      "lines": "966",
       "quote": "| CDC／RDC 分析 | 未開始 |"
     },
     {
       "claim": "Verilator is 2-state: uninitialized state is not visible",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "972",
+      "lines": "974",
       "quote": "Verilator 是 2-state，未初始化的狀態看不到"
     },
     {
       "claim": "Open-source tools only",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "966",
+      "lines": "968",
       "quote": "所有證據都是開源工具；RTL 對 netlist 的等效性檢查沒做"
     },
     {
       "claim": "Exit criteria: E3, E4 met; E2, E5-E8 partly; E1, E9, E10 not met",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "117",
+      "lines": "118",
       "quote": "開源階段：E3、E4 達成；E2、E5、E6、E7、E8 部分達成；E1、E9、E10 未達成"
     },
     {
       "claim": "Done so far: 354 signatures identical",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "101",
+      "lines": "102",
       "quote": "兩種配置的 354 個 signature 與 Sail 0.16 逐字相同"
     },
     {
       "claim": "Done so far: 123,829,493 random instructions, 0 mismatches",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "770",
+      "lines": "772",
       "quote": "比對 nofd 123,829,493 條、xif 123,786,162 條，0 不一致"
     },
     {
       "claim": "Done so far: 27 properties",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "287",
+      "lines": "288",
       "quote": "12 個 block、27 個 property、83 個 cover"
     },
     {
       "claim": "Done so far: 27 of 27 injected bugs caught",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "428",
+      "lines": "430",
       "quote": "27 個全部抓到（`flow/status/p5_bug_injection.json`，30/30"
     },
     {
@@ -1127,7 +1127,7 @@
     {
       "claim": "The JTAG clock is one of the crossings no tool has checked",
       "path": "docs/ip/zh/verification-report.md",
-      "lines": "964",
+      "lines": "966",
       "quote": "JTAG TCK、`rtc_i`、`irq_sources_i` 的跨時脈域與重置跨域沒有工具檢查"
     }
   ],
