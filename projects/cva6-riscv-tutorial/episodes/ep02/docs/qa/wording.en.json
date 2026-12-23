@@ -15,16 +15,16 @@
    "note": "每 8 圈有一圈 20 週期、多 15，第二遍消失；數字和第 1 集結尾的問題一致。"
   },
   "ch01_s02": {
-   "fingerprint": "2b06646e11be52f2c6af",
+   "fingerprint": "1228932f2d3163920c8a",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "複習六級 pipeline 與 LSU，提出「資料在哪」「可不可以讀」兩個問題，和畫面標的章節範圍相符。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "開頭改成先找出那 15 個週期花在哪裡，接得上前一幕；load-store unit、in order、commit 用法正確，cache 與權限的分工和畫面兩個方塊一致。"
   },
   "ch01_s03": {
-   "fingerprint": "da16846520bb3a9c6d3e",
+   "fingerprint": "b57785e952755f541e4e",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "core 內 1 週期、external memory 16 週期；旁白、bullet、畫面都已統一用 external memory，cache 的定義也通順。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新的開場接回第一個問題，問句口語自然；命中 1 個週期、miss 16 個週期和量測紀錄及畫面時間軸一致，也說明了不是真實 DRAM。"
   },
   "ch02_s01": {
    "fingerprint": "594f7d7168a584f1d023",
@@ -39,10 +39,10 @@
    "note": "offset、index、tag 三段；兩處 which picks the … 文法完整，6 + 6 bit 與 64 sets 沒有改動。"
   },
   "ch02_s03": {
-   "fingerprint": "c85ff1d9f00758940e24",
+   "fingerprint": "64a1f73cd645b787be27",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "8-way 的理由與 64 × 8 × 64 bytes = 32 KiB 正確，push each other out 口語自然。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新增的 one for each version of the loop 說清楚兩個陣列的由來，和 main.c 一致；相差 4096 byte、index 相同、32 KiB 都和畫面相符。"
   },
   "ch02_s04": {
    "fingerprint": "f400cf2966520ec1f826",
@@ -129,10 +129,10 @@
    "note": "每個 way 最多 4 KiB 的原因；to make the cache bigger, you add ways 文法正確，64 KiB／16 ways 沒有改動。"
   },
   "ch06_s01": {
-   "fingerprint": "5c4d211f0eb4876495a5",
+   "fingerprint": "1ca0a9d13b363cae8c12",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "三個 privilege mode；controls this with privilege modes 接得上前面的問句，execution starts after reset 正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "第一句由權限寫在 page table 裡帶到由誰管理，問句自然；三種模式、ecall 和 sfence.vma 的說法正確，也和畫面一致。"
   },
   "ch06_s02": {
    "fingerprint": "21b85d879e397fa348b4",

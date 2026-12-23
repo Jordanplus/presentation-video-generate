@@ -15,10 +15,10 @@
    "note": "用模擬的 CVA6 RTL 上的 Linux 命令列開場，問核心還缺什麼；旁白的五個需求和畫面的五格清單逐項對得上。"
   },
   "ch01_s02": {
-   "fingerprint": "f4ab867e7183b793777c",
+   "fingerprint": "dfff6fa6d76f49f0f411",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "接回第 2 集的 miss：平常 5 個週期、這次 20 個，多 15 個；畫面的整數編號和 64 byte 都與旁白相符。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「先補第一項：通往記憶體的路」和標題的「第一項，記憶體」一致；5、20、多 15 個週期和畫面的提交時間軸相符。"
   },
   "ch01_s03": {
    "fingerprint": "1747901bdc5da594d1f5",
@@ -75,10 +75,10 @@
    "note": "RTL 三行各問什麼，畫面註解和旁白逐句對應；「等：還不是最老的」和代價的說明都正確易懂。"
   },
   "ch04_s01": {
-   "fingerprint": "81f3a729a79370dc265c",
+   "fingerprint": "0ae92382247913572387",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "輪詢和中斷的差別講得白話，計時器中斷讓作業系統拿回控制權；畫面時間圖的用字與旁白一致。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「核心可以操作裝置了。那裝置有事要告訴核心，該怎麼做？」是自然的口語；輪詢、中斷、計時器中斷的說明和畫面三段時間圖一致。"
   },
   "ch04_s02": {
    "fingerprint": "5dc35ecd56e752cce43d",
@@ -105,10 +105,10 @@
    "note": "PLIC 的 claim 與 complete 四步講得完整，30 個來源、UART 是 1 號與資料相符；畫面多寫的優先權 1 到 7 也正確。"
   },
   "ch05_s01": {
-   "fingerprint": "290cf40a56311e4dc2e5",
+   "fingerprint": "5887aa91020ec0d6d37a",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "JTAG、Debug Module 和直接通到匯流排的路都有白話說明；沒有身分驗證的提醒在旁白、重點、畫面三處相同。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「三個幫手看了兩個，最後一個是給除錯用的」和第 1 章的 CLINT、PLIC、Debug Module 對得上；沒有身分驗證的提醒與畫面相同。"
   },
   "ch05_s02": {
    "fingerprint": "9d5472f8e957016cd937",
@@ -141,10 +141,10 @@
    "note": "device tree 的型號、位址、中斷編號三項都在畫面標出；「RTL 的位址表」由同一份定義產生的說法前後一致。"
   },
   "ch06_s04": {
-   "fingerprint": "e204d46f405bcde70da6",
+   "fingerprint": "70ba188b07c8cf3df9c3",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「處理了 5,825 次中斷」取代「受理」後是自然說法，重點與畫面也同樣寫「處理」；7 號、5 號、9 號中斷都正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新開頭說明了為什麼先講計時器中斷；「路線多轉了一手」聽得懂，M 模式、STIP、S 模式的順序和 5,825 次與畫面、資料相符。"
   },
   "ch06_s05": {
    "fingerprint": "ab9692398a66944e24be",
@@ -153,16 +153,16 @@
    "note": "旁白改說「執行腳本的程式」和「命令列程式」，不懂 shell 也聽得懂，和開場的「命令列」同名；init 由 BusyBox 執行、登記 30 個中斷都與來源相符。"
   },
   "ch07_s01": {
-   "fingerprint": "a16c9ac533392656e73e",
+   "fingerprint": "ca1a64f2ea83e99eecbb",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "重點改成「照規格執行指令」和「開到命令列」要多久後，和旁白一致；5.1 秒、1.4 秒、6,874 秒與資料相符。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "先說 RTL 模擬太慢，再說為什麼要三個平台，理由清楚；幾秒與 1.9 小時和畫面的 5.1、1.4、6,874 秒相符。"
   },
   "ch07_s02": {
-   "fingerprint": "493334e0114465e89ab0",
+   "fingerprint": "d702f639d139cab8023b",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "QBox 上的開機、指令集和中斷編號 5 與 1 都和前面章節接得上，也講明 CPU 是 QEMU，看不出週期與 cache。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「先看快的平台開機」接前一幕最後一句，「上一章那份映像檔」指得清楚；中斷編號 5 和 1、QEMU 不是 RTL 的提醒都和畫面一致。"
   },
   "ch07_s03": {
    "fingerprint": "1970199e0e4a9eaf7cc1",
@@ -171,10 +171,10 @@
    "note": "重點改成「每次例外與中斷」後和旁白用詞相同；6 億 7 千萬個週期、50 MHz 換算約 13 秒、慢約五百倍，都算過，正確。"
   },
   "ch08_s01": {
-   "fingerprint": "6222edcf22c9d70b62a5",
+   "fingerprint": "f118c7c1a2255d3d045e",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "claim 被提早讀走的經過，旁白和畫面時間圖一致；配置長度填 0、正確答案是 2、不用改 RTL 都與 errata 相符。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「零件都補齊了，接在一起還是可能出錯」自然地帶出整合錯誤；長度 0、讀到 0 而應該是 2、只改配置，都和畫面及 errata 資料相符。"
   },
   "ch08_s02": {
    "fingerprint": "6bd3ff482a284b030888",

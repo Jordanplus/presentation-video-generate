@@ -9,16 +9,16 @@
    "note": "先是 4 條指令的迴圈，再長出每圈 5 週期的長條，第 8、16、24 圈加上 +15，第二遍全部是 5，原本多出的位置只留虛線框；第 3 圈的 +5 標明第 1 集講過，結尾兩個問句沒有壓到長條。"
   },
   "ch01_s02": {
-   "fingerprint": "e76becf8e0e5089dbc8f",
+   "fingerprint": "499b280e27bada60930f",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "6 級 pipeline 依序亮起，LSU 從 Execute 拉出來並寫出位址 = a4 + 0，結尾兩個問題各自對到 cache 與虛擬記憶體、權限檢查，章號正確。"
+   "note": "重錄配音後逐張看過，15 個多出的週期、發出與提交的順序、LSU 與位址、兩個問題都跟著對應的旁白出現，結尾 cache、虛擬記憶體與權限檢查齊全，沒有重疊或缺字。"
   },
   "ch01_s03": {
-   "fingerprint": "d153eeffbd2d41fcef75",
+   "fingerprint": "88f7451f99a348265464",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "核心與記憶體分在兩邊，時間軸上 hit 在第 1 週期、miss 在第 16 週期拿到資料，cache 框和 hit、miss 標籤隨旁白出現，也標明不是真實 DRAM。"
+   "note": "新加的「資料本來就放在記憶體裡」說出來時，核心裡的 LSU 和右邊放著 1 到 64 的記憶體已經在畫面上，之後 1 週期與 16 週期的時間軸、cache、hit 與 miss 都對得上旁白，沒有重疊。"
   },
   "ch02_s01": {
    "fingerprint": "843de609af11b0a8b8f4",
@@ -33,10 +33,10 @@
    "note": "看了 4 個時間點：位址 0x1_0000_1040 依序拆成 offset 0、index 1、tag 0x100001，位元範圍 5–0、11–6、55–12 正確；旁白改說「哪一組」後，畫面仍標 set 0 到 set 63，和前面「每一組叫一個 set」對得上，箭頭與 hit 都沒有壓到字。"
   },
   "ch02_s03": {
-   "fingerprint": "4da722597db9c37364ec",
+   "fingerprint": "902888ff1f953900bfbd",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "旁白改成「一組」後，擠出去的動畫、8 個 way 展開和 64 × 8 × 64 = 32 KiB 仍跟著旁白出現；兩個陣列 index 相同、tag 不同，收尾畫面沒有重疊。"
+   "note": "說到兩個陣列、對調前後各用一個時，array_a 與 array_b 的位址和指向 set 0 的箭頭都已出現，之後 8 個 way、兩種 tag、32 KiB 與換掉一條的示意都正確，沒有重疊。"
   },
   "ch02_s04": {
    "fingerprint": "d6bcba3581c6d874134b",
@@ -123,10 +123,10 @@
    "note": "bit 12 落在會變的那一側並標紅，兩個實體位址的 tag 都是 0x8_0000 所以被當成同一條 line，三張卡片的 4、8、4 KiB 和打勾打叉都正確。"
   },
   "ch06_s01": {
-   "fingerprint": "ca316c0cc30d46fd9bea",
+   "fingerprint": "a089a454e25581e2f043",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "旁白念到 environment call 時 ecall 箭頭剛好出現，下方新加的英文全名完整可讀，沒有碰到箭頭或畫面邊緣；三層權限與 M 模式的 trace 也正確。"
+   "note": "開頭說權限寫在 page table 裡，畫面就是程式、page table 和「由誰管理？」，接著三種模式、sfence.vma 例外、ecall 與返回的箭頭都對，結尾 M 模式的紀錄讀得清楚。"
   },
   "ch06_s02": {
    "fingerprint": "30cd8d723ad39bbea69e",

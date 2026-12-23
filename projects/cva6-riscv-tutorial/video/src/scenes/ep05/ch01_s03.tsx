@@ -55,6 +55,8 @@ export const Ch01S03: React.FC<SceneProps> = ({ scene, lang }) => {
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const sec = useCurrentFrame() / useVideoConfig().fps;
   const t = {
+    count: at("跑 RTL 模擬就數得出來", "We can count cycles"),
+    period: at("要先變成邏輯閘", "we need logic gates first"),
     synth: at("第一步是合成", "First, synthesis"),
     netlist: at("結果叫 netlist", "The result is called a netlist"),
     place: at("接著是 placement", "Next, placement"),
@@ -71,7 +73,7 @@ export const Ch01S03: React.FC<SceneProps> = ({ scene, lang }) => {
   };
   const ask = zh ? [at("跑多快", ""), at("耗多少電", ""), at("佔多大面積", "")] : [cueAt(scene, "performance"), cueAt(scene, "power, and area"), cueAt(scene, "area, or PPA")];
   const name = zh ? [at("performance", ""), at("power、area", ""), at("area，合起來", "")] : ask;
-  const lit = [1, useAppear(t.synth), useAppear(t.place), useAppear(t.route), useAppear(t.fab)];
+  const lit = [1, useAppear(t.period), useAppear(t.place), useAppear(t.route), useAppear(t.fab)];
   const stop = useAppear(t.stops);
   const ppa = useAppear(t.ppa);
   // The flow stands lower until the three cards need the room.
@@ -135,6 +137,12 @@ export const Ch01S03: React.FC<SceneProps> = ({ scene, lang }) => {
         ))}
         <Appear at={-1} until={t.stops}><Arrow points={[[X[1] + BW + 10, BH / 2], [X[2] - 10, BH / 2]]} width={4} /></Appear>
         <Appear at={t.stops}><Arrow points={[[X[1] + BW + 10, BH / 2], [LINE - 12, BH / 2]]} width={4} /></Appear>
+        {/* where each of the two numbers comes from */}
+        {[t.count, t.period].map((on, i) => (
+          <Appear key={i} at={on} until={t.stops - 0.35}>
+            <T x={X[i] + BW / 2} y={354} size={28} weight={700} color={THEME.amber} anchor="middle">{(zh ? ["數得出週期數", "算得出週期長度"] : ["gives cycle count", "gives cycle length"])[i]}</T>
+          </Appear>
+        ))}
         <Appear at={t.netlist}>
           <T x={(X[1] + BW + LINE) / 2 - 2} y={BH / 2 - 30} size={28} weight={700} color={THEME.cyan} anchor="middle">netlist</T>
         </Appear>

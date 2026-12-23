@@ -9,10 +9,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；「開不了」「開得了」讀 liǎo，CVA6、RTL 逐字母，沒有漏字或多餘停頓。"
   },
   "ch01_s02": {
-   "fingerprint": "fba8ea93c392ae8b286f",
+   "fingerprint": "b89e678cdc8b4927b491",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；數字都對，「對調」正確；ld 的 L 和 D 聽得出來；「cache line」常被寫成 cast line，換寫法也一樣，前後文聽得懂，列入試聽。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；「這條 ld 隔了」整幕聽成 L 低，放寬前後剪出時有幾次像 O 低，cache line 剪出時像 cast line，前後文都聽得懂，兩處已列入試聽。"
   },
   "ch01_s03": {
    "fingerprint": "fc33b5fd1d067ece917f",
@@ -69,10 +69,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；「這幾行」和同音字「航」比對是 háng，「重疊」是 chóng，「再害它」是四聲；stall、store 正確。"
   },
   "ch04_s01": {
-   "fingerprint": "ca7f57a052b60d4b22ba",
+   "fingerprint": "620ebaa894c73ecd9b78",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；兩處 UART 逐字母清楚，polling 正確，「佔住」是四聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；兩個 UART 都聽得到 T，polling 正確，沒有多餘停頓。"
   },
   "ch04_s02": {
    "fingerprint": "41cc1d5f31c552935012",
@@ -99,10 +99,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「是 1 號」在整句中都辨識為一號（只有剪到剩兩三個字時會變成 11 號）、「把 1 寫回去」的 1 清楚、「就知道是 UART」的 T 沒有掉，PLIC 依業界習慣連讀成一個詞，字幕是原文。"
   },
   "ch05_s01": {
-   "fingerprint": "b7ce9303b0a337e6a5f9",
+   "fingerprint": "3d1588fa63995db19166",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；JTAG、Debug Module 正確，「串列」是四聲。"
+   "note": "語音辨識比對，沒有人實聽；改錄後「知道 a0」剪出來都辨識為 A0，整幕辨識漏掉的「Debug Module 收到命令，可以叫核心停下、繼續，也可以讀寫暫存器」剪出來確認完整念了一次，前一句句尾的 Module 尾音較輕，單獨剪出來辨識不穩，但整幕辨識正確，字幕與原文相符，請使用者試聽約 12:21 的 a0 和約 12:36 的 Debug Module。"
   },
   "ch05_s02": {
    "fingerprint": "08b746244f39599faec1",
@@ -123,10 +123,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「重置」讀 chóng，「清成」是一聲，三處 boot ROM 正確，停頓在 0.35 秒以內。"
   },
   "ch06_s02": {
-   "fingerprint": "b1195db6a920aaaedeca",
+   "fingerprint": "0b79d1836851e22a4750",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；改稿後 environment call 辨識正確，不再聽成 equal；OpenSBI、SBI、rdtime、mtime 都對；「低一級」和同音字比對是一聲，但辨識仍寫成「第一集」，列入試聽。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；OpenSBI、SBI、rdtime、CLINT、mtime、environment call、kernel 剪出來都正確。"
   },
   "ch06_s03": {
    "fingerprint": "6a43b3076b3b4d9c947c",
@@ -135,10 +135,10 @@
    "note": "語音辨識比對，沒有人實聽；兩處 UART、兩處 device tree、PLIC、RTL 都對；DTB 有一段寫成 DTV，整幕和單獨剪出來都是 DTB，列入試聽。"
   },
   "ch06_s04": {
-   "fingerprint": "41736e77970cd14ad811",
+   "fingerprint": "fbad96954aa2a91dc5a3",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；CLINT、STIP、ecall、UART、PLIC 都對，5,825 正確；「多轉了」是三聲，「重置」是二聲，RTL 沒有過長的停頓。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；CLINT、STIP、PLIC、UART、5,825 都對，「多轉了」照發音表處理，辨識正確；ecall 念成 E、call 兩段，聽得懂，已列入試聽。"
   },
   "ch06_s05": {
    "fingerprint": "85e7a876cfba4d8ec790",
@@ -147,16 +147,16 @@
    "note": "語音辨識比對，沒有人實聽；PLIC、UART、兩處 init、兩處 BusyBox 都對，「第一行」是二聲 háng，「當成」是四聲。"
   },
   "ch07_s01": {
-   "fingerprint": "10eedf5a721be8a740ed",
+   "fingerprint": "2abc0041d67a064bf10e",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；Spike、QBox、QEMU、1.9 小時都對，「適合當」是一聲；RISC-V 只是寫法不同。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；RTL 五處都聽得到 L，Spike、QBox、QEMU、1.9 小時正確。"
   },
   "ch07_s02": {
-   "fingerprint": "4a05ade53f104df9b580",
+   "fingerprint": "c64c77614486263adfe6",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；QBox、RV64IMAC、atomic、Sv39、STIP、UART、PLIC、QEMU 都對，64、5、1 正確；「映像檔」只是辨識寫成同音近似字。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；RV64IMAC、atomic、Sv39、STIP、UART、PLIC、init 都對；「CVA6 的 RTL」後面停 0.63 秒，剛好在句尾，不突兀。"
   },
   "ch07_s03": {
    "fingerprint": "949732fe4d722e1c8117",
@@ -165,10 +165,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；6 億 7 千萬、4 億 7 千萬、50 MHz、13 秒都對，「當場」是一聲。"
   },
   "ch08_s01": {
-   "fingerprint": "4f7e0c93491e22309c8a",
+   "fingerprint": "36629b37c8b83c2b4975",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；claim、load、ld 都聽得出來，0、8、2 正確；「claim 的 load」的「的」很輕，被寫成 the，音是對的。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；claim、load、RTL 和「沒有對齊的 ld」正確，「長度」的音高走勢是二聲 cháng。"
   },
   "ch08_s02": {
    "fingerprint": "029aab68d7cc89d42aac",

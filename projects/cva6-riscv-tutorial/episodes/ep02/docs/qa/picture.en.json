@@ -9,16 +9,16 @@
    "note": "四格依旁白依序出現：正常 5 週期、第 8、16、24 圈的 +15、第二遍全是 5，最後兩個問句與本集預告都清楚，沒有重疊。"
   },
   "ch01_s02": {
-   "fingerprint": "0c8896a3f81cb9a0bb2d",
+   "fingerprint": "6318eb0e46fdf2ea3926",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "6 級 pipeline、LSU 與兩個問題依旁白依序出現，收尾畫面標出第 2–3 章與第 4–7 章各回答哪一題，文字沒有超出方框。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "開場的 20 格標成「one slow iteration」，5 格正常加 15 格多出，和上一幕的長條圖一致；開場完全淡出後才出現發出順序，後面的 LSU 和兩個問題標示正確，沒有重疊或殘留。"
   },
   "ch01_s03": {
-   "fingerprint": "1ff1befb4c6eea41471c",
+   "fingerprint": "41c0fa04470f886632ad",
    "result": "PASS",
-   "by": "picture reviewer (independent agent), 2026-12-22",
-   "note": "1 週期與 16 週期兩條路徑、時間軸與 hit／miss 標籤都正確；今天改的「data in external memory」分兩行放得下，沒有碰到時間格。"
+   "by": "picture reviewer (independent agent), 2026-12-23",
+   "note": "核心、LSU 與記憶體從開頭就在，「far」、1 個週期、16 個週期、cache、hit 與 miss 依旁白出現，箭頭方向與時間軸數字正確，沒有重疊。"
   },
   "ch02_s01": {
    "fingerprint": "64ea1b70f0924779881d",
@@ -33,10 +33,10 @@
    "note": "逐格看了四個時間點：64 組、offset、index、tag 依旁白出現，0x1_0000_1040 拆成 0x100001／1／0 正確，set 1 亮起後比對 tag 得到 hit，箭頭沒有壓到文字。"
   },
   "ch02_s03": {
-   "fingerprint": "679994fb8872fbae9d25",
+   "fingerprint": "5f9590ed1e32649e1731",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "另抽 18.9 到 25.2 秒共四格：一組只放一條 line 時 A、B 互相擠出、接著展開成 8 個 way 的順序與旁白一致；兩個陣列的 index 相同、tag 不同，64 × 8 × 64 = 32 KiB 正確。"
+   "note": "開頭說不同位址落在同一組時，兩個位址欄位與 set 0 到 63 已在畫面上，tag、index、8 個 way 與 32 KiB 的算式都正確，結尾畫面完整。"
   },
   "ch02_s04": {
    "fingerprint": "c859e9c6606bc92eee32",
@@ -123,10 +123,10 @@
    "note": "bit 12 落在虛線左側、不在 tag 裡也沒有比對，兩個實體位址的 tag 都是 0x8_0000 正確；三張卡片的 4／8／4 KiB 算式正確，文字沒有重疊。"
   },
   "ch06_s01": {
-   "fingerprint": "ecb07dd67c52bc04738d",
+   "fingerprint": "70bbdb9cb47d115ec66a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "U、S、M 三層依旁白出現，英文版的 ecall 旁沒有多出文字，箭頭往下、返回箭頭往上，sfence.vma 引發例外與 M 模式的 trace 都與來源一致。"
+   "note": "開頭問誰管理 page table 時，畫面正好是 page table 與「who manages it?」，之後 U、S、M 三層、sfence.vma 例外、ecall 與 trace 依序出現，沒有重疊。"
   },
   "ch06_s02": {
    "fingerprint": "43e290ea3f1b147692e5",

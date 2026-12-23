@@ -7,20 +7,20 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 32 幕
-- **預估總時長**：中文約 `21:12`、英文約 `25:00`；兩種語言各自成片
+- **預估總時長**：中文約 `21:51`、英文約 `25:46`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?） | 3 | 01:56 | 02:13 |
+| Ch 1 | 開場：多切一級，會變快嗎？（The Question: Would One More Stage Make It Faster?） | 3 | 02:03 | 02:22 |
 | Ch 2 | 合成：替 RTL 挑邏輯閘（Synthesis: Choosing Gates for the RTL） | 3 | 02:08 | 02:20 |
-| Ch 3 | 時序分析：最快能跑多快（Static Timing Analysis: How Fast Can It Go?） | 4 | 02:32 | 02:58 |
-| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:03 | 03:21 |
-| Ch 5 | 案例二：load 多切一級（Case 2: One More Stage for the Load） | 5 | 03:16 | 03:56 |
-| Ch 6 | 面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them） | 3 | 02:00 | 02:14 |
-| Ch 7 | 安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?） | 7 | 04:23 | 05:32 |
-| Ch 8 | 還差什麼，與五集總回顧（What Is Still Missing, and a Look Back） | 3 | 01:54 | 02:26 |
+| Ch 3 | 時序分析：最快能跑多快（Static Timing Analysis: How Fast Can It Go?） | 4 | 02:36 | 03:01 |
+| Ch 4 | 案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck） | 4 | 03:18 | 03:40 |
+| Ch 5 | 案例二：load 多切一級（Case 2: One More Stage for the Load） | 5 | 03:23 | 04:04 |
+| Ch 6 | 面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them） | 3 | 02:01 | 02:15 |
+| Ch 7 | 安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?） | 7 | 04:28 | 05:38 |
+| Ch 8 | 還差什麼，與五集總回顧（What Is Still Missing, and a Look Back） | 3 | 01:54 | 02:27 |
 
 ---
 
@@ -58,7 +58,7 @@ Whether a program is fast comes down to execution time: the number of cycles tim
 
 ---
 
-### `ch01_s03` — From RTL to Tape-Out, and Where This Project Stops (`diagram` · ZH ~38.3s / EN ~40.8s)
+### `ch01_s03` — From RTL to Tape-Out, and Where This Project Stops (`diagram` · ZH ~46.1s / EN ~49.6s)
 
 - **畫面中文標題（`MainVideoZh`）**：從 RTL 到 tape-out：這個專案做到哪裡
 - **畫面中文重點字卡**：合成：RTL 變成邏輯閘的連線圖（netlist） / placement 與繞線：這裡沒有做，所以數字都是 pre-layout / PPA＝performance（速度）、power（功耗）、area（面積）
@@ -67,10 +67,10 @@ Whether a program is fast comes down to execution time: the number of cycles tim
 - **程式化動畫規格**：橫向流程 5 個方塊，依序出現：RTL →「合成 | Synthesis」→「Placement」→「繞線 | Routing」→「Tape-out」。合成與 Placement 之間的箭頭上標 netlist。① 逐一說到各步驟時對應方塊亮起。② 說到「只做到 placement 之前」時，在合成後畫一條垂直虛線，左側底色亮、標「本專案 | This project」，右側方塊變灰。③ 說到三件事時，下方依序出現三張卡：Performance「能跑多快 | How fast」、Power「耗多少電 | How much power」、Area「佔多大面積 | How much silicon」，最後合成 PPA 三個大字。
 
 **【中文旁白】**  
-從 RTL 到晶片，中間要走幾步。第一步是合成：把 RTL 換成邏輯閘和它們的連線，結果叫 netlist。接著是 placement，決定每個閘放在哪裡；然後是繞線，用金屬線把它們接起來。全部檢查完，把設計交給晶圓廠製造，叫 tape-out。這個系列介紹的專案只做到 placement 之前：合成、時序分析，加上功耗估算。這時候量到的數字叫 pre-layout。我們會看三件事：跑多快、耗多少電、佔多大面積，英文是 performance、power、area，合起來就是業界常說的 PPA。
+週期數，跑 RTL 模擬就數得出來；一個週期有多長，要先變成邏輯閘才算得出來。從 RTL 到晶片，中間要走幾步。第一步是合成：把 RTL 換成邏輯閘和它們的連線，結果叫 netlist。接著是 placement，決定每個閘放在哪裡；然後是繞線，用金屬線把它們接起來。全部檢查完，把設計交給晶圓廠製造，叫 tape-out。這個系列介紹的專案只做到 placement 之前：合成、時序分析，加上功耗估算。這時候量到的數字叫 pre-layout。我們會看三件事：跑多快、耗多少電、佔多大面積，英文是 performance、power、area，合起來就是業界常說的 PPA。
 
 **【English Narration】**  
-Getting from RTL to a chip takes several steps. First, synthesis turns the RTL into logic gates and the connections between them. The result is called a netlist. Next, placement decides where every gate sits, and routing connects them with metal wires. Once everything checks out, the design goes to the fab. That handoff is called tape-out. The project we follow in this series stops just before placement: it does synthesis, timing analysis, and a power estimate. Numbers taken at this point are called pre-layout. We'll look at three things: performance, power, and area, or PPA for short.
+We can count cycles by simulating the RTL, but to find the length of a cycle, we need logic gates first. Getting from RTL to a chip takes several steps. First, synthesis turns the RTL into logic gates and the connections between them. The result is called a netlist. Next, placement decides where every gate sits, and routing connects them with metal wires. Once everything checks out, the design goes to the fab. That handoff is called tape-out. The project we follow in this series stops just before placement: it does synthesis, timing analysis, and a power estimate. Numbers taken at this point are called pre-layout. We'll look at three things: performance, power, and area, or PPA for short.
 
 ---
 
@@ -181,7 +181,7 @@ What is this slowest path doing? It's a load handing back its result. The signal
 
 ---
 
-### `ch03_s04` — Corners: One Design, Several Speeds (`diagram` · ZH ~37.6s / EN ~41.2s)
+### `ch03_s04` — Corners: One Design, Several Speeds (`diagram` · ZH ~41.2s / EN ~45.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：Corner：同一個設計，不同條件
 - **畫面中文重點字卡**：tt，0.70 V、25°C：1,383 ps（723 MHz） / ss，0.63 V、100°C：2,022 ps（495 MHz） / ff，0.77 V、0°C：1,100 ps（909 MHz） / 對象是 core complex，pre-layout
@@ -190,16 +190,16 @@ What is this slowest path doing? It's a load handing back its result. The signal
 - **程式化動畫規格**：三欄卡片，順序 tt、ss、ff，每欄：電晶體快慢（典型 | Typical、慢 | Slow、快 | Fast）、電壓、溫度、最短週期、頻率。下方一組水平長條比較週期長度：tt 1,383、ss 2,022、ff 1,100 ps，同一比例尺。① 說到各 corner 時對應欄位出現。② 說到「先問它是哪個 corner」時，三個頻率同時閃一下。③ 說到最後一句時，tt 欄加框並標「本集預設 | Default in this episode」。
 
 **【中文旁白】**  
-同一個設計，做出來的每一顆晶片快慢都不太一樣，電壓和溫度也會變。所以 STA 要在幾種條件下各算一次，每一種條件叫一個 corner。tt 是典型的電晶體；ss 是慢的電晶體、電壓偏低、溫度高；ff 是快的電晶體、電壓偏高、溫度低。整個 core complex，在 tt 最短是 1,383 ps，換算成 723 MHz；ss 只有 495 MHz，ff 可以到 909 MHz。所以看到一個頻率，先問它是哪個 corner。這一集沒有特別說明的，都是 tt。
+不過，剛才那份報告只算了一種條件。同一個設計，做出來的每一顆晶片快慢都不太一樣，電壓和溫度也會變。所以 STA 要在幾種條件下各算一次，每一種條件叫一個 corner。tt 是典型的電晶體；ss 是慢的電晶體、電壓偏低、溫度高；ff 是快的電晶體、電壓偏高、溫度低。整個 core complex，在 tt 最短是 1,383 ps，換算成 723 MHz；ss 只有 495 MHz，ff 可以到 909 MHz。所以看到一個頻率，先問它是哪個 corner。這一集沒有特別說明的，都是 tt。
 
 **【English Narration】**  
-Even with one design, every chip comes out slightly faster or slower, and voltage and temperature change too. So STA runs under several sets of conditions, each called a corner. tt means typical transistors. ss means slow transistors, low voltage, and high temperature. ff means fast transistors, higher voltage, and low temperature. For the whole core complex, the minimum period at tt is 1,383 picoseconds, or 723 megahertz. At ss it's only 495 megahertz, and at ff it reaches 909. So whenever you see a frequency, ask which corner. In this episode it's tt unless I say otherwise.
+That report, though, covered just one set of conditions. Even with one design, every chip comes out slightly faster or slower, and voltage and temperature change too. So STA runs under several sets of conditions, each called a corner. tt means typical transistors. ss means slow transistors, low voltage, and high temperature. ff means fast transistors, higher voltage, and low temperature. For the whole core complex, the minimum period at tt is 1,383 picoseconds, or 723 megahertz. At ss it's only 495 megahertz, and at ff it reaches 909. So whenever you see a frequency, ask which corner. In this episode it's tt unless I say otherwise.
 
 ---
 
 ## Chapter 4｜案例一：拖慢時脈的不是 CPU（Case 1: The CPU Was Not the Bottleneck）
 
-### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~48.3s / EN ~57.9s)
+### `ch04_s01` — The Slowest Path Was Outside the CPU (`diagram` · ZH ~63.4s / EN ~76.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：最慢的路徑在 CPU 外面
 - **畫面中文重點字卡**：核心單獨 1,323 ps；core complex 1,581 ps（較早的 RTL） / 最慢的路徑：I/O 端的 128 → 64 bit 寬度轉換 / 全部共用一個時脈，所以全部跟著慢
@@ -208,10 +208,10 @@ Even with one design, every chip comes out slightly faster or slower, and voltag
 - **程式化動畫規格**：方塊圖：左「CPU 核心 | CPU core」標 1,323 ps，中「主 crossbar | Main crossbar」，分兩路：上路往「記憶體 port | Memory port」→「DRAM」，下路經紅色方塊「寬度轉換 128→64 bit | Width converter」→「I/O：UART…」。外框標「core complex：1,581 ps」。① 說到兩個週期數時，核心與外框各自標數字。② 說到「轉換寬度的電路」時紅色方塊閃爍。③ 說到「我們的陣列在主記憶體」時，一個標 ld a5,0(a4) 的點走上路，不經過紅色方塊。④ 說到「共用一個時脈」時，一條 clk 線貫穿所有方塊。角落小字：v1.0.0-rc3（2026-12-09）的 RTL。
 
 **【中文旁白】**  
-現在可以找瓶頸了。在這個專案較早的一版 RTL 上，核心單獨分析，最短週期是 1,323 ps。剛才報告裡的 1,364 ps 是後來的版本，變長的原因還沒有查清楚。回到較早的這一版：把匯流排和周邊一起放進來的 core complex，要 1,581 ps。也就是說，限制頻率的不是 CPU。最慢的路徑在核心外面，是匯流排上一個轉換寬度的電路：核心這邊的資料是 128 bit，UART 這類 I/O 那邊是 64 bit，中間要轉換。我們的陣列在主記憶體，那些 ld 不會經過它。但是整個 core complex 共用一個時脈，它慢，大家都要跟著慢。
+動手切 load 之前，還要確認一件事：剛才那份報告只看了核心，整個設計最慢的路徑，也在核心裡嗎？剛才的數字，都是時序修過之後量的；想知道原本慢在哪裡，要回到修之前。在這個專案較早的一版 RTL 上，核心單獨分析，最短週期是 1,323 ps。剛才報告裡的 1,364 ps 是後來的版本，變長的原因還沒有查清楚。回到較早的這一版：把匯流排和周邊一起放進來的 core complex，要 1,581 ps。也就是說，限制頻率的不是 CPU。最慢的路徑在核心外面，是匯流排上一個轉換寬度的電路：核心這邊的資料是 128 bit，UART 這類 I/O 那邊是 64 bit，中間要轉換。我們的陣列在主記憶體，那些 ld 不會經過它。但是整個 core complex 共用一個時脈，它慢，大家都要跟著慢。
 
 **【English Narration】**  
-Now we can look for the bottleneck. In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds. The 1,364 in the report we just read is from a later version, and exactly why it grew is unknown. In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581. So the CPU wasn't what limited the frequency. The slowest path was outside the core, in a circuit that converts the width of the data: 128 bits on the core side, 64 bits on the side with I/O devices like the UART. Our array is in main memory, so those loads never go through it. But the whole core complex shares one clock. If the converter is slow, everything slows down.
+Before we cut the load path, there's one more thing to check. That report covered only the core. Is the slowest path in the whole design inside the core too? The numbers so far came after a round of timing fixes. To see where the delay was before that, let's go back. In an earlier version of this project's RTL, the core on its own had a minimum period of 1,323 picoseconds. The 1,364 in the report we just read is from a later version, and exactly why it grew is unknown. In this earlier version, though, the core complex, which adds the bus and the peripherals, needed 1,581. So the CPU wasn't what limited the frequency. The slowest path was outside the core, in a circuit that converts the width of the data: 128 bits on the core side, 64 bits on the side with I/O devices like the UART. Our array is in main memory, so those loads never go through it. But the whole core complex shares one clock. If the converter is slow, everything slows down.
 
 ---
 
@@ -326,7 +326,7 @@ Now, how much shorter did the period get? This experiment used the RTL from befo
 
 ---
 
-### `ch05_s04` — The Answer: Slower (`diagram` · ZH ~34.1s / EN ~42.1s)
+### `ch05_s04` — The Answer: Slower (`diagram` · ZH ~41.0s / EN ~50.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：答案：變慢
 - **畫面中文重點字卡**：CoreMark 週期數：718,855 → 783,633（+9.0%） / 週期長度：1,323 → 1,307 ps（−1.2%） / 執行時間：951 → 1,024 µs（+7.7%，換算）
@@ -335,10 +335,10 @@ Now, how much shorter did the period get? This experiment used the RTL from befo
 - **程式化動畫規格**：沿用 ch01_s02 的式子版面，兩列。上列「原本 | Original」：718,855 × 1,323 ps = 951 µs；下列「load 多一級 | One more load stage」：783,633 × 1,307 ps = 1,024 µs。① 說到週期數時左欄出現並標 +9.0%（紅）。② 說到「乘上各自的週期長度」時中欄出現並標 −1.2%（綠）、右欄出現並標 +7.7%（紅）。③ 說到「所以答案是，變慢」時，重現 ch01_s01 的兩個選項框，「變慢 | Slower」打勾。④ 說到「參數維持 0」時右下出現 NrLoadPipeRegs = 0。角落小字：在案例一之後的 RTL 上重跑，718,572 → 783,405 個週期，同樣多 9.0%。
 
 **【中文旁白】**  
-兩個數字合起來看。CoreMark 原本要 718,855 個週期，load 多一級之後是 783,633 個，多了 9%。乘上各自的週期長度：原本大約 951 微秒，後來大約 1,024 微秒，多花 7.7% 的時間。所以答案是，變慢。時脈快了 1.2%，補不回多出來的 9% 週期。這也是為什麼不能只看頻率，也不能只看週期數，要看兩個相乘。專案的結論是不加這一級，參數維持 0。這種事，要量過才知道。
+兩個數字合起來看。剛才的迴圈幾乎只做 load 和加法，所以週期數改用測試程式 CoreMark 來比。CoreMark 原本要 718,855 個週期，load 多一級之後是 783,633 個，多了 9%。乘上各自的週期長度：原本大約 951 微秒，後來大約 1,024 微秒，多花 7.7% 的時間。所以答案是，變慢。時脈快了 1.2%，補不回多出來的 9% 週期。這也是為什麼不能只看頻率，也不能只看週期數，要看兩個相乘。專案的結論是不加這一級，參數維持 0。這種事，要量過才知道。
 
 **【English Narration】**  
-Now put the two together. CoreMark originally took 718,855 cycles. With the extra load stage it takes 783,633, or 9 percent more. Multiply each by its own clock period: about 951 microseconds before, and about 1,024 after. That's 7.7 percent more time. So the answer is slower. A clock that's 1.2 percent faster can't make up for 9 percent more cycles. Neither frequency nor cycle count is enough by itself. The product is what counts. The project decided not to add the stage, and the parameter stays at 0. You only find that out by measuring.
+Now put the two together. That loop did little but load and add, so for the cycle count, let's use the CoreMark benchmark instead. CoreMark originally took 718,855 cycles. With the extra load stage it takes 783,633, or 9 percent more. Multiply each by its own clock period: about 951 microseconds before, and about 1,024 after. That's 7.7 percent more time. So the answer is slower. A clock that's 1.2 percent faster can't make up for 9 percent more cycles. Neither frequency nor cycle count is enough by itself. The product is what counts. The project decided not to add the stage, and the parameter stays at 0. You only find that out by measuring.
 
 ---
 
@@ -360,7 +360,7 @@ Does that mean a deeper pipeline never pays off? Not quite, but you'd have to cu
 
 ## Chapter 6｜面積與功耗，以及數字能信多少（Area and Power, and How Far to Trust Them）
 
-### `ch06_s01` — Area: Mostly for Supplying Instructions and Data (`diagram` · ZH ~41.7s / EN ~46.2s)
+### `ch06_s01` — Area: Mostly for Supplying Instructions and Data (`diagram` · ZH ~42.9s / EN ~47.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：面積：大部分用來準備資料
 - **畫面中文重點字卡**：core complex 合成後：62,459 µm²，邊長約 0.25 mm / 兩個 cache 合計約 48%；其中 SRAM 佔全部的 36% / 執行單元：約 5%
@@ -369,10 +369,10 @@ Does that mean a deeper pipeline never pays off? Not quite, but you'd have to cu
 - **程式化動畫規格**：面積比例的矩形圖（treemap），總和 62,459 µm²，方塊依面積：D-cache 16,881、I-cache 13,101、issue 5,680、記憶體端 atomic 電路 | Memory atomics 3,486、MMU 3,452、執行單元 | Execute 3,358、主 crossbar 2,778、LSU 2,746、取指令 | Frontend 2,383、I/O 路徑 1,696、PLIC 1,485、其他 | Others 5,413。兩個 cache 內以斜線區標 SRAM（10,136 與 12,398）。① 說到「邊長」時外框標 0.25 mm。② 說到「將近一半」時兩個 cache 高亮，標 48%。③ 說到「執行單元」時該小塊高亮，標 5%。④ 說到最後一句時，外框旁出現 62,459 → 68,415 µm²（+9.5%）。
 
 **【中文旁白】**  
-接著看面積。整個 core complex 合成之後是 62,459 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換成比較快的版本，面積會再多大約一成，到 68,415 平方微米。
+速度看完了，接著看面積。整個 core complex 合成之後是 62,459 平方微米，換成正方形，邊長大約 0.25 毫米。兩個 cache 加上它們的控制電路，合起來將近一半，光是 SRAM 就佔了 36%。執行單元，也就是做加法、乘法、除法的地方，只佔 5% 左右。也就是說，面積大部分不是花在計算，而是用來把指令和資料準備好。合成之後還要加上 buffer，也就是用來推動遠處或很多個負載的元件，再把一些元件換成比較快的版本，面積會再多大約一成，到 68,415 平方微米。
 
 **【English Narration】**  
-Next, area. After synthesis, the whole core complex takes 62,459 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execution units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many other gates, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,415 square microns.
+That covers speed. Next, area. After synthesis, the whole core complex takes 62,459 square microns. As a square, that's about a quarter of a millimeter on a side. The two caches with their control logic take up almost half, and the SRAM alone is 36 percent. The execution units, which add, multiply, and divide, take only about 5 percent. In other words, most of this CPU's area goes into getting instructions and data ready, not into computing. After synthesis you still have to insert buffers, cells that drive long wires or many other gates, and swap in some faster cells. That adds roughly 10 percent, for a total of 68,415 square microns.
 
 ---
 
@@ -410,7 +410,7 @@ How far can you trust these numbers? Start with what they leave out. There's no 
 
 ## Chapter 7｜安全開機：載入的程式，真的是原廠的嗎？（Secure Boot: Is the Loaded Program Really the Vendor's?）
 
-### `ch07_s01` — The Problem, and Digital Signatures (`diagram` · ZH ~37.1s / EN ~46.7s)
+### `ch07_s01` — The Problem, and Digital Signatures (`diagram` · ZH ~42.0s / EN ~51.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：問題，以及數位簽章
 - **畫面中文重點字卡**：開機映像檔可能被別人換掉 / 私鑰簽章、公鑰驗證；改 1 個 byte 簽章就不符 / 這是示範用的 SoC，不在交付的 core complex 裡
@@ -419,10 +419,10 @@ How far can you trust these numbers? Start with what they leave out. There's no 
 - **程式化動畫規格**：左「原廠 | Vendor」：映像檔 | Image ＋ 私鑰 | Private key →「簽章 | Sign」→ 映像檔＋簽章。右「晶片 | Chip」：映像檔＋簽章 ＋ 公鑰 | Public key →「驗證 | Verify」→ ✓ 或 ✗。① 說到「換掉」時，中間出現一個人影圖示把映像檔換成紅色映像檔。② 說到「私鑰」「公鑰」時左右兩側依序出現。③ 說到「改了一個 byte」時，映像檔中一格變紅，右側結果變成 ✗。④ 說到「示範」時，下方出現範圍框：core complex（實線）外面接 OTP 與 secure boot ROM（虛線，標「示範 | Demo」）。
 
 **【中文旁白】**  
-假設晶片已經做好了，還有一個問題：開機時載入的程式，真的是原廠的嗎？這個檔案叫開機映像檔，拿得到板子的人，可能把它換掉。解法是數位簽章：原廠用自己保管的私鑰簽章，晶片用公開的公鑰驗證。映像檔改了一個 byte，簽章就對不上；沒有私鑰，也做不出新的簽章。這個專案在 CVA6 上做了示範，用 Ed25519 簽章。示範的 SoC 不屬於交付的 core complex，但用到的保護機制，核心本來就有。
+效能、功耗和面積都看完了，最後一個主題是安全。假設晶片已經做好了，還有一個問題：開機時載入的程式，真的是原廠的嗎？這個檔案叫開機映像檔，拿得到板子的人，可能把它換掉。解法是數位簽章：原廠用自己保管的私鑰簽章，晶片用公開的公鑰驗證。映像檔改了一個 byte，簽章就對不上；沒有私鑰，也做不出新的簽章。這個專案在 CVA6 上做了示範，用 Ed25519 簽章。示範的 SoC 不屬於交付的 core complex，但用到的保護機制，核心本來就有。
 
 **【English Narration】**  
-Suppose the chip has been made. One question remains. Is the program it loads at boot really the vendor's? That file is called the boot image, and anyone who can get at the board might swap it. The answer is a digital signature. The vendor signs the image with a private key that stays secret, and a public key verifies it. Change even one byte, and the signature no longer matches. Without the private key, nobody can make a new one. This project built a demo on CVA6, using Ed25519 signatures. The demo SoC isn't part of the delivered core complex, but the protection it relies on is already in the core.
+That covers performance, power, and area. Our last topic is security. Suppose the chip has been made. One question remains. Is the program it loads at boot really the vendor's? That file is called the boot image, and anyone who can get at the board might swap it. The answer is a digital signature. The vendor signs the image with a private key that stays secret, and a public key verifies it. Change even one byte, and the signature no longer matches. Without the private key, nobody can make a new one. This project built a demo on CVA6, using Ed25519 signatures. The demo SoC isn't part of the delivered core complex, but the protection it relies on is already in the core.
 
 ---
 
@@ -536,7 +536,7 @@ The next three should all be refused. Third boot: the same image, with one byte 
 
 ---
 
-### `ch07_s07` — What This Demo Does Not Protect Against (`diagram` · ZH ~43.2s / EN ~54.6s)
+### `ch07_s07` — What This Demo Does Not Protect Against (`diagram` · ZH ~43.2s / EN ~55.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：這個示範防不住什麼
 - **畫面中文重點字卡**：檢查之後記憶體被改：映像檔在 DRAM 原地驗證，只驗一次 / 換回簽章正確的舊版：沒有版本號可以比 / JTAG：沒有身分驗證 / 以上從程式碼和文件看出來，示範沒有測；也不是完整的清單
@@ -552,13 +552,13 @@ The next three should all be refused. Third boot: the same image, with one byte 
 那它防不住什麼？至少有三點，是從程式碼和文件看出來的，示範沒有測。第一，檢查之後，記憶體又被改掉。boot ROM 直接在 DRAM 裡驗證映像檔，驗完就跳過去執行，不會再檢查。執行前或執行中有人改了內容，它不會知道。第二，換回舊版。舊版就算有漏洞，原廠的簽章還是對的；OTP 只有啟用位元和公鑰雜湊，沒有版本號，分不出新舊。第三，除錯用的 JTAG 介面沒有身分驗證，接得上的人就能控制 CPU。所以聽到「安全」，要接著問：它防的是什麼，不防什麼？
 
 **【English Narration】**  
-So what doesn't this demo protect against? At least three things, taken from the code and the documents; the demo doesn't test them. First, memory that changes after the check. The ROM verifies the image where it sits in DRAM, jumps to it, and never checks again. If someone changes that memory before the program starts, or while it's running, the ROM won't know. Second, an old version. It may have a known bug, but its signature is still valid. The OTP holds only an enable bit and a key hash, with no version number, so the ROM can't tell old from new. Third, JTAG has no authentication. Anyone who can connect controls the CPU. So when someone calls a chip secure, ask: against what? Every security claim has a boundary.
+So what doesn't this demo protect against? At least three things, taken from the code and the documents; the demo doesn't test them. First, memory that changes after the check. The ROM verifies the image where it sits in DRAM, jumps to it, and never checks again. If someone changes that memory before the program starts, or while it's running, the ROM won't know. Second, an old version. It may have a known bug, but its signature is still valid. The OTP holds only an enable bit and a key hash, with no version number, so the ROM can't tell old from new. Third, JTAG, the debug interface, has no authentication. Anyone who can connect controls the CPU. So when someone calls a chip secure, ask: against what? Every security claim has a boundary.
 
 ---
 
 ## Chapter 8｜還差什麼，與五集總回顧（What Is Still Missing, and a Look Back）
 
-### `ch08_s01` — What Still Stands Between This and Tape-Out (`diagram` · ZH ~35.6s / EN ~46.2s)
+### `ch08_s01` — What Still Stands Between This and Tape-Out (`diagram` · ZH ~35.6s / EN ~46.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：離 tape-out 還差什麼
 - **畫面中文重點字卡**：placement、繞線、時脈樹、實際的 SRAM / 可測試性設計（DFT）、跨時脈域分析（CDC） / netlist 與 RTL 的等價性檢查、商用工具簽核 / 還沒有上 FPGA
@@ -570,7 +570,7 @@ So what doesn't this demo protect against? At least three things, taken from the
 離 tape-out 還差多遠？照專案自己的清單，placement、繞線和時脈樹不在範圍內；SRAM 也要換成真的。可測試性設計，簡稱 DFT，還沒有加，它是讓工廠測出製造缺陷的電路。跨時脈域分析，簡稱 CDC，還沒有做：JTAG 和系統用不同的時脈，訊號跨過去可能出錯，現在的模擬看不到。netlist 和 RTL 的功能是不是相同，也還沒有用工具證明。FPGA 也還沒上。最後，還要用商用工具和真實製程做簽核。
 
 **【English Narration】**  
-So how far is this from tape-out? By the project's own list, placement, routing, and the clock tree are out of scope, and the SRAM has to be replaced with the real thing. Design for test, or DFT, hasn't been added. That's the circuitry that lets production test find manufacturing defects. Clock domain crossing analysis, or CDC, hasn't been done. JTAG and the system run on different clocks. A signal crossing between them can go wrong, and the current simulations can't see it. No tool has proven that the netlist matches the RTL. Nothing has run on an FPGA. And it still needs sign-off with commercial tools and a real process.
+So how far is this CPU from tape-out? By the project's own list, placement, routing, and the clock tree are out of scope, and the SRAM has to be replaced with the real thing. Design for test, or DFT, hasn't been added. That's the circuitry that lets production test find manufacturing defects. Clock domain crossing analysis, or CDC, hasn't been done. JTAG and the system run on different clocks. A signal crossing between them can go wrong, and the current simulations can't see it. No tool has proven that the netlist matches the RTL. Nothing has run on an FPGA. And it still needs sign-off with commercial tools and a real process.
 
 ---
 

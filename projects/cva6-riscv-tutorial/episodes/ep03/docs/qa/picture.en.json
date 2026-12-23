@@ -9,10 +9,10 @@
    "note": "終端機五行輸出與主控台紀錄一致，「not a chip」、模擬器、核心四項內容與五個空白核取方塊依旁白逐項出現，結尾畫面完整、沒有重疊。"
   },
   "ch01_s02": {
-   "fingerprint": "3142b7b4d662c6f8728f",
+   "fingerprint": "e9b75775282baee169f9",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "迴圈四條指令、5／20／5 週期的格子數、第 1 條與第 2 條 cache line 的整數編號都正確，結尾的讀取請求與整條 line 傳回也對得上旁白。"
+   "note": "開頭講記憶體這一塊時，迴圈與核心裡的 D-cache 已在畫面上，之後 5、20、5 個週期、多出的 15 個與整條 line 的來回箭頭都正確，結尾畫面完整。"
   },
   "ch01_s03": {
    "fingerprint": "09535bf14e7f62e0ca2d",
@@ -69,10 +69,10 @@
    "note": "時間軸、三個訊號的波形與 load_unit.sv 第 248 到 250 行對得上，lw 成為最老的指令時 stall_ni 降為 0，程式碼與括號說明都沒有被切掉。"
   },
   "ch04_s01": {
-   "fingerprint": "3d118ff21f93dcb509bf",
+   "fingerprint": "4ebea9beebd8e44e0ceb",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "輪詢與中斷兩條時間軸對照清楚，bsp.c 程式碼可讀，計時器中斷把控制權交回作業系統的第三段依旁白出現，沒有重疊。"
+   "note": "開頭問裝置怎麼引起核心注意時，畫面是 UART 指向核心的虛線與問號，之後輪詢、中斷、計時器中斷三列依旁白出現，波形與箭頭正確。"
   },
   "ch04_s02": {
    "fingerprint": "de9d1a0ca5b65704891d",
@@ -99,10 +99,10 @@
    "note": "四個編號步驟的方向與順序正確，UART 是 1 號來源、共 30 個來源，讀走字元後訊號線先降、再寫回 1；claim 與 complete 的文字沒有重疊。"
   },
   "ch05_s01": {
-   "fingerprint": "9b1406c3c87a65cc516b",
+   "fingerprint": "566be6a6d696f6bdd24a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "TCK、TMS、TDI 向內、TDO 向外正確，停止、繼續、讀寫暫存器與自己通往匯流排的路依旁白出現，沒有身分驗證的提醒完整可讀。"
+   "note": "開頭已有空白的序列埠輸出與核心方塊，a0、JTAG 四條線、Debug Module 與通往匯流排的路依旁白出現，箭頭方向正確，結尾沒有重疊。"
   },
   "ch05_s02": {
    "fingerprint": "c30afd5901642c8add8d",
@@ -135,10 +135,10 @@
    "note": "UART 的三個欄位分別連到驅動程式、起始位址與 PLIC 1 號來源，DTB 進映像檔再交給 OpenSBI 與 Linux，位址定義的產生與檢查兩條關係正確。"
   },
   "ch06_s04": {
-   "fingerprint": "a812d6804aa92ee879d9",
+   "fingerprint": "df8ea06646b590831a1c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "計時器中斷 7、OpenSBI 設 STIP、S 模式中斷 5、ecall、mtimecmp 的路線正確，UART 路線跳過 OpenSBI，5,825 次與來源一致。"
+   "note": "開頭提到計時器中斷時，畫面是三層方塊與「How does the timer interrupt reach Linux?」，之後 STIP、ecall、PLIC 路徑與 5,825 都正確，沒有重疊。"
   },
   "ch06_s05": {
    "fingerprint": "449a1eea52a07cf78282",
@@ -147,16 +147,16 @@
    "note": "主控台各行與紀錄相符，過長的兩行以刪節號結束，右側說明對準各行；init、BusyBox、shell 依旁白出現，白框標出開場畫面，沒有重疊。"
   },
   "ch07_s01": {
-   "fingerprint": "8439ce44174c918299bd",
+   "fingerprint": "7d1c6617c9d9b22d4a3c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "同一份映像送到三個平台，Spike 沒有 pipeline 與 cache、QBox 的 CPU 是 QEMU，5.1 秒、1.4 秒與 1.9 小時的比例長條正確。"
+   "note": "開頭畫出 RTL 模擬產生剛才的開機紀錄、速度很慢、每改一次軟體就要再等一次，箭頭方向正確；接到同一份映像檔與三個平台時沒有殘留，5.1 秒、1.4 秒、6,874 秒與 1.9 小時都相符。"
   },
   "ch07_s02": {
-   "fingerprint": "f05e67816b1ce6e24a38",
+   "fingerprint": "1b45691c1b8f9dfd7ade",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "另外多看 8 個時間點：開機紀錄、cpuinfo、interrupts 三段輸出與右側說明同步，RV64IMAC、Sv39、兩條中斷路線都正確，結尾清楚說明這不是 CVA6 的 RTL。"
+   "note": "看了 8 個時間點：改寫的第一句說話時標題與終端機都標明是 QBox，游標等待開機；開機紀錄、cpuinfo、兩條中斷路線與最後「不是 CVA6 RTL」的提醒都和旁白一致，沒有重疊。"
   },
   "ch07_s03": {
    "fingerprint": "769c382da80712069417",
@@ -165,10 +165,10 @@
    "note": "週期數、指令數與 13.4 秒的算式正確，約 500 倍的說法相符，RTL 與 Spike 逐項相等的對照與 FPGA 尚未開機的提示清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "624bf2b36fcb1ea7dfb3",
+   "fingerprint": "09789caa493985dbc5e9",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看 4 個時間點：修正前後的 NonIdempotentLength 與來源相同，綠框範圍 0x0200_0000 到 0x8000_0000 框住 CLINT、Debug、PLIC、UART，時間軸與 0、2 兩個結果正確；左下角小字已改成單數 erratum，沒有重疊。"
+   "note": "開頭說要看兩個 bug 時，畫面是 1、2 兩格，之後規則、修正前後的設定、位址範圍與讀到 0 和 2 的比較都正確，結尾畫面清楚。"
   },
   "ch08_s02": {
    "fingerprint": "1a1255a5daeb6738d671",

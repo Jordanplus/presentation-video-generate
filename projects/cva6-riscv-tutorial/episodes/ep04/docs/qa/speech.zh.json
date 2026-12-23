@@ -9,10 +9,10 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；「重做」的音高走勢與同音字「崇」一致，讀 chóng；verification、PASS、CPU 都辨識正確。"
   },
   "ch01_s02": {
-   "fingerprint": "98d00539d4d4d2719879",
+   "fingerprint": "2c7788d8c9a29367561e",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；全文相符；max、2,080、1,365 正確，「負 1」短片段被聽成「負義」，音節正確，不影響理解。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符，1,365、192、166、2,080 和 max 都對；「負 1 當成」的 1 音高走勢接近「移」，像「一」在四聲前的變調，仍聽得懂是負一，已列入試聽。"
   },
   "ch01_s03": {
    "fingerprint": "8d540df762e1af5f5a39",
@@ -87,22 +87,22 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字比對與原稿相符，「重跑」送去合成的是同音二聲字「崇跑」、辨識也是「重跑」，3,400 萬與 1 億 2,400 萬都正確，regression 和 RTL 清楚；「都由一個」的「由」聽起來接近「有」，意思不受影響，字幕是原文。"
   },
   "ch04_s03": {
-   "fingerprint": "f34b8c47ceb1953f2851",
+   "fingerprint": "406a6e848a6bf0eadd7d",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；上次念錯的 seed、set 已改成「種子」「集合」，整幕辨識與旁白完全相符；「重現」辨識成同一個詞，92,613 等數字正確，字幕與原文相符。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；2026 年、131 號、92,613、RTL、Spike、regression、FAIL 都對，「種子設成 1」的 1 是一聲。"
   },
   "ch04_s04": {
-   "fingerprint": "9855a88759f81f904e3c",
+   "fingerprint": "3e202f78f097f9f3f23b",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；mtvec 逐段聽得出 M、T、vec；「還原」讀 huán，「重跑」讀 chóng，「中斷」正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；mtvec 聽成 MTVAC，三段音都在，後面馬上說明它存放入口位址，聽得懂，已列入試聽；「還原」和照發音表念 chóng 的「重跑」正確。"
   },
   "ch05_s01": {
-   "fingerprint": "575a23348990df04c3f6",
+   "fingerprint": "b03fab43b2fc35cd5f14",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「要量的」讀 liáng，「回答不了」讀 liǎo，add 和「除法」正確；toggle coverage 尾音 l 偏弱，後面有解釋，聽得懂。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「我們要量的」和同音字「良」的試合成走勢一致，讀 liáng；coverage、toggle、RTL 正確；「add 跑」整幕聽得到 add，單獨剪出時尾音和「跑」黏在一起，已列入試聽。"
   },
   "ch05_s02": {
    "fingerprint": "57fde6b8ba3284e5fbec",
@@ -165,10 +165,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕辨識與稿子完全相符；「大量」讀四聲 liàng，max 正確，沒有異常停頓。"
   },
   "ch08_s01": {
-   "fingerprint": "6f7ebe3d9f952e2a07ec",
+   "fingerprint": "727e38b702192433cfe6",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；上次念錯的 shell 已改成「命令列出現」，片段和整幕都正確，斷詞是「命令列／出現」；tandem、UART、4 億 7,156 萬正確，字幕與原文相符。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；UART 聽得到 T，RTL、Spike、tandem 和 4 億 7,156 萬都正確。"
   },
   "ch08_s02": {
    "fingerprint": "a6ed1d9b141852214c75",

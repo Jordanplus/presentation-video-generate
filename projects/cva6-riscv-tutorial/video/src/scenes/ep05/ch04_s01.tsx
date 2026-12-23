@@ -16,6 +16,10 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const t = {
+    report: at("剛才那份報告只看了核心", "That report covered only"),
+    whole: at("整個設計最慢的路徑", "Is the slowest path in the whole"),
+    fixed: at("都是時序修過之後量的", "after a round of timing fixes"),
+    before: at("想知道原本慢在哪裡", "To see where the delay was"),
     old: at("在這個專案較早", "In an earlier version"),
     core: at("最短週期是 1,323", "had a minimum period of"),
     later: at("剛才報告裡的", "The 1,364 in the report"),
@@ -33,12 +37,13 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
   };
   // The core alone first; the rest of the map comes when the comparison of the two versions has gone.
   const map = useAppear(t.back + 0.35);
+  const asked = useAppear(t.whole) * (1 - useAppear(t.old - 0.35));
   const outside = useAppear(t.bus);
   const load = useAppear(t.array);
   const ok = useAppear(t.notCpu);
   const clock = useAppear(t.clock);
   const show: Partial<Record<MapPart, number>> = {};
-  for (const p of Object.keys(MAP) as MapPart[]) show[p] = p === "core" || p === "icache" || p === "dcache" ? 1 : p === "cc" ? map : outside;
+  for (const p of Object.keys(MAP) as MapPart[]) show[p] = p === "core" || p === "icache" || p === "dcache" ? 1 : p === "cc" ? Math.max(map, asked) : outside;
   const conv = useAppear(t.conv);
   const lit: Partial<Record<MapPart, string>> = {};
   if (load > 0.5) for (const p of ["dcache", "memPort", "dram"] as const) lit[p] = MISS;
@@ -49,6 +54,25 @@ export const Ch04S01: React.FC<SceneProps> = ({ scene, lang }) => {
     <Stage scene={scene}>
       <g transform={`translate(0 ${200 * (1 - useAppear(t.back))})`}>
       <SocMap lang={lang} show={show} lit={lit} />
+
+      {/* the question: the report saw the core only; which numbers, and why go back */}
+      <Appear at={t.report} until={t.old - 0.35}>
+        <T x={zh ? 262 : 268} y={121} size={34} weight={700}>1,364 ps</T>
+        <T x={zh ? 424 : 430} y={122} size={24} color={THEME.textSecondary}>{zh ? "剛才的報告" : "from the report"}</T>
+      </Appear>
+      <Appear at={t.whole} until={t.old - 0.35}>
+        <T x={1230} y={138} size={120} weight={700} color={THEME.amber} anchor="middle">?</T>
+        <T x={1230} y={236} size={34} weight={700} anchor="middle">{zh ? "最慢的路徑，在核心裡還是外面？" : "slowest path: inside the core, or out here?"}</T>
+      </Appear>
+      <Appear at={t.fixed} until={t.old - 0.35}>
+        <Box x={1330} y={318} w={390} h={96} color={THEME.textMuted} />
+        <Lines x={1525} y={366} lines={zh ? ["時序修過之後", "剛才的數字"] : ["after the timing fixes:", "the numbers so far"]} size={26} color={THEME.textSecondary} />
+      </Appear>
+      <Appear at={t.before} until={t.old - 0.35}>
+        <Box x={740} y={318} w={390} h={96} color={THEME.amber} strokeWidth={4} />
+        <Lines x={935} y={366} lines={zh ? ["修之前", "原本慢在哪裡？"] : ["before the fixes:", "where was the delay?"]} size={26} weight={700} />
+        <Arrow points={[[1138, 366], [1322, 366]]} width={4} />
+      </Appear>
 
       {/* the core on its own: two versions of the RTL */}
       <Appear at={t.core}>

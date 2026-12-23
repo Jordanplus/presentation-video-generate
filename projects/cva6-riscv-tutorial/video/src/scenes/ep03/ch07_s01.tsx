@@ -19,6 +19,9 @@ export const Ch07S01: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const t = useCurrentFrame() / useVideoConfig().fps;
+  const slow = at("RTL 模擬很慢", "which is far too slow");
+  const change = at("每改一次軟體", "after every software change");
+  const image = at("所以同一份開機映像檔", "So the project has booted");
   const three = at("在三個平台", "on three platforms");
   const spike = at("第一個是 Spike", "The first is Spike");
   const exec = at("它照規格執行", "It executes instructions");
@@ -45,11 +48,34 @@ export const Ch07S01: React.FC<SceneProps> = ({ scene, lang }) => {
 
   return (
     <Stage scene={scene}>
+      {/* why more than one platform: every change of the software waits for the RTL */}
+      <Appear at={0} until={image}>
+        <Box x={634} y={250} w={540} h={120} color={THEME.cyan} strokeWidth={3} />
+        <T x={904} y={310} size={38} weight={700} anchor="middle">{zh ? "RTL 模擬" : "RTL simulation"}</T>
+        <Arrow points={[[1182, 310], [1258, 310]]} width={4} />
+        <rect x={1268} y={250} width={540} height={120} rx={10} fill="#060A14" stroke={THEME.textMuted} strokeWidth={2.5} />
+        <T x={1294} y={290} size={28} mono>CVA6-SOC-BOOT-OK</T>
+        <T x={1294} y={332} size={28} mono>~ #</T>
+        <T x={1538} y={404} size={26} color={THEME.textSecondary} anchor="middle">{zh ? "剛才的開機紀錄" : "the boot log you just saw"}</T>
+      </Appear>
+      <Appear at={slow} until={image}>
+        <T x={904} y={412} size={34} weight={700} color={AMBER} anchor="middle">{zh ? "很慢" : "very slow"}</T>
+      </Appear>
+      <Appear at={change} until={image}>
+        <Box x={0} y={250} w={540} h={120} color={THEME.textPrimary} strokeWidth={2.5} />
+        <T x={270} y={310} size={38} weight={700} anchor="middle">{zh ? "改一次軟體" : "change the software"}</T>
+        <Arrow points={[[548, 310], [626, 310]]} width={4} />
+        <Arrow points={[[1538, 434], [1538, 500], [270, 500], [270, 378]]} color={AMBER} width={4} />
+        <T x={904} y={534} size={30} weight={700} color={AMBER} anchor="middle">{zh ? "每改一次，都要再等一次" : "every change means another wait"}</T>
+      </Appear>
+
       <g transform={`translate(0 ${down})`}>
+        <Appear at={image}>
         <Box x={334} y={0} w={1140} h={62} color={THEME.textPrimary} strokeWidth={2.5} />
         <T x={904} y={31} size={30} weight={700} anchor="middle">
           {zh ? "同一份映像檔：OpenSBI + Linux + BusyBox + DTB" : "same image: OpenSBI + Linux + BusyBox + DTB"}
         </T>
+        </Appear>
         {cols.map((c, i) => (
           <g key={c.name}>
             <Appear at={three - 0.3 + i * 0.25}>

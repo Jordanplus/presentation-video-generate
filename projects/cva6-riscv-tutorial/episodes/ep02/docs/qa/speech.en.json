@@ -9,16 +9,16 @@
    "note": "語音辨識比對，沒有人實聽；use 被寫成 used 是連音（use the），音素是動詞 use；Stranger still 沒有多出 s，正確。"
   },
   "ch01_s02": {
-   "fingerprint": "b8ff5e7c5cebfecc2ded",
+   "fingerprint": "8a56fc20210a13eacc35",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；開頭的「A」只有約 0.03 秒，兩個辨識器都沒聽到，不影響意思，列入試聽；LSU 逐字母、reads 與 read 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符，只有數字寫法不同；CVA6、LSU 逐字母，RISC-V 念 RISC five，reads 與 read it 都是現在式讀音，字幕與原文相符。"
   },
   "ch01_s03": {
-   "fingerprint": "8f8056510c98d62028e6",
+   "fingerprint": "bbe7e8483cb46f99eaab",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；與稿子一致；DRAM 念 D-RAM，used、16 cycles 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與旁白完全相符；lives in memory 念動詞 livz，DRAM 念 D-RAM，1 個與 16 個週期正確，字幕與原文相符。"
   },
   "ch02_s01": {
    "fingerprint": "2738ba68048a1823b65b",
@@ -33,10 +33,10 @@
    "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 dcache，音素是字母 D；index、tag、offset 正確。"
   },
   "ch02_s03": {
-   "fingerprint": "029aba9d2ba27917308d",
+   "fingerprint": "5809792bdcbafaa485bc",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；4096 念四千零九十六、KiB 念 kibi-bytes、D-cache 是字母 D，皆正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符，只有數字與單位寫法不同；句首 It has two arrays 剪短段複查有念出，4096、64、8、32 KiB 正確，use 念動詞，字幕與原文相符。"
   },
   "ch02_s04": {
    "fingerprint": "746b70826496cd87b9b2",
@@ -123,10 +123,10 @@
    "note": "語音辨識比對，沒有人實聽；kibibytes 的寫法差異是辨識器的問題，4、8、32、64 KiB 正確；would read 念 reed。"
   },
   "ch06_s01": {
-   "fingerprint": "073a8c77d1d3a5f1aec7",
+   "fingerprint": "4512f442ed334eda3a76",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-22",
-   "note": "語音辨識比對，沒有人實聽；sfence.vma、ecall、M-mode、S-mode、U-mode 都念出字母，RISC-V 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符；Permissions live 念動詞 liv，M-mode、sfence.vma、ecall 的字母都清楚，字幕與原文相符。"
   },
   "ch06_s02": {
    "fingerprint": "bf742e51809a844ef105",

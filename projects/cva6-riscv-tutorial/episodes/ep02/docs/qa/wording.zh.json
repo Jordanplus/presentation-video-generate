@@ -15,16 +15,16 @@
    "note": "接回第 1 集原本版本的 5 週期與每 8 圈多出的 15 週期，問題問得清楚，數字與畫面相符。"
   },
   "ch01_s02": {
-   "fingerprint": "8f569b3744b722a50646",
+   "fingerprint": "ca169b1b772667aab847",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "先複習依序發出與提交，再提出資料在哪裡、可不可以讀兩個問題，為全集分好前後半。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新的第一句用「那 15 個週期花在哪裡」接上一幕，口語自然；依序發出、提交、LSU 的說法正確，兩個問題和標題、重點、畫面兩個框一致。"
   },
   "ch01_s03": {
-   "fingerprint": "276e3114aaffbe70bfd6",
+   "fingerprint": "66ba9b9b5c5236bb96ab",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "查了改過的重點「小而快的記憶體，存放副本」，和旁白定義一致，也和第 1 集的快取說明相同。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「先看第一個問題」接得順，「為什麼不能每次都直接去拿？因為遠」好懂；1 個和 16 個週期與量測及畫面的週期表相符。"
   },
   "ch02_s01": {
    "fingerprint": "eccddb46067a82cf9951",
@@ -39,10 +39,10 @@
    "note": "查了「組」與 set 的關係：先說「每一組叫一個 set」，後面講「哪一組、那一組」聽得懂，6 加 6 個 bit 與 64 組都正確，和標題、重點相符。"
   },
   "ch02_s03": {
-   "fingerprint": "cc862029aa3250170420",
+   "fingerprint": "e454171a7aa28cbb36bb",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "「組」接續前一幕的說法，和畫面上的 set 對得起來；兩個陣列都用到同樣 8 組、64 × 8 × 64 byte = 32 KiB 都正確。"
+   "note": "補了「對調前後的迴圈各用一個」，就知道兩個陣列從哪裡來；相差 4096 byte、同樣 8 組、32 KiB 都和畫面、資料相符。"
   },
   "ch02_s04": {
    "fingerprint": "9e70ad85185f0a2ad054",
@@ -129,10 +129,10 @@
    "note": "查了改過的「而在 CVA6 的 RTL 裡」：指的對象明確，前後通順，和 tag 位元寬度的 RTL 來源相符。"
   },
   "ch06_s01": {
-   "fingerprint": "212b57de1f3001495320",
+   "fingerprint": "295ef080e6c631e839d6",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "「就用 environment call 指令」通順，意思正確；重點寫的 ecall 是它的縮寫，畫面程式在 ecall 旁邊也標出 environment call，對得起來。"
+   "note": "用「權限寫在 page table 裡，那由誰管理」帶出特權模式很自然；旁白唸 environment call，畫面在 ecall 下面也標了全名，對得起來。"
   },
   "ch06_s02": {
    "fingerprint": "531723115de73d9b0d88",

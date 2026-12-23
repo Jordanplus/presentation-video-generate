@@ -21,10 +21,10 @@
    "note": "254 乘以 1,383 ps 約 351 奈秒，算得正確；ps 有解釋，第 1 集與這一集的差別也說清楚。"
   },
   "ch01_s03": {
-   "fingerprint": "fdc43274739785869d8d",
+   "fingerprint": "438846c19a05ff18094a",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「介紹的專案」和第 4 集一致；合成、placement、繞線、tape-out、PPA 都先解釋。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新開頭說明週期數可以從 RTL 模擬數出來、週期長度要先變成邏輯閘才算得出來，接住上一幕的「兩邊都要量」；合成、placement、繞線、tape-out 和 PPA 都有白話說明，和條列、畫面一致。"
   },
   "ch02_s01": {
    "fingerprint": "c01a1574b2051911d6e2",
@@ -63,16 +63,16 @@
    "note": "215 ps 現在明講只是 PMP 檢查，和條列及時序報告一致；88 個閘也與來源相符。"
   },
   "ch03_s04": {
-   "fingerprint": "4ec10a5c42839d67a466",
+   "fingerprint": "586049a803a4dad10a75",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "三個 corner 各代表什麼、對應的週期和頻率，旁白與條列相同，也提醒這一集預設是 tt。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新開頭「剛才那份報告只算了一種條件」自然帶出 corner；三個 corner 的電壓、溫度、週期和頻率與 sources.json、條列、畫面相符。"
   },
   "ch04_s01": {
-   "fingerprint": "a4e67526d8a4003571be",
+   "fingerprint": "ae9c8692ceb04af51cb0",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「回到較早的這一版」把話題接回 1,323 與 1,581 ps 的比較，不會再和 1,364 ps 那一版搞混。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新開頭先問整個設計最慢的路徑是不是也在核心裡，並說明為什麼要回到較早的 RTL，聽得懂；1,323、1,364、1,581 ps 和 128 轉 64 bit 與出處、畫面相符。"
   },
   "ch04_s02": {
    "fingerprint": "37265fa6193934edcf53",
@@ -111,10 +111,10 @@
    "note": "拆成兩句後跟得上：先設目標週期，再把路徑分組；1,307 ps 與 1.2% 沒有變動。"
   },
   "ch05_s04": {
-   "fingerprint": "984e306c970f87e823d5",
+   "fingerprint": "970cff2c5abe3dce7ea9",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "多 9% 週期、快 1.2% 時脈，相乘後慢 7.7%，計算正確，也回答了開場的問題。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新加的一句說清楚為什麼從迴圈改用 CoreMark；兩個乘積重新算過，是 951 和 1,024 微秒，多 7.7%，和畫面、條列一致，也回答了開頭的問題。"
   },
   "ch05_s05": {
    "fingerprint": "74a8ee71407385f6def2",
@@ -123,10 +123,10 @@
    "note": "條列改成「另外幾處不會」和「做完案例一的版本」，與旁白說法相同，也標明只是估計。"
   },
   "ch06_s01": {
-   "fingerprint": "87acaa07e84ef6e873a9",
+   "fingerprint": "503aebd9e3e6139a6943",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "「換成比較快的版本」和 ch02_s02 的說法呼應；62,459 到 68,415 確實多約一成。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「速度看完了，接著看面積」接得自然；48%、36%、5% 和 68,415 平方微米都與出處、畫面相符，buffer 也有白話解釋。"
   },
   "ch06_s02": {
    "fingerprint": "0643ded6010a35b69b41",
@@ -141,10 +141,10 @@
    "note": "改成還沒做 tape-out 前的簽核，也補上 sign-off，主詞通順；條列「實際的時脈樹」和 ch08_s01 寫法一致。"
   },
   "ch07_s01": {
-   "fingerprint": "e8bce6ed1f7d17ab593a",
+   "fingerprint": "ae7ed625bc4f8c263843",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "私鑰簽章、公鑰驗證、改 1 個 byte 就對不上的說法正確，用詞是台灣慣用的「數位簽章」；示範 SoC 不在交付範圍、保護機制來自核心，與 secure boot 文件相符，旁白和畫面條列一致。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "新開頭用一句話收掉效能、功耗和面積，再轉到安全，不突兀；私鑰簽章、公鑰驗證說得正確，示範的 SoC 不在交付範圍內，和畫面一致。"
   },
   "ch07_s02": {
    "fingerprint": "3a7e28375436e053e40e",

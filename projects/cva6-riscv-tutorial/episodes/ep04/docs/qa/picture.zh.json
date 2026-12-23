@@ -9,10 +9,10 @@
    "note": "看了 4 個時間點和收尾原圖：前三集的四個主題、2,080 與 PASS、「這顆 CPU 是對的嗎」依旁白出現，收尾的「RTL 設計→驗證→製造晶片」和重做一批的紅色回頭箭頭正確，沒有重疊。"
   },
   "ch01_s02": {
-   "fingerprint": "7746d88737c39aa6c78f",
+   "fingerprint": "ca375869c62bb1142780",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "16×12 共 192 格，數過亮格是 26 個（含 bne、c.addi、c.add、c.ld），max 標紅並連到錯誤例子，1 與 −1 正確；收尾的問號表示沒走過，文字清楚。"
+   "note": "開頭重提問題時，畫面是標題、陣列加總程式和 192 格的空表格，之後 1,365 條、亮起 26 格、max 的假設錯誤和 sum = 2,080 依序出現，數字都對，結尾的問號格清楚表示沒測到。"
   },
   "ch01_s03": {
    "fingerprint": "ba52fe80f9a458d5f81e",
@@ -87,22 +87,22 @@
    "note": "標題「同一個種子（seed），要能產生同一支程式」完整、通順，也跟旁白一致；seed 7 兩次產生同一支程式、兩條長條的 seed 數與條數、0 和 1 個 RTL 錯誤都跟腳本相符，沒有重疊或截斷。"
   },
   "ch04_s03": {
-   "fingerprint": "c5619d16312f97b78063",
+   "fingerprint": "e3ca9d2cf8c930785320",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 8 個時間點：FAIL 那一行的 131 號、第 92,613 個事件、pc differs 依旁白畫底線，同一個 seed 得到三支不同程式，gen.py 修改前後兩行與來源相符，版面清楚。"
+   "note": "說回到那組隨機測試時，畫面是 random-isa.log 的兩行 PASS，說到 FAIL 才出現紅色那行，之後 92,613 號事件、三支不同的程式與修正前後的程式碼都對得上旁白，沒有重疊。"
   },
   "ch04_s04": {
-   "fingerprint": "39b22c1a02c8d68938da",
+   "fingerprint": "e8cb0dcfd11b4e031f9b",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點和收尾原圖：中斷落在兩條 csrw 之間，RTL 對齊 256 byte、Spike 照寫入的值，得到位址 A 與 B，規格兩種都可以，結尾「不是設計的錯」和重跑 PASS 清楚。"
+   "note": "開頭問 RTL 和 Spike 為什麼不一致，畫面正是「程式 131，第 92,613 個事件：發生了什麼？」和兩個名字，之後 mtvec 全 1、中斷、位址 A 與 B 到重跑 PASS 都清楚，沒有重疊。"
   },
   "ch05_s01": {
-   "fingerprint": "188896c6670f304155cb",
+   "fingerprint": "68c55b71d5eb64e22575",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：123,829,493 條、add 只走過的區塊、除法器沒走過都標示正確，line 與 toggle coverage 的例子分得開，並註明次數與波形是示意。"
+   "note": "說隨機測試跑了一億多條時，畫面就是 123,829,493 和接著出現的「夠了嗎？」，之後 add 走過與沒走過的方塊、line 與 toggle coverage 的例子都正確，沒有重疊。"
   },
   "ch05_s02": {
    "fingerprint": "d87026706b6bebd61165",
@@ -165,10 +165,10 @@
    "note": "看了 4 個時間點和收尾原圖：新標題自然，橘色的 1 加上 max 共 7 個，拿掉 max-01 之後變成 0 並斷線，範圍三項與收尾的對錯兩句清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "44adf8b3c7a611f81a2b",
+   "fingerprint": "fbaa41168a06deaee2e8",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 8 個時間點：RTL 與 Spike 逐步對齊，裝置的值由 RTL 交給 Spike，計數在說到命令列出現時跑到 471,563,393，三種事件加總無誤，字夠大。"
+   "note": "開頭有 RTL、Spike 兩條線與開機四個階段，說到最大的一次比對時長條隨即出現，之後逐條比對、裝置的值由 RTL 交給 Spike 和 471,563,393 個事件都對，結尾沒有重疊。"
   },
   "ch08_s02": {
    "fingerprint": "74cc6f1425b4bef06cfd",

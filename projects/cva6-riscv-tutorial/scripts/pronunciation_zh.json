@@ -2,6 +2,41 @@
  "description": "zh pronunciation for Edge TTS, all episodes (scripts/build_audio.py): display = subtitle, tts = spoken; longer entries win.",
  "overrides": [
   {
+   "display": "條 ld 隔",
+   "tts": "條 L, D 隔",
+   "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
+  },
+  {
+   "display": "一下 ld 在",
+   "tts": "一下 欸樓 D 在",
+   "note": "the L was heard as O (ep02), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "知道 a0",
+   "tts": "知道 \"a0\"",
+   "note": "the a was swallowed by 道 (ep03), audio review, recogniser, 2026-12-23"
+  },
+  {
+   "display": "之後量的",
+   "tts": "之後良的",
+   "note": "量 (second tone) was read as fourth tone, heard as 亮的 (ep05, audio review, 2026-12-23)"
+  },
+  {
+   "display": "切 load 之前",
+   "tts": "切 load-之前",
+   "note": "the d was lost, heard as 漏 (ep05), recogniser, 2026-12-23"
+  },
+  {
+   "display": "environment call 指令",
+   "tts": "environment \"call\" 指令",
+   "note": "the l was lost (ep02), recogniser, 2026-12-23"
+  },
+  {
+   "display": "那 UART 快慢",
+   "tts": "那 U-A-R-T 快慢",
+   "note": "the T was lost (ep04), recogniser, 2026-12-23"
+  },
+  {
    "display": "反相做",
    "tts": "反向做",
    "note": "相 went towards the first tone (ep05, audio review, 2026-12-23)"
@@ -424,11 +459,6 @@
   {
    "display": "下一條 ld",
    "tts": "下一條 L, D",
-   "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
-  },
-  {
-   "display": "條 ld 隔",
-   "tts": "條 L, D 隔",
    "note": "exception to 條 ld: L, D is heard right here, 欸樓 D was not (2026-12-23)"
   },
   {

@@ -7,20 +7,20 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 30 幕
-- **預估總時長**：中文約 `19:57`、英文約 `24:22`；兩種語言各自成片
+- **預估總時長**：中文約 `20:19`、英文約 `24:46`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 答案對，不等於 CPU 對（A Right Answer Is Not a Right CPU） | 3 | 01:56 | 02:12 |
+| Ch 1 | 答案對，不等於 CPU 對（A Right Answer Is Not a Right CPU） | 3 | 02:01 | 02:18 |
 | Ch 2 | 和參考模型逐條比對（Comparing Against a Reference Model） | 6 | 03:54 | 04:48 |
 | Ch 3 | 現成的指令集測試（Ready-Made ISA Tests） | 3 | 02:01 | 02:29 |
-| Ch 4 | 隨機測試，和一次真實的 FAIL（Random Tests, and One Real FAIL） | 4 | 02:35 | 03:09 |
-| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:30 | 03:11 |
+| Ch 4 | 隨機測試，和一次真實的 FAIL（Random Tests, and One Real FAIL） | 4 | 02:40 | 03:12 |
+| Ch 5 | Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?） | 4 | 02:34 | 03:17 |
 | Ch 6 | Formal：不跑測試，直接證明（Formal: Proof Without Running Tests） | 4 | 03:00 | 03:30 |
 | Ch 7 | 誰來檢查 checker？（Who Checks the Checkers?） | 3 | 01:59 | 02:26 |
-| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left） | 3 | 02:03 | 02:38 |
+| Ch 8 | 和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left） | 3 | 02:11 | 02:46 |
 
 ---
 
@@ -42,7 +42,7 @@ Over the last three episodes we followed one load instruction through the pipeli
 
 ---
 
-### `ch01_s02` — One Program Touches 26 of 192 Instructions (`diagram` · ZH ~39.8s / EN ~44.6s)
+### `ch01_s02` — One Program Touches 26 of 192 Instructions (`diagram` · ZH ~44.4s / EN ~50.4s)
 
 - **畫面中文標題（`MainVideoZh`）**：一支程式，只碰到 192 種指令裡的 26 種
 - **畫面中文重點字卡**：不印字的版本：1,365 條，只有 26 種 / 這顆 CPU 支援 192 種 / 沒用到的指令有錯，這支程式看不出來
@@ -51,10 +51,10 @@ Over the last three episodes we followed one load instruction through the pipeli
 - **程式化動畫規格**：A 16 x 12 grid of 192 small squares, caption '這顆 CPU 支援的 192 種指令 / 192 instructions this CPU supports', all grey. 26 squares turn cyan, label '這支程式用到 26 種 / used by our program: 26', with [ZH「只有 26 種」 | EN "only 26 different ones"]. Four of the cyan squares carry the names c.ld, c.add, c.addi, bne. With [ZH「一次也沒碰到」 | EN "never touches"] the 166 grey squares get the label '166 種沒碰到 / 166 never executed'. With [ZH「max 指令」 | EN "max instruction"] one grey square turns amber with the name 'max' and a callout: 'max(-1, 1): 正確 / correct = 1,  有錯 / buggy = -1'. With [ZH「照樣算出 2,080」 | EN "still gets 2,080"] a result chip 'sum = 2080' with a green tick appears beside the grid, with no arrow to the amber square. Footnote: '指令種類依 dv/isa_cov/isa.py，壓縮指令分開算 / counted with dv/isa_cov/isa.py, compressed forms listed separately'.
 
 **【中文旁白】**  
-先看這支程式到底用到多少東西。拿掉印字的部分，它總共執行 1,365 條指令，可是只有 26 種。這顆 CPU 支援的指令有 192 種，其餘 166 種，它一次也沒碰到。假設設計裡有一個錯誤：從兩個有號數裡挑出較大者的 max 指令，把負 1 當成一個很大的正數。我們的程式沒有用到 max，所以照樣算出 2,080。答案正確，最多只說明：這支程式走過的路徑，沒有出過影響答案的錯。沒走過的地方，它什麼都沒有告訴你。
+回到剛才的問題：答案算對了，CPU 就是對的嗎？先看這支程式到底用到多少東西。拿掉印字的部分，它總共執行 1,365 條指令，可是只有 26 種。這顆 CPU 支援的指令有 192 種，其餘 166 種，它一次也沒碰到。假設設計裡有一個錯誤：從兩個有號數裡挑出較大者的 max 指令，把負 1 當成一個很大的正數。我們的程式沒有用到 max，所以照樣算出 2,080。答案正確，最多只說明：這支程式走過的路徑，沒有出過影響答案的錯。沒走過的地方，它什麼都沒有告訴你。
 
 **【English Narration】**  
-First, how much of the CPU does this program use? Without its printing code, it executes 1,365 instructions, but only 26 different ones. This CPU supports 192, so there are 166 the program never touches. Now suppose the design has a bug. The max instruction, which picks the larger of two signed numbers, treats minus one as a huge positive number. Our program has no max in it, so it still gets 2,080. At most, a correct answer tells you that on the paths this program took, nothing went wrong that changed the result. About the paths it did not take, it tells you nothing.
+Back to our question: the answer is right, so is the CPU correct? Let's start with how much of the CPU this program uses. Without its printing code, it executes 1,365 instructions, but only 26 different ones. This CPU supports 192, so there are 166 the program never touches. Now suppose the design has a bug. The max instruction, which picks the larger of two signed numbers, treats minus one as a huge positive number. Our program has no max in it, so it still gets 2,080. At most, a correct answer tells you that on the paths this program took, nothing went wrong that changed the result. About the paths it did not take, it tells you nothing.
 
 ---
 
@@ -256,7 +256,7 @@ Every random program comes from a single number, called the seed. The same seed 
 
 ---
 
-### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~39.0s / EN ~47.1s)
+### `ch04_s03` — Same Seed, a Different Program Every Time (`diagram` · ZH ~42.2s / EN ~50.0s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 seed，每次都是不同的程式
 - **畫面中文重點字卡**：第 131 號程式，第 92,613 個事件：指令位址不同 / seed 1 執行 3 次，得到 3 支不同的程式 / 原因：逐一取出 Python 的 set，順序不固定
@@ -265,14 +265,14 @@ Every random program comes from a single number, called the seed. The same seed 
 - **程式化動畫規格**：Top: real log line in red, with [ZH「第 92,613 個事件」 | EN "event 92,613"]: 'rnd_isa_131 … TANDEM-MISMATCH at event 92613: pc differs'. Middle, with [ZH「執行三次」 | EN "run three times"]: 'seed 1' with three arrows to three differently coloured files 'program A', 'program B', 'program C', red not-equal signs between them. Bottom: code diff, file name 'dv/random_isa/gen.py': red line '- for reg in {a, b}:' and green line '+ for reg in dict.fromkeys((a, b)):   # in order', the red one with [ZH「一個 set」 | EN "a Python set"], the green one with [ZH「有固定順序的寫法」 | EN "in a fixed order"].
 
 **【中文旁白】**  
-2026 年 12 月的一次完整 regression，隨機測試 FAIL 了。第 131 號程式，在第 92,613 個事件，RTL 和 Spike 的指令位址不同。照理說，用同一個種子再產生一次，就能重現。但是這支產生器做不到：同一個種子，每次產生的程式都不同。種子設成 1，執行三次，得到三支不同的程式。原因在產生器的 Python 程式碼：它從一個集合裡，逐一取出暫存器名稱，而集合的順序，每次執行都可能不同。修正很小：改成有固定順序的寫法。
+回到用 200 個種子的那組測試。2026 年 12 月的一次完整 regression，隨機測試 FAIL 了。第 131 號程式，在第 92,613 個事件，RTL 和 Spike 的指令位址不同。照理說，用同一個種子再產生一次，就能重現。但是這支產生器做不到：同一個種子，每次產生的程式都不同。種子設成 1，執行三次，得到三支不同的程式。原因在產生器的 Python 程式碼：它從一個集合裡，逐一取出暫存器名稱，而集合的順序，每次執行都可能不同。修正很小：改成有固定順序的寫法。
 
 **【English Narration】**  
-In a full regression in December 2026, the random test failed. In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses. Normally you generate the program again from the same seed and replay the failure. This generator could not do that. It produced a different program every time, even with the same seed. Seed 1, run three times, gave three different programs. The cause was in the generator's Python code. It looped over register names stored in a Python set, and the order of a set can change from one run to the next. The fix was small: loop over the names in a fixed order.
+Back to the test with 200 seeds. In a full regression in December 2026, the random test failed. In program number 131, at event 92,613, the RTL and Spike were at different instruction addresses. Normally you generate the program again from the same seed and replay the failure. This generator could not do that. It produced a different program every time, even with the same seed. Seed 1, run three times, gave three different programs. The cause was in the generator's Python code. It looped over register names stored in a Python set, and the order of a set can change from one run to the next. The fix was small: loop over the names in a fixed order.
 
 ---
 
-### `ch04_s04` — Why They Differed: Two Legal Answers (`diagram` · ZH ~38.8s / EN ~51.2s)
+### `ch04_s04` — Why They Differed: Two Legal Answers (`diagram` · ZH ~40.5s / EN ~51.2s)
 
 - **畫面中文標題（`MainVideoZh`）**：為什麼不一致：兩個都合法的答案
 - **畫面中文重點字卡**：mtvec：存放中斷處理程式的入口位址 / 測試把它寫成全 1，還沒還原，中斷就來了 / RTL 和 Spike 修正這個值的方式不同，都合法
@@ -281,7 +281,7 @@ In a full regression in December 2026, the random test failed. In program number
 - **程式化動畫規格**：Instruction timeline, top to bottom: 'csrw mtvec, 全 1 / all ones' ; amber lightning '中斷 / interrupt' ; 'csrw mtvec, 原來的值 / original value'. The first and last appear with [ZH「先把它寫成」 | EN "first writes"], the lightning with [ZH「就在這兩條之間」 | EN "between those two instructions"]. From the lightning two arrows: 'CVA6 RTL：入口對齊到 256 byte / aligns the base to 256 bytes' -> '位址 A / address A' and 'Spike：照寫入的值 / keeps the value as written' -> '位址 B / address B', with [ZH「跳到不同的地方」 | EN "jumped to different places"]. A document icon 'RISC-V 規格：兩種都可以 / RISC-V spec: both allowed' with [ZH「規格兩種都允許」 | EN "The specification allows both"]. Last, with [ZH「全部 PASS」 | EN "everything passed"]: green badge '修正產生器 → 重跑 PASS / generator fixed -> rerun PASS'.
 
 **【中文旁白】**  
-那一次為什麼不一致？程式正在測一個控制暫存器 mtvec，它存放中斷處理程式的入口位址。測試先把它寫成每個 bit 都是 1，下一條指令再還原。偏偏中斷就在這兩條之間進來，CPU 只好拿這個奇怪的值去算入口。RTL 和 Spike 修正這個值的方式不同，於是跳到不同的地方，而規格兩種都允許。所以設計沒有錯，是測試走進了沒有唯一答案的地方。修正後，會進中斷的程式不再這樣寫，重跑全部 PASS。
+回到那次 FAIL：RTL 和 Spike 為什麼不一致？程式正在測一個控制暫存器 mtvec，它存放中斷處理程式的入口位址。測試先把它寫成每個 bit 都是 1，下一條指令再還原。偏偏中斷就在這兩條之間進來，CPU 只好拿這個奇怪的值去算入口。RTL 和 Spike 修正這個值的方式不同，於是跳到不同的地方，而規格兩種都允許。所以設計沒有錯，是測試走進了沒有唯一答案的地方。修正後，會進中斷的程式不再這樣寫，重跑全部 PASS。
 
 **【English Narration】**  
 So why did the two sides differ in that run? The program was testing a control register called mtvec, which holds the address of the trap handler. The test first writes all ones into it and restores it with the next instruction. The interrupt happened to arrive between those two instructions, so the CPU had to work out the handler's address from that odd value. The RTL and Spike turn such a value into a legal one in different ways, so they jumped to different places. The specification allows both. The design was fine. The test had wandered into a spot with no single right answer. After the fix, programs that take interrupts no longer do this, and in the rerun everything passed.
@@ -290,7 +290,7 @@ So why did the two sides differ in that run? The program was testing a control r
 
 ## Chapter 5｜Coverage：測試走過了哪些地方（Coverage: Where Have the Tests Been?）
 
-### `ch05_s01` — Counting Instructions Is Not Enough (`diagram` · ZH ~35.9s / EN ~46.7s)
+### `ch05_s01` — Counting Instructions Is Not Enough (`diagram` · ZH ~40.5s / EN ~52.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：光數指令條數不夠
 - **畫面中文重點字卡**：add 跑一億次，還是不知道除法對不對 / line coverage：這段 RTL 執行過嗎？ / toggle coverage：每個 bit 都有 0 變 1、1 變 0 嗎？
@@ -299,10 +299,10 @@ So why did the two sides differ in that run? The program was testing a control r
 - **程式化動畫規格**：Left, with [ZH「line coverage」 | EN "Line coverage"]: RTL excerpt, file name 'core/alu.sv', five lines: 'if ((fu_data_i.operation == SLTS) ||', '    (fu_data_i.operation == LTS)  ||', '    (fu_data_i.operation == GES)  ||', '    (fu_data_i.operation == MAX)  ||', '    (fu_data_i.operation == MIN))' followed by a sixth line 'sgn = 1\'b1;'. A counter column at the left edge shows '0 次 / 0 times' in amber beside line six. Right, with [ZH「toggle coverage」 | EN "Toggle coverage"]: one signal bit as a waveform rising then falling, the rising edge ticked '0→1', the falling edge ticked '1→0'; below it a second waveform stuck at 0, marked '沒有翻轉過 / never toggled' in amber. Bottom, with [ZH「還缺什麼」 | EN "what is still missing"]: banner '沒走過 = 一定還沒測到 / not reached = certainly not tested'. The counts are illustrative; label '示意 / example'.
 
 **【中文旁白】**  
-測了一億多條，夠了嗎？條數回答不了這個問題。add 跑一億次，還是不知道除法對不對。我們要量的，是測試走過了設計的哪些地方，這叫 coverage，覆蓋率。第一種是 code coverage，由模擬器自動記錄。其中 line coverage 看每一段 RTL 程式碼有沒有執行過；toggle coverage 看每個訊號的每個 bit，有沒有從 0 變 1，也從 1 變 0。沒走過的地方，一定還沒測到。coverage 最大的用處，就是告訴你還缺什麼。
+隨機測試跑了一億多條，夠了嗎？這要看第二個問題：測過了哪些情況？條數回答不了這個問題。add 跑一億次，還是不知道除法對不對。我們要量的，是測試走過了設計的哪些地方，這叫 coverage，覆蓋率。第一種是 code coverage，由模擬器自動記錄。其中 line coverage 看每一段 RTL 程式碼有沒有執行過；toggle coverage 看每個訊號的每個 bit，有沒有從 0 變 1，也從 1 變 0。沒走過的地方，一定還沒測到。coverage 最大的用處，就是告訴你還缺什麼。
 
 **【English Narration】**  
-More than a hundred million instructions. Is that enough? The count can't answer that. Run add a hundred million times, and you still know nothing about divide. What we need to measure is which parts of the design the tests have reached. That is called coverage. The first kind is code coverage, recorded automatically by the simulator. Line coverage asks whether each piece of RTL code was ever executed. Toggle coverage asks whether every bit of every signal has gone from 0 to 1, and also from 1 to 0. If a place was never reached, it has certainly not been tested. Coverage is best at telling you what is still missing.
+The random tests ran more than a hundred million instructions. Is that enough? That depends on our second question: which situations have been tested? The count can't answer that. Run add a hundred million times, and you still know nothing about divide. What we need to measure is which parts of the design the tests have reached. That is called coverage. The first kind is code coverage, recorded automatically by the simulator. Line coverage asks whether each piece of RTL code was ever executed. Toggle coverage asks whether every bit of every signal has gone from 0 to 1, and also from 1 to 0. If a place was never reached, it has certainly not been tested. Coverage is best at telling you what is still missing.
 
 ---
 
@@ -472,7 +472,7 @@ Be clear about what 27 out of 27 means. Seven of them were each caught by just o
 
 ## Chapter 8｜和 Spike 同步開 Linux，以及還沒做的事（Booting Linux in Lockstep, and What Is Left）
 
-### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~37.8s / EN ~48.3s)
+### `ch08_s01` — 472 Million Events, Checked While Linux Boots (`diagram` · ZH ~45.6s / EN ~56.7s)
 
 - **畫面中文標題（`MainVideoZh`）**：開 Linux 的同時，核對 4.7 億個事件
 - **畫面中文重點字卡**：tandem：RTL 走一步，Spike 跟一步，一不同就停 / 讀裝置的值，由 RTL 交給 Spike / 到 shell 共 471,563,393 個事件，全部一致，不到 2 小時
@@ -481,10 +481,10 @@ Be clear about what 27 out of 27 means. Seven of them were each caught by just o
 - **程式化動畫規格**：Two lanes side by side, 'CVA6 RTL' and 'Spike', in one frame '同一個模擬程式 / one simulation program'. A token moves one step in the RTL lane, then one in the Spike lane, with an equals sign after each pair, with [ZH「跟著執行一條」 | EN "follows with the same one"]. Label 'tandem' with [ZH「tandem」 | EN "tandem"]. With [ZH「直接由 RTL 交給 Spike」 | EN "goes straight from the RTL to Spike"] a device box 'UART、中斷控制器… / UART, interrupt controller…' connects to the RTL lane only, and an amber arrow '讀到的值 / value read' goes from the RTL lane to the Spike lane (904,296 次 / times). Bottom: progress line 'boot ROM → OpenSBI → Linux → shell' with a counter running up to '471,563,393', then the real output line 'TANDEM-MATCH events 471563393', with [ZH「4 億 7,156 萬」 | EN "472 million"]. Footnote: '6,932 秒；沒有協同處理器介面的配置 / 6,932 s; configuration without the coprocessor interface'.
 
 **【中文旁白】**  
-最大的一次比對，是讓 RTL 開機進 Linux。這次不是跑完再比，而是把 Spike 連進模擬程式裡：RTL 每提交一條，Spike 就跟著執行一條，一有不同就停，這叫 tandem。那 UART 快慢不同的問題呢？讀裝置得到的值，直接由 RTL 交給 Spike，兩邊就會走同一條路。代價是，裝置給的值對不對，這個方法查不到。從開機到命令列出現，一共比了 4 億 7,156 萬個事件，包括指令、例外和中斷，全部一致，跑了將近兩個小時。
+三個問題都走過一遍了，但是最大的一次比對還沒講，就是上一集提過的：讓 RTL 開機進 Linux。這次不是跑完再比，而是把 Spike 連進模擬程式裡：RTL 每提交一條，Spike 就跟著執行一條，一有不同就停，這叫 tandem。那 UART 快慢不同，前面讓比對停了下來，這次怎麼辦？讀裝置得到的值，直接由 RTL 交給 Spike，兩邊就會走同一條路。代價是，裝置給的值對不對，這個方法查不到。從開機到命令列出現，一共比了 4 億 7,156 萬個事件，包括指令、例外和中斷，全部一致，跑了將近兩個小時。
 
 **【English Narration】**  
-The biggest comparison is booting Linux on the RTL. This time we don't compare afterward. Spike is linked into the simulation. Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference. That is called tandem verification. But what about the UART running at a different speed? When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path. The price is that this method can't tell whether the device's value was right. From reset to the shell, it compared about 472 million events: instructions, exceptions, and interrupts. All of them matched, in just under two hours.
+That covers all three questions. But we haven't looked at the biggest comparison yet, the one from last episode: booting Linux on the RTL. This time we don't compare afterward. Spike is linked into the simulation. Each time the RTL commits an instruction, Spike follows with the same one, and the run stops at the first difference. That is called tandem verification. But what about the UART running at a different speed, which stopped our comparison earlier? When the program reads a device, the value goes straight from the RTL to Spike, so both take the same path. The price is that this method can't tell whether the device's value was right. From reset to the shell, it compared about 472 million events: instructions, exceptions, and interrupts. All of them matched, in just under two hours.
 
 ---
 

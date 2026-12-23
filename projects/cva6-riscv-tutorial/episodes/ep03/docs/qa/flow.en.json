@@ -1,0 +1,192 @@
+{
+ "review": "flow.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "d39a247ec5677f12ac72",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從頭讀一次，再逐一看交接處。開場問「CPU 要加上哪些東西才開得了 Linux」，答應一項一項補，最後回到命令列。第 1、2 章補通往記憶體的路，第 3 章補裝置位址，第 4 章補中斷，第 5 章補除錯，第 6 章把零件串起來開機並回到開場的命令列，第 7 章說明同一份映像在三個平台上怎麼跑，第 8 章用兩個整合錯誤說明零件之間要一致；ch08_s03 逐項回答開場的問題，並留下第 4 集的問題。只有一個目標，沒有會讓觀眾停下來想的地方。第二位複審從頭再讀一次，結論相同；第一位在 ch01_s03 的輕微建議不採用，這一集沒有要改的地方。"
+  },
+  "ch01_s01": {
+   "fingerprint": "eb07bf06c291a751a52c",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接第 2 集結尾預告的開機 Linux，先回顧核心已經有什麼，再問還缺什麼。"
+  },
+  "ch01_s02": {
+   "fingerprint": "854399a06074b0e27278",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「一項一項補上」，明說第一項是通往記憶體的路，用上一集的 miss 當例子。"
+  },
+  "ch01_s03": {
+   "fingerprint": "cf0ec4048e471ec55b1d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說「follow the request out to memory」，這一幕接「Around the core there's another layer」，順序就是從核心往外走，觀眾跟得上；後面講到通往記憶體的匯流排埠，也接回請求。第一位建議在第一句補上請求，複審後不採用：這一幕主要介紹核心外面有哪些零件，補了句子變長，觀眾也沒有多懂什麼。"
+  },
+  "ch02_s01": {
+   "fingerprint": "28267ff27d0d3d864203",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的兩個匯流排埠和「共同約定的規則」，說明第一條規則：什麼時候才算送出。"
+  },
+  "ch02_s02": {
+   "fingerprint": "427855ae570413fe24b0",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 valid 和 ready，說明 AXI4 把這種握手用在五個通道上，以及為什麼分開。"
+  },
+  "ch02_s03": {
+   "fingerprint": "28399623347bdabfeafb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回到我們的 load，用剛介紹的位址和資料通道，說明一次請求怎麼帶回四個 beat。"
+  },
+  "ch02_s04": {
+   "fingerprint": "a1c03563a5ace5b98bd8",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接四個 beat，用實測把整趟時間排出來；也說明週期編號為什麼和上一集差 3。"
+  },
+  "ch03_s01": {
+   "fingerprint": "8bfb0ba0dcacf6e92091",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說記憶體接好了，換到其他裝置怎麼接。"
+  },
+  "ch03_s02": {
+   "fingerprint": "df4342939a7da7d6f4cf",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接位址地圖，說明每一段位址有不同的規則。"
+  },
+  "ch03_s03": {
+   "fingerprint": "c6e4e4327dab6e493fd7",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕留下的第三個屬性，解釋讀取為什麼會有副作用。"
+  },
+  "ch03_s04": {
+   "fingerprint": "acb0d0a271930444df36",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「被取消的 load 會弄丟中斷」，給出 CVA6 的規則和 RTL。"
+  },
+  "ch04_s01": {
+   "fingerprint": "466a51e098ad3596ed45",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「核心找得到裝置了」，反過來問裝置怎麼通知核心。"
+  },
+  "ch04_s02": {
+   "fingerprint": "3d8e09ff54a0ecd05d3d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕最後的 timer 中斷，說明 CLINT 怎麼產生它。"
+  },
+  "ch04_s03": {
+   "fingerprint": "4c9c0dc30b86183ea2a5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接中斷線升起，說明硬體收到之後做哪四件事。"
+  },
+  "ch04_s04": {
+   "fingerprint": "00c8428a1cd476184c64",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「暫存器硬體一個都沒存」，說明軟體負責剩下的部分。"
+  },
+  "ch04_s05": {
+   "fingerprint": "38495c3fce5ca551bdc5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從只有一個 timer 換到很多個外部裝置，帶出 PLIC，並接回前面的 claim。"
+  },
+  "ch05_s01": {
+   "fingerprint": "ec918a3708c052e2b5eb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說三個幫手講完兩個，最後一個是除錯用的，進度清楚。"
+  },
+  "ch05_s02": {
+   "fingerprint": "c35e7d2ea9f0fd8e963b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「停住核心」這個命令，問時脈還在跑要怎麼停。"
+  },
+  "ch05_s03": {
+   "fingerprint": "93511da1a89cc84c7a2f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 halt，說明有了它就能單步執行。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5ce70a4639c678041351",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說零件齊了，開始開機，從重置後的第一條指令講起。"
+  },
+  "ch06_s02": {
+   "fingerprint": "65f56f10711086ef78c1",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「跳到 DRAM 開頭」，說明那裡放的是 OpenSBI。"
+  },
+  "ch06_s03": {
+   "fingerprint": "9c3c32c6da1723426a59",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接即將啟動的 kernel，問它怎麼知道這塊板子上有什麼。"
+  },
+  "ch06_s04": {
+   "fingerprint": "1fdc9f7ebdcd1f4e1b28",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "說明啟動 kernel 之前為什麼先看 timer 中斷，把第 4 章和 OpenSBI 接起來。"
+  },
+  "ch06_s05": {
+   "fingerprint": "abf42375f2a3790eeaea",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「輪到 kernel」，走完開機紀錄，並回到開場的那個畫面。"
+  },
+  "ch07_s01": {
+   "fingerprint": "af44eea7c43f3c55a395",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接剛才的開機紀錄，說明 RTL 模擬太慢，所以用三個平台。"
+  },
+  "ch07_s02": {
+   "fingerprint": "f9c49790a4c15648d765",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。「one of the fast platforms」接前一幕最後說的先在快的平台上檢查，下一句就說出是 QBox；它幾秒內開到命令列，用的映像檔也和第 6 章的 RTL 開機相同，說法正確。"
+  },
+  "ch07_s03": {
+   "fingerprint": "9dba75c4c4ba124e5951",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。前一幕提醒 QBox 看不出週期，這一幕用「Back to the RTL」回到 ch07_s01 提過的 1.9 小時，接得上；週期數、指令數和比對結果都和專案文件一致。"
+  },
+  "ch08_s01": {
+   "fingerprint": "af43f3f76406af324769",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從「開機成功」轉到「零件都有了，接起來還是會出錯」，並提醒了前面講過的 claim 規則。"
+  },
+  "ch08_s02": {
+   "fingerprint": "304f816ffc508b29fa12",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接兩個錯誤中的第二個，最後把兩個錯誤的共同原因講出來。"
+  },
+  "ch08_s03": {
+   "fingerprint": "6229b04b06a5dc534d3d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「零件之間的約定」，逐項回答開場的問題，再留下第 4 集的問題。"
+  }
+ }
+}

@@ -15,10 +15,10 @@
    "note": "看 8 個時間點：254 × 1,383 ps ≈ 351 ns 依序填入，Episode 1 與 this episode 標在對的框，四列格子說明週期數與週期長度互相影響；數字與講稿一致。"
   },
   "ch01_s03": {
-   "fingerprint": "8c5adb96ce1ac7a8dc5e",
+   "fingerprint": "061c7e6f97756199c619",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：五個步驟依旁白亮起，NAND 加反相器縮小後 a、b、y 都在框內，虛線停在 netlist 之後，pre-layout 與 PPA 三張卡正確。"
+   "note": "開場的「gives cycle count」「gives cycle length」先淡出，「This project:」才在同一位置出現，沒有疊字；流程、專案停止的位置和 PPA 三張卡都和旁白一致，清楚可讀。"
   },
   "ch02_s01": {
    "fingerprint": "89083ccb1746f9317b9e",
@@ -57,16 +57,16 @@
    "note": "看了 4 個時間點並看原尺寸：各段延遲按比例，「confirm the access」置中且沒有被虛線壓到，88 個閘、1,364 ps 與剪刀位置正確。"
   },
   "ch03_s04": {
-   "fingerprint": "c817923d273b0093447d",
+   "fingerprint": "300ed7331690f22128bb",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看 8 個時間點：tt、ss、ff 的電壓、溫度、週期與頻率都和來源一致，長條同一比例尺，最後加框標明本集預設是 tt。"
+   "note": "看了 8 個時間點：新增的第一句說話時已有三張待填的卡片，約 7 秒起逐列補上問號；三個 corner 的電壓、溫度、週期與頻率都和旁白一致，結尾標出 tt 是本集預設。"
   },
   "ch04_s01": {
-   "fingerprint": "13620c0ac99fc95a0804",
+   "fingerprint": "53869c02c915894ad3fc",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 7 個時間點：「exactly why it grew is unknown」在旁白說到時出現在 1,323 ps 與 1,364 ps 兩張卡片下方，清楚且沒有壓到別的東西；1,581 ps、128 → 64 轉換方塊、ld 走 DRAM 的路徑與共用 clk 都正確，結尾畫面單獨看也看得懂。"
+   "note": "開場的 1,364 ps、問號和修正前後兩個方框先淡出，較早版本的 RTL 才出現；1,323、1,364、1,581 ps 和 128 轉 64 bit 的標示都和旁白及下一幕一致，沒有重疊或殘留。"
   },
   "ch04_s02": {
    "fingerprint": "cb61bfd21924080431b2",
@@ -105,10 +105,10 @@
    "note": "看 8 個時間點並放大底部兩行小字：小字沒有切字、碰到圖或超出右緣，內容與報告一致（1,364 ps 變慢的原因沒查、load/store 位址與 CSR 沒寫有沒有變、只列 9 組）；1,323、1,307 ps 與九組 slack 都正確。"
   },
   "ch05_s04": {
-   "fingerprint": "6217d3cd865f7e682873",
+   "fingerprint": "c8bef1b7be056e2c46fd",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：兩列週期數乘週期長度的結果算得對（約 951 與 1,024 µs，多 7.7%），說到答案時才在 Slower 打勾，最後參數維持 0。"
+   "note": "看了 8 個時間點：新增那句說改用 CoreMark 時，欄名「CoreMark cycles」和空的算式已在畫面上；兩列數字、9.0%、1.2%、7.7% 與打勾的 Slower 都正確，沒有重疊。"
   },
   "ch05_s05": {
    "fingerprint": "5432016c2483a2db4e99",
@@ -117,10 +117,10 @@
    "note": "看 4 個時間點：橘色四處（指令佇列註明和 load 同一條路徑）與淺色其他處分得清楚，約 1,000 ps、12–21%、10–21% 都標明是估計且 not built，表格沒有擠到或重疊。"
   },
   "ch06_s01": {
-   "fingerprint": "51703e1e16ec8b5c349b",
+   "fingerprint": "f326ad8e50d908a2f50a",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看 8 個時間點：面積方塊圖比例與來源相符，48%、36%、5% 與對應色塊一致，綠色外圈對應 9.5% 與 68,415 µm²，標籤都在框內。"
+   "note": "看了 8 個時間點：新增的「That covers speed」很短，畫面已是 core complex 方框，接到面積不突兀；面積圖、48%、36%、5% 與 68,415 µm² 都和旁白一致。"
   },
   "ch06_s02": {
    "fingerprint": "0d1ae926dabf6862e45e",
@@ -135,10 +135,10 @@
    "note": "看 8 個時間點：五張沒算進去的項目依旁白出現，繞線後變長標明不按比例，Case 1 短 12.6%、Case 2 長 7.7% 的長條方向正確，右側說明不能和別的晶片規格表比。"
   },
   "ch07_s01": {
-   "fingerprint": "46ec3e4de0955a9c978a",
+   "fingerprint": "4d58ee5bd4f8397c3f65",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點並看原尺寸：簽章改用筆的圖示，和私鑰、公鑰分得清楚，「Ed25519 signature」沒有超出框，示範 SoC 與交付的 core complex 範圍正確。"
+   "note": "看了 8 個時間點：新增的收尾與「最後一個主題是安全」說話時，畫面已是原廠到晶片的流程，章名也寫 Secure Boot；之後換掉映像檔、簽章、驗證與示範範圍依序出現，箭頭方向正確。"
   },
   "ch07_s02": {
    "fingerprint": "ecde5876b9e469beb671",
@@ -171,16 +171,16 @@
    "note": "看 8 個時間點：第 3、4、5 次開機分別停在簽章、雜湊、標頭，錯誤碼正確；最後的 checker 表與植入錯誤後的 FAIL 標明是另外的測試。"
   },
   "ch07_s07": {
-   "fingerprint": "216b1fb49f8a4db14242",
+   "fingerprint": "b0cef956552d074dd835",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 6 個時間點：三張沒防到的卡依旁白出現，簽章圖示與字沒有重疊，JTAG 的開鎖圖清楚，收尾分成 Covered 與 Not covered 並註明沒有測。"
+   "note": "看了 8 個時間點：說到 JTAG 是除錯介面時第三張卡與連到 CPU 的箭頭同時出現，接著才出現打開的鎖和「no lock」；結尾左右對照完整，沒有重疊。"
   },
   "ch08_s01": {
-   "fingerprint": "8b5bde99f7d5ab74149e",
+   "fingerprint": "a84e3db32f79f5202b9d",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看 8 個時間點：左邊已完成、右邊未完成的七項依旁白出現，DFT 掃描鏈與 CDC 兩個時脈的小圖正確，字都在框內。"
+   "note": "看了 8 個時間點：開頭問句說話時左側已完成清單和指向 tape-out 的「how far?」都在，右側七項未完成事項依旁白逐格出現，結尾畫面完整、文字沒有被切到。"
   },
   "ch08_s02": {
    "fingerprint": "c14b82dbf9322e664896",

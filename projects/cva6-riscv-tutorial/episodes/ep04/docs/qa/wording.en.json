@@ -15,10 +15,10 @@
    "note": "說明答案 2,080 與 PASS 不代表 CPU 正確，並定義 verification；build new silicon、before fabrication 都是自然說法。"
   },
   "ch01_s02": {
-   "fingerprint": "814c58b969b2c3f088df",
+   "fingerprint": "97dd1a1bbb487ab850a4",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "1,365 條、26 種、192 種、166 種沒碰到，數字互相吻合；max 把 -1 當成很大的正數，說法正確。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "開頭重提前一幕的問題，再從用到多少指令談起，順暢易懂；1,365、26、192、166 和 max 的例子都和畫面相符。"
   },
   "ch01_s03": {
    "fingerprint": "c0337e599cead76a80ff",
@@ -93,10 +93,10 @@
    "note": "已核對 200 個 seed 約 3,400 萬條、700 個 seed 約 1 億 2,400 萬條與 verification-report.md 相符；補上 per configuration 後旁白與 bullet 一致，regression 的定義、代名詞與前後場景的銜接都清楚。"
   },
   "ch04_s03": {
-   "fingerprint": "a5fdcc42c2f59c9ed0cb",
+   "fingerprint": "59cd06ca445ac3369ef4",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "改過的句子 loop over the names in a fixed order 文法正確，也接得上前一句的 Python set。（字卡外提醒：diagram_spec 的英文提示詞仍是舊句 a form with a fixed order，旁白裡已找不到。）"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "第一句回到 200 個種子的測試，避免和前一幕最後提到的位址轉換測試混淆；已對照 log，第 131 號程式、第 92,613 個事件和 200 個種子都正確。"
   },
   "ch04_s04": {
    "fingerprint": "f0096429f2bb33f486e8",
@@ -105,10 +105,10 @@
    "note": "trap handler 與第 3 集 mtvec 的說法一致；兩邊用不同方式把值變合法、規格都允許，旁白與重點相同。"
   },
   "ch05_s01": {
-   "fingerprint": "8d9c791f4ad3a3bd535e",
+   "fingerprint": "a719ede4a0fa2bdd4649",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "line 與 toggle coverage 的定義正確，用一億次 add 說明條數不等於涵蓋範圍，很清楚。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "開頭由隨機測試的指令數接到第二個問題，再說條數回答不了，邏輯清楚；line coverage、toggle coverage 的定義正確，和畫面一致。"
   },
   "ch05_s02": {
    "fingerprint": "7bfa3f90673974b1e8fb",
@@ -171,10 +171,10 @@
    "note": "each caught by just one test 消除了「七個被同一支測試抓到」的誤解，重點也同步改好。"
   },
   "ch08_s01": {
-   "fingerprint": "d39e50781d882d86d83c",
+   "fingerprint": "2219db2d80252e6c0c67",
    "result": "PASS",
-   "by": "us-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "afterward、tandem verification、From reset 都是美式標準說法；4.72 億個事件、不到兩小時和來源一致。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "開頭收束三個問題，再接到上一集提過的 Linux 開機比對，並說明 UART 曾讓比對停下；tandem 的說明、約 4.72 億個事件和不到兩小時都和畫面相符。"
   },
   "ch08_s02": {
    "fingerprint": "5de5161645d6585d613b",

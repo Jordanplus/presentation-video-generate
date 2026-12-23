@@ -15,10 +15,10 @@
    "note": "語音辨識比對，沒有人實聽；trillionths 全幕被寫成 trillions，剪短段複查聽得出 trillionths，字尾 ths 較輕，列入試聽；swapped 的 d 接 two 屬正常連音；254、1,383、351 正確。"
   },
   "ch01_s03": {
-   "fingerprint": "efe2421a61824e62b037",
+   "fingerprint": "2dcc669852739f6e3bad",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；PPA 逐字母，power estimate 的 estimate 念名詞，netlist、tape-out、pre-layout 正確，停頓正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；RTL、PPA 逐字母，netlist、tape-out、pre-layout 清楚，句首 We、We'll 與冒號後的 it does 都有念出。"
   },
   "ch02_s01": {
    "fingerprint": "7bde1a6eb2d90c8402e2",
@@ -57,16 +57,16 @@
    "note": "語音辨識比對，沒有人實聽；D-cache 被寫成 decache，音素是字母 D；may be read 念 red，CSR、MMU、PMP 逐字母，215、88 正確，句首 It's a load 有念出。"
   },
   "ch03_s04": {
-   "fingerprint": "7cd7310938e0ea160097",
-   "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；差異只有寫法；tt、ss、ff 逐字母，STA 正確，1,383、723、495、909 正確，停頓正常。"
-  },
-  "ch04_s01": {
-   "fingerprint": "d4ec8eaf0177d9dc9876",
+   "fingerprint": "d25f2261072f87c1136b",
    "result": "PASS",
    "by": "speech reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；全幕轉文字與稿子一致，converts 單獨剪出辨識正確，且音高、音長都落在第二音節（動詞重音），just read 是過去式，UART 念成一個詞，結尾 everything slows down 完整、沒有被切掉，字幕顯示原文。"
+   "note": "語音辨識比對，沒有人實聽；差異只有 MHz 的寫法；tt、ss、ff、STA 都逐字母念出，1,383、723、495、909 正確，句首 At、In this 都有念出。"
+  },
+  "ch04_s01": {
+   "fingerprint": "3642dc833e57ced33c8f",
+   "result": "PASS",
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法與 too 被寫成同音的 2；converts 念動詞，just read 念過去式 red，UART 念成單字，1,323、1,364、1,581 正確；too 的語氣列入試聽。"
   },
   "ch04_s02": {
    "fingerprint": "3ad7fdcd93a8a90fd463",
@@ -105,10 +105,10 @@
    "note": "語音辨識比對，沒有人實聽；差異只有寫法；ALU 逐字母，used 念動詞，1,323、1,307、1.2 percent、1,000 正確，停頓正常。"
   },
   "ch05_s04": {
-   "fingerprint": "eb91aa5cf4acb0bbcd08",
+   "fingerprint": "fb7b6ac1787e13eef092",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；CoreMark 被寫成 Cormark 是辨識器的拼法，音素是 core-mark；718,855、783,633、951、1,024、7.7、1.2 正確，句首 A clock 有念出。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字與百分比都正確，句首 Now、A clock 與結尾的 at 0 都有念出；CoreMark 剪短段仍被寫成 Cormark，兩字連讀使 k 較輕，但聽得懂，列入試聽。"
   },
   "ch05_s05": {
    "fingerprint": "c99f9a64e4220432bb88",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；project's 後接 study，s 音相連，辨識器少寫 s；study estimates 念動詞，These are estimates 念名詞，12 to 21、10 to 21 正確。"
   },
   "ch06_s01": {
-   "fingerprint": "f56b2b40c5189e830c09",
+   "fingerprint": "949ac57ddbd50d9088db",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；this CPU's 的 this 較輕，辨識器寫成 the，不影響意思，列入試聽；SRAM 正確，62,459、68,415、36 percent、5 percent 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字與百分比都正確，SRAM 念成單字；this CPU's 剪短段仍被辨識成 the CPU's，this 念得較輕，但意思不變，列入試聽。"
   },
   "ch06_s02": {
    "fingerprint": "21617c1ce27cdc03a4dc",
@@ -135,10 +135,10 @@
    "note": "語音辨識比對，沒有人實聽；與稿子完全一致；SRAM 正確，estimates 念名詞，sign-off、datasheet 正確，Case 1、Case 2 清楚，停頓正常。"
   },
   "ch07_s01": {
-   "fingerprint": "6e328953a89d9f6569fb",
+   "fingerprint": "b2dbb2be6fe0c6c301fe",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；Ed25519 念 E-D two five five one nine，剪短段複查相同；really 正確，SoC 逐字母，it loads 的 it 有念出。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子只差 vendor's 的撇號寫法；Ed25519 逐字母逐數字念，SoC、CVA6 清楚，句首 That、Is、Change 都有念出。"
   },
   "ch07_s02": {
    "fingerprint": "56d2d4b6fa33679b6c30",
@@ -171,16 +171,16 @@
    "note": "語音辨識比對，沒有人實聽；與稿子完全一致；Third、Fourth、Fifth boot 清楚，refused 正確，vendor's、else's、key's 都有 s 音，兩處 Refused 前後停頓正常。"
   },
   "ch07_s07": {
-   "fingerprint": "620c11aea5b7d000041e",
+   "fingerprint": "4470811e8f6c00c3aaeb",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；DRAM 念 D-RAM，JTAG 念 J-tag，OTP、CPU 逐字母，It may 有念出，First、Second、Third 後停頓正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與稿子完全一致；句首 The ROM 單獨剪短時有一次被寫成 ram，再剪三段不同長度都是 ROM，母音也與後面的 ROM 相近，列入試聽；DRAM、OTP、JTAG 清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "c0c27b70071194ac7924",
+   "fingerprint": "a752a7f2e920f31de8f9",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；兩處 real 念 reel，DFT、CDC、FPGA、RTL 逐字母，JTAG、SRAM 正確，defects 念名詞，停頓正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；DFT、CDC、FPGA 逐字母，JTAG、SRAM 念成單字，句首 A signal、And it 都有念出，停頓正常。"
   },
   "ch08_s02": {
    "fingerprint": "bae58203954cfa657431",

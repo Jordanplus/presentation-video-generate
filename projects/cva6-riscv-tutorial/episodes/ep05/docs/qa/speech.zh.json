@@ -15,10 +15,10 @@
    "note": "語音辨識比對，沒有人實聽；1,383 ps、254、351 正確，ld 剪出來聽得出 L、D；「都要量」是二聲 liáng，「皮秒」被寫成 P 秒是同音。"
   },
   "ch01_s03": {
-   "fingerprint": "b134108255077d04e4ef",
+   "fingerprint": "ef4edb26b4be5349f61f",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；逐字相符；netlist、placement、tape-out、pre-layout、PPA 剪短後仍辨識正確，「量到」是二聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；三處 RTL、netlist、placement、tape-out、pre-layout、PPA 都辨識正確，「量到」音高先降後升是二聲，字幕是原文。"
   },
   "ch02_s01": {
    "fingerprint": "17ab65e7a45b65cc15ab",
@@ -57,16 +57,16 @@
    "note": "語音辨識比對，沒有人實聽；全文相符；CSR、MMU、PMP、load unit、issue、scoreboard 正確，「切一刀」讀一聲。"
   },
   "ch03_s04": {
-   "fingerprint": "3ae167ad7785b2fc7587",
+   "fingerprint": "8041cb1cd767129fb68b",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；tt、ss、ff 逐字母念，corner、STA、723、495、909 MHz 都正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；內容相符，差異只是數字寫法；tt、ss、ff、corner 單獨剪出來都正確，1,383 ps 和 723、495、909 MHz 正確，字幕是原文。"
   },
   "ch04_s01": {
-   "fingerprint": "ff01a11802ad25417f88",
+   "fingerprint": "ceae1dce9dafe7351522",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；UART 整幕和片段都辨識正確；1,323、1,364、1,581 正確，「變長」讀二聲 cháng。"
+   "note": "語音辨識比對，沒有人實聽；「之後量的」整幕和片段都沒有再辨識成「亮的」，音高由低往上，是二聲 liáng，load 的尾音 d、1,323、1,364、1,581 和 UART 都辨識正確，字幕仍是原文「之後量的」，請使用者試聽 07:53 的「量」。"
   },
   "ch04_s02": {
    "fingerprint": "93e7093f20ed56722d3f",
@@ -105,10 +105,10 @@
    "note": "語音辨識比對，沒有人實聽；slack、ALU、1,323、1,307 正確；load 的尾音 d 有念出來，「相差」「切短」「差不多長」讀音正確。"
   },
   "ch05_s04": {
-   "fingerprint": "53b04d3c63f2afba8c84",
+   "fingerprint": "0a5c79217497d28c57e5",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；718,855、783,633、951、1,024 都正確，差異只是數字寫法；「要量過」的音高和同音字「良」一致，是二聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；數字全部正確；兩處 load 在整幕和片段都聽成 load，「要量過」音高先降後升是二聲，「時脈」只是被寫成同音字，字幕是原文。"
   },
   "ch05_s05": {
    "fingerprint": "2819554b10a045772038",
@@ -117,10 +117,10 @@
    "note": "語音辨識比對，沒有人實聽；「還有 load 和 store」的 load 在整幕和片段都聽得出來，不再是 low；「得一起切」念成「要一起切」，意思相同；12%、21%、1,000 ps 正確，字幕與原文相符。"
   },
   "ch06_s01": {
-   "fingerprint": "d5905669159e51beec11",
+   "fingerprint": "6da8670381b42d3fc416",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；62,459、68,415、36% 正確，差異只是數字寫法；SRAM、buffer 正確，「邊長」讀二聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；62,459、68,415、36% 等數字正確，差異只是數字寫法；SRAM 在整幕和部分較長片段辨識正確，剪短時中間的音偏弱，聽得懂，已列入試聽 15:23，字幕是原文。"
   },
   "ch06_s02": {
    "fingerprint": "88afde12360ef3ef4bd7",
@@ -135,10 +135,10 @@
    "note": "語音辨識比對，沒有人實聽；sign-off 在整幕和四種長度的片段都聽成 sign off，不再是 shine off；tape-out、「線長當成 0」（當讀四聲）正確，字幕與原文相符。"
   },
   "ch07_s01": {
-   "fingerprint": "b111f41cb58e6fa1d375",
+   "fingerprint": "ea60a98ac732d1a8c681",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；整幕逐字相符；Ed25519、SoC、byte、core complex 正確，「載入」讀四聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；全文相符；CVA6、Ed25519、SoC、byte、私鑰、公鑰、映像檔正確，Ed25519 只有剪短後結尾和「簽章」黏在一起才辨識成別的數字，已列入試聽 17:54，字幕是原文。"
   },
   "ch07_s02": {
    "fingerprint": "e0bf990029a8726707ee",

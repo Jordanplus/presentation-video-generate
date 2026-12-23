@@ -1,0 +1,186 @@
+{
+ "review": "flow.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "55cb9502baebca7ba55d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從頭讀一次，再逐一看交接處。開場問「那 15 個週期在做什麼、第二遍為什麼不用等」，ch01_s02 把全集分成兩個問題：資料在哪、准不准讀。第 2、3 章用 cache 回答第一個並找出 15 個週期；第 4、5 章講位址轉換，第 6、7 章講權限和檢查失敗，回答第二個；ch08_s01 回到開場的問題，ch08_s02 留下第 3 集的問題。主線一致，問的都有回答。原本會停下來想的一處（ch02_s03 突然出現第二個陣列）和 ch06_s01 的輕微建議都已改好並重審通過，沒有待改的地方。"
+  },
+  "ch01_s01": {
+   "fingerprint": "2edfc6023569f89ca900",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接第 1 集結尾的問題：第一次跑時每 8 圈多 15 個週期，第二次沒有；並說清楚用的是對調前的版本。"
+  },
+  "ch01_s02": {
+   "fingerprint": "c775f3a1358e40f35827",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句就接「那 15 個週期花在哪裡」，複習 load 在哪裡執行，再把全集分成兩個問題。"
+  },
+  "ch01_s03": {
+   "fingerprint": "94b691cbadc83b71ce97",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的第一個問題「資料在哪」，從記憶體很遠講到為什麼要有 cache。"
+  },
+  "ch02_s01": {
+   "fingerprint": "22fd2da00f5fe60e4028",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接剛介紹的 cache，說明資料一次搬一整條 line，順便解釋了為什麼每 8 圈才慢一次。"
+  },
+  "ch02_s02": {
+   "fingerprint": "e476f0a2dc5b809ac143",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「搬進來一條 line」，問這條 line 要放在 cache 的哪裡。"
+  },
+  "ch02_s03": {
+   "fingerprint": "0fba87602293764472ec",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。補上的「one for each version of the loop」說明了第二個陣列的來源：ch01_s01 講過這一集用對調前的原本版本，觀眾知道迴圈有兩個版本。和 demo 的 main.c 一致（兩個版本各用一個陣列）。仍接得上前一幕的 index 和 tag，沒有先講出後面的答案。"
+  },
+  "ch02_s04": {
+   "fingerprint": "2ef63bce2367381f5ba5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。「The whole array is only 512 bytes」指的是跑兩遍的那個陣列，不會和前一幕的兩個陣列混淆；第一句回答 ch01_s01 的「第二遍為什麼不用等」。"
+  },
+  "ch03_s01": {
+   "fingerprint": "e9f1fb0b056f8937609f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前面算的是總數，這一幕放大看第 9 個數字的那次 miss，得到 15 個週期的答案。"
+  },
+  "ch03_s02": {
+   "fingerprint": "d92c7f0c58811810911a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「分四次送來」，第一句就問為什麼是四次。"
+  },
+  "ch03_s03": {
+   "fingerprint": "ac39bf2c484eee6a434a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「一條 line 要等很久」，問等的時候能不能先要下一條。"
+  },
+  "ch03_s04": {
+   "fingerprint": "001d418b1b99966170ee",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 8 個 MSHR，實測同時等多個 miss 能省多少，並說明我們的迴圈用不到。"
+  },
+  "ch03_s05": {
+   "fingerprint": "7909506709b1f57e62bb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "用「讀講完了，那寫呢」換題，關係清楚。"
+  },
+  "ch04_s01": {
+   "fingerprint": "f16bf1ae88ed43656a43",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說第一個問題結束，換到第二個問題「准不准讀」，再帶出虛擬記憶體。"
+  },
+  "ch04_s02": {
+   "fingerprint": "96e6b5af9dbe26b158ca",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的 mapping，說明它以 page 為單位、分三層存放。"
+  },
+  "ch04_s03": {
+   "fingerprint": "6ae25d2625ce52b719df",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接三層的 page table，用一次真的查表走一遍。"
+  },
+  "ch04_s04": {
+   "fingerprint": "4ae9afdfbf3482fa0367",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接剛才逐層讀到的 entry，打開來看裡面有什麼，並接回權限。"
+  },
+  "ch04_s05": {
+   "fingerprint": "b95079ddc9d378d02ceb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接查表的過程，問它要花多少時間，用同一個陣列量給觀眾看。"
+  },
+  "ch05_s01": {
+   "fingerprint": "a34ca7d141d28ba0ee78",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接「每次都查三層會太慢」，用和 cache 相同的想法帶出 TLB。"
+  },
+  "ch05_s02": {
+   "fingerprint": "b40d25f915c1a0843ae4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 TLB，指出先查 TLB 再查 cache 會拖慢每次 load，所以兩個同時查。"
+  },
+  "ch05_s03": {
+   "fingerprint": "903a6703058484281ce7",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 VIPT，說明它帶來的限制和原因。"
+  },
+  "ch06_s01": {
+   "fingerprint": "ae24ba2ee9b56e8dc1d6",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。前一章最後在講 cache 大小的限制，新的第一句「Permissions live in the page tables, so who manages the tables?」把話題接回 ch04_s04 講過的 PTE 權限，也說明為什麼現在要問誰管理。說法正確，沒有先講出下一幕的 PMP。"
+  },
+  "ch06_s02": {
+   "fingerprint": "41b75f3f94724b07ffa9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。前一幕說作業系統管理 page table，這一幕接著問誰來管作業系統，接得上。"
+  },
+  "ch06_s03": {
+   "fingerprint": "38f73c398795750962b9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "把前面講過的 page table 權限和 PMP 收在一次 load 上，回答第二個問題。"
+  },
+  "ch07_s01": {
+   "fingerprint": "4f33dfd3e95b2058e833",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕列出要過的檢查，這一幕接著講沒通過會怎樣。"
+  },
+  "ch07_s02": {
+   "fingerprint": "4944255dd8dcac57d265",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接 page fault，說明它不一定是程式出錯；「上一集講過的精確例外」第 1 集第 7 章確實有。"
+  },
+  "ch07_s03": {
+   "fingerprint": "70a41b92f684c4797b43",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "用一個真的錯誤把 ch07_s01 的兩種 fault 放在一起比，情境在這一幕裡重新說清楚了。"
+  },
+  "ch07_s04": {
+   "fingerprint": "491b9e45349a0050cd97",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的錯誤，講怎麼修、怎麼確認修好。"
+  },
+  "ch08_s01": {
+   "fingerprint": "41cc131b027537a75925",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "收尾，明說 15 個週期就是開場問題的答案，也交代了權限檢查。"
+  },
+  "ch08_s02": {
+   "fingerprint": "071435826cb9981d11f4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回到同一次 miss 裡還沒講的路上那一段，引出第 3 集走出核心和開機。"
+  }
+ }
+}

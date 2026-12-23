@@ -3,6 +3,7 @@ import { Appear, Arrow, Box, cueAt, INSN, InsnCell, Stage, T, useAppear } from "
 import { THEME } from "../../theme";
 import type { SceneProps } from "../../types";
 import { Mark } from "../ep01/ch04_s02";
+import { Lines } from "../ep01/ch06_s01";
 
 /* The six stages, as in episode 1. */
 const BW = 252;
@@ -23,6 +24,8 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
   const zh = lang === "zh";
   const at = (z: string, e: string) => cueAt(scene, zh ? z : e);
   const t = {
+    extra: at("那 15 個週期花在哪裡", "where those 15 cycles go"),
+    whereRun: at("ld 在處理器的哪裡執行", "where a load runs"),
     six: at("6 級 pipeline", "six-stage pipeline"),
     issue: at("指令依序發出", "Instructions issue in order"),
     commit: at("依序提交", "and commit in order"),
@@ -38,7 +41,7 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
     vm: at("後半回答第二個", "The second half answers"),
     perm: at("和權限檢查", "and permission checks"),
   };
-  const lit = [0, 1, 2, 3, 4, 5].map((i) => useAppear(t.six + i * 0.16));
+  const lit = [0, 1, 2, 3, 4, 5].map((i) => useAppear(0.2 + i * 0.16));
 
   return (
     <Stage scene={scene}>
@@ -65,6 +68,20 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
       </Appear>
       <Appear at={t.official}>
         <T x={mid(5)} y={SY + SH + 66} size={26} color={THEME.textSecondary} anchor="middle">{zh ? "結果正式生效" : "result is official"}</T>
+      </Appear>
+
+      {/* what the answer is for: the 15 extra cycles of the last scene */}
+      <Appear at={t.extra} until={t.issue - 0.35}>
+        <Box x={0} y={250} w={186} h={76} color={THEME.textPrimary} />
+        <Lines x={93} y={288} lines={zh ? ["變慢的一圈"] : ["one slow", "iteration"]} size={zh ? 30 : 26} weight={700} />
+        {Array.from({ length: 20 }, (_, i) => (
+          <rect key={i} x={214 + i * 58} y={250} width={52} height={76} rx={6} fill={i < 5 ? THEME.cobalt : THEME.amber} fillOpacity={i < 5 ? 0.45 : 0.22} stroke={i < 5 ? THEME.cobalt : THEME.amber} strokeWidth={2.5} />
+        ))}
+        <T x={214 + 143} y={360} size={28} color={THEME.textSecondary} anchor="middle">{zh ? "正常一圈：5 週期" : "normal: 5 cycles"}</T>
+        <T x={214 + 290 + 432} y={360} size={32} weight={700} color={THEME.amber} anchor="middle">{zh ? "多出的 15 個週期：花在哪裡？" : "15 extra cycles: where do they go?"}</T>
+      </Appear>
+      <Appear at={t.whereRun} until={t.issue - 0.35}>
+        <T x={0} y={440} size={34} weight={700}>{zh ? "先看：ld 在這 6 級裡的哪裡執行？" : "First: where in these six stages does a load run?"}</T>
       </Appear>
 
       {[0, 1].map((side) => (

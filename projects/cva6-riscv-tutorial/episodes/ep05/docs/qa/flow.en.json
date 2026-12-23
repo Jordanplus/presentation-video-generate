@@ -1,0 +1,204 @@
+{
+ "review": "flow.en",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "c8c2d3f91892b2d0af25",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "主線完整：開場問「把 load 路徑多切一級，程式變快還是變慢」，用執行時間等於週期數乘以週期長度來判斷；第 2、3 章得到電路和最慢路徑，第 4 章說明先看報告再動手，第 5 章做實驗並回答「變慢」，第 6 章補完面積、功耗，第 7 章有明說換到最後一個主題安全，第 8 章收整個系列。原本要改的 ch04_s01，以及 ch07_s07、ch08_s01 的輕微建議，都已改好並重審通過，沒有待改的地方。"
+  },
+  "ch01_s01": {
+   "fingerprint": "7fb0ea423bb82c1be49c",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接第 4 集結尾的預告（把 RTL 變成邏輯閘、多切一級會變快還是變慢），先回顧前四集，再提出這一集的問題。"
+  },
+  "ch01_s02": {
+   "fingerprint": "79db1e916b1d60213de5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕「程式變快還是變慢」，說明判斷標準是執行時間，要同時量週期數和週期長度。"
+  },
+  "ch01_s03": {
+   "fingerprint": "3eed133072179b27adb6",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕要量的兩個數字：週期數可以模擬，週期長度要先有邏輯閘，所以介紹到 tape-out 的流程。"
+  },
+  "ch02_s01": {
+   "fingerprint": "83d5571ab1d462878bbd",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "流程第一步是合成，這一幕接著問合成到底做什麼，用真的多工器示範。"
+  },
+  "ch02_s02": {
+   "fingerprint": "313435fdcbf1c2346120",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句「那份零件清單」指前一幕挑零件用的清單，說出名稱和來源。"
+  },
+  "ch02_s03": {
+   "fingerprint": "a2f2934236da51b50684",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接標準單元，說有一樣東西不用它來做，就是 cache 的陣列。"
+  },
+  "ch03_s01": {
+   "fingerprint": "8a4d7d7e3fb14cffdc02",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句「電路有了，能跑多快」收第 2 章並說明為什麼看時序。"
+  },
+  "ch03_s02": {
+   "fingerprint": "d2fee9f37b1424a6ab07",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「這種檢查」指前一幕的 setup 和 slack 計算，說出名稱並讀一份真的報告。"
+  },
+  "ch03_s03": {
+   "fingerprint": "9318b6ba5ba0bfd96ac6",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的最慢路徑，說明它就是 load 交回結果，也接上開場的假設。"
+  },
+  "ch03_s04": {
+   "fingerprint": "20b401cae1f05a27e8da",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接剛才那份報告，指出它只涵蓋一組條件，帶出 corner。"
+  },
+  "ch04_s01": {
+   "fingerprint": "2a9bdc07f602823aca61",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。先說剛才的報告只看了核心，再說前面的數字是時序修過之後量的，所以回到較早的版本找原本慢在哪裡，和第 3 章的結論不衝突；1,364、1,323、1,581 ps 都和專案文件一致。"
+  },
+  "ch04_s02": {
+   "fingerprint": "e6e91da80e8fc8563e0e",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。「this circuit」指前一幕最後講的寬度轉換電路，1,581 ps 也是前一幕的數字，接得上；1,983 ps 和超過 1,200 ps 都和專案文件一致。"
+  },
+  "ch04_s03": {
+   "fingerprint": "17415e010c117ac0a518",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句說是第二個想法，接前一幕失敗的第一次嘗試。"
+  },
+  "ch04_s04": {
+   "fingerprint": "abb5658efc893f524580",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕修好最慢路徑，說第二慢的會補上來，再把這一章收在 1,383 ps 和 723 MHz。"
+  },
+  "ch05_s01": {
+   "fingerprint": "1a0383c9067eb9146da0",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "點名回到開場的問題，說明實驗怎麼做，並列出接下來要量的兩件事。"
+  },
+  "ch05_s02": {
+   "fingerprint": "9f9aee7165f5f0ca0c5b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回答前一幕兩個問題中的第一個：週期數增加多少。"
+  },
+  "ch05_s03": {
+   "fingerprint": "8c45d7d15f38553172e6",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回答第二個：週期只縮短 1.2%；有說明用的是第 4 章修改之前的 RTL。"
+  },
+  "ch05_s04": {
+   "fingerprint": "74498bca1f43bb3df836",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "把前兩幕的數字合起來回答開場的問題：變慢；也說明為什麼改用 CoreMark。"
+  },
+  "ch05_s05": {
+   "fingerprint": "37846d22d984efa91dbb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的「變慢」，回答觀眾會問的「那更深的 pipeline 就一定沒用嗎」。"
+  },
+  "ch06_s01": {
+   "fingerprint": "7b9c86456097364ea7ef",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。「That covers speed. Next, area.」報了進度，對得上 ch01_s03 答應的效能、功耗、面積；第 4、5 章講的正是速度，說法正確。"
+  },
+  "ch06_s02": {
+   "fingerprint": "21eab2a971aebc5710c8",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。面積講完換功耗，是 ch01_s03 答應的三項中的最後一項，第一句就說出題目。"
+  },
+  "ch06_s03": {
+   "fingerprint": "1fca5bbc6489220db732",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「這些數字」指前面的效能、面積和功耗，說明能相信到哪裡，並回頭對照兩個案例。"
+  },
+  "ch07_s01": {
+   "fingerprint": "8aef871c13f66e521c33",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "先收效能、功耗、面積，再明說最後一個主題是安全，並說明要防什麼，換題清楚。"
+  },
+  "ch07_s02": {
+   "fingerprint": "6c6d589c6f112556e93f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的簽章檢查，問「那檢查的程式或公鑰被換掉呢」，用 boot ROM 和 OTP 回答。"
+  },
+  "ch07_s03": {
+   "fingerprint": "d028cc0ecce537161261",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "boot ROM 和 OTP 已介紹，這一幕依序說它們怎麼做三項檢查。"
+  },
+  "ch07_s04": {
+   "fingerprint": "29f065cf0f0f35d70b5f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕三項檢查通過，說跳到程式之前還要上鎖；PMP 接回第 2 集和第 3 章的關鍵路徑。"
+  },
+  "ch07_s05": {
+   "fingerprint": "6c78925df3f164532788",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「現在來跑」把前三幕的檢查和上鎖，用第一、二次開機的真實輸出走一遍。"
+  },
+  "ch07_s06": {
+   "fingerprint": "6db75e8689ee89e790b4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的第二次開機，講剩下三次，各對應一項檢查失敗。"
+  },
+  "ch07_s07": {
+   "fingerprint": "b747730c054f56acdf41",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。「JTAG, the debug interface,」用半句提醒第 3 集講過的名詞，觀眾不必往回想；說法和第 3 集一致。仍接前一幕的示範，問它防不住什麼。"
+  },
+  "ch08_s01": {
+   "fingerprint": "a31628cf5325b0650719",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。前一幕講示範晶片的限制，這一幕用「this CPU」說明現在講的是整顆 CPU 離 tape-out 還差什麼，不會以為還在講安全開機的示範。tape-out 在 ch01_s03 解釋過。"
+  },
+  "ch08_s02": {
+   "fingerprint": "a5d2aeba1fbf1e15a270",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕改了，重看交接。前一幕列完還沒做的事，這一幕「Let's look back at this one load」明說要回顧，逐集各講一件事，最後收在這一集的答案，接得上。"
+  },
+  "ch08_s03": {
+   "fingerprint": "24b5c69ee5d24d06c50a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕的回顧，留下三個習慣並邀請觀眾自己接著讀，結束整個系列。"
+  }
+ }
+}

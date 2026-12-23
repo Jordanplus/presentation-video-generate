@@ -9,10 +9,10 @@
    "note": "語音辨識比對，沒有人實聽；與稿子一致；its circuits 的 its 剪短段複查有念出，2,080、PASS 正確，停頓正常。"
   },
   "ch01_s02": {
-   "fingerprint": "d2338c7dd5d31570854c",
+   "fingerprint": "6e157ac2dfbbda6fb7b1",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；two signed numbers 的 signed 尾音 d 併入 numbers，聽起來像 sign numbers，屬英文正常連音，後句談 minus one 可辨意思，判通過並列入試聽；program use 念動詞，1,365、2,080、192、166 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符；program uses 念動詞，1,365、26、192、166、2,080 正確；signed numbers 的 d 與後面的 n 連音後幾乎聽不到，列入試聽，字幕與原文相符。"
   },
   "ch01_s03": {
    "fingerprint": "426fe6fc40425607f920",
@@ -87,10 +87,10 @@
    "note": "語音辨識比對，沒有人實聽；與稿子完全一致；test uses 念動詞，separate 念形容詞，200、700、34 與 124 million 正確。"
   },
   "ch04_s03": {
-   "fingerprint": "9c35bf992941f6242c4c",
+   "fingerprint": "e51584bd0c44883f754b",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；差異只有數字寫法；2026、131、92,613 正確，RTL 逐字母，Python set、Seed 1 沒有漏字。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符；句首 It produced 的 It 約 0.06 秒，偏短偏輕但有念出，200 seeds 的字尾偏輕、單獨辨識時像 seats，兩處列入試聽；131、92,613、2026 正確，字幕與原文相符。"
   },
   "ch04_s04": {
    "fingerprint": "f1d0c84d299664e1a516",
@@ -99,10 +99,10 @@
    "note": "語音辨識比對，沒有人實聽；Spike turn 被寫成 turned 是接 such 的連音，稿子是現在式，意思不變；mtvec 念 M-T-vec，restores、rerun 正確。"
   },
   "ch05_s01": {
-   "fingerprint": "76d03fb94844aa8322c9",
+   "fingerprint": "a5623143fa6c1ea67853",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；recorded 念動詞，add、0 to 1、1 to 0 正確，toggle 清楚，停頓正常。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；辨識與旁白相符，只有數字寫法不同；Run add 念出 add，a hundred million 與 0、1 的變化方向正確，RTL 逐字母，字幕與原文相符。"
   },
   "ch05_s02": {
    "fingerprint": "98fd9c6c4b217b81ad66",
@@ -165,10 +165,10 @@
    "note": "語音辨識比對，沒有人實聽；與稿子完全一致；27 out of 27、Seven of them 正確，report 動詞兩處正確，停頓正常。"
   },
   "ch08_s01": {
-   "fingerprint": "99995f7513004ab62364",
+   "fingerprint": "b9e46b7e03cf5f3e1d66",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；與稿子完全一致；reads a device 念 reeds，UART 念 you-art，tandem、472 million 正確。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕辨識與旁白完全相符；RTL 逐字母，UART 念成單字，tandem verification 與 472 million 正確，字幕與原文相符。"
   },
   "ch08_s02": {
    "fingerprint": "80be06664fe6a669bbea",

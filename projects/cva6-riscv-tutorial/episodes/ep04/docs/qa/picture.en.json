@@ -9,10 +9,10 @@
    "note": "看了 4 個時間點：ld 走過四個方塊、2,080 與 PASS、「the question for this episode」問題框、RTL design 到 Fabrication 的流程依旁白出現，沒有重疊或殘留。"
   },
   "ch01_s02": {
-   "fingerprint": "1ad9386e8aa98085e231",
+   "fingerprint": "ebec93c15fec62f73401",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "16×12 共 192 格，亮起 26 格，max 紅格連到錯誤說明框，1,365／26／166 與 max(-1, 1) 的正確值 1、錯誤值 -1 都與稿一致；結尾其餘格子標上問號，文字清楚。"
+   "note": "開頭回到問題時已有程式名稱與 192 格的格子，之後 1,365、26、166、max 的錯誤與 2,080 依旁白出現，亮起的格子數過正好 26 格，沒有重疊。"
   },
   "ch01_s03": {
    "fingerprint": "8b0b33cd30f22cd58745",
@@ -87,10 +87,10 @@
    "note": "看了 4 個時間點：同一個 seed 得到同一支程式，34,214,401 與 123,829,493 和來源相符、長條按比例，找到 0 個與 1 個 RTL 錯誤分開標示。"
   },
   "ch04_s03": {
-   "fingerprint": "9e41940a6617b4a490ab",
+   "fingerprint": "426378893a2c70db45ff",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：FAIL 那行的 131、92613、pc differs 與來源相同，seed 1 執行三次得到三支不同程式，gen.py 修改前後兩行與說明正確。"
+   "note": "開頭回到隨機測試時畫面是 regression 的 log，接著 FAIL 那一行、事件 92,613、seed 1 的三個程式與修正前後的程式碼依序出現，箭頭正確。"
   },
   "ch04_s04": {
    "fingerprint": "41eedda051bf6f9dd5b4",
@@ -99,10 +99,10 @@
    "note": "兩條 csrw 之間進中斷，RTL 與 Spike 分別到位址 A、B，規格都允許；更正後的「Design: not at fault」兩行排在框內，清楚易讀。"
   },
   "ch05_s01": {
-   "fingerprint": "8cefb42dd9ac6f6c6896",
+   "fingerprint": "f3feaa394066eaefd340",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "123,829,493、add 只走到部分單元、alu.sv 第 203 到 208 行（與原始碼相同）、bit A 與 bit B 的波形都正確，結尾橫幅清楚。"
+   "note": "開頭就有 123,829,493 與 pipeline，「Is that enough?」跟著旁白出現，之後 add 走過的方塊、line coverage 與 toggle coverage 都正確，結尾沒有重疊。"
   },
   "ch05_s02": {
    "fingerprint": "ef17e7f09fbe4275b18f",
@@ -165,10 +165,10 @@
    "note": "27 個次數與 p5_bug_injection.json 相同，7 個只靠一支測試；拿掉 max-01 後 max 變成 0，範圍與正確、錯誤的說法都清楚。"
   },
   "ch08_s01": {
-   "fingerprint": "9ce7ea307e509154ac71",
+   "fingerprint": "53f1ac6d7e2c9bff38ba",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 6 個時間點：RTL 與 Spike 一步一步比對，周邊讀到的值由 RTL 交給 Spike，471,563,393、三類事件的數量與 6,932 秒都和來源一致。"
+   "note": "開頭是 RTL 與 Spike 兩列和開機順序，最大的比對、tandem、裝置讀值與 471,563,393 依旁白出現，三類事件加總正確，結尾沒有重疊。"
   },
   "ch08_s02": {
    "fingerprint": "bd8b474e21cf18690546",

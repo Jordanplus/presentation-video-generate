@@ -9,16 +9,16 @@
    "note": "語音辨識比對，沒有人實聽；整幕逐字相符；「那條 ld」辨識為 LD，沒有多餘停頓，數字都對。"
   },
   "ch01_s02": {
-   "fingerprint": "6dd070ed61c3828f99a7",
+   "fingerprint": "a8c740ac11e8333a726f",
    "result": "PASS",
    "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；ld、LSU、cache 都對；「load store unit」整幕寫成 low store，剪出來兩種長度都是 Load Store Unit，列入試聽；「暫存器」是台灣讀音。"
+   "note": "語音辨識比對，沒有人實聽；改錄後「一下 ld 在」剪出來都辨識為 LD，下一句的 ld 和 LSU 也正確，「load store unit」的 load 尾音 d 很輕，多數片段寫成 low，但聲音量測與真正的 low 不同，屬英文連讀，請使用者試聽約 1:03，字幕與原文相符。"
   },
   "ch01_s03": {
-   "fingerprint": "e024bf55024c3ab2fe5d",
+   "fingerprint": "8ed69b1be39d3d9cd537",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；「得等」照發音表讀成「要等」；ld 辨識為 LD，「cache 裡」辨識正確，數字都對。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕只有「得等」照發音表念成同義的「要等」，其餘與原稿相符；ld、DRAM、cache、hit、miss 剪出來都正確。"
   },
   "ch02_s01": {
    "fingerprint": "821a224fa0dec7134735",
@@ -33,10 +33,10 @@
    "note": "語音辨識比對，沒有人實聽；整幕比對只有「就得把」照發音表念成同義的「就要把」，其餘與原稿相符；「叫一個 set」整幕辨識為 set，單獨剪出的短片段有時辨識成 swit 或 suit，但頻譜看得到清楚的 s 和短母音 e，判斷不影響理解，字幕仍是原文 set；請使用者試聽這個字。"
   },
   "ch02_s03": {
-   "fingerprint": "7fe2c18c91711d2d883e",
+   "fingerprint": "8785fdc3722b3442ae1c",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；改稿後的「組」都對，4096、32 K-B 和「相差」「容量」正確；way 和「威」同音，本來就是這個音，旁白當場有定義，聽得懂。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；三個 way 整幕都被辨識成 V，單獨剪出來是 Away、Wei，發音是 way 沒錯，只是和「位」同音，前面剛說過「每一組有 8 個位置」，聽得懂，已列入試聽；「相差」是一聲 chā，32 KiB 念成 32 K-B，正確。"
   },
   "ch02_s04": {
    "fingerprint": "52c40c01cde7c2cf1b29",
@@ -123,10 +123,10 @@
    "note": "語音辨識比對，沒有人實聽；way 和「位」同音，前一章定義過，聽得懂；K-B 的數字和「當成」正確；「cache 的」剪出來正確。"
   },
   "ch06_s01": {
-   "fingerprint": "9a32477295dc6cc6cf0b",
+   "fingerprint": "575fd2c49bea614550e4",
    "result": "PASS",
-   "by": "audio reviewer (independent agent), 2026-12-23",
-   "note": "語音辨識比對，沒有人實聽；改稿後 environment call 辨識正確，不再聽成 equal；sfence.vma 和三種模式都對，「重置」是二聲，「更高」是四聲。"
+   "by": "speech reviewer (independent agent), 2026-12-23",
+   "note": "語音辨識比對，沒有人實聽；整幕與原稿相符；sfence.vma、CVA6 正確，「重置」照發音表讀 chóng；environment call 整幕聽到 call，單獨剪出時像 called，不影響理解。"
   },
   "ch06_s02": {
    "fingerprint": "38c0b82e0cd5ee670b2c",

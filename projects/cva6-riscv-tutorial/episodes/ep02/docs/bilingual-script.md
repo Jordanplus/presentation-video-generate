@@ -7,18 +7,18 @@
 - **品牌識別**：角落浮水印 `assets/brand/arvinsa-logo-reverse.png`（公開教學版，已通過機密字詞與禁用技術詞審查）
 - **語音設定**：中文男聲 `en-US-BrianMultilingualNeural` ／ 英文男聲 `en-US-BrianMultilingualNeural`
 - **分鏡總數**：8 章、共 29 幕
-- **預估總時長**：中文約 `20:03`、英文約 `24:00`；兩種語言各自成片
+- **預估總時長**：中文約 `20:21`、英文約 `24:21`；兩種語言各自成片
 
 ## 章節時長總覽
 
 | 章節 | 標題 | 幕數 | 中文預估 | 英文預估 |
 | :--- | :--- | :---: | :---: | :---: |
-| Ch 1 | 接回上一集：ld 算出位址之後（Back to the Load: What Happens After the Address） | 3 | 01:55 | 02:14 |
-| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:34 | 03:09 |
+| Ch 1 | 接回上一集：ld 算出位址之後（Back to the Load: What Happens After the Address） | 3 | 02:08 | 02:29 |
+| Ch 2 | Cache 基本：line、set、tag、way（Cache Basics: Lines, Sets, Tags, and Ways） | 4 | 02:37 | 03:12 |
 | Ch 3 | CVA6 的 D-cache：那 15 個週期（The CVA6 D-Cache: Where the 15 Cycles Go） | 5 | 03:24 | 04:11 |
 | Ch 4 | 虛擬記憶體：位址要先轉換（Virtual Memory: Translating Addresses） | 5 | 03:45 | 04:15 |
 | Ch 5 | TLB，以及跟 cache 同時查（The TLB, and Looking Up Both at Once） | 3 | 02:05 | 02:35 |
-| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:12 | 02:32 |
+| Ch 6 | 特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What） | 3 | 02:15 | 02:35 |
 | Ch 7 | 例外：檢查沒通過會怎樣（Exceptions: When a Check Fails） | 4 | 02:49 | 03:20 |
 | Ch 8 | 小結與下集預告（Recap and What Comes Next） | 2 | 01:18 | 01:44 |
 
@@ -42,7 +42,7 @@ Last time, we added up 64 numbers with a four-instruction loop. In this episode 
 
 ---
 
-### `ch01_s02` — Two Questions Every Load Must Answer (`diagram` · ZH ~35.9s / EN ~42.5s)
+### `ch01_s02` — Two Questions Every Load Must Answer (`diagram` · ZH ~44.4s / EN ~52.9s)
 
 - **畫面中文標題（`MainVideoZh`）**：一條 ld 要回答的兩個問題
 - **畫面中文重點字卡**：LSU 算出位址，接著存取記憶體 / 資料在哪裡？ → cache / 可不可以讀？ → 虛擬記憶體與權限
@@ -51,14 +51,14 @@ Last time, we added up 64 numbers with a four-instruction loop. In this episode 
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Top: the pipeline as five boxes 'PC Gen + IF', 'ID', 'Issue', 'EX', 'Commit' (caption: '6 stages; PC Gen and IF drawn together / 6 級，PC Gen 與 IF 畫在一起'). They light up left to right at 〔6 級 pipeline｜six-stage pipeline〕. A box 'LSU' drops out of EX at 〔load store unit｜load-store unit〕, holding the text 'ld a5, 0(a4)' and 'address = a4 + 0'. Two arrows leave the LSU: teal to a box 'D-cache' labelled 'Where is the data? / 資料在哪裡？' at 〔資料在哪裡｜Where is the data〕; red to a box 'MMU + PMP' labelled 'Allowed? / 可以讀嗎？' at 〔可不可以讀它｜allowed to read it〕. Bottom strip, last: episode map with eight ticks: 1 this chapter, 2-3 cache, 4-5 virtual memory and TLB, 6 privilege and PMP, 7 exceptions, 8 recap.
 
 **【中文旁白】**  
-先接回上一集。CVA6 是一顆 6 級 pipeline 的 RISC-V 處理器，指令依序發出、依序提交；提交，就是結果正式生效。ld 這條指令，從記憶體讀 8 個 byte，放進暫存器。它由 load store unit 執行，簡稱 LSU。LSU 把位址算出來之後，硬體還要回答兩個問題。第一，資料在哪裡？第二，這支程式可不可以讀它？這一集的前半回答第一個問題，主角是 cache；後半回答第二個，主角是虛擬記憶體和權限檢查。
+要知道那 15 個週期花在哪裡，先複習一下 ld 在處理器的哪裡執行。CVA6 是一顆 6 級 pipeline 的 RISC-V 處理器，指令依序發出、依序提交；提交，就是結果正式生效。ld 這條指令，從記憶體讀 8 個 byte，放進暫存器。它由 load store unit 執行，簡稱 LSU。LSU 把位址算出來之後，硬體還要回答兩個問題。第一，資料在哪裡？第二，這支程式可不可以讀它？這一集的前半回答第一個問題，主角是 cache，那 15 個週期的答案也在這裡；後半回答第二個，主角是虛擬記憶體和權限檢查。
 
 **【English Narration】**  
-A quick recap. CVA6 is a RISC-V processor with a six-stage pipeline. Instructions issue in order and commit in order, and commit is the moment a result becomes official. The load we care about reads 8 bytes from memory into a register, and it runs in the load-store unit, or LSU. Once the LSU has the address, the hardware still has two questions to answer. Where is the data? And is this program allowed to read it? The first half of this episode answers the first question, with the cache. The second half answers the second, with virtual memory and permission checks.
+To find out where those 15 cycles go, let's quickly review where a load runs inside the processor. CVA6 is a RISC-V processor with a six-stage pipeline. Instructions issue in order and commit in order, and commit is the moment a result becomes official. The load we care about reads 8 bytes from memory into a register, and it runs in the load-store unit, or LSU. Once the LSU has the address, the hardware still has two questions to answer. Where is the data? And is this program allowed to read it? The first half of this episode answers the first question, with the cache, and that is where we will find those 15 cycles. The second half answers the second, with virtual memory and permission checks.
 
 ---
 
-### `ch01_s03` — Why Is Memory Slow? (`diagram` · ZH ~38.5s / EN ~46.2s)
+### `ch01_s03` — Why Is Memory Slow? (`diagram` · ZH ~42.2s / EN ~50.8s)
 
 - **畫面中文標題（`MainVideoZh`）**：記憶體為什麼慢？
 - **畫面中文重點字卡**：資料在核心內：1 個週期拿到 / 資料在外面的記憶體：16 個週期 / cache：核心裡小而快的記憶體，存放副本 / 找到叫 hit，找不到叫 miss
@@ -67,10 +67,10 @@ A quick recap. CVA6 is a RISC-V processor with a six-stage pipeline. Instruction
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left: a box 'CVA6 core / 核心' with 'LSU' inside. Far right: a tall box 'Memory / 記憶體' with the small tag 'testbench model, not a real DRAM / 模擬用的模型，不是真實 DRAM'. At 〔下一個週期就拿到｜one cycle after〕 a short teal arrow inside the core with '1 cycle'. At 〔得等 16 個週期｜the wait is 16 cycles〕 a long amber round trip to Memory with a counter running 0 to 16. At 〔小而快的記憶體｜a small, fast memory〕 a box 'D-cache' appears between the LSU and the core's edge. At 〔叫做 hit｜called a hit〕 the word HIT (teal) on the short path; at 〔叫做 miss｜called a miss〕 the word MISS (amber) on the long path.
 
 **【中文旁白】**  
-為什麼不能每次都直接去記憶體拿？因為遠。在我們的模擬裡，資料如果就在核心裡面，ld 送出請求之後，下一個週期就拿到。要到外面的記憶體拿，得等 16 個週期。這裡用的是簡化的記憶體模型，不是真實的 DRAM，換一種記憶體，數字就不同。解決的辦法，是在核心裡放一塊小而快的記憶體，把用過的資料留一份副本。這塊記憶體就是 cache，中文叫快取。在 cache 裡找到資料，叫做 hit；找不到，叫做 miss。
+先看第一個問題。資料本來就放在記憶體裡，為什麼不能每次都直接去拿？因為遠。在我們的模擬裡，資料如果就在核心裡面，ld 送出請求之後，下一個週期就拿到。要到外面的記憶體拿，得等 16 個週期。這裡用的是簡化的記憶體模型，不是真實的 DRAM，換一種記憶體，數字就不同。解決的辦法，是在核心裡放一塊小而快的記憶體，把用過的資料留一份副本。這塊記憶體就是 cache，中文叫快取。在 cache 裡找到資料，叫做 hit；找不到，叫做 miss。
 
 **【English Narration】**  
-Why not simply go to memory every time? Because it is far away. In our simulation, if the data is already inside the core, the load gets it one cycle after it sends the request. If the data has to come from external memory, the wait is 16 cycles. This is a simplified memory model, not a real DRAM, so a different memory would give a different number. The solution is to put a small, fast memory inside the core and keep a copy of the data we have used. That memory is the cache. Finding the data there is called a hit, and not finding it is called a miss.
+Let's start with the first question. The data lives in memory, so why not simply go there every time? Because it is far away. In our simulation, if the data is already inside the core, the load gets it one cycle after it sends the request. If the data has to come from external memory, the wait is 16 cycles. This is a simplified memory model, not a real DRAM, so a different memory would give a different number. The solution is to put a small, fast memory inside the core and keep a copy of the data we have used. That memory is the cache. Finding the data there is called a hit, and not finding it is called a miss.
 
 ---
 
@@ -108,7 +108,7 @@ Where in the cache does a new line go? If it could go anywhere, finding it again
 
 ---
 
-### `ch02_s03` — Eight Lines per Set: Ways (`diagram` · ZH ~42.0s / EN ~49.6s)
+### `ch02_s03` — Eight Lines per Set: Ways (`diagram` · ZH ~45.1s / EN ~52.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：同一個 set 放 8 條：way
 - **畫面中文重點字卡**：不同位址會對應到同一個 set / 每個 set 有 8 個 way，靠 tag 分辨 / 64 set × 8 way × 64 byte = 32 KiB
@@ -117,10 +117,10 @@ Where in the cache does a new line go? If it could go anywhere, finding it again
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Left: two address bars. array_a 0x1_0000_1000: tag 0x100001, index 0, offset 0. array_b 0x1_0000_2000: tag 0x100002, index 0, offset 0. The two index fields are outlined together at 〔index 那 6 個 bit 完全一樣｜their 6 index bits are identical〕. Right: a grid, rows 'set 0' to 'set 7' (then '...' and 'set 63'), columns 'way 0' to 'way 7'. At 〔一直把對方擠出去｜keep pushing each other out〕 only the column way 0 is shown and blocks A and B alternate in set 0. At 〔每個位置叫一個 way｜called ways〕 the other seven columns appear; A-lines (teal, tag 0x100001) fill way 0 and B-lines (blue, tag 0x100002) way 1 of sets 0-7 (caption 'which way is only an example / way 的編號只是示意'). At 〔32 KiB｜32 KiB〕 the formula '64 x 8 x 64 = 32,768 bytes = 32 KiB'. At 〔選一個換掉｜picks one to replace〕 a full set with a dice icon over one way.
 
 **【中文旁白】**  
-只看 index 會有一個問題：不同的位址會落在同一組。我們的程式就有兩個陣列，起點剛好相差 4096 byte，index 那 6 個 bit 完全一樣，所以兩個陣列用到同樣的 8 組。如果一組只能放一條 line，它們就會一直把對方擠出去。所以 CVA6 的每一組有 8 個位置，每個位置叫一個 way。兩個陣列可以同時留在 cache 裡，用 tag 來分辨。64 組，乘 8 個 way，乘 64 byte，就是 D-cache 的容量，32 KiB。如果 8 個 way 都滿了，硬體就用接近隨機的方式，選一個換掉。
+只看 index 會有一個問題：不同的位址會落在同一組。我們的程式就有兩個陣列，對調前後的迴圈各用一個。陣列起點剛好相差 4096 byte，index 那 6 個 bit 完全一樣，所以兩個陣列用到同樣的 8 組。如果一組只能放一條 line，它們就會一直把對方擠出去。所以 CVA6 的每一組有 8 個位置，每個位置叫一個 way。兩個陣列可以同時留在 cache 裡，用 tag 來分辨。64 組，乘 8 個 way，乘 64 byte，就是 D-cache 的容量，32 KiB。如果 8 個 way 都滿了，硬體就用接近隨機的方式，選一個換掉。
 
 **【English Narration】**  
-Using only the index creates a problem: different addresses land in the same set. Our own program shows it. It has two arrays whose start addresses are exactly 4096 bytes apart, so their 6 index bits are identical, and both arrays use the same eight sets. If a set could hold just one line, they would keep pushing each other out. So every set in CVA6 has eight places, called ways. Both arrays can stay in the cache at once, and the tag tells them apart. 64 sets, times 8 ways, times 64 bytes gives the size of the D-cache, 32 KiB. When all eight ways are full, the hardware picks one to replace, more or less at random.
+Using only the index creates a problem: different addresses land in the same set. Our own program shows it. It has two arrays, one for each version of the loop. Their start addresses are exactly 4096 bytes apart, so their 6 index bits are identical, and both arrays use the same eight sets. If a set could hold just one line, they would keep pushing each other out. So every set in CVA6 has eight places, called ways. Both arrays can stay in the cache at once, and the tag tells them apart. 64 sets, times 8 ways, times 64 bytes gives the size of the D-cache, 32 KiB. When all eight ways are full, the hardware picks one to replace, more or less at random.
 
 ---
 
@@ -356,7 +356,7 @@ In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Wh
 
 ## Chapter 6｜特權模式與 PMP：誰可以做什麼（Privilege Modes and PMP: Who May Do What）
 
-### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~44.6s / EN ~50.0s)
+### `ch06_s01` — Three Privilege Modes: M, S, U (`diagram` · ZH ~46.8s / EN ~52.5s)
 
 - **畫面中文標題（`MainVideoZh`）**：三種特權模式：M、S、U
 - **畫面中文重點字卡**：U：一般程式 / S：作業系統，管理 page table / M：權限最高，重置後從這裡開始 / 往上求助：ecall
@@ -365,10 +365,10 @@ In CVA6, VIPT comes with a limit: each way of the cache can be at most 4 KiB. Wh
 - **程式化動畫規格**：Style: deep-navy blueprint (#0B1020), hits teal, misses amber, faults red. Three stacked layers, bottom to top 'M', 'S', 'U', each a wide bar: 'U: programs / 一般程式' at 〔U 模式給一般程式｜U-mode is for ordinary programs〕, 'S: operating system / 作業系統' with a small page-table icon at 〔S 模式給作業系統｜S-mode is for the operating system〕, 'M: highest privilege / 權限最高' with a tag 'reset' at 〔重置之後｜after reset〕. At 〔sfence.vma｜sfence.vma〕 the text 'sfence.vma' in the U bar gets a red X 'illegal instruction'. At 〔ecall｜ecall〕 an arrow 'ecall' leaves the U bar for the layers below, and a return arrow 'return / 返回' comes back up. At 〔全程都在 M 模式｜ran entirely in M-mode〕 one real trace line: '511 0x100000700 M (0x0000631c)' with the 'M' circled and the caption 'commit trace of the loop / 迴圈的 commit trace'.
 
 **【中文旁白】**  
-page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最低。S 模式給作業系統，page table 由它管理。M 模式權限最高，處理器重置之後就在這個模式。權限不夠時，有些指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 environment call 指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
+權限寫在 page table 裡，那 page table 由誰管理？當然不能讓一般程式自己改。RISC-V 用特權模式來區分權限，CVA6 有三種。U 模式給一般程式，權限最低。S 模式給作業系統，page table 由它管理。M 模式權限最高，處理器重置之後就在這個模式。權限不夠時，有些指令不能執行，例如在 U 模式執行 sfence.vma，硬體會產生例外。一般程式需要幫忙時，就用 environment call 指令，把控制權交給權限更高的軟體。順帶一提，一開始的加總程式全程都在 M 模式，沒有位址轉換，所以那 15 個週期裡，沒有查表的時間。
 
 **【English Narration】**  
-Who manages the page tables? Certainly not ordinary programs. RISC-V controls this with privilege modes, and CVA6 has three. U-mode is for ordinary programs and has the least privilege. S-mode is for the operating system, which manages the page tables. M-mode has the most privilege, and it is where the processor starts after reset. An instruction that needs more privilege than you have will not run. Execute sfence.vma in U-mode, for example, and the hardware raises an exception. When a program needs help, it executes the ecall instruction, which hands control to more privileged software. By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk.
+Permissions live in the page tables, so who manages the tables? Certainly not ordinary programs. RISC-V controls this with privilege modes, and CVA6 has three. U-mode is for ordinary programs and has the least privilege. S-mode is for the operating system, which manages the page tables. M-mode has the most privilege, and it is where the processor starts after reset. An instruction that needs more privilege than you have will not run. Execute sfence.vma in U-mode, for example, and the hardware raises an exception. When a program needs help, it executes the ecall instruction, which hands control to more privileged software. By the way, our original summing program ran entirely in M-mode with no address translation, so those 15 cycles include no page table walk.
 
 ---
 

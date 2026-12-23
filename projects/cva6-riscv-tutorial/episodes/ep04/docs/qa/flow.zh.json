@@ -1,0 +1,192 @@
+{
+ "review": "flow.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "0bdd308de4d2cb427c52",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "主線：開場問「答案算對了，CPU 就對了嗎？」，答應回答三個問題（什麼才算對、測過哪些情況、抓不抓得到錯）。第 2 章答第一個，第 3 到 5 章準備程式並量第二個，第 6 章用 formal 補模擬涵蓋不到的，第 7 章答第三個，第 8 章用開 Linux 的比對和未完成清單收尾，最後回到開場問題，並交給下一集「多切一級」的問題。順序說得通，答應的項目都有交代；第二位從頭再讀一次，沒有會讓觀眾停下來的地方；原本在 ch04_s04 開頭的輕微建議已經改好，重審通過。"
+  },
+  "ch01_s01": {
+   "fingerprint": "fb816feb14c221796032",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "從前三集那支算出 2,080 的程式開始，接上第 3 集結尾留下的問題「答案對，CPU 就沒有錯嗎」，並說清楚這一集要回答它。"
+  },
+  "ch01_s02": {
+   "fingerprint": "f3184422be25428734ca",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句就重提前一幕的問題，用 192 種指令只碰到 26 種來回答：答案對證明不了多少。"
+  },
+  "ch01_s03": {
+   "fingerprint": "43b5e8a32fd8959ddfd3",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說沒走過的地方什麼都不知道，這一幕用「所以」帶出三個問題，並預告全集順序。"
+  },
+  "ch02_s01": {
+   "fingerprint": "e91658e2fbb799f3f8e9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "點名前一幕的第一個問題「什麼才算對」，用規格和參考模型 Spike 回答。"
+  },
+  "ch02_s02": {
+   "fingerprint": "29a9c705a51b6e7dfcc7",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說兩邊拿來比，這一幕說明怎麼比：不只比最後答案，而是逐條比。"
+  },
+  "ch02_s03": {
+   "fingerprint": "c81669ae92d510b43976",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "用前一幕的逐條比對去比我們的程式，得到 1,365 條一致，並說明 16 個值為什麼沒比。"
+  },
+  "ch02_s04": {
+   "fingerprint": "f5e2b857e22bd4d48659",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕講明用的是不印字的版本，這一幕自然接著問會印字的版本。"
+  },
+  "ch02_s05": {
+   "fingerprint": "f92df8c2e198c449ce13",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接著前一幕黏上去的字母 R，拿掉再比，停在下一個地方；結尾也說明為什麼改用不印字的版本。"
+  },
+  "ch02_s06": {
+   "fingerprint": "51d4e93d6e332f988765",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "把前兩幕的兩次 FAIL 收成四種可能，「剛才黏在一起的字母」就在兩幕之前，找得到。"
+  },
+  "ch03_s01": {
+   "fingerprint": "746715f16c591f3a855d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「有了標準答案，接下來要準備程式」說清楚了從第 2 章換到測試程式的理由。"
+  },
+  "ch03_s02": {
+   "fingerprint": "20309fa450e05fbe0af8",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接著前一幕的 riscv-tests 講第二組測試，並說出做法哪裡不同。"
+  },
+  "ch03_s03": {
+   "fingerprint": "e104147916f6fac1b6d4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "兩組測試都 PASS 之後問夠不夠，回答還漏掉什麼，結尾「人寫不完」留給下一章。"
+  },
+  "ch04_s01": {
+   "fingerprint": "fb498cf863b015eed194",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "直接接前一幕最後一句「人寫不完」，改讓電腦產生程式，也說明為什麼要靠參考模型。"
+  },
+  "ch04_s02": {
+   "fingerprint": "278b45f0d6e3afae7f46",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕講隨機產生程式，這一幕說明怎麼重現同一支程式（種子），再報出跑了多少。"
+  },
+  "ch04_s03": {
+   "fingerprint": "d1a591649c63a59ae7fb",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。前一幕最後提到另外兩組測試，「回到用 200 個種子的那組測試」說清楚 FAIL 的是哪一組；和專案紀錄（2026-12-13 的完整 regression，第 131 號程式）相符。前一幕說沒有找到新的 RTL 錯誤，和這裡的 FAIL 不衝突，下一幕會說明設計沒有錯。"
+  },
+  "ch04_s04": {
+   "fingerprint": "b6a092ae73b1ab9c3684",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。前一幕後半在講產生器，「回到那次 FAIL：RTL 和 Spike 為什麼不一致？」點名是哪件事，聽得出另一個原因還沒講；沒有先說出答案。"
+  },
+  "ch05_s01": {
+   "fingerprint": "9d85201e1f34b588b31e",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。主詞補上「隨機測試」，再重提開場的第二個問題「測過了哪些情況」，觀眾知道進度到哪裡，也知道為什麼要講 coverage。"
+  },
+  "ch05_s02": {
+   "fingerprint": "e0fef5f396611fd76378",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕定義 line 和 toggle coverage，這一幕給出 CVA6 的這兩個數字。"
+  },
+  "ch05_s03": {
+   "fingerprint": "d3a95ef57694fd804b09",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "指出前一幕的 code coverage 看不到什麼，所以需要第二種；ch05_s01 說過「第一種」，數得上。"
+  },
+  "ch05_s04": {
+   "fingerprint": "ed467b9c673ec2dd1d60",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "講完兩種 coverage，用「不過」轉到共同的限制，結尾「不能證明設計正確」帶出下一章。"
+  },
+  "ch06_s01": {
+   "fingerprint": "5366e830169897e36ae7",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接前一幕「coverage 高不能證明正確」，說明模擬只是舉例，換用 formal；PMP 也提醒了是第 2 集講的。"
+  },
+  "ch06_s02": {
+   "fingerprint": "754b59b16c94f265be0e",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說要寫下一個必須成立的條件，這一幕就說明對 PMP 和 decoder 寫了什麼、證明了什麼。"
+  },
+  "ch06_s03": {
+   "fingerprint": "9a692f3234842d6eca79",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "證明成功之後說「formal 也有陷阱」，用真實例子說明假設寫錯的後果。"
+  },
+  "ch06_s04": {
+   "fingerprint": "ffd3b58933da87c7911b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "用「還可以」帶出 formal 的另一種用途：比較修改前後的電路，並用計數器當例子。"
+  },
+  "ch07_s01": {
+   "fingerprint": "6da9fde53803acad04a3",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說「回到第三個問題」並馬上講出內容，前面全部 PASS 正好引出誰來檢查 checker。"
+  },
+  "ch07_s02": {
+   "fingerprint": "5dd11052fe4831a9fcce",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「再進一步」從拿掉修正走到植入錯誤，並用開頭說過的 max 錯誤當例子。"
+  },
+  "ch07_s03": {
+   "fingerprint": "2099610df77352c57f22",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接著前一幕的 27 個全部抓到，說明這個結果的範圍有多大。"
+  },
+  "ch08_s01": {
+   "fingerprint": "4be27cb181e5779dcdb5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "先交代三個問題都走過了，再說還有最大的一次比對沒講，也重提前面 UART 快慢不同的問題並回答。"
+  },
+  "ch08_s02": {
+   "fingerprint": "43d0a582d722ac84c5f9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕全部一致，這一幕問「可以說它全對了嗎」，接著列出還沒做的事。"
+  },
+  "ch08_s03": {
+   "fingerprint": "01308dadff1ed3cab3b0",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回到開場的問題並回答，依序收回三個問題和 formal，再留下第 5 集開頭會接的問題。"
+  }
+ }
+}

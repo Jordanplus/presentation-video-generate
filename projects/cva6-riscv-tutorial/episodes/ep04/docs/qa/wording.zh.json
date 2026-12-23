@@ -15,10 +15,10 @@
    "note": "從程式印出 PASS 帶出「CPU 對不對」，verification 有白話解釋，也說清楚為什麼要在製造前找錯。"
   },
   "ch01_s02": {
-   "fingerprint": "288cf9e2b2e46b3a3698",
+   "fingerprint": "6bb509d84bfe283ce88b",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "1,365 條、26 種、192 種、其餘 166 種前後相符；max 把負 1 當成大正數的例子聽得懂。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "第一句重提「答案算對了，CPU 就是對的嗎」，接得自然；1,365 條、26 種、192 種、166 種和 max 的例子都與畫面相符。"
   },
   "ch01_s03": {
    "fingerprint": "674fc56063bdbade48c4",
@@ -93,22 +93,22 @@
    "note": "逐句核對旁白、標題、條列與兩張靜態圖：種子和 regression 都在第一次出現時用白話說明，「應該產生同一支程式」和下一幕產生器做不到的轉折接得上，200 與 700 個種子的指令數、全部一致、位址轉換測試找到 1 個錯誤都與驗證報告和驗證計畫相符。"
   },
   "ch04_s03": {
-   "fingerprint": "75bf827844ec642fce9a",
+   "fingerprint": "b93c72c2ed6475e85afa",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "「種子」在前一幕已說明英文是 seed，和標題對得起來；「集合」就是重點寫的 Python set，不會和 cache 的 set 混淆，原因與修正都和來源相符。"
+   "note": "「回到用 200 個種子的那組測試」指得清楚；第 131 號程式、第 92,613 個事件與畫面的紀錄相符，集合順序不固定的原因也說得對。"
   },
   "ch04_s04": {
-   "fingerprint": "a525eabd39a80b2333ed",
+   "fingerprint": "d8952d623b277cf98bcf",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "mtvec 有解釋，寫成全 1 後中斷剛好進來的先後順序清楚，也說明兩邊都合法、不是設計錯誤。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「回到那次 FAIL：RTL 和 Spike 為什麼不一致？」直接接標題；中斷在兩條指令之間進來、兩種結果規格都允許，和畫面及資料一致。"
   },
   "ch05_s01": {
-   "fingerprint": "a747a4890437ffccc7b6",
+   "fingerprint": "e1676bbb4b2652ef8a2a",
    "result": "PASS",
-   "by": "tw-semi-wording-reviewer (independent agent), 2026-12-22",
-   "note": "line 和 toggle coverage 各用一句話說明，add 跑一億次的例子說明了條數為什麼不夠。"
+   "by": "wording reviewer (independent agent), 2026-12-23",
+   "note": "「這要看第二個問題：測過了哪些情況？」和第 1 章的問法一致；line 和 toggle coverage 的白話說明正確，也和畫面相符。"
   },
   "ch05_s02": {
    "fingerprint": "9580a54824671ef57923",
@@ -171,10 +171,10 @@
    "note": "標題「27 個全抓到，不等於什麼錯都抓得到」語意清楚，和旁白最後的結論一致；7 個各靠一支測試、只做一種配置，都與來源相符。"
   },
   "ch08_s01": {
-   "fingerprint": "8a979d19700a062a27f4",
+   "fingerprint": "611763809b819f201c91",
    "result": "PASS",
    "by": "wording reviewer (independent agent), 2026-12-23",
-   "note": "「從開機到命令列出現」是自然的說法，和第 3 集同名，指的就是重點寫的 shell；4 億 7,156 萬與 471,563,393 相符，6,932 秒確實將近兩小時。"
+   "note": "「上一集提過的」和「前面讓比對停了下來」都確實有講過；tandem 說明清楚，4 億 7,156 萬個事件、將近兩個小時與畫面數字相符。"
   },
   "ch08_s02": {
    "fingerprint": "0dac739d6df6ba5a30e5",

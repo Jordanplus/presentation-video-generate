@@ -9,10 +9,10 @@
    "note": "終端機、模擬器與「不是晶片」先出現，核心四項和五個待補項目再依旁白補上，方框都還沒打勾，箭頭指回命令列，沒有重疊。"
   },
   "ch01_s02": {
-   "fingerprint": "bebe7366f1fed3397089",
+   "fingerprint": "6e2f8691549d906a783e",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "5／20／5 週期的提交時間軸、多出的 15 週期、line 1 與 line 2 的 9 到 16 都對得上旁白，最後的請求與回傳箭頭清楚。"
+   "note": "開頭有迴圈的 4 條指令、CVA6 核心與 D-cache，標題寫明第一項是記憶體，之後 5／20／5 週期、多 15 週期、miss 與來回記憶體的箭頭都對得上旁白，沒有重疊。"
   },
   "ch01_s03": {
    "fingerprint": "3bd7ed2cf991fdd9a828",
@@ -69,10 +69,10 @@
    "note": "時間圖、三條訊號與 load_unit.sv 第 248 到 250 行互相對得上，stall_ni 在輪到 lw 時回到 0，程式碼與註解沒有相疊。"
   },
   "ch04_s01": {
-   "fingerprint": "1d70bab44024a4f397a1",
+   "fingerprint": "3a13faab436d3ae54d16",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "輪詢一直問到「可以了」才送出字元，中斷與計時器中斷的線拉起時核心才停下處理，bsp.c 節錄讀得清楚，三段排列沒有重疊。"
+   "note": "說到裝置有事要告訴核心時，畫面正是 UART 指向核心的虛線和問號，之後輪詢、中斷、計時器中斷三段依序出現，線拉高的時間和核心停下的時間對齊，沒有重疊。"
   },
   "ch04_s02": {
    "fingerprint": "09213667b72be90fe20e",
@@ -99,10 +99,10 @@
    "note": "看了 4 個時間點：30 個來源、UART 是 1 號、四個步驟的編號和箭頭方向都對，UART 的中斷線在字元被讀走後回到 0，claim 標出讀取有副作用，結尾畫面單獨看也看得懂。"
   },
   "ch05_s01": {
-   "fingerprint": "c120d463afea11aa3517",
+   "fingerprint": "7ed164cc6ebcc533ee0c",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "JTAG 四條線方向正確，修正後的橘框左右都留了空隙，沒有壓到除錯器或 core complex；自己的路與沒有身分驗證的提醒都清楚。"
+   "note": "重錄配音後逐張看過，a0 = ?、JTAG 四條線、Debug Module 的三種控制、通到匯流排的路和沒有身分驗證的提醒都跟著對應的旁白出現，箭頭方向正確，沒有重疊或缺字。"
   },
   "ch05_s02": {
    "fingerprint": "2dd3cd33725db29617e6",
@@ -123,10 +123,10 @@
    "note": "五條指令、位址和 0x0018 的資料正確，jr t0 指到 DRAM 開頭，匯流排紀錄框出 addr=0100000000，第 5 集檢查簽章的提示沒有壓到別的東西。"
   },
   "ch06_s02": {
-   "fingerprint": "76b04d2c4305bd921f9c",
+   "fingerprint": "c7325098d908e45764d4",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "旁白念到 environment call 時 ecall 箭頭與說明同時出現，新加的文字和旁邊的②沒有相疊；rdtime 四個步驟的編號與右側說明對得上。"
+   "note": "左邊的開機順序隨旁白從 boot ROM 走到 OpenSBI 再到 kernel，ecall 與 rdtime 的四個步驟編號、箭頭方向和右側說明一致，結尾單獨看也看得懂。"
   },
   "ch06_s03": {
    "fingerprint": "8a53cb3e0e78c57e2641",
@@ -135,10 +135,10 @@
    "note": "device tree 的三行分別連到驅動程式、0x1000_0000 起 4 KiB、PLIC 1 號，DTB 再交給 OpenSBI 與 kernel，產生與比對兩種關係用實線、虛線分開。"
   },
   "ch06_s04": {
-   "fingerprint": "f45a6200dfbefdbc4803",
+   "fingerprint": "734ea669754df0a240b9",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "計時器中斷從 CLINT 經 OpenSBI 設定 STIP 再到 kernel，UART 直接從 PLIC 到 S 模式，7、5、9 號與 5,825 次都正確，箭頭沒有穿過文字。"
+   "note": "新的開頭說先看計時器中斷，畫面就有「計時器中斷怎麼走到 Linux？」和三層架構，之後 7 號、STIP、5 號、ecall、9 號的路線與 5,825 次都正確，沒有重疊。"
   },
   "ch06_s05": {
    "fingerprint": "62ce624e8fe466b23df6",
@@ -147,16 +147,16 @@
    "note": "開機紀錄逐行跟著旁白，irq = 12 有註明是 Linux 自己編的號碼；改過的旁白講到 BusyBox 時各個指令依序出現，最後框出開場的畫面。"
   },
   "ch07_s01": {
-   "fingerprint": "c6c712868e485e537c0c",
+   "fingerprint": "0bd25279bf5a5b472bde",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "三個平台各自的特性依旁白填上，5.1 秒、1.4 秒、6,874 秒與來源一致，按比例畫的長條讓差距很明顯。"
+   "note": "開頭依旁白畫出 RTL 模擬印出開機紀錄、很慢、每改一次軟體都要再等一次的迴圈，換到同一份映像檔和三個平台時沒有殘留或重疊，5.1 秒、1.4 秒、1.9 小時（6,874 秒）前後一致。"
   },
   "ch07_s02": {
-   "fingerprint": "01de87718d033954ac42",
+   "fingerprint": "5d33c87b09330bf6ad3b",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 12 個時間點：OpenSBI 標誌、開機紀錄、cpuinfo、Sv39 和中斷兩條路線都在旁白講到時標出，最後說明 QBox 不是 RTL，沒有裁切或重疊。"
+   "note": "說先看快的平台開機時，標明 QBox 虛擬平台的終端機已在畫面上，約 8 秒起輸出 OpenSBI 標誌，之後 cpuinfo、中斷編號 5 與 1 和右側說明都對得上旁白，結尾清楚說明不是 CVA6 的 RTL。"
   },
   "ch07_s03": {
    "fingerprint": "d742854152206a636a18",
@@ -165,10 +165,10 @@
    "note": "671,239,117 除以 50 MHz 得 13.4 秒、對照 6,932 秒約五百倍，計算正確；RTL 與 Spike 逐項比對，也寫明還沒有在 FPGA 上開機。"
   },
   "ch08_s01": {
-   "fingerprint": "952b7a3f29480a1eccd8",
+   "fingerprint": "8f7674499d5788391695",
    "result": "PASS",
    "by": "picture reviewer (independent agent), 2026-12-23",
-   "note": "看了 4 個時間點：修正前後的 NonIdempotentLength、0x0200_0000 到 0x8000_0000 的範圍、兩條指令都與來源一致；時間軸清楚對照修正前讀到 0、修正後讀到 2，底部小字完整可讀。"
+   "note": "開頭是編號 1、2 的兩張卡，配合「兩個整合時真的踩到的錯誤」，第 1 張約 8 秒時填入「中斷不見了」，之後規則、配置、修正前後的時間圖和 0 與 2 的結果都正確，沒有重疊。"
   },
   "ch08_s02": {
    "fingerprint": "8ab2fa94021c4dfef1d6",

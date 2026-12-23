@@ -1,0 +1,204 @@
+{
+ "review": "flow.zh",
+ "how": "result: PASS or REVISE; by: who reviewed, not the author; note: what was looked at, or what must change. Do not touch fingerprint.",
+ "items": {
+  "whole": {
+   "fingerprint": "ddf717f9221add629a60",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "主線：開場問「load 多切一級，程式變快還是變慢」，答應用實測回答，並看效能、功耗、面積。第 2 章變成邏輯閘，第 3 章找到核心最慢的路徑，第 4 章先處理核心外面的瓶頸，第 5 章做實驗並回答「變慢」，第 6 章補完面積和功耗，第 7 章換到安全開機，第 8 章說還差什麼並回顧五集。開場問題有明確答案，三件事都有做到。安全沒有在這一集開場預告，但第 3 集說過第 5 集會講，換章時也說了是最後一個主題，跟得上。改後重審：ch06_s01 的輕微建議已經改好；ch04_s01 說明為什麼回到較早版本的那一句也已改好，理由正確，目前沒有需要修改的地方。"
+  },
+  "ch01_s01": {
+   "fingerprint": "6aba337478c5361c64bc",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "先回顧前四集看的是 RTL，再說這一集變成邏輯閘；結尾的問題就是第 4 集最後留下的那一題。"
+  },
+  "ch01_s02": {
+   "fingerprint": "5146889f961b025c0ab4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕問變快還是變慢，這一幕先說快慢怎麼算：週期數乘上週期長度，並用第 1 集的迴圈當例子。"
+  },
+  "ch01_s03": {
+   "fingerprint": "f550dcadb1d95fd9171a",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕說兩邊都要量，這一幕說週期長度要先變成邏輯閘才算得出來，順勢介紹流程和要看的三件事。"
+  },
+  "ch02_s01": {
+   "fingerprint": "ced4090f46b51ac818c4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕列出的第一步是合成，這一幕用一個多工器說明合成在做什麼。"
+  },
+  "ch02_s02": {
+   "fingerprint": "76de00a992add1df7bba",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「剛才那份清單」就是前一幕合成工具挑元件的清單，指得到，並交代製程和數字的限制。"
+  },
+  "ch02_s03": {
+   "fingerprint": "eaeabf148c9d5fb9b65e",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕講標準元件，這一幕說 cache 的陣列不適合用它拼，所以要另外用 SRAM。"
+  },
+  "ch03_s01": {
+   "fingerprint": "c8273207caeabdcb56ee",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「電路有了，它能跑多快」承接第 2 章的結果，開始講時間夠不夠。"
+  },
+  "ch03_s02": {
+   "fingerprint": "c7ba542934c6802e663f",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「這種檢查」指前一幕的 setup 和 slack 檢查，接著讀一份真的報告。"
+  },
+  "ch03_s03": {
+   "fingerprint": "07f954f30dee6832bfee",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「這條最慢的路徑」就是前一幕報告裡的關鍵路徑，說明它是 load 交回結果，呼應開場的假設。"
+  },
+  "ch03_s04": {
+   "fingerprint": "595430fa07bc28f4fc06",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "用「不過」指出剛才那份報告只算一種條件，帶出 corner；報告在前兩幕，還記得。"
+  },
+  "ch04_s01": {
+   "fingerprint": "9c82a1fd4c5227596fa4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審：先問整個設計最慢的路徑是不是也在核心裡，再說剛才的數字是時序修過之後量的，所以要回到修之前；查過專案的實作指南，1,364 和 1,383 ps 確實都是修改之後量的，理由成立，也接得上前一章。"
+  },
+  "ch04_s02": {
+   "fingerprint": "9ec3adbc816d080df82b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕指出最慢的是匯流排上轉換寬度的電路，這一幕的「這個電路」就是它，接著試第一種修法；1,581 變成 1,983 ps 和實驗紀錄相符，接得上。"
+  },
+  "ch04_s03": {
+   "fingerprint": "fa0201490a03dfd9821d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕第一次嘗試失敗，這一幕提出第二個想法，問這個電路是否真的需要。"
+  },
+  "ch04_s04": {
+   "fingerprint": "00f3a1835edf2257d739",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕修掉最慢的一條，這一幕接著處理浮上來的下一條，並交代最後結果 1,383 ps。"
+  },
+  "ch05_s01": {
+   "fingerprint": "c7a895998aedf15d4f28",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "明說回到開頭的問題並重述內容，也交代要量的兩件事，對得上開場的公式。"
+  },
+  "ch05_s02": {
+   "fingerprint": "8c10cf5c47adbbbfa13c",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回答前一幕兩件事的第一件：週期數多了多少。"
+  },
+  "ch05_s03": {
+   "fingerprint": "436e6e049ef63edc8da5",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "回答第二件：週期短了多少，並說明用的是哪一版 RTL。"
+  },
+  "ch05_s04": {
+   "fingerprint": "ca5bb090b6cfef71b28c",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "把前兩幕的數字合起來回答開場的問題，也說明為什麼改用 CoreMark。"
+  },
+  "ch05_s05": {
+   "fingerprint": "3d34b5fe339e09bb9821",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "答案是變慢之後，自然接著問加深 pipeline 是不是一定不划算。"
+  },
+  "ch06_s01": {
+   "fingerprint": "bb5f23a76fac714e95b9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。「速度看完了，接著看面積」先收掉前面幾章的速度，再換到開場答應要看的面積，接得上。"
+  },
+  "ch06_s02": {
+   "fingerprint": "a3d7452d7837ad270cc1",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "改後重審。面積之後看功耗，是開場說好的三件事的最後一件；「功耗怎麼估？」換題清楚，案例一的比較也接得回第 4 章。"
+  },
+  "ch06_s03": {
+   "fingerprint": "033fa55016b4711eb125",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「這些數字」指前面的頻率、面積和功耗，說明能信多少，並用兩個案例收尾。"
+  },
+  "ch07_s01": {
+   "fingerprint": "2c044130f4f3f0509fe9",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "先說效能、功耗、面積都看完了，再明說最後一個主題是安全，並馬上講出問題。"
+  },
+  "ch07_s02": {
+   "fingerprint": "9926b346d5e83cc0544d",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕用公鑰驗證簽章，這一幕追問檢查程式和公鑰自己怎麼不被換掉。"
+  },
+  "ch07_s03": {
+   "fingerprint": "bbf296a5f97d4b2b3218",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前一幕介紹 boot ROM 和 OTP，這一幕用它們依序做三項檢查。"
+  },
+  "ch07_s04": {
+   "fingerprint": "4333a9bd6e5b3e10399c",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接著前一幕「三項都過」，說明跳到程式之前還要上鎖；PMP 和 215 ps 都說出了出處。"
+  },
+  "ch07_s05": {
+   "fingerprint": "5715a9b1f3762581cdfd",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "前面講完做法，這一幕實際跑一次；預告五次，先講前兩次。"
+  },
+  "ch07_s06": {
+   "fingerprint": "531de6dc41faffe5af37",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "「接下來三次」接著前一幕的五次開機，三次剛好對應三項檢查。"
+  },
+  "ch07_s07": {
+   "fingerprint": "fa88f7fb6e69e6d04203",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "示範都擋下之後問它防不住什麼，交代了這套保護的範圍。"
+  },
+  "ch08_s01": {
+   "fingerprint": "fb048657c10465f6d1c4",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "第一句就說出這一幕要回答什麼，畫面標題也是「離 tape-out 還差什麼」；第 1 章解釋過 tape-out，也說過專案只做到 placement 之前，跟得上。原本建議補「剛才假設晶片已經做好了」，但那句假設在 7 幕之前，補了反而要觀眾往回想，所以不改。"
+  },
+  "ch08_s02": {
+   "fingerprint": "7bac386c953c5de09f2b",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "換到五集總回顧，用同一條 ld 依序收回每一集的重點，章名已經預告。"
+  },
+  "ch08_s03": {
+   "fingerprint": "1526325144ba3cc24514",
+   "result": "PASS",
+   "by": "flow reviewer (independent agent), 2026-12-23",
+   "note": "接著回顧收成三個習慣，對應開場的公式、第 4 集的檢查和這一集的數字條件，然後結束系列。"
+  }
+ }
+}

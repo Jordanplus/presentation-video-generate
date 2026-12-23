@@ -45,7 +45,7 @@ export const Ch01S02: React.FC<SceneProps> = ({ scene, lang }) => {
     twenty: at("這條 ld 隔了 20", "that load commits 20"),
     extra: at("比平常多 15 個", "15 more than usual"),
     last: at("上一集看的是", "Last time, we looked"),
-    now: at("這一集，我們", "This time, we follow"),
+    now: at("這一次，我們", "This time, we follow"),
     out: at("走出核心", "we follow the request out"),
     memory: at("看它怎麼到記憶體", "out to memory"),
     back: at("又怎麼把整條 line", "watch it bring"),
