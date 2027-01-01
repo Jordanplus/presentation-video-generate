@@ -1,5 +1,7 @@
 # 雙語技術教學影片與簡報自動化產製平台（Monorepo）
 
+**繁體中文** | [English](README.en.md)
+
 本儲存庫為一套整合**七階段雙語製片與品質保證（QA）閉環管線**的可重複使用產製平台。所有共用技能（`.agents/skills/`）、品牌資產（`shared/brand/`）、影片專案範本（[`templates/video/`](templates/video/README.md)）與平台規範集中於根目錄；使用者建立的每部技術教學影片與演講簡報皆放在本機的 `projects/<slug>/`（已被 `.gitignore` 排除，不進 Git 版控），讓你可以安心製作自己的影片與投影片。
 
 ---
@@ -62,8 +64,6 @@ python3 scripts/qa_gate.py check <slug>/ep01 --stage deliver
 
 **它擋不住的事**：程式只能確認每一幕都審過、而且審的是最新內容，不能確認審得夠不夠仔細；語音辨識也可能漏掉聲調錯誤。所以用詞清單和成片仍要由人看過、聽過。手動把檔案複製到別處再傳，或直接打開 `output/` 裡的檔案，也不在檢查範圍內。這套檢查只在 macOS 上測過；Windows 上 `.claude/skills/` 的連結要先開啟 git 的 `core.symlinks` 才有效。
 
-三部舊作品（AI-Driven Chip Design、中山大學演講、INT8-MAC 第 1 集）在這套檢查建立之前已完成，維持原狀。
-
 ---
 
 ## 端到端製片與 QA 閉環總覽
@@ -102,7 +102,7 @@ flowchart TD
 ### Phase 1｜單一腳本設計與結構驗證（Gate 1）
 - **單一資料來源**：各專案所有章節標題、畫面字卡（`on_screen_title`、`on_screen_bullets`）、程式化動畫規格（`diagram_spec`）、AI 插畫提示詞（`illustration_prompt`）與中英逐字旁白統一維護於 `projects/<slug>/scripts/script.json`。
 - **Gate 1 硬性驗收**：執行 `projects/<slug>/scripts/validate_script.py` 自動產出雙語審稿檔 `docs/bilingual-script.md`，必須通過：
-  1. 機密與禁用技術詞彙黑名單 **0 命中**（0 機密字詞、無 HLS）。
+  1. 機密與禁用詞彙黑名單 **0 命中**（可於 `validate_script.py` 依專案自訂黑名單）。
   2. 單幕中英預估時長比 **`<= 1.35x`**，避免雙語切換跑拍。
   3. 每幕必要欄位完整且場景 ID 唯一。
 
@@ -187,7 +187,7 @@ python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
 
 ## 平台專用技能（`.agents/skills/`）與統一目錄結構
 
-### 統一 Monorepo 目錄結構（方案 A）
+### 目錄結構
 
 ```text
 presentation-video-generate/
@@ -212,7 +212,8 @@ presentation-video-generate/
 │   └── toolchain.md                       # 跨平台共用工具鏈與 --root 參數化指令
 ├── projects/                              # Git 忽略：使用者在本機存放自己的影片與投影片作品
 │   └── <slug>/                            # 複製 templates/video/ 或建立 slides.json＋qa.json
-└── README.md                              # 本文件：平台總控入口
+├── README.md                              # 本文件：平台總控入口（繁體中文）
+└── README.en.md                           # 平台總控入口（English）
 ```
 
 ---
