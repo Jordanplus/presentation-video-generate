@@ -1,0 +1,36 @@
+{
+ "episode": "ep01",
+ "lang": "zh",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 294,
+ "logoFile": "",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "開場",
+   "title": "歡迎使用影片範本",
+   "bullets": [
+    "中英文共用同一份腳本",
+    "算圖前先完成品質檢查"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 294,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.039,
+     "text": "這是一份雙語影片範本。"
+    },
+    {
+     "start": 3.039,
+     "end": 8.893,
+     "text": "修改腳本並完成檢查後，就可以輸出中文與英文兩支影片。"
+    }
+   ]
+  }
+ ]
+}

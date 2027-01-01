@@ -2,16 +2,17 @@
 
 ## 1. 專案定位與架構目標
 
-本儲存庫（`presentation-video-generate`）為一套**共用技術教學影片與雙語簡報產製平台（Monorepo）**，核心目標是將經過實戰驗證的「七階段雙語製片與品質保證（QA）閉環管線」及五大專屬技能（`.agents/skills/`）與多部獨立作品分離管理，徹底消除「主專案放根目錄、新專案放 `projects/`」的新舊混放問題。
+本儲存庫（`presentation-video-generate`）為一套**共用技術教學影片與雙語簡報產製平台（Monorepo）**，核心目標是將經過實戰驗證的「七階段雙語製片與品質保證（QA）閉環管線」、六套專屬技能（`.agents/skills/`）與可重複使用的影片範本（`templates/video/`）集中管理，並將使用者的作品隔離於本機的 `projects/`（Git 忽略）。
 
-### 選定架構：方案 A（統一 `projects/` 多專案工作區）
-- **平台共用層（根目錄）**：
-  - `.agents/skills/`：全平台共用之 5 套專業技能（用語 QA、TTS 實聽 QA、AI 生圖與封面 QA、Remotion 分鏡與算圖 QA、雙語互動簡報與 PPTX 產製）。
-  - `shared/brand/`：跨專案共用品牌識別資產（`arvinsa-logo-reverse.png`）。
+### 選定架構：平台共用層 ＋ 本機作品工作區（`projects/` 不進 Git）
+- **平台共用層（根目錄，進 Git 版控）**：
+  - `.agents/skills/`：全平台共用之 6 套專業技能（故事連貫檢查、用語 QA、TTS 實聽 QA、AI 生圖與封面 QA、Remotion 分鏡與算圖 QA、雙語互動簡報與 PPTX 產製）。
+  - `templates/video/`：可重複使用的雙語影片專案範本（含 `qa.json`、腳本驗證、Edge TTS 配音、Whisper 語音比對與 Remotion 4.0 骨架）。
+  - `shared/brand/`：跨專案共用品牌識別資產（`arvinsa-logo-reverse.png`，供選用）。
   - `docs/`：平台級架構規劃、任務追蹤與共用工具鏈文件（本文件、`task-lists.md`、`toolchain.md`）。
-  - `README.md`：全平台總控入口、7 階段流程圖、QA Gates 總表與全部作品索引。
-- **作品工作區（`projects/<slug>/`）**：
-  - 所有影片、簡報或系列企劃一律收斂至 `projects/<slug>/`，各自擁有獨立且自給自足的 `assets/`、`scripts/`、`docs/`、`video/`（若為影片專案）與 `output/`（Git 忽略）。
+  - `README.md`：全平台總控入口、7 階段流程圖與 QA Gates 總表。
+- **作品工作區（`projects/<slug>/`，Git 忽略）**：
+  - 所有個人影片、簡報或系列企劃一律放於本機 `projects/<slug>/`，各自擁有獨立且自給自足的 `assets/`、`scripts/`、`docs/`、`video/`（若為影片專案）與 `output/`。
 
 ---
 
@@ -29,11 +30,10 @@
 
 依交付型態區分三種標準目錄版型：
 
-| 專案類型 | 標準目錄配置 | 代表範例 |
+| 專案類型 | 標準目錄配置 | 範本／建立方式 |
 | :--- | :--- | :--- |
-| **單片影片（＋選配同名簡報）** | `projects/<slug>/{README.md, docs/, scripts/, assets/, video/, output/}` | [ai-driven-chip-design](../projects/ai-driven-chip-design/README.md) |
-| **獨立雙語演講簡報** | `projects/<slug>/{README.md, scripts/slides.json, assets/, output/slides/}` | [nsysu-csie-ai-system-design](../projects/nsysu-csie-ai-system-design/README.md) |
-| **多集系列影片專案** | `projects/<slug>/{README.md, docs/, research/, benchmark/, episodes/<ep>/...}` | [reconfigurable-int8-mac](../projects/reconfigurable-int8-mac/README.md) |
+| **單集／多集雙語影片** | `projects/<slug>/{README.md, qa.json, episodes/<ep>/, scripts/, video/, output/}` | `cp -r templates/video projects/<slug>`（見 [templates/video/README.md](../templates/video/README.md)） |
+| **獨立雙語演講簡報** | `projects/<slug>/{README.md, qa.json, scripts/slides.json, assets/, output/slides/}` | 參考 `README.md` 建立 `qa.json` 與 `slides.json` |
 
 ---
 
@@ -53,14 +53,14 @@
 ## 5. 重整里程碑與風險對策
 
 ### 里程碑
-- **M1（目錄遷移）**：以 `git mv` 保留完整 Git 歷史，將作品 1 移入 `projects/ai-driven-chip-design/`、作品 2 獨立移入 `projects/nsysu-csie-ai-system-design/`，根目錄僅留平台共用層。
+- **M1（目錄結構收斂）**：將平台共用層與個人作品分離，個人作品統一置於本機 `projects/`（`.gitignore` 排除）。
 - **M2（技能相容修正）**：確保 `presentation-deck-skill` 在 `--root projects/<slug>` 模式下能正確載入根目錄 `srt-wording-qa-skill` 規則，且選配 `intro_video` 缺檔時自動降級靜態封面。
-- **M3（文件與全量驗證）**：補齊平台與各專案 README，並針對 3 個專案逐一跑通自動化 QA 指令。
+- **M3（範本與品質閘門）**：抽出可重複使用的 `templates/video/` 範本，並以 `scripts/qa_gate.py` 與 `scripts/test_qa_gate.py` 把關交付流程。
 
 ### 已知風險與對策
-1. **跨機器未進版控產物（`output/`、`node_modules/`）路徑變更**：
-   - *狀況*：原根目錄之 `output/` 與 `video/node_modules/` 受 `.gitignore` 排除，別台電腦執行 `git pull` 後舊產出仍會留在根目錄。
-   - *對策*：於交付說明明確提示使用者手動將原根目錄 `output/` 搬入 `projects/ai-driven-chip-design/output/`（或直接重跑算圖／簡報建置腳本），並在 `video/` 視需要重新 `npm ci`。
-2. **簡報選配開場影片（`intro_video`）未進 Git**：
-   - *狀況*：`nsysu-csie-ai-system-design` 引用 `output/slides/nsysu-sizihwan-intro.mp4`（屬被忽略之 `output/`）。
-   - *對策*：修訂 `build_web_deck.py` 與 `verify_deck.py`，當偵測到 `intro_video` 檔案不存在且具備有效封面圖 `image` 時，改發 `WARN` 並優雅降級為靜態封面渲染，不中斷跨機建置。
+1. **本機作品不進 Git**：
+   - *狀況*：`projects/` 已被 `.gitignore` 排除，克隆此儲存庫的使用者只會拿到共用平台與範本，需自行在 `projects/<slug>/` 建立作品。
+   - *對策*：於 `templates/video/` 提供完整的雙語影片專案範本與說明文件；投影片專案可直接依 `README.md` 規範建立 `qa.json` 與 `slides.json`。
+2. **簡報選配開場影片（`intro_video`）可能缺檔**：
+   - *狀況*：部分簡報可能引用未進版控的 `intro_video` 檔案。
+   - *對策*：`build_web_deck.py` 與 `verify_deck.py` 在偵測到 `intro_video` 檔案不存在且具備有效封面圖 `image` 時，改發 `WARN` 並優雅降級為靜態封面渲染，不中斷建置。

@@ -35,7 +35,7 @@ description: >-
 
 ## Stage 3：Windows 斷點續算 GPU ANGLE 分場景渲染
 
-> **新作品**：用專案自己的出片腳本，照 `projects/cva6-riscv-tutorial/scripts/render.py` 的寫法，先確認檢查都做完才算圖；一種語言輸出一支 mp4，檔名含 `_zh` 或 `_en`。下面的 `render_chapters.py` 和 Stage 4 的雙音軌封裝只供舊作品重跑，它們不會確認檢查。
+> **新作品**：用專案自己的出片腳本，照 `templates/video/scripts/render.py` 的寫法，先確認檢查都做完才算圖；一種語言輸出一支 mp4，檔名含 `_zh` 或 `_en`。下面的 `render_chapters.py` 和 Stage 4 的雙音軌封裝只供舊作品重跑，它們不會確認檢查。
 
 Windows 長片（數十場景、數萬幀）**不可單次整部直推**，細節陷阱見 [windows-render-pitfalls.md](./references/windows-render-pitfalls.md)。
 

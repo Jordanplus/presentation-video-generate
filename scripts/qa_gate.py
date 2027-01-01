@@ -10,7 +10,7 @@
   qa_gate.py hook                                              Claude Code hook, PreToolUse and UserPromptSubmit (.claude/settings.json)
 
 A project describes its works in projects/<slug>/qa.json: {"works": [{"kind": "video"|"deck", "units": [...], "langs": [...], <paths>}]};
-{unit}, {lang} and {scene} in a path are filled in. projects/cva6-riscv-tutorial/qa.json is the example for a video: one mp4 per language.
+{unit}, {lang} and {scene} in a path are filled in. templates/video/qa.json is the example for a video: one mp4 per language.
 
 Reviews (independent agents that change nothing but the form), one form per language, one entry per scene or slide:
   flow     story-coherence-flow-check: does every scene follow from the one before; comes first, `template` gives no wording form before it is done

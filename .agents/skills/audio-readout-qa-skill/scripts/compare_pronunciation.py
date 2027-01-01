@@ -11,7 +11,7 @@ usage (needs numpy and ffmpeg):
   compare_pronunciation.py --selftest
 
 Next to x.mp3 there must be x.words.json with the word times of the synthesiser: {"words": [{"text", "start", "end"}, ...]} in seconds
-(edge-tts: WordBoundary; projects/cva6-riscv-tutorial/scripts/build_audio.py writes it). WORD may be several words ("cache line").
+(edge-tts: WordBoundary; templates/video/scripts/build_audio.py writes it). WORD may be several words ("cache line").
 
 Reading the result: pitch is the median in 5 equal parts of the voiced sound. "尾端" compares the last part with the lowest part before it (rise) or
 the first part (fall), in semitones: +2 or more is a rise that can be heard, -2 or less a fall. "距離" is a spectral distance (MFCC, DTW), without pitch;

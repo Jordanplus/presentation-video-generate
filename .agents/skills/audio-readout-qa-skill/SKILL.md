@@ -42,7 +42,7 @@ description: >-
    - 英文縮寫是否誤讀為英文單字或怪詞（例如 `HAL -> hell`、`Netlist -> Netflix`、`EDA -> ee-dah`、`SRAM -> shrem`、`RTL -> RTO`、`Boot ROM -> 布朗`、`M-Mode -> Ammo`、`AXI4 -> ax-ee 4`）；
    - **是否過度拆字母（Over-spelling）**：檢查業界慣例連讀成詞的專有名詞（如 `SRAM`、`Boot ROM`、`Lint`、`RTOS`、`QEMU`）是否被誤拆成逐字母拼讀（`S-R-A-M`、`R-O-M`、`L-I-N-T`、`R-T-O-S`、`Q-E-M-U`），確保聽感自然地道；
    - 中英混讀異常斷句（如連字號 `64-bit`、頓號接英文、`一 byte -> 一百`）。
-3. **不能播放聲音的環境（例如 Claude Code）**：改用 `projects/cva6-riscv-tutorial/scripts/check_speech.py` 轉成文字逐幕比對（它讀的是該專案的目錄結構，需要專案內的 `.venv` 和 `scripts/requirements.txt`；新的影片專案要一起複製過去，投影片的配音則要另外轉文字比對），審查表的 `note` 寫明「語音辨識比對，沒有人實聽」，並列出要請使用者試聽的時間點。語音辨識可能漏掉聲調錯誤，不可以寫成已經聽過，所以還要做第 4 點的聲學比對。
+3. **不能播放聲音的環境（例如 Claude Code）**：改用 `templates/video/scripts/check_speech.py` 轉成文字逐幕比對（複製範本建立的新影片專案會包含它，需要專案內的 `.venv` 和 `scripts/requirements.txt`；投影片的配音則要另外轉文字比對），審查表的 `note` 寫明「語音辨識比對，沒有人實聽」，並列出要請使用者試聽的時間點。語音辨識可能漏掉聲調錯誤，不可以寫成已經聽過，所以還要做第 4 點的聲學比對。
 4. **聲學比對（中文旁白裡的英文詞）**：語音辨識認得出這個詞，不代表念對了。實例：`way` 辨識正確，但尾音上揚，使用者聽成「威」，應該像「位」。用 [compare_pronunciation.py](./scripts/compare_pronunciation.py) 量音高走向和發音差距（需要 `numpy`、`ffmpeg`，以及合成時存下的 `<音檔>.words.json`）：
    ```bash
    C=.agents/skills/audio-readout-qa-skill/scripts/compare_pronunciation.py
@@ -61,7 +61,7 @@ description: >-
 1. 彙整所有 `FAIL` 項目補進 `zh_pronunciation.json`，再次執行 `check_overrides.py --mode collisions` 確認零碰撞。
 2. 只刪除 `FAIL` 幕次對應的 `*_zh.mp3` 與 `*_zh.cues.json`，以 `--skip-existing --only-zh` 快速重產，再透過 `send_message` 通知對應稽核員實聽複驗至全數 `PASS`（最多閉環 2 輪）。
    **使用者說某個詞念不好時**：先用 `compare_pronunciation.py` 量出是音高還是發音的問題，再錄幾種寫法（原拼法、加引號、換標點、同音的中文字），用同一支腳本淘汰問題還在的版本，剩下的用傳檔案工具直接傳給使用者試聽，再用選單（AskUserQuestion）讓使用者選。不要為了讓語音辨識通過而改寫英文拼法。使用者選定的念法套用到全部出現的地方，但**同一種寫法在不同句子裡音高會不同**，每一處都要再量一次。
-   **怎麼改拼法都念不好時**：用同一個聲音念一句英文，把念得好的那個詞剪出來，接進中文句（實例：`cache line` 取自英文句「One cache line never moves.」，n 後面接 n，鼻音自然又長又清楚）。做法見 `projects/cva6-riscv-tutorial/scripts/spoken_clips.py` 和 `spoken_clips_zh.json`；剪出來的音檔要收進專案，重做配音時會自動接回去。
+   **怎麼改拼法都念不好時**：用同一個聲音念一句英文，把念得好的那個詞剪出來，接進中文句（實例：`cache line` 取自英文句「One cache line never moves.」，n 後面接 n，鼻音自然又長又清楚）。做法見 `templates/video/scripts/spoken_clips.py` 和 `spoken_clips_zh.json`；剪出來的音檔要收進專案，重做配音時會自動接回去。
 3. **關鍵防踩雷**：若影片具備雙語音軌（如中文＋英文），在所有修音定案後、進入視訊算圖前，**務必執行一次不帶 `--only-zh` 的全片快取重組**（`--skip-existing`），讓中英 `.m4a` 與 `timeline.json` 使用同一份最新時槽長度重新對齊。
 4. 執行字幕零外洩與單調性驗證，確認退出碼為 `0`：
    ```powershell

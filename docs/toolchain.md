@@ -8,7 +8,7 @@
 
 | 類別 | 工具／引擎 | 用途 | 備註 |
 | :--- | :--- | :--- | :--- |
-| **Python 環境** | Python 3.10+、`edge-tts` | 腳本驗證、用語/發音 QA、Edge TTS 配音、簡報 HTML/PDF/PPTX 建置 | 多集子專案（如 `reconfigurable-int8-mac`）可於專案內建置獨立 `.venv/` |
+| **Python 環境** | Python 3.10+、`edge-tts` | 腳本驗證、用語/發音 QA、Edge TTS 配音、簡報 HTML/PDF/PPTX 建置 | 影片專案（由 `templates/video/` 建立）可於專案內建置獨立 `.venv/` |
 | **前端動畫引擎** | Node.js LTS、Remotion 4.0（React 18 + TypeScript） | 程式化分鏡與雙語字幕時間軸算圖 | 各影片專案擁有獨立 `video/package.json` |
 | **影音處理** | `ffmpeg` / `ffprobe` | 音軌串接、靜音補齊、`H.264` 封裝與串流/畫格檢驗 | Windows 新開終端機若找不到指令需重新載入 PATH |
 | **PDF 匯出瀏覽器** | Google Chrome / Chromium / Edge（Headless） | `presentation-deck-skill` 匯出 `16:9` 深色簡報 PDF | macOS 自動偵測 `/Applications/Google Chrome.app` |

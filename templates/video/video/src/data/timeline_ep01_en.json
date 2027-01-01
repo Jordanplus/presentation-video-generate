@@ -1,0 +1,36 @@
+{
+ "episode": "ep01",
+ "lang": "en",
+ "estimated": true,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "totalFrames": 320,
+ "logoFile": "",
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "chapterNum": 1,
+   "chapterTitle": "Opening",
+   "title": "Welcome to the Video Starter",
+   "bullets": [
+    "Single source script for zh and en",
+    "Automated QA checks before rendering"
+   ],
+   "startFrame": 0,
+   "durationInFrames": 320,
+   "cues": [
+    {
+     "start": 0.6,
+     "end": 3.1,
+     "text": "This is a bilingual video starter."
+    },
+    {
+     "start": 3.1,
+     "end": 9.767,
+     "text": "After editing the script and completing the checks, you can render both Chinese and English videos."
+    }
+   ]
+  }
+ ]
+}

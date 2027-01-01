@@ -1,0 +1,37 @@
+{
+ "meta": {
+  "title_zh": "範例雙語教學影片",
+  "title_en": "Sample Bilingual Tutorial Video",
+  "logo_path": "",
+  "voices": {
+   "zh": "en-US-BrianMultilingualNeural",
+   "en": "en-US-BrianMultilingualNeural"
+  }
+ },
+ "chapters": [
+  {
+   "chapter_num": 1,
+   "title_zh": "開場",
+   "title_en": "Opening",
+   "scenes": [
+    {
+     "id": "ch01_s01",
+     "visual_type": "diagram",
+     "diagram_spec": "Centered card introducing the video topic, synced to narration cues.",
+     "on_screen_title": "Welcome to the Video Starter",
+     "on_screen_title_zh": "歡迎使用影片範本",
+     "on_screen_bullets": [
+      "Single source script for zh and en",
+      "Automated QA checks before rendering"
+     ],
+     "on_screen_bullets_zh": [
+      "中英文共用同一份腳本",
+      "算圖前先完成品質檢查"
+     ],
+     "narration_zh": "這是一份雙語影片範本。修改腳本並完成檢查後，就可以輸出中文與英文兩支影片。",
+     "narration_en": "This is a bilingual video starter. After editing the script and completing the checks, you can render both Chinese and English videos."
+    }
+   ]
+  }
+ ]
+}

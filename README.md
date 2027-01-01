@@ -1,17 +1,15 @@
 # 雙語技術教學影片與簡報自動化產製平台（Monorepo）
 
-本儲存庫為一套整合**七階段雙語製片與品質保證（QA）閉環管線**的多專案產製平台。所有共用技能（`.agents/skills/`）、品牌資產（`shared/brand/`）與平台規範集中於根目錄；每部技術教學影片、演講簡報與多集專題系列皆獨立收斂於 [`projects/`](projects/) 下，確保單一作品可獨立研發、驗證與交付，互不干擾。
+本儲存庫為一套整合**七階段雙語製片與品質保證（QA）閉環管線**的可重複使用產製平台。所有共用技能（`.agents/skills/`）、品牌資產（`shared/brand/`）、影片專案範本（[`templates/video/`](templates/video/README.md)）與平台規範集中於根目錄；使用者建立的每部技術教學影片與演講簡報皆放在本機的 `projects/<slug>/`（已被 `.gitignore` 排除，不進 Git 版控），讓你可以安心製作自己的影片與投影片。
 
 ---
 
-## 作品總覽（Projects Index）
+## 快速開始（建立自己的影片或投影片專案）
 
-| 專案目錄 | 作品名稱與定位 | 交付型態 | 目前狀態 |
-| :--- | :--- | :--- | :--- |
-| [projects/ai-driven-chip-design](projects/ai-driven-chip-design/README.md) | **AI-Driven Chip Design**（AI 驅動晶片前段設計革命） | 7 章 28 幕雙語教學影片 ＋ 38 頁同名簡報 ＋ YouTube 雙語封面 | **已完成（V2.5 雙語上架）** |
-| [projects/nsysu-csie-ai-system-design](projects/nsysu-csie-ai-system-design/README.md) | **中山大學資工系專題演講**（AI 時代資訊工程的升維之路） | 17 頁雙語互動 HTML5 ＋ 16:9 PDF ＋ 可編輯 PPTX | **已完成（可跨機一鍵重編）** |
-| [projects/reconfigurable-int8-mac](projects/reconfigurable-int8-mac/README.md) | **Reconfigurable INT8-MAC**（開源 NPU 對標與 Timing Tuning 雙集系列） | Ep.1 雙語獨立成片 ＋ 雙語封面（Ep.2 同製程 ASAP7 規劃中） | **Ep.1 COMPLETED／Ep.2 規劃中** |
-| [projects/cva6-riscv-tutorial](projects/cva6-riscv-tutorial/README.md) | **從一條 load 指令讀懂 CVA6**（64 位元 RISC-V 處理器教學） | 五集雙語教學影片 | **已完成（五集中英文已在 YouTube 公開）** |
+| 交付型態 | 建立方式 | 主要工具 |
+| :--- | :--- | :--- |
+| **雙語教學影片** | `cp -r templates/video projects/<slug>`（詳見 [templates/video/README.md](templates/video/README.md)） | Edge TTS ＋ Whisper 比對 ＋ Remotion 4.0 ＋ `scripts/qa_gate.py` |
+| **雙語投影片** | 建立 `projects/<slug>/scripts/slides.json` 與 `qa.json` | [presentation-deck-skill](.agents/skills/presentation-deck-skill/SKILL.md)（HTML5 / PDF / 可編輯 PPTX） |
 
 ---
 
@@ -51,12 +49,12 @@
 
 ```bash
 python3 scripts/qa_gate.py status                                      # 每部作品缺什麼
-python3 scripts/qa_gate.py template cva6-riscv-tutorial/ep01 flow.zh    # 文字稿改完，先檢查故事連貫
-python3 scripts/qa_gate.py template cva6-riscv-tutorial/ep01 wording.zh # 產生審稿表；內容改過後重跑，只留下要重審的
-python3 scripts/qa_gate.py check cva6-riscv-tutorial/ep01 --stage deliver
+python3 scripts/qa_gate.py template <slug>/ep01 flow.zh                # 文字稿改完，先檢查故事連貫
+python3 scripts/qa_gate.py template <slug>/ep01 wording.zh             # 產生審稿表；內容改過後重跑，只留下要重審的
+python3 scripts/qa_gate.py check <slug>/ep01 --stage deliver
 ```
 
-新作品要在 `projects/<slug>/qa.json` 登記，否則無法輸出投影片，Claude Code 也不能交付。影片照 [cva6-riscv-tutorial/qa.json](projects/cva6-riscv-tutorial/qa.json) 寫；投影片這樣寫：
+新作品要在 `projects/<slug>/qa.json` 登記，否則無法輸出投影片，Claude Code 也不能交付。影片照 [templates/video/qa.json](templates/video/qa.json) 寫；投影片這樣寫：
 
 ```json
 {"works": [{"kind": "deck", "units": ["deck"], "langs": ["zh", "en"], "evidence": "docs/qa", "script": "scripts/slides.json", "out": "output/slides"}]}
@@ -130,7 +128,7 @@ flowchart TD
 - **操作與 Gate 3 硬性驗收**：
   1. **唯讀文本預審 ＋ 碰撞檢查**：對照 [pronunciation-patterns.md](.agents/skills/audio-readout-qa-skill/references/pronunciation-patterns.md) 補充字典，執行 `check_overrides.py --mode collisions` 確認 **`0 script collisions` 與無損往返還原**。
   2. **合成與單幕快取**：執行 `build_audio.py`（或純英版 `build_en_standalone.py`）產出各幕 `.mp3`、`.cues.json`、`.m4a`、`.srt` 與 `timeline.json`。
-  3. **分章獨立實聽 QA**：啟動獨立的 `zh-audio-qa-auditor` **實聽 `.mp3`** 逐句比對（不能播放聲音的環境，例如 Claude Code，改用 `projects/cva6-riscv-tutorial/scripts/check_speech.py` 轉成文字比對，並列出要請人試聽的時間點），遇 `FAIL` 僅刪該幕快取修音重產。
+  3. **分章獨立實聽 QA**：啟動獨立的 `zh-audio-qa-auditor` **實聽 `.mp3`** 逐句比對（不能播放聲音的環境，例如 Claude Code，改用 `templates/video/scripts/check_speech.py` 轉成文字比對，並列出要請人試聽的時間點），遇 `FAIL` 僅刪該幕快取修音重產。
   4. **SRT 終端雙檢**：執行 `check_overrides.py --mode srt` 與 `check_wording.py --zh-srt ... --en-srt ...` 雙雙通過（0 替換詞外洩）。
 
 ### Phase 4｜雙後端 AI 情境插畫與透明元件生成（Gate 4）
@@ -147,7 +145,7 @@ flowchart TD
 
 ### Phase 6｜分場景 GPU ANGLE 斷點算圖與封裝驗收（Gate 6）
 - **對應技能**：[video-storyboard-render-qa-skill](.agents/skills/video-storyboard-render-qa-skill/SKILL.md)（踩雷清單見 [windows-render-pitfalls.md](.agents/skills/video-storyboard-render-qa-skill/references/windows-render-pitfalls.md)）
-- **Gate 6 硬性驗收**：新作品用會先確認檢查的出片腳本（照 `projects/cva6-riscv-tutorial/scripts/render.py`）分場景算圖；`render_chapters.py --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle` 只供舊作品重跑。封裝後通過 `ffprobe` 串流／時長驗證與 `.srt` 終端雙檢。
+- **Gate 6 硬性驗收**：新作品用會先確認檢查的出片腳本（照 `templates/video/scripts/render.py`）分場景算圖；`render_chapters.py --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle` 只供舊作品重跑。封裝後通過 `ffprobe` 串流／時長驗證與 `.srt` 終端雙檢。
 
 ### Phase 7｜YouTube 高點擊率自訂封面產製與 QA（Gate 7）
 - **對應技能**：[image-gen-skill](.agents/skills/image-gen-skill/SKILL.md)（設計規範見 [design-and-qa-checklist.md](.agents/skills/image-gen-skill/references/design-and-qa-checklist.md)）
@@ -194,37 +192,27 @@ python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py \
 ```text
 presentation-video-generate/
 ├── CLAUDE.md                              # Claude Code 開工時自動載入的必做規則
-├── .agents/skills/                        # 全平台共用 5 套製片／簡報／QA 技能
+├── .agents/skills/                        # 全平台共用 6 套製片／簡報／QA 技能
 ├── .claude/                               # skills/（連結到 .agents/skills/）、settings.json（交付前檢查）
-├── scripts/qa_gate.py                     # 確認每項檢查都完成，少一項就停
+├── scripts/
+│   ├── qa_gate.py                         # 確認每項檢查都完成，少一項就停
+│   └── test_qa_gate.py                    # qa_gate.py 的自動化測試
 ├── shared/
-│   └── brand/arvinsa-logo-reverse.png     # 跨專案共用品牌識別標誌（主檔）
+│   └── brand/arvinsa-logo-reverse.png     # 跨專案共用品牌識別標誌（選用主檔）
+├── templates/
+│   └── video/                             # 雙語影片專案範本（複製到 projects/<slug>/ 使用）
+│       ├── README.md
+│       ├── qa.json
+│       ├── episodes/ep01/scripts/         # script.json, sources.json
+│       ├── scripts/                       # validate, build_audio, check_speech, stills, render
+│       └── video/                         # Remotion 4.0（React 18 + TypeScript）專案骨架
 ├── docs/                                  # 平台級規劃與規範文件
-│   ├── project-plan.md                    # 平台方案 A 架構計畫、規範與風險對策
+│   ├── project-plan.md                    # 平台架構計畫、規範與風險對策
 │   ├── task-lists.md                      # 平台重整與驗證追蹤清單
 │   └── toolchain.md                       # 跨平台共用工具鏈與 --root 參數化指令
-├── projects/
-│   ├── ai-driven-chip-design/             # 作品 1：旗艦雙語影片 ＋ 38 頁同名簡報
-│   │   ├── README.md
-│   │   ├── assets/                        # brand/, illustrations/, thumbnails/
-│   │   ├── docs/                          # project-plan, status, toolchain, bilingual-script, wording-qa-report
-│   │   ├── scripts/                       # script.json, slides.json, pronunciation, build/render/mux
-│   │   ├── video/                         # Remotion 4.0（React 18 + TypeScript）專案
-│   │   └── output/                        # 成片、SRT、slides/ 與 youtube/（Git 忽略）
-│   ├── nsysu-csie-ai-system-design/       # 作品 2：中山大學資工系專題演講雙語簡報（100% 自給自足）
-│   │   ├── README.md
-│   │   ├── assets/                        # brand/, illustrations/, slides/nsysu/
-│   │   ├── scripts/slides.json            # 17 頁雙語簡報 SSOT
-│   │   └── output/slides/                 # HTML / PDF / PPTX 產出（Git 忽略）
-│   └── reconfigurable-int8-mac/           # 作品 3：開源 NPU 對標與 Timing Tuning 雙集系列
-│       ├── README.md
-│       ├── docs/                          # 系列級 project-plan, task-lists, toolchain, docs-plan
-│       ├── research/                      # ip-facts.md（SSOT）與 open-npu/ 實碼查證
-│       ├── benchmark/                     # Ep.2 同製程 ASAP7 實跑區
-│       └── episodes/
-│           ├── ep01-ip-and-timing-tuning/ # 上集製片工作區（COMPLETED）
-│           └── ep02-open-npu-asap7-benchmark/
-└── README.md                              # 本文件：平台總控入口與作品索引
+├── projects/                              # Git 忽略：使用者在本機存放自己的影片與投影片作品
+│   └── <slug>/                            # 複製 templates/video/ 或建立 slides.json＋qa.json
+└── README.md                              # 本文件：平台總控入口
 ```
 
 ---
@@ -235,27 +223,28 @@ presentation-video-generate/
 > `$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")`
 
 ```bash
-# 1. 作品 1（ai-driven-chip-design）自動化 QA（Gate 1 + Gate 2 + Gate 3 碰撞 + Gate 5 資產）
-python3 projects/ai-driven-chip-design/scripts/validate_script.py
-python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script projects/ai-driven-chip-design/scripts/script.json
-python3 .agents/skills/audio-readout-qa-skill/scripts/check_overrides.py --mode collisions --overrides projects/ai-driven-chip-design/scripts/zh_pronunciation.json --script projects/ai-driven-chip-design/scripts/script.json
-python3 .agents/skills/video-storyboard-render-qa-skill/scripts/verify_video_assets.py --root projects/ai-driven-chip-design
+# 1. 建立新影片專案並檢查缺少的 QA 項目
+cp -r templates/video projects/<slug>
+python3 scripts/qa_gate.py status <slug>/ep01
 
-# 2. 作品 1 音訊建置與 Remotion 算圖封裝（雙語主版 ／ 純英獨立版）
-python3 projects/ai-driven-chip-design/scripts/build_audio.py --all --tag ai-driven-chip-design --skip-existing
-python3 projects/ai-driven-chip-design/scripts/build_en_standalone.py
-cd projects/ai-driven-chip-design/video && npx tsc --noEmit && cd ../../..
-python3 projects/ai-driven-chip-design/scripts/render_chapters.py --tag ai-driven-chip-design --chunks-dir output/chunks_v2_full --by-scene --skip-existing --no-bundle --browser auto --concurrency 8 --gl angle
-python3 projects/ai-driven-chip-design/scripts/mux_video.py --tag ai-driven-chip-design
+# 2. 影片腳本驗證、用語掃描與預覽時間軸
+python3 -B projects/<slug>/scripts/validate_script.py ep01
+python3 -B .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script projects/<slug>/episodes/ep01/scripts/script.json
+python3 -B projects/<slug>/scripts/build_preview_timeline.py ep01
 
-# 3. 作品 1 & 2 免算圖雙語簡報建置與 QA 驗收（HTML5 + PDF + PPTX）
-python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py --root projects/ai-driven-chip-design --formats html pdf pptx --verify
-python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --slides projects/nsysu-csie-ai-system-design/scripts/slides.json
-python3 .agents/skills/presentation-deck-skill/scripts/build_decks.py --root projects/nsysu-csie-ai-system-design --formats html pdf pptx --verify
+# 3. 配音、語音辨識比對、靜態圖與正式算圖
+projects/<slug>/.venv/bin/python projects/<slug>/scripts/build_audio.py ep01 --lang both
+projects/<slug>/.venv/bin/python projects/<slug>/scripts/check_speech.py ep01 zh
+python3 -B projects/<slug>/scripts/stills.py ep01 ch01_s01
+python3 -B projects/<slug>/scripts/render.py ep01 zh
+python3 -B projects/<slug>/scripts/render.py ep01 en
 
-# 4. 作品 3（reconfigurable-int8-mac Ep.1）腳本與用語檢核
-python3 projects/reconfigurable-int8-mac/episodes/ep01-ip-and-timing-tuning/scripts/validate_script.py
-python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script projects/reconfigurable-int8-mac/episodes/ep01-ip-and-timing-tuning/scripts/script.json
+# 4. 免算圖雙語簡報建置與 QA 驗收（HTML5 + PDF + PPTX）
+python3 -B .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --slides projects/<slug>/scripts/slides.json
+python3 -B .agents/skills/presentation-deck-skill/scripts/build_decks.py --root projects/<slug> --formats html pdf pptx --verify
+
+# 5. 執行 QA Gate 測試
+python3 -B scripts/test_qa_gate.py
 ```
 
 ---
@@ -266,8 +255,4 @@ python3 .agents/skills/srt-wording-qa-skill/scripts/check_wording.py --script pr
 - [平台架構計畫（docs/project-plan.md）](docs/project-plan.md)
 - [平台重整與驗證清單（docs/task-lists.md）](docs/task-lists.md)
 - [平台共用工具鏈（docs/toolchain.md）](docs/toolchain.md)
-
-### 各作品入口
-- [AI-Driven Chip Design 雙語影片與簡報（projects/ai-driven-chip-design/README.md）](projects/ai-driven-chip-design/README.md)
-- [NSYSU CSIE 專題演講雙語簡報（projects/nsysu-csie-ai-system-design/README.md）](projects/nsysu-csie-ai-system-design/README.md)
-- [Reconfigurable INT8-MAC 雙集系列（projects/reconfigurable-int8-mac/README.md）](projects/reconfigurable-int8-mac/README.md)
+- [雙語影片專案範本（templates/video/README.md）](templates/video/README.md)
